@@ -64,11 +64,40 @@ Kernel sizes can be changed without rebuilding: `AIO_GEMM_N` (128),
 (8), `AIO_GPU_XFER_MB` (64 here, each way per unit of work). The 1-node job also
 sweeps them.
 
+## Step 2: the synthetic runs
+
+Uses the build from step 1. `DRY=1` prints the submissions without sending them.
+
+    ./run_p1.sh perlmutter                  # everything for that machine
+    ./run_p1.sh perlmutter halo:4 vpic:16   # or only these workload:nodes
+    ./run_p1.sh table                       # time breakdown of what has been measured
+
+A job runs one workload at one node count: for each data manager an I/O-only
+run, which sets the compute length, then compute with blocking I/O, then the same
+work with asynchronous I/O in each placement (`placement.py`). Submitting it
+again continues after the last finished run. Every run records where its threads
+were halfway through, and fails if that is not what the placement says.
+
+Try it small first: `ARGS="--steps 3 --mb 16 --out /tmp/p1" ./run_p1.sh perlmutter halo:1`.
+
+| workload | compute | I/O |
+|---|---|---|
+| dgemm, stream, halo, allreduce | that kernel | one array per step, written |
+| vpic | spin (one core, no memory or network) | the eight VPIC-IO particle variables, written |
+| bdcats | spin | the same file, read |
+| restart | halo | the halo run's output, read |
+
+`breakdown.py` splits the time of each run into base compute, compute inflation,
+base I/O and I/O inflation; its header has the definitions.
+
 ## Files
 
     build.sh, env.sh, machines/   pinned software stack, the same versions on every machine
     characterize.py               runs and judges the workloads
     paper_table.py                LaTeX table over all machines
+    run_p1.py                     one workload at one node count
+    placement.py, pin_server.sh   CPUs for ranks, background threads and PDC servers
+    breakdown.py                  where the time of each run went
     launch.py                     srun / flux / mpirun command lines, CPU maps, PDC servers
     job.sh                        batch script used by both schedulers
     patches/                      a Mercury header that PDC still includes

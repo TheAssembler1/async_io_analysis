@@ -81,17 +81,20 @@ def one_per_core(ranks):
     return [d[j][0] for d, n in zip(doms, take) for j in range(n)]
 
 
-def mpi(nodes, per_node, argv, cores_per_rank=None, share=False, wrap=True):
+def mpi(nodes, per_node, argv, cores_per_rank=None, share=False, wrap=True, first=0):
     """Command line for nodes x per_node processes that pin themselves.
 
-    share=True: PDC servers run on the same nodes at the same time."""
+    share=True: PDC servers run on the same nodes at the same time.
+    first: index in the allocation of the first node to use."""
     argv = (WRAP if wrap else []) + argv
     if LAUNCHER == "srun":
         c = cores_per_rank or max(1, int(ENV.get("SLURM_CPUS_ON_NODE", 256)) // per_node)
-        return ["srun", "--overlap", "-N", str(nodes), "--ntasks-per-node=%d" % per_node, "-c", str(c),
+        return ["srun", "--overlap", "-N", str(nodes), "-r", str(first), "--ntasks-per-node=%d" % per_node, "-c", str(c),
                 "--cpu-bind=none"] + SRUN_OPTS + argv
     if LAUNCHER == "flux":
         cmd = ["flux", "run", "-N", str(nodes), "-n", str(nodes * per_node), "-o", "cpu-affinity=off"]
+        if first or ENV.get("EVAL_NODES_TOTAL"):
+            cmd.append("--requires=rank:%d-%d" % (first, first + nodes - 1))
         return cmd + (["-c", str(cores_per_rank)] if cores_per_rank else [] if share else ["--exclusive"]) + argv
     if nodes != 1:
         raise SystemExit("%s: one node only" % LAUNCHER)
@@ -130,10 +133,10 @@ class PdcServers:
     """PDC servers for one run directory.  restart() brings them back with the
     saved metadata and an empty cache, so that reads come from storage."""
 
-    def __init__(self, rundir, nodes, per_node, env=None, cpus=None):
+    def __init__(self, rundir, nodes, per_node, env=None, cpus=None, first=0):
         self.dir, self.nodes, self.per_node, self.cpus = rundir, nodes, per_node, cpus
         self.env = dict(env or {}, PDC_TMPDIR=rundir + "/pdc_tmp", PDC_DATA_LOC=rundir + "/pdc_data")
-        self.proc = None
+        self.proc, self.first = None, first
         for d in ("/pdc_tmp", "/pdc_data"):
             os.makedirs(rundir + d, exist_ok=True)
 
@@ -143,8 +146,8 @@ class PdcServers:
             os.remove(cfg)
         argv = ["stdbuf", "-oL", ENV["PDC_DIR"] + "/bin/pdc_server"] + (["restart"] if again else [])
         if self.cpus:
-            argv = ["taskset", "-c", ",".join(map(str, self.cpus))] + argv
-        cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=2, share=True)
+            argv = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "pin_server.sh"), ",".join(map(str, self.cpus))] + argv
+        cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=2, share=True, first=self.first)
         self.log = self.dir + "/server.log"
         with open(self.log, "ab") as f:
             self.proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **self.env))
