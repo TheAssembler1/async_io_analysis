@@ -1,0 +1,7 @@
+io,mode,kernel,tag,durable,nranks,mib_per_rank,steps,tcomp_target,units,t_alone,t_comp,slowdown,t_io_step,t_final,t_io_obs,t_total,t_init,gb,op,layout,storage_read_gb,bad,cached_gb
+hdf5,sync,none,BD-CATS-IO layout,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,11.0138,0.0227,22.0502,22.0502,0.1258,274.878,write,vpic,0.000,0,0.000
+hdf5,sync,none,BD-CATS-IO layout,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,11.8583,0.0011,23.7177,23.7177,0.1342,274.878,read,vpic,0.000,0,0.000
+hdf5,sync,none,halo restart,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,11.4637,0.0185,22.9459,22.9459,0.1081,274.878,write,flat,0.000,0,0.000
+hdf5,sync,none,halo restart,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,9.0585,0.0012,18.1181,18.1181,0.1265,274.878,read,flat,0.000,0,0.000
+adios2,sync,none,halo restart,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,10.1545,0.0381,20.3471,20.3471,0.0599,274.878,write,flat,0.000,0,0.000
+adios2,sync,none,halo restart,0,512,256.0,2,2.000,-1,0.0000,0.0000,0.0000,2.7453,0.0031,5.4937,5.4937,0.0536,274.878,read,flat,0.000,0,0.000

@@ -1,0 +1,36 @@
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels spin,dgemm,stream,halo,allreduce --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag ''
+peak memory bandwidth per node: read 343.9 GB/s, triad 313.4 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels dgemm --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_GEMM_N=64
+peak memory bandwidth per node: read 343.5 GB/s, triad 316.4 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels dgemm --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_GEMM_N=256
+peak memory bandwidth per node: read 343.6 GB/s, triad 316.3 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels dgemm --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_GEMM_N=512
+peak memory bandwidth per node: read 343.8 GB/s, triad 315.3 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels stream --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_STREAM_MB=1
+peak memory bandwidth per node: read 344.3 GB/s, triad 314.8 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels stream --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_STREAM_MB=8
+peak memory bandwidth per node: read 343.8 GB/s, triad 315.6 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels stream --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_STREAM_MB=128
+peak memory bandwidth per node: read 343.6 GB/s, triad 315.0 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels halo --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_HALO_KB=8
+peak memory bandwidth per node: read 343.5 GB/s, triad 315.6 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels halo --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_HALO_KB=64
+peak memory bandwidth per node: read 343.4 GB/s, triad 315.7 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels halo --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_HALO_KB=2048
+peak memory bandwidth per node: read 343.6 GB/s, triad 314.7 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels allreduce --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_RED_BYTES=1024
+peak memory bandwidth per node: read 344.1 GB/s, triad 315.8 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile --kernels allreduce --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/profile.csv --tag AIO_RED_BYTES=1048576
+peak memory bandwidth per node: read 344.0 GB/s, triad 316.1 GB/s
+hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
