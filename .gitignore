@@ -20,3 +20,6 @@ src/progress_test/progress_test
 ~$*
 # made from the HDF5 traces by analysis/perlmutter/hdf5_traces.py (large)
 results/*/hdf5_traces/**/perfetto.json
+# characterization jobs: keep the logs, they show why a run failed
+!results/eval/characterize/**/*.log
+!results/eval/characterize/**/*.out

@@ -25,6 +25,9 @@ in a directory named after that machine.
     paper/                    LaTeX; uses figures/local
     slides/
 
+The evaluation for the paper is run from `scripts/eval` on every machine, with
+results in `results/eval`; start with [scripts/eval/README.md](scripts/eval/README.md).
+
 A new machine gets the same three directories: `scripts/<name>`,
 `results/<name>` and `analysis/<name>`, with figures going to `figures/<name>`.
 

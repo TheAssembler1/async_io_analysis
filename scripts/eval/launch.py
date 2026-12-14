@@ -1,0 +1,181 @@
+"""Start MPI programs and PDC servers the same way on every machine.
+
+Needs the environment of scripts/eval/env.sh.  Processes are never placed by
+the launcher: it gives them the whole node (or its allocation) and aio_bench
+and kprofile pin themselves from AIO_CPUMAP, which is checked afterwards.
+Python 3.6, standard library only: it runs on the systems' own Python.
+"""
+import json
+import os
+import shlex
+import subprocess
+import sys
+import time
+
+ENV = os.environ
+LAUNCHER = ENV.get("EVAL_LAUNCHER", "mpirun")
+SRUN_OPTS = shlex.split(ENV.get("SRUN_OPTS", ""))
+WRAP = shlex.split(ENV.get("EVAL_WRAP", ""))
+
+
+def parse_list(text):
+    """'0-3,8' -> [0, 1, 2, 3, 8]"""
+    out = []
+    for part in text.strip().split(","):
+        if part:
+            a, _, b = part.partition("-")
+            out += range(int(a), int(b or a) + 1)
+    return out
+
+
+_cores = None
+
+
+def cores():
+    """Usable cores of a compute node, see local_cores().  Asked once, from inside a
+    job step: the batch script itself may be confined to fewer cores."""
+    global _cores
+    if _cores is None:
+        if LAUNCHER == "mpirun":
+            _cores = local_cores()
+        else:
+            out = subprocess.check_output(mpi(1, 1, [sys.executable, os.path.abspath(__file__), "cores"], wrap=False))
+            _cores = json.loads(out.decode().strip().splitlines()[-1])
+    return _cores
+
+
+def local_cores():
+    """Cores this process may use: one list per NUMA domain of (cpu, smt sibling or None).
+
+    Read from /sys on the node itself, because numbering differs between the
+    machines and a scheduler may keep some cores back."""
+    allowed = os.sched_getaffinity(0)
+    node = {}
+    base = "/sys/devices/system/node"
+    for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        if d.startswith("node") and d[4:].isdigit():
+            for c in parse_list(open("%s/%s/cpulist" % (base, d)).read()):
+                node[c] = int(d[4:])
+    domains, seen = {}, set()
+    for c in sorted(allowed):
+        if c in seen:
+            continue
+        sib = parse_list(open("/sys/devices/system/cpu/cpu%d/topology/thread_siblings_list" % c).read())
+        sib = [s for s in sib if s in allowed]
+        seen.update(sib)
+        domains.setdefault(node.get(c, 0), []).append((c, sib[1] if len(sib) > 1 else None))
+    return [domains[k] for k in sorted(domains)]
+
+
+def one_per_core(ranks):
+    """CPU for each local rank: one per core, spread over the NUMA domains in rank order."""
+    doms = cores()
+    if ranks > sum(map(len, doms)):
+        raise SystemExit("%d ranks per node, but only %d cores" % (ranks, sum(map(len, doms))))
+    take = [0] * len(doms)
+    i = 0
+    while sum(take) < ranks:
+        if take[i % len(doms)] < len(doms[i % len(doms)]):
+            take[i % len(doms)] += 1
+        i += 1
+    return [d[j][0] for d, n in zip(doms, take) for j in range(n)]
+
+
+def mpi(nodes, per_node, argv, cores_per_rank=None, share=False, wrap=True):
+    """Command line for nodes x per_node processes that pin themselves.
+
+    share=True: PDC servers run on the same nodes at the same time."""
+    argv = (WRAP if wrap else []) + argv
+    if LAUNCHER == "srun":
+        c = cores_per_rank or max(1, int(ENV.get("SLURM_CPUS_ON_NODE", 256)) // per_node)
+        return ["srun", "--overlap", "-N", str(nodes), "--ntasks-per-node=%d" % per_node, "-c", str(c),
+                "--cpu-bind=none"] + SRUN_OPTS + argv
+    if LAUNCHER == "flux":
+        cmd = ["flux", "run", "-N", str(nodes), "-n", str(nodes * per_node), "-o", "cpu-affinity=off"]
+        return cmd + (["-c", str(cores_per_rank)] if cores_per_rank else [] if share else ["--exclusive"]) + argv
+    if nodes != 1:
+        raise SystemExit("%s: one node only" % LAUNCHER)
+    return ["mpirun", "-n", str(per_node), "-bind-to", "none"] + argv
+
+
+def run(cmd, log, env=None, timeout=1200):
+    """Run to completion with output in `log`; returns the exit code (124 on timeout)."""
+    with open(log, "ab") as f:
+        f.write(("$ " + " ".join(map(shlex.quote, cmd)) + "\n").encode())
+        f.flush()
+        p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **(env or {})))
+        try:
+            return p.wait(timeout)
+        except subprocess.TimeoutExpired:
+            stop(p)
+            return 124
+
+
+def stop(p):
+    for sig in (p.terminate, p.kill):
+        if p.poll() is None:
+            sig()
+            try:
+                p.wait(20)
+            except subprocess.TimeoutExpired:
+                pass
+
+
+def tail(path, n=15):
+    with open(path, errors="replace") as f:
+        return "".join(f.readlines()[-n:])
+
+
+class PdcServers:
+    """PDC servers for one run directory.  restart() brings them back with the
+    saved metadata and an empty cache, so that reads come from storage."""
+
+    def __init__(self, rundir, nodes, per_node, env=None, cpus=None):
+        self.dir, self.nodes, self.per_node, self.cpus = rundir, nodes, per_node, cpus
+        self.env = dict(env or {}, PDC_TMPDIR=rundir + "/pdc_tmp", PDC_DATA_LOC=rundir + "/pdc_data")
+        self.proc = None
+        for d in ("/pdc_tmp", "/pdc_data"):
+            os.makedirs(rundir + d, exist_ok=True)
+
+    def start(self, again=False):
+        cfg = self.env["PDC_TMPDIR"] + "/server.cfg"
+        if os.path.exists(cfg):
+            os.remove(cfg)
+        argv = ["stdbuf", "-oL", ENV["PDC_DIR"] + "/bin/pdc_server"] + (["restart"] if again else [])
+        if self.cpus:
+            argv = ["taskset", "-c", ",".join(map(str, self.cpus))] + argv
+        cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=2, share=True)
+        self.log = self.dir + "/server.log"
+        with open(self.log, "ab") as f:
+            self.proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **self.env))
+        for _ in range(360):  # server.cfg appears once rank 0 has found every server
+            if os.path.exists(cfg) and os.path.getsize(cfg):
+                time.sleep(1)
+                return
+            if self.proc.poll() is not None:
+                break
+            time.sleep(0.5)
+        stop(self.proc)
+        raise RuntimeError("PDC servers did not start, see %s\n%s" % (self.log, tail(self.log)))
+
+    def close(self):
+        if not self.proc:
+            return
+        rc = run(mpi(1, 1, [ENV["PDC_DIR"] + "/bin/close_server"], cores_per_rank=1, share=True),
+                 self.dir + "/close.log", self.env, 300)
+        try:
+            self.proc.wait(300)
+        except subprocess.TimeoutExpired:
+            rc = rc or 124
+        stop(self.proc)
+        self.proc = None
+        if rc:
+            raise RuntimeError("close_server failed (%d), see %s/close.log" % (rc, self.dir))
+
+    def restart(self):
+        self.close()
+        self.start(again=True)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["cores"]:
+    print(json.dumps(local_cores()))
