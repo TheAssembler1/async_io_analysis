@@ -85,8 +85,11 @@ build_pdc() { # one PDC on every machine, with the fixes from tuolumne_benchmark
   fetch_pdc_patches
   checkout pdc $PDC_REPO $PDC_COMMIT
   for p in "$PDC_PATCHES"/pdc-*.patch; do patch -d "$SRC/pdc" -p1 -s < "$p"; done
+  # Full path: given just "cc", CMake takes /usr/bin/cc as the MPI compiler and finds no MPI.
   MERCURY_DIR=$P cm pdc "$SRC/pdc" -DBUILD_SHARED_LIBS=ON -DPDC_ENABLE_MPI=ON -DPDC_SERVER_CACHE=ON \
-    -DMPI_C_COMPILER="$EVAL_CC" -DCMAKE_C_FLAGS=-fcommon -DCMAKE_C_STANDARD_LIBRARIES=-lrt -DMERCURY_DIR="$P/share/cmake/mercury"
+    -DMPI_C_COMPILER="$(command -v "$EVAL_CC")" -DCMAKE_C_FLAGS=-fcommon -DCMAKE_C_STANDARD_LIBRARIES=-lrt -DMERCURY_DIR="$P/share/cmake/mercury"
+  # PDC builds without MPI if CMake does not find it; then every client and server believes it is alone.
+  nm -D "$P/lib/libpdc.so" | grep MPI_Comm_split_type > /dev/null || { echo "PDC was built without MPI"; return 1; }
   record pdc "$PDC_COMMIT + $(ls "$PDC_PATCHES"/pdc-*.patch | wc -l) patches"
 }
 
