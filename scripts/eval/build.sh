@@ -74,6 +74,8 @@ fetch_pdc_patches() {
       git -C "$d" checkout -q FETCH_HEAD && return 0
   done
   rm -rf "$d"
+  if [ -n "${GITHUB_TOKEN:-}" ]; then echo "GITHUB_TOKEN is set, but GitHub did not accept it for $PATCHES_REPO."
+  else echo "GITHUB_TOKEN is not set here. In .bashrc it needs 'export', and a new shell or 'source ~/.bashrc'."; fi
   echo "Cannot read $PATCHES_REPO, which has the PDC patches. Set GITHUB_TOKEN to a token that can read it,"
   echo "or copy its scripts/patches here and set PDC_PATCHES=<that directory>."
   return 1
