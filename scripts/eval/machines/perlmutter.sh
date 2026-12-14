@@ -18,5 +18,5 @@ export HG_TRANSPORT=${HG_TRANSPORT:-ofi+cxi} HG_HOST=${HG_HOST:-cxi0:}
 export EVAL_WRAP=$AIO_ROOT/scripts/perlmutter/cxi_env.sh   # job VNI first, so servers and clients can talk
 eval_gpu_flags() { # for build.sh gpu
   module load cudatoolkit > /dev/null 2>&1
-  EVAL_GPUCC=(nvcc -O2) EVAL_GPULIB=(-L"${CUDA_HOME:-$CUDATOOLKIT_HOME}/lib64" -lcudart -lstdc++)
+  EVAL_GPUCC=(nvcc -O2 -Xcompiler -fPIC) EVAL_GPULIB=(-L"${CUDA_HOME:-$CUDATOOLKIT_HOME}/lib64" -lcudart -lstdc++)
 }

@@ -18,5 +18,5 @@ export MPICH_MAX_THREAD_SAFETY=multiple
 export HG_TRANSPORT=${HG_TRANSPORT:-ofi+cxi} HG_HOST=${HG_HOST:-cxi0:}
 eval_gpu_flags() { # for build.sh gpu
   module load rocm > /dev/null 2>&1
-  EVAL_GPUCC=(hipcc -x hip -O2 --offload-arch=gfx942) EVAL_GPULIB=(-L"${ROCM_PATH:?module load rocm first}/lib" -Wl,-rpath,"$ROCM_PATH/lib" -lamdhip64 -lstdc++)
+  EVAL_GPUCC=(hipcc -x hip -O2 -fPIC --offload-arch=gfx942) EVAL_GPULIB=(-L"${ROCM_PATH:?module load rocm first}/lib" -Wl,-rpath,"$ROCM_PATH/lib" -lamdhip64 -lstdc++)
 }

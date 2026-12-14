@@ -6,6 +6,7 @@
 #   ./run_characterization.sh wsl              small test, runs right here
 #   ./run_characterization.sh table            rebuild the LaTeX table from the results
 # Optional: NODES="1 16"  ACCOUNT=m2621  QOS=...  QUEUE=pdebug  GPU=0  READS=0  SKIP_BUILD=1
+# GITHUB_TOKEN=... lets the build fetch the PDC patches from the private repository.
 # Results: results/eval/characterize/<machine>_n<nodes>/table.md
 set -uo pipefail
 export AIO_ROOT=$(cd "$(dirname "$0")" && pwd)
@@ -13,7 +14,7 @@ cd "$AIO_ROOT" || exit 1
 case ${1:-} in
   perlmutter | tuolumne | wsl) export EVAL_MACHINE=$1 ;;
   table) exec python3 scripts/eval/paper_table.py ;;
-  *) sed -n '2,11p' "$0"; exit 2 ;;
+  *) sed -n '2,12p' "$0"; exit 2 ;;
 esac
 source scripts/eval/env.sh
 NODES=${NODES:-1 16}
@@ -40,6 +41,8 @@ gpu=${GPU:-1}
 if [ "$gpu" = 1 ] && ! have kprofile_gpu; then
   scripts/eval/build.sh gpu || { echo "NOTE: the GPU kernel did not build (see above), so there is no GPU job"; gpu=0; }
 fi
+
+unset GITHUB_TOKEN   # only the build needs it; schedulers copy the environment into the job
 
 submit() { # submit NAME NODES cpu|gpu characterize.py-args...
   local name=$1 n=$2 kind=$3; shift 3

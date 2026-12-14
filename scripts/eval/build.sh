@@ -62,15 +62,20 @@ PATCHES_REPO=TheAssembler1/tuolumne_benchmark PATCHES_COMMIT=6192aba2aa6b41923c8
 PDC_PATCHES=${PDC_PATCHES:-$SRC/pdc-patches/scripts/patches}
 fetch_pdc_patches() {
   ls "$PDC_PATCHES"/pdc-*.patch > /dev/null 2>&1 && return 0
-  local d=$SRC/pdc-patches url
-  for url in "git@github.com:$PATCHES_REPO.git" "https://github.com/$PATCHES_REPO.git"; do
+  local d=$SRC/pdc-patches url urls=("git@github.com:$PATCHES_REPO.git" "https://github.com/$PATCHES_REPO.git") auth=()
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    # git asks this helper, so the token is never in a command line, a log or .git/config.
+    urls=("https://github.com/$PATCHES_REPO.git" "git@github.com:$PATCHES_REPO.git")
+    auth=(-c credential.helper= -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f')
+  fi
+  for url in "${urls[@]}"; do
     rm -rf "$d"; git init -q "$d"
-    GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" git -C "$d" fetch -q --depth 1 "$url" $PATCHES_COMMIT &&
+    GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" git "${auth[@]}" -C "$d" fetch -q --depth 1 "$url" $PATCHES_COMMIT &&
       git -C "$d" checkout -q FETCH_HEAD && return 0
   done
   rm -rf "$d"
-  echo "Cannot read $PATCHES_REPO, which has the PDC patches. Either set up GitHub access here"
-  echo "(gh auth login && gh auth setup-git), or copy its scripts/patches here and set PDC_PATCHES=<that directory>."
+  echo "Cannot read $PATCHES_REPO, which has the PDC patches. Set GITHUB_TOKEN to a token that can read it,"
+  echo "or copy its scripts/patches here and set PDC_PATCHES=<that directory>."
   return 1
 }
 
@@ -142,7 +147,7 @@ build_kprofile() { # needs only MPI and a BLAS
 build_gpu() { # the same kprofile with the CUDA or HIP kernel in place of the stub
   local s=$AIO_ROOT/src
   eval_gpu_flags
-  "${EVAL_GPUCC[@]}" -fPIC -c "$s/gpu_kernels.cu" -o "$B/gpu_kernels.o"
+  "${EVAL_GPUCC[@]}" -c "$s/gpu_kernels.cu" -o "$B/gpu_kernels.o"
   "$EVAL_CC" -O2 $EVAL_ARCH -Wall -I"$s" -I"$P/include" -o "$P/bin/kprofile_gpu" "$s"/{kprofile,pin,kernels}.c "$B/gpu_kernels.o" \
     -L"$P/lib" -Wl,-rpath,"$P/lib" $EVAL_BLAS "${EVAL_GPULIB[@]}" -ldl -lpthread -lm
 }

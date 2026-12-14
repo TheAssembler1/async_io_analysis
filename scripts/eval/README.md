@@ -33,9 +33,14 @@ Settings, as environment variables in front of the command:
 | `SKIP_BUILD=1` | | submit again without building |
 
 The PDC build fetches its patches from the private `tuolumne_benchmark`
-repository, so the machine needs your GitHub access (`gh auth login && gh auth
-setup-git`, or an SSH key). Without it the script says so and submits the
-kernels without the reads.
+repository. Give it a GitHub token that can read that repository:
+
+    read -rs GITHUB_TOKEN && export GITHUB_TOKEN     # paste the token, press Enter
+    ./run_characterization.sh perlmutter
+
+An SSH key on GitHub, or a copy of the patches named by `PDC_PATCHES=<dir>`,
+works too. Without any of them the script says so and submits the kernels
+without the reads.
 
 A build that fails prints the end of its log. Run the script again after fixing
 it: finished components are not rebuilt. If only the I/O stack or the GPU kernel
