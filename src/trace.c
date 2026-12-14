@@ -1,4 +1,4 @@
-/* Tracing and thread placement for aio_bench; each part is off unless its
+/* Tracing for aio_bench; each part is off unless its
  * variable is set.
  *
  *   AIO_TRACE=prefix  write the main thread's phases (compute, each HDF5 call,
@@ -8,9 +8,7 @@
  *                     /proc/self/task/<tid>/schedstat) to prefix.<rank>.threads.csv.
  *                     Run-queue wait of the main thread during compute is the
  *                     time something else held its CPU.
- *   AIO_PIN=iocore    main thread on the first CPU of the rank's mask, every
- *                     other thread (async VOL execution stream, MPI or
- *                     libfabric helpers, the sampler) on the remaining CPUs.
+ * Thread placement (AIO_PIN, AIO_CPUMAP) is in pin.c.
  *
  * Everything is kept in memory and written at the end, so tracing does no
  * I/O during the run.  Times are microseconds since the epoch from
@@ -208,40 +206,4 @@ void trace_fini(void)
         fprintf(f, "%d,%d,%.1f,%d,%d,%llu,%llu\n", trank, (int)getpid(), samples[i].ts, samples[i].tid,
                 samples[i].cpu, samples[i].run_ns, samples[i].wait_ns);
     fclose(f);
-}
-
-/* Call from the main thread.  The first call remembers the rank's mask;
- * later calls also move threads created since then (the async VOL creates
- * its execution stream when HDF5 initializes), which inherit the main
- * thread's single CPU. */
-void pin_threads(void)
-{
-    static cpu_set_t orig;
-    static int have;
-    const char *mode = getenv("AIO_PIN");
-    if (!mode || strcmp(mode, "iocore")) return;
-    if (!have) { sched_getaffinity(0, sizeof orig, &orig); have = 1; }
-    cpu_set_t first, rest = orig;
-    int c0 = -1;
-    for (int c = 0; c < CPU_SETSIZE && c0 < 0; c++)
-        if (CPU_ISSET(c, &orig)) c0 = c;
-    CPU_ZERO(&first);
-    CPU_SET(c0, &first);
-    CPU_CLR(c0, &rest);
-    if (!CPU_COUNT(&rest)) {
-        if (trank == 0) fprintf(stderr, "AIO_PIN=iocore needs at least 2 CPUs per rank, leaving threads as they are\n");
-        return;
-    }
-    sched_setaffinity(0, sizeof first, &first);
-    DIR *d = opendir("/proc/self/task");
-    for (struct dirent *e; d && (e = readdir(d));) {
-        int tid = atoi(e->d_name);
-        if (tid > 0 && tid != getpid()) sched_setaffinity(tid, sizeof rest, &rest);
-    }
-    if (d) closedir(d);
-    if (trank == 0 && getenv("AIO_DEBUG")) {
-        char cpus[1024];
-        cpus_str(0, cpus, sizeof cpus);
-        fprintf(stderr, "[pin] rank 0 main on CPU %s, other threads on the rest\n", cpus);
-    }
 }

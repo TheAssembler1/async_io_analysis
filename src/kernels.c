@@ -10,13 +10,22 @@
 #include <time.h>
 
 const char *kernel_names[K_NKERNELS] = {
-    "none", "sleep", "spin", "dgemm", "stream", "halo", "heat", "gpu-spin", "gpu-block", "net"};
+    "none", "sleep", "spin", "dgemm", "stream", "halo", "heat", "gpu-spin", "gpu-block", "net",
+    "allreduce"};
 
 int kernel_parse(const char *s)
 {
     for (int k = 0; k < K_NKERNELS; k++)
         if (!strcmp(s, kernel_names[k])) return k;
     return -1;
+}
+
+/* Problem sizes, so that each kernel can be dialed in per machine without a
+ * rebuild.  Defaults are the sizes of the earlier runs. */
+static long tune(const char *var, long def)
+{
+    const char *e = getenv(var);
+    return e && atol(e) > 0 ? atol(e) : def;
 }
 
 /* ---- spin ---- */
@@ -31,28 +40,30 @@ static void run_spin(double units)
     spin_sink = x;
 }
 
-/* ---- dgemm: N=256 matrices (1.5 MiB total) stay in the private L2 ---- */
-#define GEMM_N 256
+/* ---- dgemm: three N x N matrices, AIO_GEMM_N (128: 384 KiB, stays in a
+ * core's caches; 256, used until Nov 2026, spills where the L3 share is under ~4 MiB) ---- */
+static long gemm_n;
 static double *ga, *gb, *gc;
 
 static void run_dgemm(double units)
 {
     long n = (long)(units + 0.5);
     for (long i = 0; i < n; i++)
-        cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, GEMM_N, GEMM_N, GEMM_N,
-                    1.0, ga, GEMM_N, gb, GEMM_N, 0.5, gc, GEMM_N);
+        cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, gemm_n, gemm_n, gemm_n,
+                    1.0, ga, gemm_n, gb, gemm_n, 0.5, gc, gemm_n);
 }
 
-/* ---- STREAM triad: 3 x 32 MiB arrays per rank, far beyond the LLC share ---- */
-#define STREAM_N (4L << 20)
+/* ---- STREAM triad: 3 arrays of AIO_STREAM_MB each (32), far beyond the LLC share ---- */
+static long stream_n;
 static double *sa, *sb, *sc;
 
 static void run_stream(double units)
 {
     long n = (long)(units + 0.5);
     const double s = 3.0;
+    double *restrict a = sa, *restrict b = sb, *restrict c = sc;
     for (long r = 0; r < n; r++) {
-        for (long i = 0; i < STREAM_N; i++) sa[i] = sb[i] + s * sc[i];
+        for (long i = 0; i < stream_n; i++) a[i] = b[i] + s * c[i];
         __asm__ volatile("" ::: "memory");
     }
 }
@@ -70,8 +81,8 @@ static void setup_cart(MPI_Comm comm)
     for (int d = 0; d < 3; d++) MPI_Cart_shift(cart, d, 1, &nbr[2 * d], &nbr[2 * d + 1]);
 }
 
-/* ---- halo: 6 faces of 256x256 doubles (512 KiB each) + 8-byte allreduce ---- */
-#define HALO_FACE (256 * 256)
+/* ---- halo: 6 faces of AIO_HALO_KB each (512: 256x256 doubles) + 8-byte allreduce ---- */
+static long halo_face;
 static double *hsend, *hrecv;
 
 static void exchange(double *send, double *recv, int count)
@@ -88,8 +99,8 @@ static void run_halo(double units)
 {
     long n = (long)(units + 0.5);
     for (long i = 0; i < n; i++) {
-        exchange(hsend, hrecv, HALO_FACE);
-        double v = hrecv[i % HALO_FACE], s;
+        exchange(hsend, hrecv, halo_face);
+        double v = hrecv[i % halo_face], s;
         MPI_Allreduce(&v, &s, 1, MPI_DOUBLE, MPI_SUM, cart);
         hsend[0] = s * 1e-9;
     }
@@ -176,9 +187,23 @@ static void run_net(double units)
                      net_comm, MPI_STATUS_IGNORE);
 }
 
+/* ---- allreduce: sums of AIO_RED_BYTES (8) back to back; every rank waits for the slowest ---- */
+static MPI_Comm red_comm;
+static long red_n;
+static double *red_in, *red_out;
+
+static void run_allreduce(double units)
+{
+    long n = (long)(units + 0.5) * 100; /* 100 per unit: a single one is microseconds */
+    for (long i = 0; i < n; i++) {
+        MPI_Allreduce(red_in, red_out, red_n, MPI_DOUBLE, MPI_SUM, red_comm);
+        red_in[0] = red_out[0] * 1e-9;
+    }
+}
+
 static double *xalloc(size_t n)
 {
-    double *p;
+    double *p = NULL;
     if (posix_memalign((void **)&p, 64, n * sizeof(double))) MPI_Abort(MPI_COMM_WORLD, 1);
     for (size_t i = 0; i < n; i++) p[i] = 1.0 + (double)(i % 97) * 1e-3;
     return p;
@@ -188,14 +213,17 @@ void kernel_setup(kernel_t k, MPI_Comm comm, size_t io_bytes)
 {
     switch (k) {
     case K_DGEMM:
-        ga = xalloc(GEMM_N * GEMM_N); gb = xalloc(GEMM_N * GEMM_N); gc = xalloc(GEMM_N * GEMM_N);
+        gemm_n = tune("AIO_GEMM_N", 128);
+        ga = xalloc(gemm_n * gemm_n); gb = xalloc(gemm_n * gemm_n); gc = xalloc(gemm_n * gemm_n);
         break;
     case K_STREAM:
-        sa = xalloc(STREAM_N); sb = xalloc(STREAM_N); sc = xalloc(STREAM_N);
+        stream_n = tune("AIO_STREAM_MB", 32) << 17;
+        sa = xalloc(stream_n); sb = xalloc(stream_n); sc = xalloc(stream_n);
         break;
     case K_HALO:
         setup_cart(comm);
-        hsend = xalloc(6 * HALO_FACE); hrecv = xalloc(6 * HALO_FACE);
+        halo_face = tune("AIO_HALO_KB", 512) * 128;
+        hsend = xalloc(6 * halo_face); hrecv = xalloc(6 * halo_face);
         break;
     case K_HEAT:
         setup_cart(comm);
@@ -205,6 +233,11 @@ void kernel_setup(kernel_t k, MPI_Comm comm, size_t io_bytes)
     case K_NET:
         setup_net(comm);
         nsend = xalloc(NET_N); nrecv = xalloc(NET_N);
+        break;
+    case K_ALLREDUCE:
+        MPI_Comm_dup(comm, &red_comm);
+        red_n = (tune("AIO_RED_BYTES", 8) + 7) / 8;
+        red_in = xalloc(red_n); red_out = xalloc(red_n);
         break;
     case K_GPU_SPIN:
     case K_GPU_BLOCK:
@@ -233,6 +266,7 @@ void kernel_run(kernel_t k, double units)
     case K_HALO:   run_halo(units); break;
     case K_HEAT:   run_heat(units); break;
     case K_NET:    run_net(units); break;
+    case K_ALLREDUCE: run_allreduce(units); break;
     case K_GPU_SPIN:
     case K_GPU_BLOCK: gpu_run(units); break;
     default: break;
@@ -248,4 +282,22 @@ void kernel_output(kernel_t k, void *out, size_t bytes)
 void kernel_teardown(kernel_t k)
 {
     if (k == K_GPU_SPIN || k == K_GPU_BLOCK) gpu_teardown();
+}
+
+/* Work in one unit, counted from the source: what the profile checks against. */
+kernel_cost kernel_unit_cost(kernel_t k)
+{
+    kernel_cost c = {0, 0, 0};
+    switch (k) {
+    case K_DGEMM:  c.flops = 2.0 * gemm_n * gemm_n * gemm_n; c.footprint = 24.0 * gemm_n * gemm_n; break;
+    case K_STREAM: c.flops = 2.0 * stream_n; c.footprint = 24.0 * stream_n;
+                   c.mem_bytes = 32.0 * stream_n; break; /* 2 loads + store with write-allocate */
+    case K_HALO:   c.footprint = 96.0 * halo_face; break;
+    case K_HEAT:   c.flops = 7.0 * HN * HN * HN; c.footprint = 16.0 * HS * HS * HS;
+                   c.mem_bytes = 24.0 * HN * HN * HN; break;
+    case K_NET:    c.footprint = 16.0 * NET_N; break;
+    case K_ALLREDUCE: c.footprint = 16.0 * red_n; break;
+    default: break;
+    }
+    return c;
 }

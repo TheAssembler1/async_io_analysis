@@ -47,7 +47,7 @@ build_bench() {
   grep -rqs PDCobj_create_coll "$TUO_DEPS/include" && api=-DPDC_COLL_API
   # BLAS for dgemm: cray-libsci through the cc wrapper; otherwise set BLAS_LIBS.
   "$MPICC" -O2 -march=native -Wall -I"$s" -I"$TUO_DEPS/include" -DHAVE_PDC $api \
-    -o "$TUO_BIN/aio_bench_pdc" "$s"/aio_bench.c "$s"/trace.c "$s"/kernels.c "$s"/io_posix.c \
+    -o "$TUO_BIN/aio_bench_pdc" "$s"/aio_bench.c "$s"/trace.c "$s"/pin.c "$s"/kernels.c "$s"/io_posix.c \
     "$s"/io_mpiio.c "$s"/io_pdc.c "$s"/gpu_stub.c "$s"/io_absent.c \
     -L"$TUO_DEPS/lib" -Wl,-rpath,"$TUO_DEPS/lib" -lpdc -lpdc_commons -lmercury ${BLAS_LIBS:-} -lrt -lpthread -lm
   "$MPICC" -O2 -march=native -Wall -I"$TUO_DEPS/include" -o "$TUO_BIN/progress_test" \

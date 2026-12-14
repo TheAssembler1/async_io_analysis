@@ -121,7 +121,7 @@ EOF
   # io_pdc.c without HAVE_PDC is the "unavailable" stub. BLAS comes from
   # cray-libsci through the cc wrapper; elsewhere set BLAS_LIBS.
   "$CC" -O2 $ARCH -Wall -I"$s" -I"$PM_H5_DIR/include" -o "$PM_H5_BENCH" \
-    "$s"/aio_bench.c "$s"/trace.c "$s"/kernels.c "$s"/io_posix.c "$s"/io_mpiio.c "$s"/io_hdf5.c "$s"/io_pdc.c \
+    "$s"/aio_bench.c "$s"/trace.c "$s"/pin.c "$s"/kernels.c "$s"/io_posix.c "$s"/io_mpiio.c "$s"/io_hdf5.c "$s"/io_pdc.c \
     "$s"/gpu_stub.c "$bd/io_absent.c" ${BENCH_EXTRA:-} \
     -L"$PM_H5_DIR/lib" -Wl,-rpath,"$PM_H5_DIR/lib" -lhdf5 ${BLAS_LIBS:-} -ldl -lrt -lpthread -lm
   "$CC" -O2 -Wall -shared -fPIC -o "$PM_H5_DIR/lib/libaio_monoclock.so" "$s/monoclock.c"

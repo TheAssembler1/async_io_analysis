@@ -48,7 +48,7 @@ build_bench() {
   local s=$AIO_ROOT/src api=
   grep -rqs PDCobj_create_coll "$AIO_DEPS/include" && api=-DPDC_COLL_API
   mpicc -O2 -march=native -Wall -I"$s" -I"$AIO_DEPS/include" -DHAVE_PDC $api \
-    -o "$AIO_DEPS/bin/aio_bench_pdc" "$s"/aio_bench.c "$s"/trace.c "$s"/kernels.c "$s"/io_posix.c \
+    -o "$AIO_DEPS/bin/aio_bench_pdc" "$s"/aio_bench.c "$s"/trace.c "$s"/pin.c "$s"/kernels.c "$s"/io_posix.c \
     "$s"/io_mpiio.c "$s"/io_pdc.c "$s"/gpu_stub.c "$s"/io_absent.c \
     -L"$AIO_DEPS/lib" -Wl,-rpath,"$AIO_DEPS/lib" -lpdc -lpdc_commons -lmercury -lopenblas -lrt -lpthread -lm
   make -s -C "$s/progress_test" MERCURY_DIR="$AIO_DEPS"
