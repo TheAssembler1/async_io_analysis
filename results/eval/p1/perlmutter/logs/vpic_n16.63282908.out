@@ -1,0 +1,2 @@
+Tue Dec 15 03:10:08 PM PST 2026 nid004150 perlmutter: run_p1.py --workload vpic --nodes 16 --dms hdf5
+ok   hdf5.alone             compute 0.0000 s, I/O 11.1553 s per step, total 55.8076 s (74 s with setup)

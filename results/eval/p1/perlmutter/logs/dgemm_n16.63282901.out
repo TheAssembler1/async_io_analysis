@@ -2,3 +2,6 @@ Tue Dec 15 02:28:46 PM PST 2026 nid004631 perlmutter: run_p1.py --workload dgemm
 ok   hdf5.alone             compute 0.0000 s, I/O 11.6852 s per step, total 58.4622 s (77 s with setup)
 ok   hdf5.sync.none         compute 11.9115 s, I/O 13.2658 s per step, total 494.0745 s (555 s with setup)
 ok   hdf5.async.shared      compute 13.0025 s, I/O 20.2768 s per step, total 658.7918 s (715 s with setup)
+ok   hdf5.async.smt         compute 13.2028 s, I/O 9.4507 s per step, total 450.3995 s (507 s with setup)
+ok   hdf5.async.reserved    compute 12.2306 s, I/O 7.8118 s per step, total 384.8898 s (441 s with setup)
+ok   adios2.alone           compute 0.0000 s, I/O 9.7825 s per step, total 48.9610 s (66 s with setup)
