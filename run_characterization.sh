@@ -54,7 +54,7 @@ submit() { # submit NAME NODES cpu|gpu characterize.py-args...
       sbatch -J "$name" -A "${ACCOUNT:-m2621}" -C "$kind" -q "${QOS:-$qos}" -N "$n" -t "$t" --exclusive --network=job_vni \
         "${extra[@]}" -o "$LOGS/$name.%j.out" scripts/eval/job.sh characterize.py --nodes "$n" "$@" ;;
     tuolumne)
-      flux batch --job-name="$name" ${ACCOUNT:+-B "$ACCOUNT"} -q "${QUEUE:-pdebug}" -N "$n" -t 30m --exclusive \
+      flux batch --job-name="$name" ${ACCOUNT:+-B "$ACCOUNT"} -q "${QUEUE:-pdebug}" -N "$n" -t "$([ "$n" -gt 8 ] && echo 60 || echo 30)m" --exclusive \
         --output="$LOGS/$name.{{id}}.out" scripts/eval/job.sh characterize.py --nodes "$n" "$@" ;;
   esac || echo "submitting $name failed"
 }
