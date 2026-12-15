@@ -2,3 +2,7 @@ Tue Dec 15 02:55:11 PM PST 2026 nid004172 perlmutter: run_p1.py --workload resta
 ok   hdf5.alone             compute 0.0000 s, I/O 8.9757 s per step, total 44.8796 s (148 s with setup)
 ok   hdf5.sync.none         compute 8.9958 s, I/O 9.3665 s per step, total 183.5985 s (424 s with setup)
 ok   hdf5.async.shared      compute 23.2650 s, I/O 3.3126 s per step, total 232.8541 s (459 s with setup)
+ok   hdf5.async.smt         compute 15.0474 s, I/O 2.5137 s per step, total 150.6372 s (372 s with setup)
+ok   hdf5.async.reserved    compute 15.9682 s, I/O 4.6439 s per step, total 160.0114 s (382 s with setup)
+ok   adios2.alone           compute 0.0000 s, I/O 2.6767 s per step, total 13.3870 s (103 s with setup)
+ok   adios2.sync.none       compute 4.0327 s, I/O 2.6507 s per step, total 53.2669 s (242 s with setup)
