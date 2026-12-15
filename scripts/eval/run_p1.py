@@ -74,7 +74,7 @@ class Runner:
             env["AIO_ADIOS2_PARAMS"] = ";".join(params)
         return env
 
-    def bench(self, dm, mode, place, name, d, op, kernel, steps, env, shared, extra=()):
+    def bench(self, dm, mode, place, name, d, op, kernel, steps, env, shared, extra=(), timeout=None):
         """One aio_bench run; returns its summary row or None."""
         a = self.a
         p = placement.plan(place, a.ranks, a.servers if dm == "pdc" else 0)
@@ -86,8 +86,9 @@ class Runner:
         cmd = launch.mpi(a.nodes, a.ranks, [os.environ["EVAL_BENCH"], "--io", dm, "--mode", mode, "--kernel", kernel, "--op", op,
                                             "--layout", self.layout, "--mb", str(a.mb), "--steps", str(steps), "--dir", d, "--fsync-end",
                                             "--tag", place, "--csv", sumf, "--steps-csv", stepf] + list(extra), share=shared)
-        rc = launch.run(cmd, log, env, a.timeout)
-        bad = placement.check(pins, p) if rc == 0 else ["exit code %d" % rc]
+        rc = launch.run(cmd, log, env, timeout or a.timeout)
+        bad = placement.check(pins, p) if rc == 0 else\
+            ["did not finish in %d s (DNF): threads at the time in %s.stacks" % (timeout or a.timeout, log)] if rc == 124 else ["exit code %d" % rc]
         if bad:
             print("FAIL %s: %s%s\n%s" % (name, "; ".join(bad[:3]), " ..." if len(bad) > 3 else "", launch.tail(log, 8)), flush=True)
             self.failed.append(name)
@@ -98,7 +99,7 @@ class Runner:
         with open(sumf) as f:
             return list(csv.DictReader(f))[-1]
 
-    def case(self, dm, mode, place, kernel, steps, extra=(), name=None):
+    def case(self, dm, mode, place, kernel, steps, extra=(), name=None, timeout=None):
         """One run with a fresh directory, fresh servers and, for reads, a staged file."""
         a = self.a
         name = name or "%s.%s.%s" % (dm, mode, place)
@@ -129,7 +130,7 @@ class Runner:
                     raise RuntimeError("staging failed")
                 if srv:
                     srv.restart()
-            row = self.bench(dm, mode, place, name, d, self.op, kernel, steps, env, bool(srv), extra)
+            row = self.bench(dm, mode, place, name, d, self.op, kernel, steps, env, bool(srv), extra, timeout)
         except RuntimeError as e:
             print("FAIL %s: %s" % (name, e), flush=True)
             self.failed.append(name)
@@ -164,10 +165,14 @@ class Runner:
         units = ["--tcomp", "%.4f" % tcomp, "--units-file", self.path("units", dm)]
         if a.rerun and os.path.exists(units[-1]):
             os.remove(units[-1])
-        self.case(dm, "sync", "none", self.kernel, a.steps, units)
+        sync = self.case(dm, "sync", "none", self.kernel, a.steps, units)
+        # An async run more than 5x slower than sync is a result in itself (PDC servers
+        # that spin on an application's core make halo crawl): stop it there, rather
+        # than spend the whole --timeout, and record it as did not finish.
+        limit = int(max(300, 5 * float(sync["t_total"]))) if sync else None
         for place in a.placements.split(","):
             if place != "server" or dm == "pdc":
-                self.case(dm, "async", place, self.kernel, a.steps, units)
+                self.case(dm, "async", place, self.kernel, a.steps, units, timeout=min(limit or a.timeout, a.timeout))
 
 
 def main():
