@@ -32,8 +32,12 @@ for item in $list; do
   # The 1 to 64 node scaling runs use two placements; 16 nodes has them all.
   place=()
   [ "$w" = halo ] && [ "$n" != 16 ] && [ "$m" != wsl ] && place=(--placements shared,reserved)
-  total=$(cd scripts/eval && python3 -c 'import sys, run_p1; print(run_p1.total_nodes(sys.argv[1], int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None))' \
-    "$w" "$n" ${place[1]:-}) || exit 1
+  # --dms and --placements in ARGS decide whether PDC servers need nodes of their own.
+  total=$(cd scripts/eval && python3 -c '
+import sys, run_p1
+w, n, place, args = sys.argv[1], int(sys.argv[2]), sys.argv[3] or None, sys.argv[4].split()
+opt = lambda k: args[args.index(k) + 1] if k in args[:-1] else None
+print(run_p1.total_nodes(w, n, opt("--placements") or place, opt("--dms")))' "$w" "$n" "${place[1]:-}" "${ARGS:-}") || exit 1
   args=(run_p1.py --workload "$w" --nodes "$n" "${place[@]}" ${ARGS:-})
   case $m in
     perlmutter) cmd=(sbatch -J "p1_${w}_n$n" -A "${ACCOUNT:-m2621}" -C cpu -q "${QOS:-regular}" -N "$total" -t "${TIME:-300}" --exclusive

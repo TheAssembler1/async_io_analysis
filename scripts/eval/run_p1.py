@@ -41,9 +41,9 @@ def server_nodes(nodes):
     return (nodes + 7) // 8
 
 
-def total_nodes(workload, nodes, placements=None):
+def total_nodes(workload, nodes, placements=None, dms=None):
     """Nodes to allocate: PDC servers on nodes of their own need extra ones."""
-    dms, pl = WORKLOADS[workload][3], placements or WORKLOADS[workload][5]
+    dms, pl = dms or WORKLOADS[workload][3], placements or WORKLOADS[workload][5]
     return nodes + (server_nodes(nodes) if "server" in pl.split(",") and "pdc" in dms.split(",") else 0)
 
 
@@ -192,7 +192,7 @@ def main():
     if local:
         a.placements = ",".join(x for x in a.placements.split(",") if x != "server")
     elif "server" in a.placements.split(","):
-        os.environ["EVAL_NODES_TOTAL"] = str(total_nodes(a.workload, a.nodes, a.placements))
+        os.environ["EVAL_NODES_TOTAL"] = str(total_nodes(a.workload, a.nodes, a.placements, a.dms))
     a.out = os.path.abspath(a.out or os.path.join(os.environ["AIO_ROOT"], "results/eval/p1", os.environ["EVAL_MACHINE"], "%s_n%d" % (a.workload, a.nodes)))
     r = Runner(a)
     versions = os.environ["EVAL_PREFIX"] + "/versions.txt"
