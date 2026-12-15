@@ -1,0 +1,35 @@
+server task 1 on nid007126 CPU 32
+server task 2 on nid007126 CPU 64
+server task 0 on nid007126 CPU 0
+server task 3 on nid007126 CPU 96
+[INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/halo_n1/pdc.alone/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
+[INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Without multi-thread
+[INFO] PDC_SERVER[0]: Read cache enabled
+[INFO] PDC_SERVER[0]: Max cache size: 68719476736
+[INFO] PDC_SERVER[0]: Successfully established connection to 3 other PDC servers
+[INFO] PDC_SERVER[0]: Server ready!
+
+
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/p1/halo_n1/pdc.alone/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed          3 objects, with          0 regions 

@@ -1,0 +1,2 @@
+Tue Dec 15 02:33:31 PM PST 2026 nid004381 perlmutter: run_p1.py --workload stream --nodes 16 --dms hdf5,adios2
+ok   hdf5.alone             compute 0.0000 s, I/O 11.9563 s per step, total 59.8125 s (76 s with setup)
