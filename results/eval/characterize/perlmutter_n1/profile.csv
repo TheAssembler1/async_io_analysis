@@ -1,0 +1,6 @@
+tag,kernel,nodes,ranks_per_node,units,seconds,cpu_util,ipc,flop_per_cycle,gflops_rank,gflops_rank_expected,mem_gbs_node,mem_gbs_node_expected,mem_stall_frac,peak_mem_gbs_node,crowding,mpi_frac,mpi_gbs_node,offnode_frac,footprint_mib,gpu_kernel_frac,gpu_h2d_gbs,gpu_d2h_gbs,clock_ghz,nic_tx_gbs_node
+,spin,1,32,2607,5.000,1.000,2.00,0.00,0.00,0.00,0.00,0.00,,340.54,1.001,0.000,0.00,,0.0,,,,3.13,0.000
+,dgemm,1,32,47136,5.002,1.000,3.48,12.87,40.31,39.52,0.02,0.00,,340.54,1.017,0.000,0.00,,0.4,,,,3.13,0.000
+,stream,1,32,363,5.012,0.999,0.60,0.20,0.62,0.61,302.77,311.07,,340.54,4.317,0.000,0.00,,96.0,,,,3.13,0.000
+,halo,1,32,11713,5.016,1.000,1.53,0.00,0.00,0.00,0.67,0.00,,340.54,,0.998,235.08,0.000,6.0,,,,3.13,0.000
+,allreduce,1,32,11330,5.000,1.000,1.31,0.00,0.00,0.00,1.04,0.00,,340.54,,0.991,0.00,,0.0,,,,3.13,0.000

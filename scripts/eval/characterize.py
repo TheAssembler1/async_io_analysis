@@ -184,7 +184,7 @@ def main():
     a.binary = "kprofile_gpu" if a.gpu else "kprofile"
     if a.gpu:
         a.kernels, a.no_reads, a.sweep = "gpu-block", True, False
-        os.environ.setdefault("AIO_GPU_XFER_MB", "64")
+        os.environ.setdefault("AIO_GPU_XFER_MB", "2")  # 64 spent 78% of the time copying on Perlmutter
     a.ranks = a.ranks or (4 if a.gpu else min(32, sum(map(len, launch.cores()))))
     a.local_fs = launch.LAUNCHER == "mpirun"
     a.out = os.path.abspath(a.out or "%s/results/eval/characterize/%s%s_n%d" % (os.environ["AIO_ROOT"], machine, "_gpu" if a.gpu else "", a.nodes))

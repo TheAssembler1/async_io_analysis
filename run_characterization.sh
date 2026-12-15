@@ -5,7 +5,7 @@
 #   ./run_characterization.sh tuolumne
 #   ./run_characterization.sh wsl              small test, runs right here
 #   ./run_characterization.sh table            rebuild the LaTeX table from the results
-# Optional: NODES="1 16"  ACCOUNT=m2621  QOS=...  QUEUE=pdebug  GPU=0  READS=0  SKIP_BUILD=1
+# Optional: NODES="1 16"  ACCOUNT=m2621  QOS=...  QUEUE=pdebug  GPU=0  READS=0|only  SKIP_BUILD=1
 # GITHUB_TOKEN=... lets the build fetch the PDC patches from the private repository.
 # Results: results/eval/characterize/<machine>_n<nodes>/table.md
 set -uo pipefail
@@ -60,8 +60,9 @@ submit() { # submit NAME NODES cpu|gpu characterize.py-args...
 }
 
 if [ "$EVAL_MACHINE" = wsl ]; then exec scripts/eval/job.sh characterize.py --sweep "${reads[@]}"; fi
+[ "${READS:-1}" = only ] && [ ${#reads[@]} = 0 ] && reads=(--reads-only)
 for n in $NODES; do
-  sweep=(); [ "$n" = 1 ] && sweep=(--sweep)
+  sweep=(); [ "$n" = 1 ] && [ "${READS:-1}" != only ] && sweep=(--sweep)
   submit "char_n$n" "$n" cpu "${sweep[@]}" "${reads[@]}"
 done
 [ "$gpu" = 1 ] && submit char_gpu 1 gpu --gpu

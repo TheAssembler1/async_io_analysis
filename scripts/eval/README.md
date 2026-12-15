@@ -30,6 +30,7 @@ Settings, as environment variables in front of the command:
 | `ACCOUNT` | `m2621` on Perlmutter, your default bank on Tuolumne | |
 | `QOS` / `QUEUE` | Perlmutter: debug up to 8 nodes, else regular. Tuolumne: pdebug | |
 | `GPU=0`, `READS=0` | on | leave out the GPU job or the read workloads |
+| `READS=only` | | only repeat the read workloads (and the GPU job), keep the kernel results |
 | `SKIP_BUILD=1` | | submit again without building |
 
 The PDC build fetches its patches from the private `tuolumne_benchmark`
@@ -66,7 +67,7 @@ everything but STREAM. NIC traffic comes from the Slingshot counters in `/sys`.
 
 Kernel sizes can be changed without rebuilding: `AIO_GEMM_N` (128),
 `AIO_STREAM_MB` (32, per array), `AIO_HALO_KB` (512, per face), `AIO_RED_BYTES`
-(8), `AIO_GPU_XFER_MB` (64 here, each way per unit of work). The 1-node job also
+(8), `AIO_GPU_XFER_MB` (2 here, each way per unit of work). The 1-node job also
 sweeps them.
 
 ## Step 2: the synthetic runs

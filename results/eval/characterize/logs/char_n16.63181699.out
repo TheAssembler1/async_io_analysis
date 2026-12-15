@@ -1,0 +1,2 @@
+Mon Dec 14 12:37:18 PM PST 2026 nid004963 perlmutter: characterize.py --nodes 16 --no-reads
+[2026-12-14T20:39:06.700] error: *** JOB 63181699 ON nid004963 CANCELLED AT 2026-12-14T20:39:06 DUE to SIGNAL Terminated ***
