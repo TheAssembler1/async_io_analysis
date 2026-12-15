@@ -1,133 +1,133 @@
 [INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
-[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
-[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[5]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[43]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[43]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[54]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[54]: Environment variable HG_HOST was set
-[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
-[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[26]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[26]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[27]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_SERVER[27]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
 [INFO] PDC_SERVER[0]: Without multi-thread
 [INFO] PDC_SERVER[0]: Read cache enabled
 [INFO] PDC_SERVER[0]: Max cache size: 34359738368
@@ -136,150 +136,336 @@
 
 
 [INFO] PDC_SERVER[9]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[20]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[12]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[16]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[55]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[25]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[54]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[46]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
-[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
 [INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[22]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[38]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[57]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[53]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[6]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
 [INFO] PDC_SERVER[44]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
-[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
-srun: forcing job termination
-srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
-[2026-12-15T16:22:28.056] error: *** STEP 63254305.10 ON nid004586 CANCELLED AT 2026-12-15T16:22:28 DUE to SIGNAL Killed ***
-srun: error: nid004586: tasks 0-3: Killed
-srun: Terminating StepId=63254305.10
-srun: error: nid005434: tasks 24-27: Killed
-srun: error: nid005431: tasks 12-15: Killed
-srun: error: nid005433: tasks 20-23: Killed
-srun: error: nid005432: tasks 16-19: Killed
-srun: error: nid005975: tasks 28-31: Killed
-srun: error: nid005987: tasks 40-43: Killed
-srun: error: nid005977: tasks 36-39: Killed
-srun: error: nid004587: tasks 4-7: Killed
-srun: error: nid005988: tasks 44-47: Killed
-srun: error: nid005976: tasks 32-35: Killed
-srun: error: nid006367: tasks 52-55: Killed
-srun: error: nid005989: tasks 48-51: Killed
-srun: error: nid006369: tasks 60-63: Killed
-srun: error: nid004588: tasks 8-11: Killed
-srun: error: nid006368: tasks 56-59: Killed
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed          2 objects, with          0 regions 
+[INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
+[INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[54]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[26]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[43]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[27]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Without multi-thread
+[INFO] PDC_SERVER[0]: Read cache enabled
+[08:36:45.105260] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[58]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105333] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[5]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105418] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[1]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105330] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[57]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105290] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[62]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105335] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[45]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105257] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[18]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105306] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[48]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105363] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[40]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105361] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[38]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105336] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[53]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105358] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[6]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105463] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[2]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105325] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[47]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105309] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[19]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105285] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[51]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105408] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[42]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105391] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[37]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105327] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[24]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105677] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[4]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105710] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[0]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105592] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[56]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105694] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[60]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105647] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[44]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105627] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[16]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105690] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[20]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105565] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[8]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105337] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[25]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105697] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[7]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105733] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[3]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105589] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[59]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105732] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[61]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105657] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[32]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105665] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[46]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105634] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[17]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105727] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[49]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105696] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[36]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105867] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[54]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105690] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[21]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105607] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[9]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105804] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[13]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105800] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[63]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105883] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[28]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105670] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[35]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105697] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[50]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105856] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[41]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105722] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[39]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105873] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[55]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105677] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[23]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105636] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[10]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105754] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[26]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105794] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[14]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105880] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[31]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105758] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[33]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105888] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[43]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105952] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[52]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105702] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[22]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105603] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[11]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105742] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[27]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105780] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[15]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105986] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[29]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105741] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[34]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105823] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[12]: transfer_request_metadata_query_init: invalid n_objs 0
+[08:36:45.105935] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[30]: transfer_request_metadata_query_init: invalid n_objs 0
+[INFO] PDC_SERVER[0]: Server restarted from saved session, successfully loaded 0 containers, 2 objects, 0 regions...
+[INFO] PDC_SERVER[0]: Max cache size: 34359738368
+[INFO] PDC_SERVER[0]: Successfully established connection to 63 other PDC servers
+[INFO] PDC_SERVER[0]: Server ready!
+
+
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed          2 objects, with          0 regions 
