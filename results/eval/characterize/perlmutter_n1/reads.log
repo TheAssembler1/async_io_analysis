@@ -1,848 +1,298 @@
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
 [hdf5] VOL connector: native (async=0)
-hdf5/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=10.740 final=0.011 total=21.490
+hdf5/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=11.008 final=0.014 total=22.031
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op read --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
-[hdf5] VOL connector: native (async=0)
-hdf5/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=8.135 final=0.001 total=16.271
+srun: error: nid004224: tasks 0-31: Segmentation fault
+srun: Terminating StepId=63252093.2
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode sync --layout vpic --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
-[12:55:07.808648] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808663] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 0: create failed at step 0
-MPICH ERROR [Rank 0] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 0
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 0
-[12:55:07.808738] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808749] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 8: create failed at step 0
-[12:55:07.808704] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808715] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 13: create failed at step 0
-MPICH ERROR [Rank 13] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 13 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 13
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 13
-[12:55:07.808751] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808762] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[12:55:07.808811] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808823] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[12:55:07.808787] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808797] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 4: create failed at step 0
-MPICH ERROR [Rank 4] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 4 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 4
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 4
-[12:55:07.808770] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808781] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 5: create failed at step 0
-MPICH ERROR [Rank 5] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 5 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 5
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 5
-MPICH ERROR [Rank 8] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 8 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 8
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 8
-[pdc] rank 14: create failed at step 0
-MPICH ERROR [Rank 14] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 14 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 14
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 14
-[pdc] rank 2: create failed at step 0
-MPICH ERROR [Rank 2] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 2
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 2
-[12:55:07.808828] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808838] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 15: create failed at step 0
-MPICH ERROR [Rank 15] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 15 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 15
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 15
-[12:55:07.808930] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808941] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 16: create failed at step 0
-[12:55:07.808921] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808935] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 31: create failed at step 0
-MPICH ERROR [Rank 31] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 31 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 31
-
-[12:55:07.808947] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808959] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 3: create failed at step 0
-MPICH ERROR [Rank 3] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 3 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 3
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 3
-[12:55:07.808965] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808978] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 7: create failed at step 0
-MPICH ERROR [Rank 7] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 7 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 7
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 7
-MPICH ERROR [Rank 16] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 16 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 16
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 16
-[12:55:07.808979] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.808988] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 29: create failed at step 0
-MPICH ERROR [Rank 29] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 29 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 29
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 29
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 31
-[12:55:07.809032] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809040] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 18: create failed at step 0
-MPICH ERROR [Rank 18] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 18 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 18
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 18
-[12:55:07.809001] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809013] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 19: create failed at step 0
-MPICH ERROR [Rank 19] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 19 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 19
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 19
-[12:55:07.809052] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809065] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 20: create failed at step 0
-MPICH ERROR [Rank 20] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 20 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 20
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 20
-[12:55:07.809019] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809031] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 21: create failed at step 0
-MPICH ERROR [Rank 21] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 21 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 21
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 21
-[12:55:07.809084] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809108] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 6: create failed at step 0
-MPICH ERROR [Rank 6] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 6 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 6
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 6
-[12:55:07.809153] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809164] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 9: create failed at step 0
-MPICH ERROR [Rank 9] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 9 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 9
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 9
-[12:55:07.809169] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809180] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 10: create failed at step 0
-MPICH ERROR [Rank 10] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 10 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 10
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 10
-[12:55:07.809068] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809079] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 11: create failed at step 0
-MPICH ERROR [Rank 11] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 11 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 11
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 11
-[12:55:07.809113] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809125] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 17: create failed at step 0
-MPICH ERROR [Rank 17] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 17 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 17
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 17
-[12:55:07.809137] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809152] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 23: create failed at step 0
-MPICH ERROR [Rank 23] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 23 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 23
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 23
-[12:55:07.809195] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809209] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 25: create failed at step 0
-MPICH ERROR [Rank 25] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 25 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 25
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 25
-[12:55:07.809259] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809270] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 12: create failed at step 0
-MPICH ERROR [Rank 12] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 12 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 12
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 12
-[12:55:07.809378] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809391] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 22: create failed at step 0
-MPICH ERROR [Rank 22] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 22 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 22
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 22
-[12:55:07.809322] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809332] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 24: create failed at step 0
-MPICH ERROR [Rank 24] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 24 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 24
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 24
-[12:55:07.809276] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809286] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 26: create failed at step 0
-MPICH ERROR [Rank 26] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 26 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 26
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 26
-[12:55:07.809359] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809370] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 27: create failed at step 0
-MPICH ERROR [Rank 27] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 27 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 27
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 27
-[12:55:07.809307] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809318] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 28: create failed at step 0
-MPICH ERROR [Rank 28] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 28 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 28
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 28
-[12:55:07.809343] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[12:55:07.809358] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 30: create failed at step 0
-MPICH ERROR [Rank 30] [job id 63182076.16] [Mon Dec 14 12:55:07 2026] [nid004144] - Abort(5) (rank 30 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 30
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 30
-srun: error: nid004144: tasks 0,2-31: Exited with exit code 255
-srun: Terminating StepId=63182076.16
-[2026-12-14T20:55:09.335] error: *** STEP 63182076.16 ON nid004144 CANCELLED AT 2026-12-14T20:55:09 DUE TO TASK FAILURE ***
-srun: error: nid004144: task 1: Terminated
-srun: Force Terminated StepId=63182076.16
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=0.933 final=7.163 total=9.030
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode sync --layout vpic --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic --fsync-end --tag 'BD-CATS-IO layout' --op read --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=4.298 final=0.014 total=8.609
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_hdf5_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
 [hdf5] VOL connector: native (async=0)
-hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=10.435 final=0.010 total=20.879
+hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=10.523 final=0.011 total=21.057
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_hdf5_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
 [hdf5] VOL connector: native (async=0)
-hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=5.768 final=0.001 total=11.538
+hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=5.899 final=0.001 total=11.800
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io adios2 --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_adios2_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
 [adios2] BP5 AsyncWrite=false 
-adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=10.094 final=0.019 total=20.206
+adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=9.881 final=0.050 total=19.811
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io adios2 --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_adios2_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
 [adios2] BP5 read 
-adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=2.725 final=0.002 total=5.451
+adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=2.725 final=0.002 total=5.452
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: PDC_DEBUG set to 0
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Found 1 PDC Metadata servers, running with 1 PDC clients
-[INFO] PC_CLIENT: Environment variable HG_TRANSPORT was set
-[INFO] PC_CLIENT: Environment variable HG_HOST was set
-[INFO] PC_CLIENT: Connection string: ofi+cxi://cxi0:0:8000
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[INFO] PC_CLIENT: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
-[13:01:42.910848] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910863] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 11: create failed at step 0
-MPICH ERROR [Rank 11] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 11 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 11
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 11
-[13:01:42.910871] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910882] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[13:01:42.910861] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910873] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 26: create failed at step 0
-MPICH ERROR [Rank 26] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 26 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 26
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 26
-[13:01:42.910904] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910916] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 3: create failed at step 0
-MPICH ERROR [Rank 3] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 3 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 3
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 3
-[13:01:42.910926] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910937] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 4: create failed at step 0
-MPICH ERROR [Rank 4] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 4 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 4
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 4
-[13:01:42.910915] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910924] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 8: create failed at step 0
-MPICH ERROR [Rank 8] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 8 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 8
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 8
-[13:01:42.910890] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910903] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 13: create failed at step 0
-MPICH ERROR [Rank 13] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 13 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 13
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 13
-[pdc] rank 16: create failed at step 0
-MPICH ERROR [Rank 16] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 16 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 16
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 16
-[13:01:42.910945] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910953] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 19: create failed at step 0
-MPICH ERROR [Rank 19] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 19 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 19
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 19
-[13:01:42.910983] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910996] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 5: create failed at step 0
-MPICH ERROR [Rank 5] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 5 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 5
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 5
-[13:01:42.910994] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911005] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 12: create failed at step 0
-MPICH ERROR [Rank 12] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 12 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 12
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 12
-[13:01:42.911036] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911046] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 14: create failed at step 0
-MPICH ERROR [Rank 14] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 14 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 14
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 14
-[13:01:42.910970] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910983] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 15: create failed at step 0
-MPICH ERROR [Rank 15] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 15 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 15
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 15
-[13:01:42.911045] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911053] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[13:01:42.910962] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.910971] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 18: create failed at step 0
-MPICH ERROR [Rank 18] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 18 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 18
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 18
-[13:01:42.911054] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911064] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[13:01:42.911008] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911019] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 31: create failed at step 0
-MPICH ERROR [Rank 31] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 31 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 31
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 31
-[13:01:42.911166] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911120] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911131] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 6: create failed at step 0
-MPICH ERROR [Rank 6] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 6 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 6
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 6
-[13:01:42.911066] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911076] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 7: create failed at step 0
-MPICH ERROR [Rank 7] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 7 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 7
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 7
-[13:01:42.911129] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911140] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 10: create failed at step 0
-MPICH ERROR [Rank 10] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 10 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 10
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 10
-[pdc] rank 17: create failed at step 0
-MPICH ERROR [Rank 17] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 17 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 17
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 17
-[13:01:42.911095] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911107] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 20: create failed at step 0
-MPICH ERROR [Rank 20] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 20 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 20
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 20
-[13:01:42.911151] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911160] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 24: create failed at step 0
-MPICH ERROR [Rank 24] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 24 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 24
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 24
-[13:01:42.911081] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911090] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 27: create failed at step 0
-MPICH ERROR [Rank 27] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 27 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 27
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 27
-[13:01:42.911106] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911116] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 29: create failed at step 0
-MPICH ERROR [Rank 29] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 29 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 29
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 29
-[pdc] rank 30: create failed at step 0
-MPICH ERROR [Rank 30] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 30 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 30
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 30
-[13:01:42.911180] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 0: create failed at step 0
-MPICH ERROR [Rank 0] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 0
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 0
-[13:01:42.911197] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911212] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 1: create failed at step 0
-MPICH ERROR [Rank 1] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 1
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 1
-[13:01:42.911216] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911229] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 9: create failed at step 0
-MPICH ERROR [Rank 9] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 9 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 9
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 9
-[13:01:42.911202] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911215] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 21: create failed at step 0
-MPICH ERROR [Rank 21] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 21 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 21
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 21
-[13:01:42.911222] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911231] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 22: create failed at step 0
-MPICH ERROR [Rank 22] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 22 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 22
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 22
-[13:01:42.911181] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911190] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 23: create failed at step 0
-MPICH ERROR [Rank 23] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 23 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 23
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 23
-[13:01:42.911172] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911183] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 25: create failed at step 0
-MPICH ERROR [Rank 25] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 25 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 25
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 25
-[13:01:42.911236] [ERROR] [pdc_obj.c:245] PC_CLIENT: Unable to create object on server
-[13:01:42.911246] [ERROR] [pdc_mpi.c:78] PC_CLIENT: PDC_obj_create failed
-[pdc] rank 28: create failed at step 0
-MPICH ERROR [Rank 28] [job id 63182076.23] [Mon Dec 14 13:01:42 2026] [nid004144] - Abort(5) (rank 28 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 5) - process 28
-
-aborting job:
-application called MPI_Abort(MPI_COMM_WORLD, 5) - process 28
-srun: error: nid004144: tasks 0-1,3-31: Exited with exit code 255
-srun: Terminating StepId=63182076.23
-[2026-12-14T21:01:44.397] error: *** STEP 63182076.23 ON nid004144 CANCELLED AT 2026-12-14T21:01:44 DUE TO TASK FAILURE ***
-srun: error: nid004144: task 2: Terminated
-srun: Force Terminated StepId=63182076.23
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=0.879 final=7.109 total=8.867
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode sync --layout flat --mb 256 --steps 2 --dir /pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_n1/reads.csv
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=4.132 final=0.011 total=8.274

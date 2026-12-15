@@ -1,2 +1,2 @@
 tag,kernel,nodes,ranks_per_node,units,seconds,cpu_util,ipc,flop_per_cycle,gflops_rank,gflops_rank_expected,mem_gbs_node,mem_gbs_node_expected,mem_stall_frac,peak_mem_gbs_node,crowding,mpi_frac,mpi_gbs_node,offnode_frac,footprint_mib,gpu_kernel_frac,gpu_h2d_gbs,gpu_d2h_gbs,clock_ghz,nic_tx_gbs_node
-,gpu-block,1,4,3163,5.232,0.025,0.79,0.00,0.00,0.00,0.34,0.00,,159.13,,0.000,0.00,,0.0,0.874,1.27,1.32,3.47,0.000
+,gpu-block,1,4,3163,5.245,0.024,0.74,0.00,0.00,0.00,0.33,0.00,,157.55,,0.000,0.00,,0.0,0.874,1.27,1.32,3.44,0.000
