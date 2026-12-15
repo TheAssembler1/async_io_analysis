@@ -147,7 +147,10 @@ class PdcServers:
         argv = ["stdbuf", "-oL", ENV["PDC_DIR"] + "/bin/pdc_server"] + (["restart"] if again else [])
         if self.cpus:
             argv = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "pin_server.sh"), ",".join(map(str, self.cpus))] + argv
-        cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=2, share=True, first=self.first)
+        # Under Slurm a step may only use the CPUs it was given, so give the servers the
+        # whole node (shared with the clients through --overlap): pin_server.sh then
+        # pins each to its planned CPU.  2 CPUs each left CPU 64 and 96 outside the step.
+        cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=None if LAUNCHER == "srun" else 2, share=True, first=self.first)
         self.log = self.dir + "/server.log"
         with open(self.log, "ab") as f:
             self.proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **self.env))
@@ -159,6 +162,7 @@ class PdcServers:
                 break
             time.sleep(0.5)
         stop(self.proc)
+        self.proc = None  # nothing to close: close_server would wait for servers that are gone
         raise RuntimeError("PDC servers did not start, see %s\n%s" % (self.log, tail(self.log)))
 
     def close(self):

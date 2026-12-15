@@ -1,0 +1,9 @@
+machine,workload,nodes,dm,mode,placement,steps,wall,base_compute,compute_inflation,base_io,io_inflation,speedup
+perlmutter,halo,1,adios2,async,reserved,20,12.5559,9.3901,0.0420,1.8245,1.2994,1.5973
+perlmutter,halo,1,adios2,async,shared,20,23.2413,9.3901,12.8943,1.8245,-0.8675,0.8629
+perlmutter,halo,1,adios2,sync,none,20,20.0558,9.3901,-0.0794,10.7450,-0.0000,1.0000
+perlmutter,halo,1,hdf5,async,reserved,20,16.6100,10.9684,4.3942,0.5386,0.7088,1.3126
+perlmutter,halo,1,hdf5,async,shared,20,28.8291,10.9684,12.0165,0.5386,5.3056,0.7562
+perlmutter,halo,1,hdf5,sync,none,20,21.8019,10.9684,0.1059,10.7276,0.0000,1.0000
+perlmutter,halo,1,pdc,async,reserved,20,6.9625,3.7208,-0.1892,2.4027,1.0282,1.0696
+perlmutter,halo,1,pdc,sync,none,20,7.4469,3.7208,-0.0139,3.7400,0.0000,1.0000

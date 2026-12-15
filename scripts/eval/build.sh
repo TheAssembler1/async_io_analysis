@@ -13,7 +13,7 @@ mkdir -p "$SRC" "$B" "$P/bin" "$P/lib"
 
 LIBFABRIC_V=1.18.0 MERCURY_V=2.4.1 ARGOBOTS_V=1.2 HDF5_V=1.14.6 ADIOS2_V=2.12.1 OPENBLAS_V=0.3.34 MPICH_V=4.2.3
 PDC_REPO=https://github.com/TheAssembler1/pdc.git      PDC_COMMIT=dc19214f77896505e27509124115f4030389ca14      # nested-containers
-VOLASYNC_REPO=https://github.com/hpc-io/vol-async.git  VOLASYNC_COMMIT=90fbba931aac7ca351833084f53a94e4d5e459b3
+VOLASYNC_REPO=https://github.com/hpc-io/vol-async.git  VOLASYNC_COMMIT=6312630ed645b09fbadd3d1b7e96f98f2e9928be
 H5BENCH_REPO=https://github.com/hpc-io/h5bench.git     H5BENCH_REF=${H5BENCH_REF:-master}
 
 fetch() { [ -s "$SRC/$2" ] || curl -fsSL --retry 3 -o "$SRC/$2" "$1"; }
@@ -110,11 +110,10 @@ build_hdf5() { # parallel and thread-safe: the async VOL needs both
   record hdf5 $HDF5_V
 }
 
-build_volasync() {
+build_volasync() { # with the Dec 2026 fix for lost and stuck writes (#59), which also replaced the slow wait loop
   checkout vol-async $VOLASYNC_REPO $VOLASYNC_COMMIT
-  git -C "$SRC/vol-async" apply "$AIO_ROOT/scripts/local/vol-async-wait.patch"
   cm volasync "$SRC/vol-async" -DHDF5_DIR="$P/cmake" -DABT_DIR="$P" -DENABLE_WRITE_MEMCPY=ON
-  ls "$P/lib/libh5async.so"; record vol-async "$VOLASYNC_COMMIT + 1 ms wait patch"
+  ls "$P/lib/libh5async.so"; record vol-async "$VOLASYNC_COMMIT"
 }
 
 build_adios2() {
