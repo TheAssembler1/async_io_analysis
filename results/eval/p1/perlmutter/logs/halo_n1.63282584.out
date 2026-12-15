@@ -1,3 +1,4 @@
 Tue Dec 15 02:22:59 PM PST 2026 nid007126 perlmutter: run_p1.py --workload halo --nodes 1 --placements shared,reserved --dms pdc --placements shared --steps 3 --timeout 900 --out results/eval/p1/perlmutter/diag_pdc_shared
 ok   pdc.alone              compute 0.0000 s, I/O 0.8785 s per step, total 11.4247 s (25 s with setup)
 ok   pdc.sync.none          compute 3.7733 s, I/O 2.5822 s per step, total 22.0235 s (50 s with setup)
+[2026-12-15T22:38:23.425] error: *** JOB 63282584 ON nid007126 CANCELLED AT 2026-12-15T22:38:23 DUE to SIGNAL Terminated ***
