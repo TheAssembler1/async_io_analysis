@@ -110,8 +110,28 @@ def run(cmd, log, env=None, timeout=1200):
         try:
             return p.wait(timeout)
         except subprocess.TimeoutExpired:
+            stacks(log)
             stop(p)
             return 124
+
+
+def stacks(log):
+    """Backtraces of the hung processes on every node of the allocation, into log.stacks."""
+    if LAUNCHER == "srun":
+        nodes = int(ENV.get("SLURM_NNODES", 1))
+    elif LAUNCHER == "flux":
+        nodes = int(subprocess.check_output(["flux", "getattr", "size"]).decode() or 1)
+    else:
+        nodes = 1
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stacks.sh")
+    cmd = [script] if LAUNCHER == "mpirun" else mpi(nodes, 1, [script], cores_per_rank=1, share=True, wrap=False)
+    if LAUNCHER == "flux":
+        cmd = [c for c in cmd if not c.startswith("--requires")]
+    try:
+        with open(log + ".stacks", "ab") as f:
+            subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, timeout=600)
+    except (OSError, subprocess.SubprocessError) as e:
+        print("note: no stacks for %s: %s" % (log, e), flush=True)
 
 
 def stop(p):
