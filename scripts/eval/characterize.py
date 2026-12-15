@@ -19,6 +19,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 import launch
 
@@ -148,7 +149,9 @@ def reads(a):
                     "--steps", str(a.steps), "--dir", d, "--fsync-end", "--tag", name]
             for op in ("write", "read"):
                 if op == "read" and srv:
+                    t = time.time()
                     srv.restart()
+                    print("%s: PDC servers restarted in %.0f s" % (name, time.time() - t), file=sys.stderr)
                 cmd = launch.mpi(a.nodes, ranks, base + ["--op", op, "--kernel", "none", "--csv", a.out + "/reads.csv"],
                                  share=bool(srv))
                 rc = launch.run(cmd, log, env, 420)
@@ -162,6 +165,9 @@ def reads(a):
                     srv.close()
                 except RuntimeError as e:
                     print(e, file=sys.stderr)
+                for f in ("server.log", "close.log"):  # the run directory is deleted next
+                    if os.path.exists(os.path.join(d, f)):
+                        shutil.copy(os.path.join(d, f), "%s/reads_%s_%s.%s" % (a.out, io, layout, f))
             shutil.rmtree(d, ignore_errors=True)
 
 

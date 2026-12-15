@@ -48,10 +48,10 @@ submit() { # submit NAME NODES cpu|gpu characterize.py-args...
   local name=$1 n=$2 kind=$3; shift 3
   case $EVAL_MACHINE in
     perlmutter)
-      local qos=debug extra=()
-      [ "$n" -gt 8 ] && qos=regular
+      local qos=debug extra=() t=30
+      [ "$n" -gt 8 ] && qos=regular t=60   # 16 nodes: Lustre was slow enough once for 30 minutes to run out
       [ "$kind" = gpu ] && extra=(--gpus-per-node=4)
-      sbatch -J "$name" -A "${ACCOUNT:-m2621}" -C "$kind" -q "${QOS:-$qos}" -N "$n" -t 30 --exclusive --network=job_vni \
+      sbatch -J "$name" -A "${ACCOUNT:-m2621}" -C "$kind" -q "${QOS:-$qos}" -N "$n" -t "$t" --exclusive --network=job_vni \
         "${extra[@]}" -o "$LOGS/$name.%j.out" scripts/eval/job.sh characterize.py --nodes "$n" "$@" ;;
     tuolumne)
       flux batch --job-name="$name" ${ACCOUNT:+-B "$ACCOUNT"} -q "${QUEUE:-pdebug}" -N "$n" -t 30m --exclusive \
