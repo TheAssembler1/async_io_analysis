@@ -10,14 +10,14 @@
 \toprule
 Machine & Workload & Target & FLOP/cycle & Memory (\%) & MPI (\%) & NIC (GB/s) & GPU (\%) & I/O (\%) \\
 \midrule
-\multirow{8}{*}{Perlmutter} & dgemm & CPU & 12.6 & 0 & 0 & 0.0 & -- & -- \\
+\multirow{8}{*}{Perlmutter} & dgemm & CPU & 12.7 & 0 & 0 & 0.0 & -- & -- \\
  & STREAM & Memory bandwidth & 0.2 & 92 & 0 & 0.0 & -- & -- \\
- & Halo exchange & Point-to-point & 0.0 & 0 & 100 & 17.2 & -- & -- \\
+ & Halo exchange & Point-to-point & 0.0 & 0 & 100 & 14.7 & -- & -- \\
  & Allreduce & Collectives & 0.0 & 0 & 100 & 0.0 & -- & -- \\
  & BD-CATS-IO read (HDF5) & Storage & -- & -- & -- & -- & -- & 100 \\
  & Halo restart read (HDF5) & Storage & -- & -- & -- & -- & -- & 100 \\
  & Halo restart read (ADIOS2) & Storage & -- & -- & -- & -- & -- & 100 \\
- & GPU FMA & GPU & 0.0 & 0 & 0 & 0.0 & 22 & -- \\
+ & GPU FMA & GPU & 0.0 & 0 & 0 & 0.0 & 87 & -- \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -1,3 +1,3 @@
 $ srun --overlap -N 1 -r 0 --ntasks-per-node=4 -c 32 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/kprofile_gpu --kernels gpu-block --seconds 5 --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/characterize/perlmutter_gpu_n1/profile.csv --tag ''
-peak memory bandwidth per node: read 149.4 GB/s, triad 157.2 GB/s
+peak memory bandwidth per node: read 149.6 GB/s, triad 159.1 GB/s
 hardware counters: amd, 5 events open (perf_event_paranoid 2); NIC counters: yes
