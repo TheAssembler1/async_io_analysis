@@ -10,7 +10,7 @@
   "mb": 256,
   "ratio": 1.0,
   "pdc_cache_gb": 64,
-  "timeout": 900,
+  "timeout": 300,
   "rerun": false,
   "out": "/pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/diag_pdc_shared"
  },

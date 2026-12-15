@@ -6,3 +6,8 @@ ok   hdf5.async.smt         compute 15.0474 s, I/O 2.5137 s per step, total 150.
 ok   hdf5.async.reserved    compute 15.9682 s, I/O 4.6439 s per step, total 160.0114 s (382 s with setup)
 ok   adios2.alone           compute 0.0000 s, I/O 2.6767 s per step, total 13.3870 s (103 s with setup)
 ok   adios2.sync.none       compute 4.0327 s, I/O 2.6507 s per step, total 53.2669 s (242 s with setup)
+ok   adios2.async.shared    compute 2.6834 s, I/O 3.2414 s per step, total 59.2418 s (248 s with setup)
+ok   adios2.async.smt       compute 2.6743 s, I/O 2.6498 s per step, total 53.2319 s (238 s with setup)
+ok   adios2.async.reserved  compute 2.6647 s, I/O 2.6424 s per step, total 53.0625 s (239 s with setup)
+0 failed
+exit code 0

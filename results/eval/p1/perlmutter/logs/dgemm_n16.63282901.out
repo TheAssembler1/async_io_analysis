@@ -8,3 +8,6 @@ ok   adios2.alone           compute 0.0000 s, I/O 9.7825 s per step, total 48.96
 ok   adios2.sync.none       compute 8.8485 s, I/O 10.9427 s per step, total 391.1575 s (445 s with setup)
 ok   adios2.async.shared    compute 20.1331 s, I/O 12.4655 s per step, total 440.3571 s (489 s with setup)
 ok   adios2.async.smt       compute 11.5146 s, I/O 5.8327 s per step, total 302.6728 s (352 s with setup)
+ok   adios2.async.reserved  compute 9.8706 s, I/O 3.7670 s per step, total 259.0541 s (309 s with setup)
+0 failed
+exit code 0

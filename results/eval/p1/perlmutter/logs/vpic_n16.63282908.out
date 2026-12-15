@@ -2,3 +2,7 @@ Tue Dec 15 03:10:08 PM PST 2026 nid004150 perlmutter: run_p1.py --workload vpic 
 ok   hdf5.alone             compute 0.0000 s, I/O 11.1553 s per step, total 55.8076 s (74 s with setup)
 ok   hdf5.sync.none         compute 11.1600 s, I/O 13.4092 s per step, total 491.5029 s (551 s with setup)
 ok   hdf5.async.shared      compute 19.2629 s, I/O 8.1485 s per step, total 559.5753 s (615 s with setup)
+ok   hdf5.async.smt         compute 11.4605 s, I/O 3.9494 s per step, total 314.1551 s (368 s with setup)
+ok   hdf5.async.reserved    compute 11.2648 s, I/O 2.5341 s per step, total 284.4040 s (339 s with setup)
+0 failed
+exit code 0

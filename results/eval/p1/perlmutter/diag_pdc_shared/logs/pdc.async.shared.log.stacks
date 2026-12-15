@@ -1,0 +1,636 @@
+=== nid005282: threads (pid/task/tid, CPU ticks in 5 s of 500 possible)
+835901/task/835901 ticks_5s=477 state=R cpu=1 comm=pdc_server wchan=0
+835901/task/836002 ticks_5s=0 state=S cpu=1 comm=cuda00001c00008 wchan=do_sys_poll
+835901/task/836018 ticks_5s=0 state=S cpu=1 comm=pdc_server wchan=do_sys_poll
+835901/task/836022 ticks_5s=0 state=S cpu=1 comm=pdc_server wchan=hrtimer_nanosleep
+835902/task/835902 ticks_5s=528 state=R cpu=33 comm=pdc_server wchan=0
+835902/task/836003 ticks_5s=0 state=S cpu=33 comm=cuda00001c00008 wchan=do_sys_poll
+835902/task/836019 ticks_5s=0 state=S cpu=33 comm=pdc_server wchan=do_sys_poll
+835902/task/836023 ticks_5s=0 state=S cpu=33 comm=pdc_server wchan=hrtimer_nanosleep
+835904/task/835904 ticks_5s=569 state=R cpu=65 comm=pdc_server wchan=0
+835904/task/836000 ticks_5s=0 state=S cpu=65 comm=cuda00001c00008 wchan=do_sys_poll
+835904/task/836016 ticks_5s=0 state=S cpu=65 comm=pdc_server wchan=do_sys_poll
+835904/task/836020 ticks_5s=1 state=S cpu=65 comm=pdc_server wchan=hrtimer_nanosleep
+835906/task/835906 ticks_5s=533 state=R cpu=97 comm=pdc_server wchan=0
+835906/task/836001 ticks_5s=0 state=S cpu=97 comm=cuda00001c00008 wchan=do_sys_poll
+835906/task/836017 ticks_5s=0 state=S cpu=97 comm=pdc_server wchan=do_sys_poll
+835906/task/836021 ticks_5s=1 state=S cpu=97 comm=pdc_server wchan=hrtimer_nanosleep
+836052/task/836052 ticks_5s=122 state=R cpu=1 comm=aio_bench wchan=0
+836053/task/836053 ticks_5s=601 state=R cpu=3 comm=aio_bench wchan=0
+836055/task/836055 ticks_5s=602 state=R cpu=5 comm=aio_bench wchan=0
+836058/task/836058 ticks_5s=602 state=R cpu=7 comm=aio_bench wchan=0
+836059/task/836059 ticks_5s=602 state=R cpu=17 comm=aio_bench wchan=0
+836061/task/836061 ticks_5s=602 state=R cpu=19 comm=aio_bench wchan=0
+836063/task/836063 ticks_5s=602 state=R cpu=21 comm=aio_bench wchan=0
+836066/task/836066 ticks_5s=602 state=R cpu=23 comm=aio_bench wchan=0
+836067/task/836067 ticks_5s=68 state=R cpu=33 comm=aio_bench wchan=0
+836069/task/836069 ticks_5s=603 state=R cpu=35 comm=aio_bench wchan=0
+836071/task/836071 ticks_5s=604 state=R cpu=37 comm=aio_bench wchan=0
+836073/task/836073 ticks_5s=603 state=R cpu=39 comm=aio_bench wchan=0
+836076/task/836076 ticks_5s=603 state=R cpu=49 comm=aio_bench wchan=0
+836077/task/836077 ticks_5s=603 state=R cpu=51 comm=aio_bench wchan=0
+836080/task/836080 ticks_5s=602 state=R cpu=53 comm=aio_bench wchan=0
+836082/task/836082 ticks_5s=602 state=R cpu=55 comm=aio_bench wchan=0
+836084/task/836084 ticks_5s=32 state=R cpu=65 comm=aio_bench wchan=0
+836085/task/836085 ticks_5s=599 state=R cpu=67 comm=aio_bench wchan=0
+836087/task/836087 ticks_5s=599 state=R cpu=69 comm=aio_bench wchan=0
+836089/task/836089 ticks_5s=599 state=R cpu=71 comm=aio_bench wchan=0
+836091/task/836091 ticks_5s=599 state=R cpu=81 comm=aio_bench wchan=0
+836094/task/836094 ticks_5s=599 state=R cpu=83 comm=aio_bench wchan=0
+836095/task/836095 ticks_5s=600 state=R cpu=85 comm=aio_bench wchan=0
+836097/task/836097 ticks_5s=598 state=R cpu=87 comm=aio_bench wchan=0
+836099/task/836099 ticks_5s=69 state=R cpu=97 comm=aio_bench wchan=0
+836101/task/836101 ticks_5s=598 state=R cpu=99 comm=aio_bench wchan=0
+836103/task/836103 ticks_5s=596 state=R cpu=101 comm=aio_bench wchan=0
+836105/task/836105 ticks_5s=597 state=R cpu=103 comm=aio_bench wchan=0
+836107/task/836107 ticks_5s=596 state=R cpu=113 comm=aio_bench wchan=0
+836109/task/836109 ticks_5s=597 state=R cpu=115 comm=aio_bench wchan=0
+836111/task/836111 ticks_5s=596 state=R cpu=117 comm=aio_bench wchan=0
+836113/task/836113 ticks_5s=597 state=R cpu=119 comm=aio_bench wchan=0
+=== nid005282 pid 835901 /pscratch/sd/n/nlewi26/aio_eval/bin/pdc_server 
+Thread 4 (Thread 0x7f877d2126c0 (LWP 836002) "cuda00001c00008"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 3 (Thread 0x7f877e1996c0 (LWP 836018) "pdc_server"):
+#0  poll () from /lib64/libc.so.6
+#1  poll (__timeout=-1, __nfds=2, __fds=0x7f877e198d10) at /usr/include/bits/poll2.h:39
+#2  ofi_uffd_handler (arg=<optimized out>) at prov/util/src/uffd_mem_monitor.c:110
+#3  start_thread () from /lib64/libc.so.6
+#4  clone3 () from /lib64/libc.so.6
+Thread 2 (Thread 0x7f87701ff6c0 (LWP 836022) "pdc_server"):
+#0  clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  nanosleep () from /lib64/libc.so.6
+#2  usleep () from /lib64/libc.so.6
+#3  PDC_region_cache_clock_cycle () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f877f987880 (LWP 835901) "pdc_server"):
+#0  na_ofi_cq_poll_fi_source () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#1  na_ofi_poll () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#2  hg_core_progress_na () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#3  hg_core_progress_wait () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#4  HG_Core_progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#5  HG_Progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#6  server_run () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#7  __libc_start_call_main () from /lib64/libc.so.6
+#8  __libc_start_main_impl () from /lib64/libc.so.6
+#9  _start () at ../sysdeps/x86_64/start.S:115
+=== nid005282 pid 835902 /pscratch/sd/n/nlewi26/aio_eval/bin/pdc_server 
+Thread 4 (Thread 0x7f88350126c0 (LWP 836003) "cuda00001c00008"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 3 (Thread 0x7f8835f996c0 (LWP 836019) "pdc_server"):
+#0  poll () from /lib64/libc.so.6
+#1  poll (__timeout=-1, __nfds=2, __fds=0x7f8835f98d10) at /usr/include/bits/poll2.h:39
+#2  ofi_uffd_handler (arg=<optimized out>) at prov/util/src/uffd_mem_monitor.c:110
+#3  start_thread () from /lib64/libc.so.6
+#4  clone3 () from /lib64/libc.so.6
+Thread 2 (Thread 0x7f8827dff6c0 (LWP 836023) "pdc_server"):
+#0  clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  nanosleep () from /lib64/libc.so.6
+#2  usleep () from /lib64/libc.so.6
+#3  PDC_region_cache_clock_cycle () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f8838015880 (LWP 835902) "pdc_server"):
+#0  cxip_ep_ctrl_eq_progress (ep_obj=0x48dad0, ctrl_evtq=0x49d208, internal=false, tx_evtq=true, ep_obj_locked=true) at prov/cxi/src/cxip_ctrl.c:351
+#1  cxip_ep_progress (fid=<optimized out>) at prov/cxi/src/cxip_ep.c:187
+#2  cxip_util_cq_progress (util_cq=0x49cef0) at prov/cxi/src/cxip_cq.c:123
+#3  ofi_cq_readfrom (cq_fid=0x49cef0, buf=0x7ffc06d52550, count=16, src_addr=0x7ffc06d52330) at prov/util/src/util_cq.c:270
+#4  na_ofi_cq_poll_fi_source () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#5  na_ofi_poll () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#6  hg_core_progress_na () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#7  hg_core_progress_wait () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#8  HG_Core_progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#9  HG_Progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#10 server_run () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#11 __libc_start_call_main () from /lib64/libc.so.6
+#12 __libc_start_main_impl () from /lib64/libc.so.6
+#13 _start () at ../sysdeps/x86_64/start.S:115
+=== nid005282 pid 835904 /pscratch/sd/n/nlewi26/aio_eval/bin/pdc_server 
+Thread 4 (Thread 0x7fdac38126c0 (LWP 836000) "cuda00001c00008"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 3 (Thread 0x7fdac47996c0 (LWP 836016) "pdc_server"):
+#0  poll () from /lib64/libc.so.6
+#1  poll (__timeout=-1, __nfds=2, __fds=0x7fdac4798d10) at /usr/include/bits/poll2.h:39
+#2  ofi_uffd_handler (arg=<optimized out>) at prov/util/src/uffd_mem_monitor.c:110
+#3  start_thread () from /lib64/libc.so.6
+#4  clone3 () from /lib64/libc.so.6
+Thread 2 (Thread 0x7fdab65ff6c0 (LWP 836020) "pdc_server"):
+#0  clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  nanosleep () from /lib64/libc.so.6
+#2  usleep () from /lib64/libc.so.6
+#3  PDC_region_cache_clock_cycle () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7fdac6820880 (LWP 835904) "pdc_server"):
+#0  pthread_spin_lock@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  na_ofi_poll () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#2  hg_core_progress_na () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#3  hg_core_progress_wait () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#4  HG_Core_progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#5  HG_Progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#6  server_run () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#7  __libc_start_call_main () from /lib64/libc.so.6
+#8  __libc_start_main_impl () from /lib64/libc.so.6
+#9  _start () at ../sysdeps/x86_64/start.S:115
+=== nid005282 pid 835906 /pscratch/sd/n/nlewi26/aio_eval/bin/pdc_server 
+Thread 4 (Thread 0x7fea54a126c0 (LWP 836001) "cuda00001c00008"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 3 (Thread 0x7fea559996c0 (LWP 836017) "pdc_server"):
+#0  poll () from /lib64/libc.so.6
+#1  poll (__timeout=-1, __nfds=2, __fds=0x7fea55998d10) at /usr/include/bits/poll2.h:39
+#2  ofi_uffd_handler (arg=<optimized out>) at prov/util/src/uffd_mem_monitor.c:110
+#3  start_thread () from /lib64/libc.so.6
+#4  clone3 () from /lib64/libc.so.6
+Thread 2 (Thread 0x7fea479ff6c0 (LWP 836021) "pdc_server"):
+#0  clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  nanosleep () from /lib64/libc.so.6
+#2  usleep () from /lib64/libc.so.6
+#3  PDC_region_cache_clock_cycle () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7fea57190880 (LWP 835906) "pdc_server"):
+#0  hg_core_progress_na () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#1  hg_core_progress_wait () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#2  HG_Core_progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#3  HG_Progress () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#4  server_run () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc_server_lib.so
+#5  __libc_start_call_main () from /lib64/libc.so.6
+#6  __libc_start_main_impl () from /lib64/libc.so.6
+#7  _start () at ../sysdeps/x86_64/start.S:115
+=== nid005282 pid 836052 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f78e3c12880 (LWP 836052) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  kernel_run ()
+#6  timed_max.constprop ()
+#7  main ()
+=== nid005282 pid 836053 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fac1481d880 (LWP 836053) "aio_bench"):
+#0  process_vm_readv () from /lib64/libc.so.6
+#1  MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIDIG_send_target_msg_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  MPIDI_POSIX_progress_recv () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  MPIDI_POSIX_progress () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  MPIDI_progress_test () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 exchange ()
+#11 kernel_run ()
+#12 timed_max.constprop ()
+#13 main ()
+=== nid005282 pid 836055 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f867da25880 (LWP 836055) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836058 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f3ee2c35880 (LWP 836058) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  exchange ()
+#6  kernel_run ()
+#7  timed_max.constprop ()
+#8  main ()
+=== nid005282 pid 836059 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f9bc4fa5880 (LWP 836059) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836061 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fa6973be880 (LWP 836061) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836063 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fb4a6815880 (LWP 836063) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836066 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f4333217880 (LWP 836066) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836067 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f7483612880 (LWP 836067) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  exchange ()
+#6  kernel_run ()
+#7  timed_max.constprop ()
+#8  main ()
+=== nid005282 pid 836069 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fb12b786880 (LWP 836069) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836071 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fcc9fb8c880 (LWP 836071) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836073 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f49aa814880 (LWP 836073) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836076 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fc3dad87880 (LWP 836076) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836077 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f33be816880 (LWP 836077) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836080 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f77e9bf7880 (LWP 836080) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836082 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7ff38541a880 (LWP 836082) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836084 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f6fbcd13880 (LWP 836084) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  exchange ()
+#6  kernel_run ()
+#7  timed_max.constprop ()
+#8  main ()
+=== nid005282 pid 836085 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f1ece598880 (LWP 836085) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836087 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f5094a17880 (LWP 836087) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836089 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f5fef82b880 (LWP 836089) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836091 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f9f4aa20880 (LWP 836091) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836094 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f6f04e7e880 (LWP 836094) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836095 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fecda4a4880 (LWP 836095) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836097 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7fc116a35880 (LWP 836097) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  timed_max.constprop ()
+#6  main ()
+=== nid005282 pid 836099 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 1 (Thread 0x7f8c2642b880 (LWP 836099) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_Wait_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  MPIR_Wait () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  MPIC_Wait () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  MPIC_Sendrecv () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  MPIR_Allreduce_intra_recursive_doubling () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  MPIR_Allreduce_allcomm_auto () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  MPIR_Allreduce_impl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  MPIR_Get_contextid_sparse_group () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 MPII_Comm_copy () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 MPII_Comm_dup () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#12 MPIR_Comm_dup_impl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#13 PMPI_Comm_dup () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#14 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#15 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#16 pdc_init ()
+#17 main ()
+=== nid005282 pid 836101 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7f2e788786c0 (LWP 838859) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f2e9f212880 (LWP 836101) "aio_bench"):
+#0  wait4 () from /lib64/libc.so.6
+#1  ?? () from /usr/lib64/libnvidia-ml.so.1
+#2  ?? () from /usr/lib64/libnvidia-ml.so.1
+#3  ?? () from /usr/lib64/libnvidia-ml.so.1
+#4  ?? () from /usr/lib64/libnvidia-ml.so.1
+#5  ?? () from /usr/lib64/libnvidia-ml.so.1
+#6  ?? () from /usr/lib64/libnvidia-ml.so.1
+#7  ?? () from /usr/lib64/libnvidia-ml.so.1
+#8  nvmlInitWithFlags () from /usr/lib64/libnvidia-ml.so.1
+#9  ofi_nvmlInit_v2 () at src/hmem_cuda.c:306
+#10 cuda_hmem_verify_devices () at src/hmem_cuda.c:548
+#11 cuda_hmem_init () at src/hmem_cuda.c:795
+#12 ofi_hmem_init () at src/hmem.c:662
+#13 fi_ini () at src/fabric.c:941
+#14 fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7ffdc28a6520) at src/fabric.c:1329
+#15 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#16 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#17 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#18 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#19 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#20 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#21 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#22 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#23 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#24 pdc_init ()
+=== nid005282 pid 836103 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7f00326786c0 (LWP 838868) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f005941f880 (LWP 836103) "aio_bench"):
+#0  readlink () from /lib64/libc.so.6
+#1  realpath@@GLIBC_2.3 () from /lib64/libc.so.6
+#2  realpath (__resolved=0x7fffda621940 "", __name=0x7fffda620940 "/sys/class/cxi_user/cxi0/device/driver") at /usr/include/bits/stdlib.h:48
+#3  cxil_query_devinfo (dev_id=dev_id@entry=0, dev=dev@entry=0x4c5df0) at src/devinfo.c:125
+#4  cxil_open_device (dev_id=0, dev=dev@entry=0x4c49c8) at src/libcxi.c:85
+#5  cxip_get_if (nic_addr=<optimized out>, iface=iface@entry=0x7fffda622a00) at prov/cxi/src/cxip_if.c:152
+#6  cxip_info_init () at prov/cxi/src/cxip_info.c:477
+#7  fi_cxi_ini () at prov/cxi/src/cxip_info.c:1377
+#8  fi_ini () at src/fabric.c:982
+#9  fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7fffda622c60) at src/fabric.c:1329
+#10 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#11 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#12 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#13 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#14 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#15 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#16 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#17 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#18 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#19 pdc_init ()
+#20 main ()
+=== nid005282 pid 836105 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7fb7a76786c0 (LWP 838875) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7fb7cdab6880 (LWP 836105) "aio_bench"):
+#0  readlink () from /lib64/libc.so.6
+#1  realpath@@GLIBC_2.3 () from /lib64/libc.so.6
+#2  realpath (__resolved=0x7ffee4d45780 "", __name=0x7ffee4d44780 "/sys/class/cxi_user/cxi0/device/driver") at /usr/include/bits/stdlib.h:48
+#3  cxil_query_devinfo (dev_id=dev_id@entry=0, dev=dev@entry=0x4c5df0) at src/devinfo.c:125
+#4  cxil_open_device (dev_id=0, dev=dev@entry=0x4c49c8) at src/libcxi.c:85
+#5  cxip_get_if (nic_addr=<optimized out>, iface=iface@entry=0x7ffee4d46840) at prov/cxi/src/cxip_if.c:152
+#6  cxip_info_init () at prov/cxi/src/cxip_info.c:477
+#7  fi_cxi_ini () at prov/cxi/src/cxip_info.c:1377
+#8  fi_ini () at src/fabric.c:982
+#9  fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7ffee4d46aa0) at src/fabric.c:1329
+#10 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#11 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#12 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#13 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#14 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#15 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#16 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#17 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#18 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#19 pdc_init ()
+#20 main ()
+=== nid005282 pid 836107 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7fc264c606c0 (LWP 838899) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7fc28b39c880 (LWP 836107) "aio_bench"):
+#0  readlink () from /lib64/libc.so.6
+#1  realpath@@GLIBC_2.3 () from /lib64/libc.so.6
+#2  realpath (__resolved=0x7ffc8ea53ee0 "/sys/bus/pci/drivers/cxi_ss1", __name=0x7ffc8ea52ee0 "/sys/class/cxi_user/cxi0/device") at /usr/include/bits/stdlib.h:48
+#3  cxil_query_devinfo (dev_id=dev_id@entry=0, dev=dev@entry=0x4c5e10) at src/devinfo.c:141
+#4  cxil_open_device (dev_id=0, dev=dev@entry=0x4c49e8) at src/libcxi.c:85
+#5  cxip_get_if (nic_addr=<optimized out>, iface=iface@entry=0x7ffc8ea54fa0) at prov/cxi/src/cxip_if.c:152
+#6  cxip_info_init () at prov/cxi/src/cxip_info.c:477
+#7  fi_cxi_ini () at prov/cxi/src/cxip_info.c:1377
+#8  fi_ini () at src/fabric.c:982
+#9  fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7ffc8ea55200) at src/fabric.c:1329
+#10 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#11 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#12 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#13 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#14 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#15 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#16 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#17 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#18 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#19 pdc_init ()
+#20 main ()
+=== nid005282 pid 836109 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7f65dc8786c0 (LWP 838878) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f660321e880 (LWP 836109) "aio_bench"):
+#0  readlink () from /lib64/libc.so.6
+#1  realpath@@GLIBC_2.3 () from /lib64/libc.so.6
+#2  realpath (__resolved=0x7ffcb2a9b4c0 "\311\351\246\334e\177", __name=0x7ffcb2a9a4c0 "/sys/class/cxi_user/cxi0/device/driver") at /usr/include/bits/stdlib.h:48
+#3  cxil_query_devinfo (dev_id=dev_id@entry=0, dev=dev@entry=0x4cfd90) at src/devinfo.c:125
+#4  cxil_open_device (dev_id=0, dev=dev@entry=0x4c49c8) at src/libcxi.c:85
+#5  cxip_get_if (nic_addr=<optimized out>, iface=iface@entry=0x7ffcb2a9c578) at prov/cxi/src/cxip_if.c:152
+#6  cxip_nic_control (fid=0x4cf740, command=<optimized out>, arg=<optimized out>) at prov/cxi/src/cxip_nic.c:331
+#7  fi_control (arg=0x0, command=-214695934, fid=<optimized out>) at ./include/rdma/fabric.h:701
+#8  cxip_alter_info (api_version=<optimized out>, hints=0x4607e0, info=0x4cf580) at prov/cxi/src/cxip_info.c:1437
+#9  cxip_getinfo (version=<optimized out>, node=<optimized out>, service=<optimized out>, flags=<optimized out>, hints=<optimized out>, info=0x7ffcb2a9c680) at prov/cxi/src/cxip_info.c:1834
+#10 fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7ffcb2a9c720) at src/fabric.c:1376
+#11 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#12 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#13 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#14 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#15 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#16 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#17 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#18 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#19 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#20 pdc_init ()
+#21 main ()
+=== nid005282 pid 836111 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 2 (Thread 0x7f8e50c786c0 (LWP 838892) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7f8e773f6880 (LWP 836111) "aio_bench"):
+#0  readlink () from /lib64/libc.so.6
+#1  realpath@@GLIBC_2.3 () from /lib64/libc.so.6
+#2  realpath (__resolved=0x7fffa955be20 "/sys/bus/pci/drivers/cxi_ss1", __name=0x7fffa955ae20 "/sys/class/cxi_user/cxi0/device") at /usr/include/bits/stdlib.h:48
+#3  cxil_query_devinfo (dev_id=dev_id@entry=0, dev=dev@entry=0x4cfe70) at src/devinfo.c:141
+#4  cxil_open_device (dev_id=0, dev=dev@entry=0x4c49c8) at src/libcxi.c:85
+#5  cxip_get_if (nic_addr=<optimized out>, iface=iface@entry=0x7fffa955ced8) at prov/cxi/src/cxip_if.c:152
+#6  cxip_nic_control (fid=0x4cfbc0, command=<optimized out>, arg=<optimized out>) at prov/cxi/src/cxip_nic.c:331
+#7  fi_control (arg=0x0, command=-214695934, fid=<optimized out>) at ./include/rdma/fabric.h:701
+#8  cxip_alter_info (api_version=<optimized out>, hints=0x4607e0, info=0x4cf910) at prov/cxi/src/cxip_info.c:1437
+#9  cxip_getinfo (version=<optimized out>, node=<optimized out>, service=<optimized out>, flags=<optimized out>, hints=<optimized out>, info=0x7fffa955cfe0) at prov/cxi/src/cxip_info.c:1834
+#10 fi_getinfo_ (version=65556, node=0x0, service=0x0, flags=0, hints=0x4607e0, info=0x7fffa955d080) at src/fabric.c:1376
+#11 na_ofi_getinfo () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#12 na_ofi_check_protocol () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#13 NA_Initialize_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libna.so.6
+#14 hg_core_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#15 HG_Core_init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#16 HG_Init_opt2 () from /pscratch/sd/n/nlewi26/aio_eval/lib/libmercury.so.2
+#17 PDC_Client_mercury_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#18 PDC_Client_init () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#19 PDCinit () from /pscratch/sd/n/nlewi26/aio_eval/lib/libpdc.so.0.7.0
+#20 pdc_init ()
+#21 main ()
+=== nid005282 pid 836113 /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel halo --op write --layout flat --mb 256 --st
+Thread 3 (Thread 0x7fa1270606c0 (LWP 838856) "cuda0000280000b"):
+#0  poll () from /lib64/libc.so.6
+#1  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#2  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#3  ?? () from /usr/local/cuda-13.2/compat/libcuda.so.1
+#4  start_thread () from /lib64/libc.so.6
+#5  clone3 () from /lib64/libc.so.6
+Thread 2 (Thread 0x7fa1282cb6c0 (LWP 839131) "aio_bench"):
+#0  poll () from /lib64/libc.so.6
+#1  poll (__timeout=-1, __nfds=2, __fds=0x7fa1282cad10) at /usr/include/bits/poll2.h:39
+#2  ofi_uffd_handler (arg=<optimized out>) at prov/util/src/uffd_mem_monitor.c:110
+#3  start_thread () from /lib64/libc.so.6
+#4  clone3 () from /lib64/libc.so.6
+Thread 1 (Thread 0x7fa14da18880 (LWP 836113) "aio_bench"):
+#0  sched_yield () from /lib64/libc.so.6
+#1  MPIDI_Cray_shared_mem_coll_bcast () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  kernel_run ()
+#5  main ()
