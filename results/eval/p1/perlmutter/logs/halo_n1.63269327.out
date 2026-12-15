@@ -1,0 +1,23 @@
+Tue Dec 15 11:07:11 AM PST 2026 nid005529 perlmutter: run_p1.py --workload halo --nodes 1 --placements shared,reserved
+ok   hdf5.alone             compute 0.0000 s, I/O 11.4199 s per step, total 57.1414 s (74 s with setup)
+ok   hdf5.sync.none         compute 11.0743 s, I/O 10.7253 s per step, total 436.0379 s (490 s with setup)
+ok   hdf5.async.shared      compute 22.9849 s, I/O 5.2563 s per step, total 576.5422 s (632 s with setup)
+ok   hdf5.async.reserved    compute 15.3626 s, I/O 0.6899 s per step, total 332.2000 s (387 s with setup)
+ok   adios2.alone           compute 0.0000 s, I/O 9.6945 s per step, total 48.5171 s (65 s with setup)
+ok   adios2.sync.none       compute 9.3107 s, I/O 10.7417 s per step, total 401.1159 s (454 s with setup)
+ok   adios2.async.shared    compute 22.2844 s, I/O 0.3996 s per step, total 464.8265 s (514 s with setup)
+ok   adios2.async.reserved  compute 9.4321 s, I/O 2.5714 s per step, total 251.1174 s (300 s with setup)
+FAIL pdc.alone: PDC servers did not start, see /pscratch/sd/n/nlewi26/async_io/p1/halo_n1/pdc.alone/server.log
+server task 1 on nid005529 CPU 32
+server task 0 on nid005529 CPU 0
+server task 2 on nid005529 CPU 64
+server task 3 on nid005529 CPU 96
+taskset: failed to set pid 2089218's affinity: Invalid argument
+taskset: failed to set pid 2089216's affinity: Invalid argument
+srun: error: nid005529: tasks 2-3: Exited with exit code 1
+srun: Terminating StepId=63269327.9
+[2026-12-15T19:55:51.025] error: *** STEP 63269327.9 ON nid005529 CANCELLED AT 2026-12-15T19:55:51 DUE TO TASK FAILURE ***
+srun: error: nid005529: tasks 0-1: Terminated
+srun: Force Terminated StepId=63269327.9
+
+[2026-12-15T20:07:16.196] error: *** JOB 63269327 ON nid005529 CANCELLED AT 2026-12-15T20:07:16 DUE TO TIME LIMIT ***
