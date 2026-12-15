@@ -1,0 +1,9 @@
+Tue Dec 15 13:04:10 PST 2026 tuolumne1011 tuolumne: characterize.py --nodes 1 --gpu
+# Workload characterization: tuolumne GPU, 1 node(s), 4 ranks per node
+
+| Workload | Should stress | Verdict | Evidence |
+|---|---|---|---|
+| gpu-block | GPU | pass | 90% of time in GPU kernels, 2.4 GB/s to and 2.5 GB/s from the device per rank |
+
+wrote /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/characterization.tex
+exit code 0

@@ -16,5 +16,5 @@ PE 0: MPICH MPIIO statistics environment settings ====================
 PE 0:   MPICH_MPIIO_STATS                              = 1
 PE 0:   MPICH_MPIIO_TIMERS                             = 0
 PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
-peak memory bandwidth per node: read 88.7 GB/s, triad 132.4 GB/s
+peak memory bandwidth per node: read 100.2 GB/s, triad 131.7 GB/s
 hardware counters: amd, 5 events open (perf_event_paranoid 1); NIC counters: yes

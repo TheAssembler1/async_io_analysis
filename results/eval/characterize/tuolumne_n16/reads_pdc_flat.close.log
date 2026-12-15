@@ -1,0 +1,302 @@
+$ flux run -N 16 -n 64 -o cpu-affinity=off -c 1 /p/lustre5/lewis153/aio_eval/bin/close_server
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 64 PDC Metadata servers, running with 64 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[63]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[43]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[42]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[41]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[59]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[55]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[54]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[53]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[52]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[62]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[61]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[60]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[51]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[50]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[40]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[39]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[38]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[37]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[36]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[47]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[46]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[45]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[44]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[58]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[57]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[56]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[49]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[48]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[35]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[34]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[33]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[32]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
+[INFO] PDC_CLIENT[0]: total close time = 0.161486
+$ flux run -N 16 -n 64 -o cpu-affinity=off -c 1 /p/lustre5/lewis153/aio_eval/bin/close_server
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 64 PDC Metadata servers, running with 64 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[63]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[62]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[61]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[60]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[43]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[42]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[41]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[40]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[59]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[58]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[57]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[56]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[51]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[50]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[49]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[48]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[55]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[54]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[53]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[52]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[35]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[34]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[33]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[32]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[47]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[46]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[45]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[44]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[39]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[38]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[37]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[36]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 1 clients per server
+[INFO] PDC_CLIENT[0]: total close time = 0.058032
