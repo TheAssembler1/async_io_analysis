@@ -1,0 +1,1 @@
+$ flux run -N 16 -n 512 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/kprofile --kernels spin,dgemm,stream,halo,allreduce --seconds 5 --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n16/profile.csv --tag ''

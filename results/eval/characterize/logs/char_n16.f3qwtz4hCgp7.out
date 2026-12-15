@@ -1,0 +1,27 @@
+Mon Dec 14 13:44:28 PST 2026 tuolumne1010 tuolumne: characterize.py --nodes 16
+kprofile spin,dgemm,stream,halo,allreduce failed:
+$ flux run -N 16 -n 512 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/kprofile --kernels spin,dgemm,stream,halo,allreduce --seconds 5 --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n16/profile.csv --tag ''
+
+hdf5 write: exit 124
+$ flux run -N 16 -n 512 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n16/reads.csv
+flux-job: kill: job is not running
+
+PDC servers did not start, see /p/lustre5/lewis153/async_io/characterize/read_pdc_vpic/server.log
+flux-job: kill: job is not running
+
+Dec 14 14:14:15.006598 PST 2026 broker.err[0]: rc2.0: /var/tmp/lewis153/jobtmp-0-f3qwtz4hCgp7/script characterize.py --nodes 16 Alarm clock (rc=142) 1789.7s
+Dec 14 14:14:15.259807 PST 2026 broker.err[0]: dead to Flux: tuolumne1014 (rank 3)
+Dec 14 14:14:15.273015 PST 2026 broker.err[0]: dead to Flux: tuolumne1013 (rank 2)
+Dec 14 14:14:15.275799 PST 2026 broker.err[0]: dead to Flux: tuolumne1036 (rank 13)
+Dec 14 14:14:15.278134 PST 2026 broker.err[0]: dead to Flux: tuolumne1038 (rank 14)
+Dec 14 14:14:15.279831 PST 2026 broker.err[0]: dead to Flux: tuolumne1016 (rank 5)
+Dec 14 14:14:15.288510 PST 2026 broker.err[0]: dead to Flux: tuolumne1041 (rank 15)
+Dec 14 14:14:15.290119 PST 2026 broker.err[0]: dead to Flux: tuolumne1015 (rank 4)
+Dec 14 14:14:15.291128 PST 2026 broker.err[0]: dead to Flux: tuolumne1035 (rank 12)
+Dec 14 14:14:15.295712 PST 2026 broker.err[0]: dead to Flux: tuolumne1018 (rank 7)
+Dec 14 14:14:15.299128 PST 2026 broker.err[0]: dead to Flux: tuolumne1021 (rank 9)
+Dec 14 14:14:15.302303 PST 2026 broker.err[0]: dead to Flux: tuolumne1012 (rank 1)
+Dec 14 14:14:15.313075 PST 2026 broker.err[0]: dead to Flux: tuolumne1019 (rank 8)
+Dec 14 14:14:15.326052 PST 2026 broker.err[0]: dead to Flux: tuolumne1023 (rank 11)
+Dec 14 14:14:15.338452 PST 2026 broker.err[0]: dead to Flux: tuolumne1022 (rank 10)
+Dec 14 14:14:15.438580 PST 2026 broker.err[0]: dead to Flux: tuolumne1017 (rank 6)

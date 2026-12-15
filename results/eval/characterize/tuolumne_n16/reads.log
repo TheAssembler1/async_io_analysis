@@ -1,0 +1,2 @@
+$ flux run -N 16 -n 512 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n16/reads.csv
+flux-job: kill: job is not running

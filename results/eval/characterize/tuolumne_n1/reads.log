@@ -1,0 +1,654 @@
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+PE 0: MPIIO hints for /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic/hdf5_out.h5:
+          romio_cb_pfr             = disable
+          romio_cb_fr_types        = aar
+          cb_align                 = 2
+          cb_buffer_size           = 16777216
+          romio_cb_fr_alignment    = 1
+          romio_cb_ds_threshold    = 0
+          romio_cb_alltoall        = automatic
+          romio_cb_read            = automatic
+          romio_cb_write           = automatic
+          romio_no_indep_rw        = false
+          romio_ds_write           = automatic
+          ind_wr_buffer_size       = 524288
+          romio_ds_read            = disable
+          ind_rd_buffer_size       = 4194304
+          direct_io                = false
+          striping_factor          = 1
+          striping_unit            = 16777216
+          overstriping_factor      = 0
+          romio_lustre_start_iodevice = -1
+          aggregator_placement_stride = -1
+          abort_on_rw_error        = disable
+          cb_config_list           = *:*
+          cb_nodes                 = 1
+          romio_filesystem_type    = CRAY ADIO:
+[hdf5] VOL connector: native (async=0)
++--------------------------------------------------------+
+|   pfl comp[0]=  1 x     16M      0M -     -1  w= 16384M /  1029 (12.129 + 0.000)  r=     0M /     0 (0.000 + 0.000)
+|   pfl comp total w= 16384M /  1029 (12.129 + 0.000)  r=     0M /     0 (0.000 + 0.000)
++--------------------------------------------------------+
+| MPIIO write access patterns for /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic/hdf5_out.h5
+|   ranks in communicator   = 32
+|   independent writes      = 0
+|   collective writes       = 18
+|   independent writers     = 0
+|   aggregators             = 1
+|   stripe count            = 1
+|   stripe size             = 16777216
+|   system writes           = 1029
+|   stripe sized writes     = 1024
+|   direct_io writes        = 0
+|   aggregators active      = 576,0,0,0 (1, <= 1, > 1, 1)
+|   total bytes for writes  = 17179876824 = 16384 MiB = 16 GiB
+|   ave system write size   = 16695701
+|   read-modify-write count = 0
+|   read-modify-write bytes = 0
+|   number of write gaps    = 8
+|   ave write gap size      = 4859100649
++--------------------------------------------------------+
+hdf5/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=13.414 final=0.016 total=26.845
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic --fsync-end --tag 'BD-CATS-IO layout' --op read --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+PE 0: MPIIO hints for /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic/hdf5_out.h5:
+          romio_cb_pfr             = disable
+          romio_cb_fr_types        = aar
+          cb_align                 = 2
+          cb_buffer_size           = 16777216
+          romio_cb_fr_alignment    = 1
+          romio_cb_ds_threshold    = 0
+          romio_cb_alltoall        = automatic
+          romio_cb_read            = automatic
+          romio_cb_write           = automatic
+          romio_no_indep_rw        = false
+          romio_ds_write           = automatic
+          ind_wr_buffer_size       = 524288
+          romio_ds_read            = disable
+          ind_rd_buffer_size       = 4194304
+          direct_io                = false
+          striping_factor          = 1
+          striping_unit            = 16777216
+          overstriping_factor      = 0
+          romio_lustre_start_iodevice = -1
+          aggregator_placement_stride = -1
+          abort_on_rw_error        = disable
+          cb_config_list           = *:*
+          cb_nodes                 = 1
+          romio_filesystem_type    = CRAY ADIO:
+[hdf5] VOL connector: native (async=0)
++--------------------------------------------------------+
+|   pfl comp[0]=  1 x     16M      0M -     -1  w=     0M /     0 (0.000 + 0.000)  r= 16384M /  1055 (6.966 + 0.000)
+|   pfl comp total w=     0M /     0 (0.000 + 0.000)  r= 16384M /  1055 (6.966 + 0.000)
++--------------------------------------------------------+
+| MPIIO read access patterns for /p/lustre5/lewis153/async_io/characterize/read_hdf5_vpic/hdf5_out.h5
+|   ranks in communicator   = 32
+|   independent reads       = 31
+|   collective reads        = 16
+|   independent readers     = 1
+|   aggregators             = 1
+|   stripe count            = 1
+|   stripe size             = 16777216
+|   system reads            = 1055
+|   stripe sized reads      = 1024
+|   direct_io reads         = 0
+|   total bytes for reads   = 17179883168 = 16384 MiB = 16 GiB
+|   ave system read size    = 16284249
+|   number of read gaps     = 36
+|   ave read gap size       = 2401004946
++--------------------------------------------------------+
+hdf5/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=7.569 final=0.002 total=15.139
+$ flux run -N 1 -n 32 -o cpu-affinity=off /p/lustre5/lewis153/aio_eval/bin/aio_bench --io pdc --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_pdc_vpic --fsync-end --tag 'BD-CATS-IO layout' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=1.595 final=5.486 total=8.677
+$ flux run -N 1 -n 32 -o cpu-affinity=off /p/lustre5/lewis153/aio_eval/bin/aio_bench --io pdc --mode sync --layout vpic --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_pdc_vpic --fsync-end --tag 'BD-CATS-IO layout' --op read --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[BD-CATS-IO layout] P=32 alone=0.000 comp=0.000 (x0.00) io/step=3.692 final=0.085 total=7.468
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+PE 0: MPIIO hints for /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat/hdf5_out.h5:
+          romio_cb_pfr             = disable
+          romio_cb_fr_types        = aar
+          cb_align                 = 2
+          cb_buffer_size           = 16777216
+          romio_cb_fr_alignment    = 1
+          romio_cb_ds_threshold    = 0
+          romio_cb_alltoall        = automatic
+          romio_cb_read            = automatic
+          romio_cb_write           = automatic
+          romio_no_indep_rw        = false
+          romio_ds_write           = automatic
+          ind_wr_buffer_size       = 524288
+          romio_ds_read            = disable
+          ind_rd_buffer_size       = 4194304
+          direct_io                = false
+          striping_factor          = 1
+          striping_unit            = 16777216
+          overstriping_factor      = 0
+          romio_lustre_start_iodevice = -1
+          aggregator_placement_stride = -1
+          abort_on_rw_error        = disable
+          cb_config_list           = *:*
+          cb_nodes                 = 1
+          romio_filesystem_type    = CRAY ADIO:
+[hdf5] VOL connector: native (async=0)
++--------------------------------------------------------+
+|   pfl comp[0]=  1 x     16M      0M -     -1  w= 16384M /  1026 (11.828 + 0.000)  r=     0M /     0 (0.000 + 0.000)
+|   pfl comp total w= 16384M /  1026 (11.828 + 0.000)  r=     0M /     0 (0.000 + 0.000)
++--------------------------------------------------------+
+| MPIIO write access patterns for /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat/hdf5_out.h5
+|   ranks in communicator   = 32
+|   independent writes      = 0
+|   collective writes       = 4
+|   independent writers     = 0
+|   aggregators             = 1
+|   stripe count            = 1
+|   stripe size             = 16777216
+|   system writes           = 1026
+|   stripe sized writes     = 1024
+|   direct_io writes        = 0
+|   aggregators active      = 128,0,0,0 (1, <= 1, > 1, 1)
+|   total bytes for writes  = 17179870952 = 16384 MiB = 16 GiB
+|   ave system write size   = 16744513
+|   read-modify-write count = 0
+|   read-modify-write bytes = 0
+|   number of write gaps    = 1
+|   ave write gap size      = 17196646400
++--------------------------------------------------------+
+hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=12.785 final=0.132 total=25.702
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io hdf5 --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+PE 0: MPIIO hints for /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat/hdf5_out.h5:
+          romio_cb_pfr             = disable
+          romio_cb_fr_types        = aar
+          cb_align                 = 2
+          cb_buffer_size           = 16777216
+          romio_cb_fr_alignment    = 1
+          romio_cb_ds_threshold    = 0
+          romio_cb_alltoall        = automatic
+          romio_cb_read            = automatic
+          romio_cb_write           = automatic
+          romio_no_indep_rw        = false
+          romio_ds_write           = automatic
+          ind_wr_buffer_size       = 524288
+          romio_ds_read            = disable
+          ind_rd_buffer_size       = 4194304
+          direct_io                = false
+          striping_factor          = 1
+          striping_unit            = 16777216
+          overstriping_factor      = 0
+          romio_lustre_start_iodevice = -1
+          aggregator_placement_stride = -1
+          abort_on_rw_error        = disable
+          cb_config_list           = *:*
+          cb_nodes                 = 1
+          romio_filesystem_type    = CRAY ADIO:
+[hdf5] VOL connector: native (async=0)
++--------------------------------------------------------+
+|   pfl comp[0]=  1 x     16M      0M -     -1  w=     0M /     0 (0.000 + 0.000)  r= 16384M /  1033 (5.546 + 0.000)
+|   pfl comp total w=     0M /     0 (0.000 + 0.000)  r= 16384M /  1033 (5.546 + 0.000)
++--------------------------------------------------------+
+| MPIIO read access patterns for /p/lustre5/lewis153/async_io/characterize/read_hdf5_flat/hdf5_out.h5
+|   ranks in communicator   = 32
+|   independent reads       = 9
+|   collective reads        = 2
+|   independent readers     = 1
+|   aggregators             = 1
+|   stripe count            = 1
+|   stripe size             = 16777216
+|   system reads            = 1033
+|   stripe sized reads      = 1024
+|   direct_io reads         = 0
+|   total bytes for reads   = 17179872208 = 16384 MiB = 16 GiB
+|   ave system read size    = 16631047
+|   number of read gaps     = 5
+|   ave read gap size       = 3446039334
++--------------------------------------------------------+
+hdf5/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=8.569 final=0.002 total=17.140
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io adios2 --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_adios2_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[adios2] BP5 AsyncWrite=false 
+adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=10.652 final=0.840 total=22.145
+$ flux run -N 1 -n 32 -o cpu-affinity=off --exclusive /p/lustre5/lewis153/aio_eval/bin/aio_bench --io adios2 --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_adios2_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[adios2] BP5 read 
+adios2/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=4.628 final=0.001 total=9.256
+$ flux run -N 1 -n 32 -o cpu-affinity=off /p/lustre5/lewis153/aio_eval/bin/aio_bench --io pdc --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_pdc_flat --fsync-end --tag 'halo restart' --op write --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=2.415 final=8.638 total=13.469
+$ flux run -N 1 -n 32 -o cpu-affinity=off /p/lustre5/lewis153/aio_eval/bin/aio_bench --io pdc --mode sync --layout flat --mb 256 --steps 2 --dir /p/lustre5/lewis153/async_io/characterize/read_pdc_flat --fsync-end --tag 'halo restart' --op read --kernel none --csv /p/lustre5/lewis153/src/async_io_analysis/results/eval/characterize/tuolumne_n1/reads.csv
+PE 0: MPICH MPIIO environment settings ===============================
+PE 0:   MPICH_MPIIO_HINTS_DISPLAY                      = 1
+PE 0:   MPICH_MPIIO_HINTS                              = NULL
+PE 0:   MPICH_MPIIO_ABORT_ON_RW_ERROR                  = disable
+PE 0:   MPICH_MPIIO_CB_ALIGN                           = 2
+PE 0:   MPICH_MPIIO_DVS_MAXNODES                       = -1
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_DISPLAY       = 0
+PE 0:   MPICH_MPIIO_AGGREGATOR_PLACEMENT_STRIDE        = -1
+PE 0:   MPICH_MPIIO_MAX_NUM_IRECV                      = 50
+PE 0:   MPICH_MPIIO_MAX_NUM_ISEND                      = 50
+PE 0:   MPICH_MPIIO_MAX_SIZE_ISEND                     = 10485760
+PE 0:   MPICH_MPIIO_OFI_STARTUP_CONNECT                = disable
+PE 0:   MPICH_MPIIO_OFI_STARTUP_NODES_AGGREGATOR        = 2
+PE 0: MPICH MPIIO statistics environment settings ====================
+PE 0:   MPICH_MPIIO_STATS                              = 1
+PE 0:   MPICH_MPIIO_TIMERS                             = 0
+PE 0:   MPICH_MPIIO_WRITE_EXIT_BARRIER                 = 1
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0::8000
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/p/lustre5/lewis153/async_io/characterize/read_pdc_flat/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/none[halo restart] P=32 alone=0.000 comp=0.000 (x0.00) io/step=3.484 final=0.082 total=7.050
