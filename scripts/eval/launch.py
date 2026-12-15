@@ -164,10 +164,14 @@ class PdcServers:
     def close(self):
         if not self.proc:
             return
-        rc = run(mpi(1, 1, [ENV["PDC_DIR"] + "/bin/close_server"], cores_per_rank=1, share=True),
-                 self.dir + "/close.log", self.env, 300)
+        # One close_server rank per server, laid out like the servers: each server is told
+        # at once, instead of one after another from a single process on the first node,
+        # which failed at 16 nodes on Perlmutter.  Servers write their cache out before
+        # they exit, so allow time for that.
+        rc = run(mpi(self.nodes, self.per_node, [ENV["PDC_DIR"] + "/bin/close_server"], cores_per_rank=1, share=True,
+                     first=self.first), self.dir + "/close.log", self.env, 900)
         try:
-            self.proc.wait(300)
+            self.proc.wait(600)
         except subprocess.TimeoutExpired:
             rc = rc or 124
         stop(self.proc)
