@@ -1,0 +1,74 @@
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=1 -c 1 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/close_server
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 64 PDC Metadata servers, running with 1 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/characterize/read_pdc_vpic/pdc_tmp] as tmp dir, 1 clients per server
+[INFO] PDC_CLIENT[0]: Run close_server with equal ranks of servers (64) for faster checkpoint
+[08:00:10.613890] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.613939] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.613985] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614035] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614082] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614135] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614181] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614226] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614272] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614316] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614360] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614405] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614452] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614500] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614549] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614593] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614637] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614682] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614726] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614771] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614819] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614863] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614907] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614952] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.614996] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615042] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615091] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615135] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615179] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615239] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615285] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615331] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615375] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615420] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615464] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615508] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615554] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615597] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615642] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615686] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615733] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615778] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615824] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615869] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615914] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.615958] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616003] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616047] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616102] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616146] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616190] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616238] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616278] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616317] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616356] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616394] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616432] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616469] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616507] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616544] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+[08:00:10.616582] [ERROR] [pdc_client_connect.c:544] PDC_CLIENT[0]: Error with HG_Get_output
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-15T16:05:10.270] error: *** STEP 63254305.5 ON nid004586 CANCELLED AT 2026-12-15T16:05:10 DUE to SIGNAL Killed ***
+srun: error: nid004586: task 0: Killed
+srun: Terminating StepId=63254305.5
