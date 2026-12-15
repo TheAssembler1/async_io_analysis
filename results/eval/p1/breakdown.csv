@@ -29,6 +29,7 @@ perlmutter,restart,16,hdf5,async,reserved,10,16.0011,8.9745,6.9937,1.2870,-1.254
 perlmutter,restart,16,hdf5,async,shared,10,23.2854,8.9745,14.2905,1.2870,-1.2666,0.7885
 perlmutter,restart,16,hdf5,async,smt,10,15.0637,8.9745,6.0729,1.2870,-1.2707,1.2188
 perlmutter,restart,16,hdf5,sync,none,10,18.3599,8.9745,0.0213,9.3641,-0.0000,1.0000
+perlmutter,stream,16,adios2,async,reserved,20,16.9187,9.8368,0.9604,1.4559,4.6656,1.2193
 perlmutter,stream,16,adios2,async,shared,20,18.5497,9.8368,1.5369,1.4559,5.7202,1.1121
 perlmutter,stream,16,adios2,async,smt,20,18.7130,9.8368,0.6025,1.4559,6.8178,1.1024
 perlmutter,stream,16,adios2,sync,none,20,20.6295,9.8368,-0.0081,10.8009,0.0000,1.0000
