@@ -2,7 +2,7 @@
 # Build the pinned software stack and aio_bench for one machine into $EVAL_PREFIX.
 # Components already built from the same recipe are skipped; REBUILD=1 builds them again.
 #   build.sh [component ...]     default: $EVAL_COMPONENTS of scripts/eval/machines/<machine>.sh
-# Components: libfabric mpich mercury pdc argobots hdf5 volasync adios2 openblas bench,
+# Components: libfabric mpich mercury pdc argobots hdf5 volasync adios2 openblas bench apptrace sw4,
 # and on request gpu (kprofile_gpu) and h5bench. Same versions on every machine, written to
 # $EVAL_PREFIX/versions.txt, which the driver copies next to the results.
 set -euo pipefail
@@ -166,11 +166,30 @@ build_bench() {
   record aio_bench "$(git -C "$AIO_ROOT" describe --always --dirty)"
 }
 
+build_apptrace() { # LD_PRELOAD library that pins and times an application (src/apptrace.c)
+  "$EVAL_CC" -O2 -g -Wall -shared -fPIC -I"$AIO_ROOT/src" -o "$P/lib/libapptrace.so" "$AIO_ROOT"/src/{apptrace,pin}.c -ldl -lpthread
+  record apptrace "$(git -C "$AIO_ROOT" describe --always --dirty)"
+}
+
+build_sw4() { # EQSIM's solver, CPU build, HDF5 checkpoints that the async VOL can overlap with the next steps
+  local SW4_COMMIT=584dfb31   # here, not with the versions above, so that adding SW4 rebuilds nothing else
+  checkout sw4 https://github.com/geodynamics/sw4.git $SW4_COMMIT
+  git -C "$SRC/sw4" apply "$HERE/patches/sw4-async-checkpoint.patch"
+  rm -rf "${B:?}/sw4"
+  cmake -S "$SRC/sw4" -B "$B/sw4" -DCMAKE_BUILD_TYPE=Release -DUSE_HDF5=ON -DHDF5_ROOT="$P" \
+    -DCMAKE_C_COMPILER="$(command -v "$EVAL_CC")" -DCMAKE_CXX_COMPILER="$(command -v "$EVAL_CXX")" \
+    -DCMAKE_Fortran_COMPILER="$(command -v "${EVAL_SW4_FC:-$EVAL_FC}")" -DCMAKE_CXX_FLAGS="-DUSE_HDF5_ASYNC $EVAL_ARCH" \
+    -DBLAS_LIBRARIES="$P/lib/libopenblas.so" -DLAPACK_LIBRARIES="$P/lib/libopenblas.so"
+  cmake --build "$B/sw4" -j"$J"
+  cp "$B/sw4/bin/sw4" "$P/bin/sw4"
+  record sw4 "$SW4_COMMIT + async checkpoint patch"
+}
+
 # What a component was built from: its function, the versions and the patches.
-recipe() { { declare -f "build_$1" cm; grep -E '^[A-Z0-9]+_(V|REPO|COMMIT)=|^LIBFABRIC_V' "$HERE/build.sh"; cat "$AIO_ROOT"/scripts/local/*.patch; echo "$(command -v "$EVAL_CC") $EVAL_ARCH"; } | sha256sum; }
+recipe() { { declare -f "build_$1" cm; grep -E '^[A-Z0-9]+_(V|REPO|COMMIT)=|^LIBFABRIC_V' "$HERE/build.sh"; cat "$AIO_ROOT"/scripts/local/*.patch; echo "$(command -v "$EVAL_CC") $EVAL_ARCH"; [ "$1" != sw4 ] || cat "$HERE/patches/sw4-async-checkpoint.patch"; } | sha256sum; }
 
 for c in ${*:-$EVAL_COMPONENTS}; do
-  case $c in bench | kprofile | gpu) ;; *)
+  case $c in bench | kprofile | gpu | apptrace) ;; *)
     if [ "${REBUILD:-0}" != 1 ] && [ "$(cat "$B/$c.recipe" 2> /dev/null)" = "$(recipe "$c")" ]; then echo "=== $c (already built)"; continue; fi ;;
   esac
   echo "=== $c"

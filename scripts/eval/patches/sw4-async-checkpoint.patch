@@ -1,0 +1,188 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 357db7c3..5113bd4a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -43,7 +43,7 @@ endif()
+ 
+ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+ set(CMAKE_Fortran_MODULE_DIRECTORY "${PROJECT_BINARY_DIR}/include")
+-find_package(MPI REQUIRED COMPONENTS C CXX Fortran)
++find_package(MPI REQUIRED COMPONENTS C CXX)
+ if(SW4_BACKEND STREQUAL OPENMP OR SW4_BUILD_MOPT OR SW4_GPU_HOST_OPENMP)
+   find_package(OpenMP REQUIRED COMPONENTS CXX Fortran)
+ endif()
+@@ -55,7 +55,7 @@ include(cmake/SW4Sources.cmake)
+ file(GLOB SW4_QUADPACK_SOURCES CONFIGURE_DEPENDS src/quadpack/*.f)
+ 
+ add_library(sw4_dependencies INTERFACE)
+-target_link_libraries(sw4_dependencies INTERFACE MPI::MPI_CXX MPI::MPI_Fortran
++target_link_libraries(sw4_dependencies INTERFACE MPI::MPI_CXX
+   ${LAPACK_LIBRARIES} ${BLAS_LIBRARIES})
+ target_include_directories(sw4_dependencies INTERFACE "${PROJECT_SOURCE_DIR}/src"
+   "${PROJECT_BINARY_DIR}")
+diff --git a/src/CheckPoint.C b/src/CheckPoint.C
+index ea7daba5..33672d32 100644
+--- a/src/CheckPoint.C
++++ b/src/CheckPoint.C
+@@ -43,6 +43,17 @@
+ 
+ #else // SW4 backend
+ #endif // SW4 backend
++#ifdef USE_HDF5_ASYNC
++#include <dlfcn.h>
++// The async VOL otherwise runs queued operations only during later HDF5 calls.
++static void start_async_vol() {
++  void* lib = dlopen("libh5async.so", RTLD_NOW | RTLD_NOLOAD);
++  if (!lib) return;  // not loaded: HDF5 runs the _async calls synchronously
++  herr_t (*start)() = (herr_t (*)())dlsym(lib, "H5VL_async_start");
++  if (start) start();
++  dlclose(lib);
++}
++#endif
+ CheckPoint* CheckPoint::nil=static_cast<CheckPoint*>(0);
+ 
+ //-----------------------------------------------------------------------
+@@ -1221,6 +1232,11 @@ void CheckPoint::finalize_hdf5() {
+   hbool_t op_failed;
+   int ret;
+   if (m_es_id > 0) {
++    if (m_open_file > 0) {
++      H5ESwait(m_es_id, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
++      H5Fclose_async(m_open_file, m_es_id);
++      m_open_file = 0;
++    }
+     ret = H5ESwait(m_es_id, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
+     if (ret < 0) fprintf(stderr, "Error with H5ESwait!\n");
+     H5ESclose(m_es_id);
+@@ -1424,6 +1440,7 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+   if (m_es_id == 0) m_es_id = H5EScreate();
+   fid = H5Fopen_async(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl,
+                       m_es_id);
++  start_async_vol();
+ #else
+   fid = H5Fopen(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl);
+ #endif
+@@ -1501,7 +1518,10 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+   H5Pclose(dxpl);
+ 
+ #ifdef USE_HDF5_ASYNC
+-  H5Fclose_async(fid, m_es_id);
++  // Closing a file that was written waits for its writes, even with
++  // H5Fclose_async, so finalize_hdf5() closes it: before the next checkpoint or
++  // after the last time step.
++  m_open_file = fid;
+ #else
+   H5Fclose(fid);
+ #endif
+@@ -2000,6 +2020,11 @@ void CheckPoint::finalize_hdf5()
+   int ret;
+ #ifdef USE_HDF5_ASYNC
+   if (m_es_id > 0) {
++    if (m_open_file > 0) {
++      H5ESwait(m_es_id, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
++      H5Fclose_async(m_open_file, m_es_id);
++      m_open_file = 0;
++    }
+     ret = H5ESwait(m_es_id, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
+     if (ret < 0)
+       fprintf(stderr, "Error with H5ESwait!\n");
+@@ -2200,6 +2225,7 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+   if (m_es_id == 0)
+     m_es_id = H5EScreate();
+   fid = H5Fopen_async(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl, m_es_id);
++  start_async_vol();
+ #else
+   fid = H5Fopen(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl);
+ #endif
+@@ -2274,7 +2300,10 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+   H5Pclose(dxpl);
+ 
+ #ifdef USE_HDF5_ASYNC
+-  H5Fclose_async(fid, m_es_id);
++  // Closing a file that was written waits for its writes, even with
++  // H5Fclose_async, so finalize_hdf5() closes it: before the next checkpoint or
++  // after the last time step.
++  m_open_file = fid;
+ #else
+   H5Fclose(fid);
+ #endif
+diff --git a/src/CheckPoint.h b/src/CheckPoint.h
+index eba850b7..896b1580 100644
+--- a/src/CheckPoint.h
++++ b/src/CheckPoint.h
+@@ -86,6 +86,7 @@ void write_checkpoint_scr(float_sw4 a_time, int a_cycle,
+   void write_header_hdf5(hid_t fid, float_sw4 a_time, int a_cycle);
+   void read_header_hdf5(hid_t fid, float_sw4& a_time, int& a_cycle);
+   hid_t m_es_id;
++  hid_t m_open_file = 0;  // closed before the next checkpoint
+ #endif
+ 
+   std::string mCheckPointFile;
+@@ -200,6 +201,7 @@ protected:
+    void write_header_hdf5( hid_t fid, float_sw4 a_time, int a_cycle);
+    void read_header_hdf5( hid_t fid, float_sw4& a_time, int& a_cycle);
+    hid_t m_es_id;
++   hid_t m_open_file = 0;  // closed before the next checkpoint
+ #endif
+ 
+    std::string mCheckPointFile;
+diff --git a/src/solve.C b/src/solve.C
+index 2fa3c6a7..72ad338c 100644
+--- a/src/solve.C
++++ b/src/solve.C
+@@ -1570,6 +1570,7 @@ SW4_MARK_BEGIN("TIME_STEPPING");
+ #endif // SW4 backend
+ for( int currentTimeStep = beginCycle; currentTimeStep <= mNumberOfTimeSteps[event]; currentTimeStep++)
+   {
++    MPI_Pcontrol(1);
+ 
+ #if defined(SW4_USE_RAJA) // SW4 backend
+ time_measure[0] = MPI_Wtime();
+@@ -2482,6 +2483,7 @@ if (m_myRank == 0)
+       }
+ 
+        double time_chkpt=MPI_Wtime();
++       MPI_Pcontrol(2);
+ 
+ 
+ #if defined(SW4_USE_RAJA) // SW4 backend
+@@ -2503,6 +2505,7 @@ if (m_myRank == 0)
+       m_check_point->write_checkpoint_scr(t, currentTimeStep, U, Up, AlphaVE,
+                                              AlphaVEp);
+ #endif
++      MPI_Pcontrol(3);
+       double time_chkpt_tmp = MPI_Wtime() - time_chkpt;
+       if (mVerbose >= 0)
+ 
+@@ -2523,6 +2526,7 @@ if (!m_check_point->useHDF5())
+          if (proc_zero())
+              cout << "Configured to checkpoint with HDF5 but SW4 is not compiled with HDF5!" << endl;
+ #endif
++       MPI_Pcontrol(3);
+        double time_chkpt_tmp =MPI_Wtime()-time_chkpt;
+        if( m_output_detailed_timing )
+        {
+@@ -2730,6 +2734,7 @@ if ( !mQuiet && proc_zero() )
+ 
+ 
+ double time_end_solve = MPI_Wtime();
++  MPI_Pcontrol(4);
+ 
+ #if defined(SW4_USE_RAJA) // SW4 backend
+ #if USE_HDF5
+@@ -2775,6 +2780,7 @@ double time_end_solve = MPI_Wtime();
+                                    mPath[event], mZ);
+ 
+   m_check_point->finalize_hdf5();
++  MPI_Pcontrol(5);
+ #endif
+ 
+ 
+@@ -2817,6 +2823,7 @@ double time_end_solve = MPI_Wtime();
+      mSfiles[ii]->force_write_image( t, mNumberOfTimeSteps[event], Up, a_Rho, a_Mu, a_Lambda, a_Rho, a_Mu, a_Lambda, mQp, mQs, mPath[eglobal], mZ );
+ 
+    m_check_point->finalize_hdf5();
++   MPI_Pcontrol(5);
+ #endif
+ 
+ 
