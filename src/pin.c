@@ -7,6 +7,10 @@
  *                      (async VOL execution stream, BP5 writer, PDC progress
  *                      thread, MPI helpers) on CPUs b ("b" or "b1+b2").  m = b is
  *                      the shared placement.  scripts/eval/placement.py makes it.
+ *                      m:b:o puts only threads created by the I/O library on b
+ *                      and the rest (CUDA's own threads, for one) on o; the
+ *                      library is AIO_IO_LIB, by default libabt, which runs the
+ *                      async VOL.  For applications, see src/apptrace.c.
  *
  * The data managers start their threads at different times (PDC one per
  * transfer, BP5 one per step), so with AIO_CPUMAP this file interposes
@@ -27,17 +31,44 @@
 #include <unistd.h>
 
 static int prank, plocal, mapped;
-static cpu_set_t bg_set;
+static cpu_set_t bg_set, other_set;
+static int split; /* the map has a third field */
+static int other_tid[256];
+static volatile int others;
 static char snap[4096];
 static volatile int started; /* threads created through the wrapper */
 
-typedef struct { void *(*fn)(void *); void *arg; } tramp_t;
+typedef struct { void *(*fn)(void *); void *arg; int io; } tramp_t;
+
+static void add_other(int tid)
+{
+    int i = __sync_fetch_and_add(&others, 1);
+    if (i < 256) other_tid[i] = tid;
+}
+
+static int is_other(int tid)
+{
+    for (int i = 0; i < others && i < 256; i++)
+        if (other_tid[i] == tid) return 1;
+    return 0;
+}
+
+/* Was the thread created by code inside the I/O library? */
+static int from_io_lib(void *caller)
+{
+    const char *lib = getenv("AIO_IO_LIB");
+    Dl_info d;
+    return dladdr(caller, &d) && d.dli_fname && strstr(d.dli_fname, lib && *lib ? lib : "libabt");
+}
 
 static void *tramp(void *p)
 {
     tramp_t t = *(tramp_t *)p;
     free(p);
-    if (mapped) sched_setaffinity(0, sizeof bg_set, &bg_set);
+    if (mapped && split && !t.io) {
+        add_other((int)syscall(SYS_gettid));
+        sched_setaffinity(0, sizeof other_set, &other_set);
+    } else if (mapped) sched_setaffinity(0, sizeof bg_set, &bg_set);
     __sync_fetch_and_add(&started, 1);
     return t.fn(t.arg);
 }
@@ -48,7 +79,7 @@ int pthread_create(pthread_t *th, const pthread_attr_t *attr, void *(*fn)(void *
     if (!real) real = (int (*)(pthread_t *, const pthread_attr_t *, void *(*)(void *), void *))dlsym(RTLD_NEXT, "pthread_create");
     tramp_t *t = malloc(sizeof *t);
     if (!t) return 11; /* EAGAIN */
-    *t = (tramp_t){fn, arg};
+    *t = (tramp_t){fn, arg, !split || from_io_lib(__builtin_return_address(0))};
     int rc = real(th, attr, tramp, t);
     if (rc) free(t);
     return rc;
@@ -63,6 +94,12 @@ static void cpus_of(int tid, char *out, size_t len)
     if (CPU_COUNT(&s) > 8) { snprintf(out, len, "%d-cpus", CPU_COUNT(&s)); return; }
     for (int c = 0; c < CPU_SETSIZE && o + 8 < len; c++)
         if (CPU_ISSET(c, &s)) o += snprintf(out + o, len - o, "%s%d", o ? "+" : "", c);
+}
+
+static void cpu_list(const char *b, cpu_set_t *set) /* "3" or "3+4+5" */
+{
+    CPU_ZERO(set);
+    for (; b; b = strchr(b, '+') ? strchr(b, '+') + 1 : NULL) CPU_SET(atoi(b), set);
 }
 
 /* Apply AIO_CPUMAP; call right after MPI_Init_thread. */
@@ -85,12 +122,16 @@ void pin_init(MPI_Comm comm)
     cpu_set_t ms;
     CPU_ZERO(&ms);
     CPU_SET(atoi(e), &ms);
-    CPU_ZERO(&bg_set);
-    for (char *b = colon + 1; b; b = strchr(b, '+') ? strchr(b, '+') + 1 : NULL) CPU_SET(atoi(b), &bg_set);
+    char *third = strchr(colon + 1, ':');
+    if (third) *third++ = 0;
+    cpu_list(colon + 1, &bg_set);
+    if (third) { cpu_list(third, &other_set); split = 1; }
     DIR *d = opendir("/proc/self/task"); /* helpers MPI has already started */
     for (struct dirent *t; d && (t = readdir(d));) {
         int tid = atoi(t->d_name);
-        if (tid > 0 && tid != getpid()) sched_setaffinity(tid, sizeof bg_set, &bg_set);
+        if (tid <= 0 || tid == getpid()) continue;
+        if (split) add_other(tid);
+        sched_setaffinity(tid, sizeof bg_set, split ? &other_set : &bg_set);
     }
     if (d) closedir(d);
     if (sched_setaffinity(0, sizeof ms, &ms)) {
@@ -112,7 +153,8 @@ void pin_snapshot(void)
         char c[128];
         if (tid <= 0 || o + 160 > sizeof snap) continue;
         cpus_of(tid, c, sizeof c);
-        o += snprintf(snap + o, sizeof snap - o, "%s%s=%s", o ? " " : "", tid == getpid() ? "main" : "bg", c);
+        if (!c[0]) continue; /* exited since readdir: BP5 starts and ends a thread every step */
+        o += snprintf(snap + o, sizeof snap - o, "%s%s=%s", o ? " " : "", tid == getpid() ? "main" : is_other(tid) ? "other" : "bg", c);
     }
     if (d) closedir(d);
 }
