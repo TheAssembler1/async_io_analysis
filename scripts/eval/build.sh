@@ -84,13 +84,13 @@ fetch_pdc_patches() {
 build_pdc() { # one PDC on every machine, with the fixes from tuolumne_benchmark
   fetch_pdc_patches
   checkout pdc $PDC_REPO $PDC_COMMIT
-  for p in "$PDC_PATCHES"/pdc-*.patch; do patch -d "$SRC/pdc" -p1 -s < "$p"; done
+  for p in "$PDC_PATCHES"/pdc-*.patch "$HERE"/patches/pdc-local-*.patch; do patch -d "$SRC/pdc" -p1 -s < "$p"; done
   # Full path: given just "cc", CMake takes /usr/bin/cc as the MPI compiler and finds no MPI.
   MERCURY_DIR=$P cm pdc "$SRC/pdc" -DBUILD_SHARED_LIBS=ON -DPDC_ENABLE_MPI=ON -DPDC_SERVER_CACHE=ON \
     -DMPI_C_COMPILER="$(command -v "$EVAL_CC")" -DCMAKE_C_FLAGS=-fcommon -DCMAKE_C_STANDARD_LIBRARIES=-lrt -DMERCURY_DIR="$P/share/cmake/mercury"
   # PDC builds without MPI if CMake does not find it; then every client and server believes it is alone.
   nm -D "$P/lib/libpdc.so" | grep MPI_Comm_split_type > /dev/null || { echo "PDC was built without MPI"; return 1; }
-  record pdc "$PDC_COMMIT + $(ls "$PDC_PATCHES"/pdc-*.patch | wc -l) patches"
+  record pdc "$PDC_COMMIT + $(ls "$PDC_PATCHES"/pdc-*.patch "$HERE"/patches/pdc-local-*.patch | wc -l) patches"
 }
 
 build_argobots() {
@@ -186,7 +186,7 @@ build_sw4() { # EQSIM's solver, CPU build, HDF5 checkpoints that the async VOL c
 }
 
 # What a component was built from: its function, the versions and the patches.
-recipe() { { declare -f "build_$1" cm; grep -E '^[A-Z0-9]+_(V|REPO|COMMIT)=|^LIBFABRIC_V' "$HERE/build.sh"; cat "$AIO_ROOT"/scripts/local/*.patch; echo "$(command -v "$EVAL_CC") $EVAL_ARCH"; [ "$1" != sw4 ] || cat "$HERE/patches/sw4-async-checkpoint.patch"; } | sha256sum; }
+recipe() { { declare -f "build_$1" cm; grep -E '^[A-Z0-9]+_(V|REPO|COMMIT)=|^LIBFABRIC_V' "$HERE/build.sh"; cat "$AIO_ROOT"/scripts/local/*.patch; echo "$(command -v "$EVAL_CC") $EVAL_ARCH"; [ "$1" != sw4 ] || cat "$HERE/patches/sw4-async-checkpoint.patch"; [ "$1" != pdc ] || cat "$HERE"/patches/pdc-local-*.patch; } | sha256sum; }
 
 for c in ${*:-$EVAL_COMPONENTS}; do
   case $c in bench | kprofile | gpu | apptrace) ;; *)
