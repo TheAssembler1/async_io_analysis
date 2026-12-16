@@ -1,0 +1,16 @@
+Tue Dec 15 09:18:40 PM PST 2026 nid006468 perlmutter: run_p1.py --workload halo --nodes 4 --placements shared,reserved --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.8970 s per step, total 19.6488 s (39 s with setup)
+ok   pdc.sync.none          compute 3.8261 s, I/O 1.4144 s per step, total 151.9513 s (219 s with setup)
+FAIL pdc.async.shared: did not finish in 759 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n4/logs/pdc.async.shared.log.stacks
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T05:36:21.539] error: *** STEP 63307732.8 ON nid006468 CANCELLED AT 2026-12-16T05:36:21 DUE to SIGNAL Killed ***
+srun: error: nid006468: tasks 0-31: Killed
+srun: Terminating StepId=63307732.8
+srun: error: nid006529: tasks 96-127: Killed
+srun: error: nid006526: tasks 64-95: Killed
+srun: error: nid006493: tasks 32-63: Killed
+
+ok   pdc.async.reserved     compute 4.0839 s, I/O 0.8535 s per step, total 145.6089 s (207 s with setup)
+1 failed: pdc.async.shared
+exit code 1

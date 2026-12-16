@@ -1,0 +1,13 @@
+Tue Dec 15 09:23:21 PM PST 2026 nid004171 perlmutter: run_p1.py --workload halo --nodes 64 --placements shared,reserved --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.9540 s per step, total 19.7764 s (62 s with setup)
+FAIL pdc.sync.none: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n64/logs/pdc.sync.none.log.stacks
+srun: error: nid006097: tasks 1632-1663: Killed
+srun: error: nid006196: tasks 1728-1759: Killed
+srun: error: nid006250: tasks 1952-1983: Killed
+srun: error: nid006225: tasks 1792-1823: Killed
+srun: error: nid007043: tasks 2016-2047: Killed
+srun: error: nid005196: tasks 1216-1247: Killed
+srun: error: nid005721: tasks 1568-1599: Killed
+srun: error: nid006103: tasks 1696-1727: Killed
+
+note: pdc.sync.none: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/halo_n64/pdc.sync.none/close.log

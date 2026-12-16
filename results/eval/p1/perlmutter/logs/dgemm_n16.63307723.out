@@ -1,0 +1,13 @@
+Tue Dec 15 09:18:02 PM PST 2026 nid005078 perlmutter: run_p1.py --workload dgemm --nodes 16 --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.9985 s per step, total 19.9375 s (38 s with setup)
+FAIL pdc.sync.none: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/dgemm_n16/logs/pdc.sync.none.log.stacks
+srun: error: nid005213: tasks 160-191: Killed
+srun: error: nid005346: tasks 192-223: Killed
+srun: error: nid005420: tasks 320-351: Killed
+srun: error: nid005415: tasks 288-319: Killed
+srun: error: nid005399: tasks 256-287: Killed
+srun: error: nid005552: tasks 480-511: Killed
+srun: error: nid005365: tasks 224-255: Killed
+srun: error: nid005545: tasks 448-479: Killed
+
+note: pdc.sync.none: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/dgemm_n16/pdc.sync.none/close.log

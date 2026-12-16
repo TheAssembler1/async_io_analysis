@@ -1,0 +1,27 @@
+Tue Dec 15 09:18:40 PM PST 2026 nid004205 perlmutter: run_p1.py --workload vpic --nodes 16 --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.9316 s per step, total 20.0504 s (48 s with setup)
+ok   pdc.sync.none          compute 4.0142 s, I/O 1.2127 s per step, total 164.8369 s (258 s with setup)
+FAIL pdc.async.shared: did not finish in 824 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/vpic_n16/logs/pdc.async.shared.log.stacks
+srun: error: nid004335: tasks 192-223: Killed
+srun: error: nid004674: tasks 320-351: Killed
+srun: error: nid004445: tasks 224-255: Killed
+srun: error: nid004788: tasks 384-415: Killed
+srun: error: nid004924: tasks 416-447: Killed
+srun: error: nid004770: tasks 352-383: Killed
+srun: error: nid006111: tasks 480-511: Killed
+srun: error: nid006110: tasks 448-479: Killed
+
+ok   pdc.async.smt          compute 4.0507 s, I/O 2.0753 s per step, total 190.9715 s (276 s with setup)
+ok   pdc.async.reserved     compute 4.0130 s, I/O 0.8621 s per step, total 156.4157 s (244 s with setup)
+FAIL pdc.async.server: did not finish in 824 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/vpic_n16/logs/pdc.async.server.log.stacks
+srun: error: nid004770: tasks 352-383: Killed
+srun: error: nid004944: tasks 448-479: Killed
+srun: error: nid004205: tasks 0-31: Killed
+srun: error: nid004296: tasks 160-191: Killed
+srun: error: nid004674: tasks 320-351: Killed
+srun: error: nid004924: tasks 416-447: Killed
+srun: error: nid004445: tasks 224-255: Killed
+srun: error: nid004976: tasks 480-511: Killed
+
+2 failed: pdc.async.shared, pdc.async.server
+exit code 1

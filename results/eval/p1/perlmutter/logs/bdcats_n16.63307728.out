@@ -1,0 +1,14 @@
+Tue Dec 15 09:18:40 PM PST 2026 nid004988 perlmutter: run_p1.py --workload bdcats --nodes 16 --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 3.7394 s per step, total 18.7175 s (110 s with setup)
+ok   pdc.sync.none          compute 3.8207 s, I/O 5.2226 s per step, total 179.3381 s (474 s with setup)
+FAIL pdc.async.shared.stage: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/bdcats_n16/logs/pdc.async.shared.stage.log.stacks
+srun: error: nid005378: tasks 352-383: Killed
+srun: error: nid005320: tasks 256-287: Killed
+srun: error: nid005408: tasks 448-479: Killed
+srun: error: nid005422: tasks 480-511: Killed
+srun: error: nid005279: tasks 224-255: Killed
+srun: error: nid005032: tasks 64-95: Killed
+srun: error: nid005020: tasks 32-63: Killed
+srun: error: nid005385: tasks 384-415: Killed
+
+FAIL pdc.async.shared: staging failed

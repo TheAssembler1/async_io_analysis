@@ -1,0 +1,1813 @@
+server task 3 on nid004363 CPU 96
+server task 2 on nid004363 CPU 64
+server task 0 on nid004363 CPU 0
+server task 1 on nid004363 CPU 32
+server task 3 on nid007046 CPU 96
+server task 0 on nid007046 CPU 0
+server task 2 on nid007046 CPU 64
+server task 1 on nid007046 CPU 32
+server task 2 on nid006860 CPU 64
+server task 3 on nid004333 CPU 96
+server task 0 on nid004333 CPU 0
+server task 3 on nid006860 CPU 96
+server task 1 on nid004333 CPU 32
+server task 2 on nid004333 CPU 64
+server task 0 on nid006860 CPU 0
+server task 1 on nid006860 CPU 32
+server task 0 on nid007047 CPU 0
+server task 1 on nid007047 CPU 32
+server task 0 on nid004652 CPU 0
+server task 3 on nid007047 CPU 96
+server task 2 on nid007047 CPU 64
+server task 2 on nid004652 CPU 64
+server task 1 on nid004652 CPU 32
+server task 3 on nid004652 CPU 96
+server task 0 on nid004606 CPU 0
+server task 1 on nid004606 CPU 32
+server task 2 on nid004552 CPU 64
+server task 3 on nid004606 CPU 96
+server task 2 on nid004606 CPU 64
+server task 2 on nid004716 CPU 64
+server task 3 on nid004716 CPU 96
+server task 0 on nid004813 CPU 0
+server task 3 on nid004813 CPU 96
+server task 0 on nid004552 CPU 0
+server task 1 on nid004761 CPU 32
+server task 1 on nid004552 CPU 32
+server task 1 on nid004716 CPU 32
+server task 2 on nid004813 CPU 64
+server task 0 on nid004716 CPU 0
+server task 2 on nid004761 CPU 64
+server task 3 on nid004761 CPU 96
+server task 3 on nid006861 CPU 96
+server task 3 on nid004552 CPU 96
+server task 0 on nid004761 CPU 0
+server task 2 on nid004548 CPU 64
+server task 1 on nid006861 CPU 32
+server task 0 on nid004548 CPU 0
+server task 0 on nid006861 CPU 0
+server task 1 on nid004813 CPU 32
+server task 2 on nid006861 CPU 64
+server task 1 on nid004548 CPU 32
+server task 3 on nid004548 CPU 96
+server task 3 on nid004672 CPU 96
+server task 2 on nid004672 CPU 64
+server task 0 on nid004672 CPU 0
+server task 2 on nid004824 CPU 64
+server task 1 on nid004672 CPU 32
+server task 1 on nid004824 CPU 32
+server task 0 on nid004824 CPU 0
+server task 3 on nid004824 CPU 96
+server task 2 on nid004546 CPU 64
+server task 3 on nid004546 CPU 96
+server task 0 on nid004546 CPU 0
+server task 1 on nid004546 CPU 32
+[INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/allreduce_n16/pdc.async.reserved/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
+[INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[27]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[43]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[26]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[54]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Without multi-thread
+[INFO] PDC_SERVER[0]: Read cache enabled
+[INFO] PDC_SERVER[0]: Max cache size: 68719476736
+[INFO] PDC_SERVER[0]: Successfully established connection to 63 other PDC servers
+[INFO] PDC_SERVER[0]: Server ready!
+
+
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Flushed 2 regions to storage, took 3.6544s
+[INFO] PDC_SERVER[30]: Flushed 2 regions to storage, took 3.6605s
+[INFO] PDC_SERVER[42]: Flushed 2 regions to storage, took 3.6639s
+[INFO] PDC_SERVER[8]: Flushed 2 regions to storage, took 3.6651s
+[INFO] PDC_SERVER[10]: Flushed 2 regions to storage, took 3.6716s
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 3.6645s
+[INFO] PDC_SERVER[28]: Flushed 2 regions to storage, took 3.6650s
+[INFO] PDC_SERVER[29]: Flushed 2 regions to storage, took 3.6662s
+[INFO] PDC_SERVER[31]: Flushed 2 regions to storage, took 3.6728s
+[INFO] PDC_SERVER[11]: Flushed 2 regions to storage, took 3.6689s
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[22]: Flushed 2 regions to storage, took 3.6889s
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 3.6867s
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.6630s
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[37]: Flushed 2 regions to storage, took 3.6932s
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 3.7002s
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 3.6952s
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.6698s
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.6956s
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Flushed 2 regions to storage, took 3.7036s
+[INFO] PDC_SERVER[36]: Flushed 2 regions to storage, took 3.6860s
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Flushed 2 regions to storage, took 3.7040s
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[35]: Flushed 2 regions to storage, took 3.7093s
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[53]: Flushed 2 regions to storage, took 3.7207s
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[55]: Flushed 2 regions to storage, took 3.7192s
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 3.7269s
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.7018s
+[INFO] PDC_SERVER[59]: Flushed 2 regions to storage, took 3.7363s
+[INFO] PDC_SERVER[33]: Flushed 2 regions to storage, took 3.7258s
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Flushed 2 regions to storage, took 3.7285s
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[32]: Flushed 2 regions to storage, took 3.7358s
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Flushed 2 regions to storage, took 3.7384s
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[7]: Flushed 2 regions to storage, took 3.7253s
+[INFO] PDC_SERVER[57]: Flushed 2 regions to storage, took 3.7399s
+[INFO] PDC_SERVER[40]: Flushed 2 regions to storage, took 3.7067s
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[51]: Flushed 2 regions to storage, took 3.7536s
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.7560s
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[61]: Flushed 2 regions to storage, took 3.7292s
+[INFO] PDC_SERVER[62]: Flushed 2 regions to storage, took 3.7678s
+[INFO] PDC_SERVER[21]: Flushed 2 regions to storage, took 3.7392s
+[INFO] PDC_SERVER[52]: Flushed 2 regions to storage, took 3.7716s
+[INFO] PDC_SERVER[16]: Flushed 2 regions to storage, took 3.7533s
+[INFO] PDC_SERVER[18]: Flushed 2 regions to storage, took 3.7675s
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Flushed 2 regions to storage, took 3.7426s
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[39]: Flushed 2 regions to storage, took 3.7580s
+[INFO] PDC_SERVER[47]: Flushed 2 regions to storage, took 3.7500s
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Flushed 2 regions to storage, took 3.7576s
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Flushed 2 regions to storage, took 3.7689s
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Flushed 2 regions to storage, took 3.7886s
+[INFO] PDC_SERVER[19]: Flushed 2 regions to storage, took 3.8018s
+[INFO] PDC_SERVER[58]: Flushed 2 regions to storage, took 3.8091s
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Flushed 2 regions to storage, took 3.8086s
+[INFO] PDC_SERVER[49]: Flushed 2 regions to storage, took 3.8105s
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Flushed 2 regions to storage, took 3.8155s
+[INFO] PDC_SERVER[2]: Flushed 2 regions to storage, took 3.8297s
+[INFO] PDC_SERVER[56]: Flushed 2 regions to storage, took 3.8259s
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[48]: Flushed 2 regions to storage, took 3.8053s
+[INFO] PDC_SERVER[41]: Flushed 2 regions to storage, took 3.8344s
+[INFO] PDC_SERVER[50]: Flushed 2 regions to storage, took 3.8371s
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[38]: Flushed 2 regions to storage, took 3.8479s
+[INFO] PDC_SERVER[20]: Flushed 2 regions to storage, took 3.8239s
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Flushed 2 regions to storage, took 3.8574s
+[INFO] PDC_SERVER[3]: Flushed 2 regions to storage, took 3.8676s
+[INFO] PDC_SERVER[60]: Flushed 2 regions to storage, took 3.8648s
+[INFO] PDC_SERVER[6]: Flushed 2 regions to storage, took 3.6659s
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.2867s
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 3.3147s
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.2666s
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 3.2986s
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 3.2708s
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 3.3026s
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.3026s
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.3067s
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 3.3227s
+[INFO] PDC_SERVER[28]: Flushed 2 regions to storage, took 3.3427s
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[30]: Flushed 2 regions to storage, took 3.3548s
+[INFO] PDC_SERVER[29]: Flushed 2 regions to storage, took 3.3507s
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Flushed 2 regions to storage, took 3.3587s
+[INFO] PDC_SERVER[10]: Flushed 2 regions to storage, took 3.3707s
+[INFO] PDC_SERVER[8]: Flushed 2 regions to storage, took 3.3708s
+[INFO] PDC_SERVER[11]: Flushed 2 regions to storage, took 3.3628s
+[INFO] PDC_SERVER[51]: Flushed 2 regions to storage, took 3.2947s
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[47]: Flushed 2 regions to storage, took 3.2987s
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Flushed 2 regions to storage, took 3.3761s
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Flushed 2 regions to storage, took 3.2906s
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Flushed 2 regions to storage, took 3.4427s
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[36]: Flushed 2 regions to storage, took 3.3987s
+[INFO] PDC_SERVER[55]: Flushed 2 regions to storage, took 3.3827s
+[INFO] PDC_SERVER[50]: Flushed 2 regions to storage, took 3.2747s
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[49]: Flushed 2 regions to storage, took 3.3046s
+[INFO] PDC_SERVER[57]: Flushed 2 regions to storage, took 3.3747s
+[INFO] PDC_SERVER[59]: Flushed 2 regions to storage, took 3.3907s
+[INFO] PDC_SERVER[62]: Flushed 2 regions to storage, took 3.3584s
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Flushed 2 regions to storage, took 3.3547s
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Flushed 2 regions to storage, took 3.4307s
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[48]: Flushed 2 regions to storage, took 3.3107s
+[INFO] PDC_SERVER[21]: Flushed 2 regions to storage, took 3.3812s
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Flushed 2 regions to storage, took 3.3427s
+[INFO] PDC_SERVER[40]: Flushed 2 regions to storage, took 3.4027s
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[39]: Flushed 2 regions to storage, took 3.3708s
+[INFO] PDC_SERVER[42]: Flushed 2 regions to storage, took 3.4896s
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[16]: Flushed 2 regions to storage, took 3.3867s
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.4027s
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[53]: Flushed 2 regions to storage, took 3.4433s
+[INFO] PDC_SERVER[35]: Flushed 2 regions to storage, took 3.4542s
+[INFO] PDC_SERVER[22]: Flushed 2 regions to storage, took 3.4826s
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Flushed 2 regions to storage, took 3.4307s
+[INFO] PDC_SERVER[33]: Flushed 2 regions to storage, took 3.4428s
+[INFO] PDC_SERVER[37]: Flushed 2 regions to storage, took 3.4788s
+[INFO] PDC_SERVER[38]: Flushed 2 regions to storage, took 3.3268s
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Flushed 2 regions to storage, took 3.3867s
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[56]: Flushed 2 regions to storage, took 3.3628s
+[INFO] PDC_SERVER[58]: Flushed 2 regions to storage, took 3.3786s
+[INFO] PDC_SERVER[52]: Flushed 2 regions to storage, took 3.4228s
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[60]: Flushed 2 regions to storage, took 3.3303s
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Flushed 2 regions to storage, took 3.3791s
+[INFO] PDC_SERVER[32]: Flushed 2 regions to storage, took 3.4707s
+[INFO] PDC_SERVER[2]: Flushed 2 regions to storage, took 3.3947s
+[INFO] PDC_SERVER[61]: Flushed 2 regions to storage, took 3.4546s
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Flushed 2 regions to storage, took 3.4427s
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[6]: Flushed 2 regions to storage, took 3.3707s
+[INFO] PDC_SERVER[5]: Flushed 2 regions to storage, took 3.5150s
+[INFO] PDC_SERVER[4]: Flushed 2 regions to storage, took 3.4435s
+[INFO] PDC_SERVER[7]: Flushed 2 regions to storage, took 3.5107s
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Flushed 2 regions to storage, took 3.4984s
+[INFO] PDC_SERVER[3]: Flushed 2 regions to storage, took 3.4028s
+[INFO] PDC_SERVER[1]: Flushed 2 regions to storage, took 3.4169s
+[INFO] PDC_SERVER[41]: Flushed 2 regions to storage, took 3.4547s
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[20]: Flushed 2 regions to storage, took 3.4988s
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 2.8466s
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 2.9106s
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 3.0866s
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.1324s
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.1467s
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.1587s
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 3.2267s
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 3.2786s
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.2826s
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.7281s
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[10]: Flushed 2 regions to storage, took 3.9422s
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[8]: Flushed 2 regions to storage, took 3.9551s
+[INFO] PDC_SERVER[51]: Flushed 2 regions to storage, took 3.9730s
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[62]: Flushed 2 regions to storage, took 3.9367s
+[INFO] PDC_SERVER[11]: Flushed 2 regions to storage, took 4.0225s
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[3]: Flushed 2 regions to storage, took 4.1039s
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[49]: Flushed 2 regions to storage, took 3.9708s
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[41]: Flushed 2 regions to storage, took 4.0716s
+[INFO] PDC_SERVER[48]: Flushed 2 regions to storage, took 3.9383s
+[INFO] PDC_SERVER[50]: Flushed 2 regions to storage, took 3.9745s
+[INFO] PDC_SERVER[61]: Flushed 2 regions to storage, took 4.1743s
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[29]: Flushed 2 regions to storage, took 4.0498s
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[36]: Flushed 2 regions to storage, took 3.9989s
+[INFO] PDC_SERVER[23]: Flushed 2 regions to storage, took 4.0006s
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[46]: Flushed 2 regions to storage, took 4.0046s
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[45]: Flushed 2 regions to storage, took 3.9972s
+[INFO] PDC_SERVER[20]: Flushed 2 regions to storage, took 4.0500s
+[INFO] PDC_SERVER[60]: Flushed 2 regions to storage, took 3.9399s
+[INFO] PDC_SERVER[28]: Flushed 2 regions to storage, took 4.1328s
+[INFO] PDC_SERVER[31]: Flushed 2 regions to storage, took 4.0960s
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[35]: Flushed 2 regions to storage, took 3.9764s
+[INFO] PDC_SERVER[19]: Flushed 2 regions to storage, took 4.0314s
+[INFO] PDC_SERVER[47]: Flushed 2 regions to storage, took 4.0284s
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[55]: Flushed 2 regions to storage, took 4.0532s
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[42]: Flushed 2 regions to storage, took 4.0186s
+[INFO] PDC_SERVER[43]: Flushed 2 regions to storage, took 4.0092s
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Flushed 2 regions to storage, took 4.1431s
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[22]: Flushed 2 regions to storage, took 4.0252s
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Flushed 2 regions to storage, took 4.0378s
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[53]: Flushed 2 regions to storage, took 4.0314s
+[INFO] PDC_SERVER[38]: Flushed 2 regions to storage, took 4.0066s
+[INFO] PDC_SERVER[17]: Flushed 2 regions to storage, took 4.0473s
+[INFO] PDC_SERVER[52]: Flushed 2 regions to storage, took 4.0105s
+[INFO] PDC_SERVER[57]: Flushed 2 regions to storage, took 4.0932s
+[INFO] PDC_SERVER[16]: Flushed 2 regions to storage, took 4.0563s
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[32]: Flushed 2 regions to storage, took 4.0170s
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[34]: Flushed 2 regions to storage, took 4.0316s
+[INFO] PDC_SERVER[6]: Flushed 2 regions to storage, took 3.9700s
+[INFO] PDC_SERVER[7]: Flushed 2 regions to storage, took 3.9732s
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[40]: Flushed 2 regions to storage, took 4.0743s
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[58]: Flushed 2 regions to storage, took 4.0473s
+[INFO] PDC_SERVER[39]: Flushed 2 regions to storage, took 4.0755s
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Flushed 2 regions to storage, took 4.0326s
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[5]: Flushed 2 regions to storage, took 3.9917s
+[INFO] PDC_SERVER[33]: Flushed 2 regions to storage, took 4.0812s
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[44]: Flushed 2 regions to storage, took 4.0987s
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Flushed 2 regions to storage, took 4.0608s
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[18]: Flushed 2 regions to storage, took 4.0012s
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[37]: Flushed 2 regions to storage, took 4.0943s
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[54]: Flushed 2 regions to storage, took 4.0371s
+[INFO] PDC_SERVER[59]: Flushed 2 regions to storage, took 4.1617s
+[INFO] PDC_SERVER[1]: Flushed 2 regions to storage, took 4.0171s
+[INFO] PDC_SERVER[4]: Flushed 2 regions to storage, took 4.0412s
+[INFO] PDC_SERVER[2]: Flushed 2 regions to storage, took 4.0543s
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 3.5906s
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 3.4315s
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 3.8133s
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.8170s
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.9594s
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 3.7396s
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.7678s
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.7803s
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 3.7354s
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.1266s
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[60]: Flushed 2 regions to storage, took 3.4744s
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[42]: Flushed 2 regions to storage, took 3.4911s
+[INFO] PDC_SERVER[10]: Flushed 2 regions to storage, took 3.3680s
+[INFO] PDC_SERVER[28]: Flushed 2 regions to storage, took 3.5136s
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[47]: Flushed 2 regions to storage, took 3.5160s
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[61]: Flushed 2 regions to storage, took 3.5980s
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[8]: Flushed 2 regions to storage, took 3.3648s
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[40]: Flushed 2 regions to storage, took 3.4784s
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[30]: Flushed 2 regions to storage, took 3.5427s
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[38]: Flushed 2 regions to storage, took 3.5001s
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[0]: Flushed 2 regions to storage, took 3.4591s
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[43]: Flushed 2 regions to storage, took 3.5557s
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[19]: Flushed 2 regions to storage, took 3.5995s
+[INFO] PDC_SERVER[20]: Flushed 2 regions to storage, took 3.6159s
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[2]: Flushed 2 regions to storage, took 3.4460s
+[INFO] PDC_SERVER[1]: Flushed 2 regions to storage, took 3.4663s
+[INFO] PDC_SERVER[62]: Flushed 2 regions to storage, took 3.3925s
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[53]: Flushed 2 regions to storage, took 3.5482s
+[INFO] PDC_SERVER[51]: Flushed 2 regions to storage, took 3.4468s
+[INFO] PDC_SERVER[6]: Flushed 2 regions to storage, took 3.4952s
+[INFO] PDC_SERVER[32]: Flushed 2 regions to storage, took 3.5253s
+[INFO] PDC_SERVER[33]: Flushed 2 regions to storage, took 3.5058s
+[INFO] PDC_SERVER[34]: Flushed 2 regions to storage, took 3.5235s
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[11]: Flushed 2 regions to storage, took 3.4170s
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[59]: Flushed 2 regions to storage, took 3.5095s
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[21]: Flushed 2 regions to storage, took 3.5912s
+[INFO] PDC_SERVER[57]: Flushed 2 regions to storage, took 3.5675s
+[INFO] PDC_SERVER[16]: Flushed 2 regions to storage, took 3.5904s
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[3]: Flushed 2 regions to storage, took 3.4031s
+[INFO] PDC_SERVER[39]: Flushed 2 regions to storage, took 3.5355s
+[INFO] PDC_SERVER[37]: Flushed 2 regions to storage, took 3.5241s
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[56]: Flushed 2 regions to storage, took 3.5500s
+[INFO] PDC_SERVER[58]: Flushed 2 regions to storage, took 3.5720s
+[INFO] PDC_SERVER[7]: Flushed 2 regions to storage, took 3.5717s
+[INFO] PDC_SERVER[4]: Flushed 2 regions to storage, took 3.5272s
+[INFO] PDC_SERVER[54]: Flushed 2 regions to storage, took 3.5432s
+[INFO] PDC_SERVER[52]: Flushed 2 regions to storage, took 3.6151s
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[44]: Flushed 2 regions to storage, took 3.5794s
+[INFO] PDC_SERVER[18]: Flushed 2 regions to storage, took 3.5714s
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[35]: Flushed 2 regions to storage, took 3.3978s
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[17]: Flushed 2 regions to storage, took 3.6441s
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[22]: Flushed 2 regions to storage, took 3.6580s
+[INFO] PDC_SERVER[31]: Flushed 2 regions to storage, took 3.4412s
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[36]: Flushed 2 regions to storage, took 3.4695s
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[29]: Flushed 2 regions to storage, took 3.5011s
+[INFO] PDC_SERVER[48]: Flushed 2 regions to storage, took 3.5131s
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[5]: Flushed 2 regions to storage, took 3.6431s
+[INFO] PDC_SERVER[55]: Flushed 2 regions to storage, took 3.4609s
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[50]: Flushed 2 regions to storage, took 3.5312s
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[45]: Flushed 2 regions to storage, took 3.5098s
+[INFO] PDC_SERVER[23]: Flushed 2 regions to storage, took 3.5162s
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[49]: Flushed 2 regions to storage, took 3.5371s
+[INFO] PDC_SERVER[41]: Flushed 2 regions to storage, took 3.5569s
+[INFO] PDC_SERVER[46]: Flushed 2 regions to storage, took 3.5410s
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 3.6920s
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 3.5943s
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 3.9290s
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 4.0190s
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.9940s
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 3.8824s
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.9919s
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.9118s
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.9900s
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.9596s
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[8]: Flushed 2 regions to storage, took 3.1937s
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[40]: Flushed 2 regions to storage, took 3.2141s
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[11]: Flushed 2 regions to storage, took 3.1933s
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[10]: Flushed 2 regions to storage, took 3.0914s
+[INFO] PDC_SERVER[62]: Flushed 2 regions to storage, took 3.2544s
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[58]: Flushed 2 regions to storage, took 3.2195s
+[INFO] PDC_SERVER[56]: Flushed 2 regions to storage, took 3.2145s
+[INFO] PDC_SERVER[19]: Flushed 2 regions to storage, took 3.2751s
+[INFO] PDC_SERVER[57]: Flushed 2 regions to storage, took 3.2250s
+[INFO] PDC_SERVER[59]: Flushed 2 regions to storage, took 3.2433s
+[INFO] PDC_SERVER[30]: Flushed 2 regions to storage, took 3.3432s
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[61]: Flushed 2 regions to storage, took 3.3873s
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[42]: Flushed 2 regions to storage, took 3.1368s
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[32]: Flushed 2 regions to storage, took 3.3175s
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[33]: Flushed 2 regions to storage, took 3.2942s
+[INFO] PDC_SERVER[35]: Flushed 2 regions to storage, took 3.2519s
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[52]: Flushed 2 regions to storage, took 3.2996s
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[54]: Flushed 2 regions to storage, took 3.3088s
+[INFO] PDC_SERVER[38]: Flushed 2 regions to storage, took 3.3527s
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[3]: Flushed 2 regions to storage, took 3.3135s
+[INFO] PDC_SERVER[28]: Flushed 2 regions to storage, took 3.1650s
+[INFO] PDC_SERVER[31]: Flushed 2 regions to storage, took 3.2381s
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[6]: Flushed 2 regions to storage, took 3.3526s
+[INFO] PDC_SERVER[51]: Flushed 2 regions to storage, took 3.3328s
+[INFO] PDC_SERVER[1]: Flushed 2 regions to storage, took 3.3890s
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[4]: Flushed 2 regions to storage, took 3.3272s
+[INFO] PDC_SERVER[34]: Flushed 2 regions to storage, took 3.3689s
+[INFO] PDC_SERVER[60]: Flushed 2 regions to storage, took 3.2430s
+[INFO] PDC_SERVER[39]: Flushed 2 regions to storage, took 3.3369s
+[INFO] PDC_SERVER[7]: Flushed 2 regions to storage, took 3.3304s
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[41]: Flushed 2 regions to storage, took 3.2219s
+[INFO] PDC_SERVER[48]: Flushed 2 regions to storage, took 3.2684s
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[22]: Flushed 2 regions to storage, took 3.2666s
+[INFO] PDC_SERVER[36]: Flushed 2 regions to storage, took 3.2772s
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[21]: Flushed 2 regions to storage, took 3.3928s
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[37]: Flushed 2 regions to storage, took 3.3627s
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[0]: Flushed 2 regions to storage, took 3.4516s
+[INFO] PDC_SERVER[29]: Flushed 2 regions to storage, took 3.3049s
+[INFO] PDC_SERVER[44]: Flushed 2 regions to storage, took 3.3485s
+[INFO] PDC_SERVER[5]: Flushed 2 regions to storage, took 3.3050s
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[16]: Flushed 2 regions to storage, took 3.3968s
+[INFO] PDC_SERVER[23]: Flushed 2 regions to storage, took 3.2891s
+[INFO] PDC_SERVER[17]: Flushed 2 regions to storage, took 3.3531s
+[INFO] PDC_SERVER[18]: Flushed 2 regions to storage, took 3.3585s
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[47]: Flushed 2 regions to storage, took 3.2745s
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[45]: Flushed 2 regions to storage, took 3.2926s
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[20]: Flushed 2 regions to storage, took 3.4995s
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[2]: Flushed 2 regions to storage, took 3.4718s
+[INFO] PDC_SERVER[49]: Flushed 2 regions to storage, took 3.3210s
+[INFO] PDC_SERVER[46]: Flushed 2 regions to storage, took 3.2993s
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[53]: Flushed 2 regions to storage, took 3.4735s
+[INFO] PDC_SERVER[50]: Flushed 2 regions to storage, took 3.3828s
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[55]: Flushed 2 regions to storage, took 3.5931s
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[43]: Flushed 2 regions to storage, took 3.8463s
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[63]: Flushed 2 regions to storage, took 3.6398s
+[INFO] PDC_SERVER[9]: Flushed 2 regions to storage, took 3.6800s
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[14]: Flushed 2 regions to storage, took 3.9162s
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[13]: Flushed 2 regions to storage, took 3.9150s
+[INFO] PDC_SERVER[24]: Flushed 2 regions to storage, took 4.0437s
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[27]: Flushed 2 regions to storage, took 3.9855s
+[INFO] PDC_SERVER[12]: Flushed 2 regions to storage, took 4.0218s
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[15]: Flushed 2 regions to storage, took 4.0464s
+[INFO] PDC_SERVER[25]: Flushed 2 regions to storage, took 3.9593s
+[INFO] PDC_SERVER[26]: Flushed 2 regions to storage, took 3.8976s
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 30720.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 28672.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 26624.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 24576.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 22528.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/p1/allreduce_n16/pdc.async.reserved/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed         20 objects, with          0 regions 

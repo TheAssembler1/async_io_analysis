@@ -1,0 +1,16 @@
+Tue Dec 15 09:18:40 PM PST 2026 nid006554 perlmutter: run_p1.py --workload allreduce --nodes 4 --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.8840 s per step, total 19.3139 s (44 s with setup)
+ok   pdc.sync.none          compute 3.8609 s, I/O 3.0980 s per step, total 165.7404 s (228 s with setup)
+FAIL pdc.async.shared: did not finish in 828 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n4/logs/pdc.async.shared.log.stacks
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T05:37:43.248] error: *** STEP 63307735.8 ON nid006554 CANCELLED AT 2026-12-16T05:37:43 DUE to SIGNAL Killed ***
+srun: error: nid006554: tasks 0-31: Killed
+srun: Terminating StepId=63307735.8
+srun: error: nid006594: tasks 32-63: Killed
+srun: error: nid006599: tasks 64-95: Killed
+srun: error: nid006609: tasks 96-127: Killed
+
+ok   pdc.async.reserved     compute 3.9699 s, I/O 0.8533 s per step, total 146.2788 s (205 s with setup)
+1 failed: pdc.async.shared
+exit code 1

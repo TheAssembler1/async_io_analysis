@@ -1,0 +1,9 @@
+$ srun --overlap -N 4 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode async --kernel allreduce --op write --layout flat --mb 256 --steps 20 --dir /pscratch/sd/n/nlewi26/async_io/p1/allreduce_n4/pdc.async.shared --fsync-end --tag shared --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n4/steps/pdc.async.shared.summary.csv --steps-csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n4/steps/pdc.async.shared.csv --tcomp 3.8628 --units-file /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n4/units/pdc
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T05:37:43.248] error: *** STEP 63307735.8 ON nid006554 CANCELLED AT 2026-12-16T05:37:43 DUE to SIGNAL Killed ***
+srun: error: nid006554: tasks 0-31: Killed
+srun: Terminating StepId=63307735.8
+srun: error: nid006594: tasks 32-63: Killed
+srun: error: nid006599: tasks 64-95: Killed
+srun: error: nid006609: tasks 96-127: Killed

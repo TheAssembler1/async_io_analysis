@@ -1,0 +1,2 @@
+io,mode,kernel,tag,durable,nranks,mib_per_rank,steps,tcomp_target,units,t_alone,t_comp,slowdown,t_io_step,t_final,t_io_obs,t_total,t_init,gb,op,layout,storage_read_gb,bad,cached_gb
+pdc,async,allreduce,reserved,0,128,256.0,20,3.863,2539.03,3.8649,3.9699,1.0272,0.8533,49.9593,67.0150,146.2788,0.0508,687.195,write,flat,0.000,0,0.000

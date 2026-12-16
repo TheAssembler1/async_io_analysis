@@ -1,0 +1,1111 @@
+server task 2 on nid006042 CPU 65
+server task 3 on nid006042 CPU 97
+server task 1 on nid006042 CPU 33
+server task 0 on nid006042 CPU 1
+server task 0 on nid005900 CPU 1
+server task 3 on nid005972 CPU 97
+server task 2 on nid005900 CPU 65
+server task 1 on nid005900 CPU 33
+server task 3 on nid005900 CPU 97
+server task 1 on nid005972 CPU 33
+server task 0 on nid005723 CPU 1
+server task 3 on nid005723 CPU 97
+server task 2 on nid005972 CPU 65
+server task 1 on nid005823 CPU 33
+server task 2 on nid005823 CPU 65
+server task 3 on nid005430 CPU 97
+server task 0 on nid006114 CPU 1
+server task 2 on nid005430 CPU 65
+server task 3 on nid006114 CPU 97
+server task 0 on nid005927 CPU 1
+server task 0 on nid005972 CPU 1
+server task 0 on nid005430 CPU 1
+server task 2 on nid006114 CPU 65
+server task 1 on nid005430 CPU 33
+server task 2 on nid005723 CPU 65
+server task 3 on nid005823 CPU 97
+server task 1 on nid006114 CPU 33
+server task 1 on nid005927 CPU 33
+server task 1 on nid005723 CPU 33
+server task 2 on nid005657 CPU 65
+server task 3 on nid005657 CPU 97
+server task 2 on nid005927 CPU 65
+server task 0 on nid005823 CPU 1
+server task 3 on nid005927 CPU 97
+server task 1 on nid005657 CPU 33
+server task 0 on nid005657 CPU 1
+server task 3 on nid005445 CPU 97
+server task 1 on nid005445 CPU 33
+server task 2 on nid005445 CPU 65
+server task 0 on nid005445 CPU 1
+server task 0 on nid005840 CPU 1
+server task 1 on nid005840 CPU 33
+server task 3 on nid005840 CPU 97
+server task 2 on nid005840 CPU 65
+server task 1 on nid006070 CPU 33
+server task 0 on nid006070 CPU 1
+server task 3 on nid006070 CPU 97
+server task 1 on nid006024 CPU 33
+server task 0 on nid006024 CPU 1
+server task 2 on nid006070 CPU 65
+server task 2 on nid006024 CPU 65
+server task 3 on nid006024 CPU 97
+server task 2 on nid005801 CPU 65
+server task 3 on nid005801 CPU 97
+server task 1 on nid005801 CPU 33
+server task 0 on nid005801 CPU 1
+server task 0 on nid005560 CPU 1
+server task 1 on nid005560 CPU 33
+server task 3 on nid005560 CPU 97
+server task 2 on nid005560 CPU 65
+server task 0 on nid005455 CPU 1
+server task 3 on nid005455 CPU 97
+server task 1 on nid005455 CPU 33
+server task 2 on nid005455 CPU 65
+[INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/restart_n16/pdc.async.shared/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
+[INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[27]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[43]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[26]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[54]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Without multi-thread
+[INFO] PDC_SERVER[0]: Read cache enabled
+[INFO] PDC_SERVER[0]: Max cache size: 68719476736
+[INFO] PDC_SERVER[0]: Successfully established connection to 63 other PDC servers
+[INFO] PDC_SERVER[0]: Server ready!
+
+
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 20480.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 18432.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 16384.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 14336.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 12288.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 10240.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[56]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[57]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[62]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[58]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[59]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[63]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[61]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[60]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[55]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[16]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[9]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[52]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[17]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[28]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[31]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[53]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[8]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[13]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[27]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[3]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[4]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[14]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 8192.0 MB to storage
+[INFO] PDC_SERVER[51]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[30]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[20]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[33]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[29]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[22]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[45]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[5]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[26]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[48]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[38]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[2]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[49]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[34]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[15]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[6]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[37]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[54]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[41]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[40]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[23]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[36]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[42]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[7]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[18]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[44]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[1]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[11]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[46]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[39]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[35]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[47]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[32]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[12]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[50]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 6144.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[21]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[24]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[10]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[43]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[25]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 4096.0 MB to storage
+[INFO] PDC_SERVER[19]: Server flushed 2048.0 / 2048.0 MB to storage
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/p1/restart_n16/pdc.async.shared/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed         10 objects, with          0 regions 
+server task 2 on nid005801 CPU 65
+server task 0 on nid005801 CPU 1
+server task 3 on nid005801 CPU 97
+server task 1 on nid005801 CPU 33
+server task 2 on nid006042 CPU 65
+server task 3 on nid006042 CPU 97
+server task 0 on nid005823 CPU 1
+server task 1 on nid006042 CPU 33
+server task 0 on nid006042 CPU 1
+server task 3 on nid005823 CPU 97
+server task 0 on nid005900 CPU 1
+server task 1 on nid005823 CPU 33
+server task 2 on nid005823 CPU 65
+server task 1 on nid005900 CPU 33
+server task 3 on nid005900 CPU 97
+server task 2 on nid005900 CPU 65
+server task 3 on nid005430 CPU 97
+server task 1 on nid005430 CPU 33
+server task 0 on nid005927 CPU 1
+server task 0 on nid005560 CPU 1
+server task 3 on nid005560 CPU 97
+server task 1 on nid005560 CPU 33
+server task 2 on nid005560 CPU 65
+server task 2 on nid005430 CPU 65
+server task 2 on nid005927 CPU 65
+server task 0 on nid005430 CPU 1
+server task 3 on nid005927 CPU 97
+server task 1 on nid005927 CPU 33
+server task 1 on nid006024 CPU 33
+server task 3 on nid006024 CPU 97
+server task 0 on nid005455 CPU 1
+server task 1 on nid005972 CPU 33
+server task 3 on nid005972 CPU 97
+server task 3 on nid005455 CPU 97
+server task 2 on nid005723 CPU 65
+server task 3 on nid005723 CPU 97
+server task 0 on nid005972 CPU 1
+server task 2 on nid006024 CPU 65
+server task 0 on nid006024 CPU 1
+server task 0 on nid005657 CPU 1
+server task 3 on nid005445 CPU 97
+server task 2 on nid005972 CPU 65
+server task 1 on nid005723 CPU 33
+server task 2 on nid005657 CPU 65
+server task 1 on nid005455 CPU 33
+server task 0 on nid005723 CPU 1
+server task 1 on nid005840 CPU 33
+server task 2 on nid005455 CPU 65
+server task 0 on nid005445 CPU 1
+server task 0 on nid006143 CPU 1
+server task 1 on nid005657 CPU 33
+server task 0 on nid005840 CPU 1
+server task 3 on nid005657 CPU 97
+server task 3 on nid006143 CPU 97
+server task 1 on nid005445 CPU 33
+server task 3 on nid005840 CPU 97
+server task 2 on nid005445 CPU 65
+server task 1 on nid006143 CPU 33
+server task 2 on nid005840 CPU 65
+server task 2 on nid006143 CPU 65
+server task 1 on nid006176 CPU 33
+server task 2 on nid006176 CPU 65
+server task 0 on nid006176 CPU 1
+server task 3 on nid006176 CPU 97
+[INFO] PDC_SERVER[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/restart_n16/pdc.async.shared/pdc_tmp/] as tmp dir, 1 OSTs, 1 OSTs per data file, 0% to BB
+[INFO] PDC_SERVER[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[0]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Connection string: ofi+cxi://cxi0:0:7000
+[INFO] PDC_SERVER[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[24]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[36]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[36]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[1]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[25]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[28]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[37]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[37]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[40]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[40]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[2]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[20]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[32]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[32]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[16]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[27]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[29]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[38]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[38]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[42]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[42]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[21]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[50]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[50]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[33]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[33]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[17]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[26]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[13]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[30]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[39]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[39]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[41]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[41]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[3]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[22]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[48]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[48]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[34]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[34]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[18]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[12]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[31]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[43]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[43]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[8]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[23]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[4]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[49]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[49]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[35]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[35]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[19]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[52]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[52]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[14]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[11]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[5]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[44]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[44]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[51]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[51]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[53]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[53]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[15]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[9]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[6]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[45]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[45]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[54]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[54]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[10]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[7]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[46]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[46]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[55]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[55]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[47]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[47]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[60]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[60]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[62]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[62]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[63]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[63]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[59]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[59]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[57]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[57]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[61]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[61]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[56]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[56]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[58]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_SERVER[58]: Environment variable HG_HOST was set
+[INFO] PDC_SERVER[0]: Without multi-thread
+[INFO] PDC_SERVER[0]: Read cache enabled
+[21:25:24.166549] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[4]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166622] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[52]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166632] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[40]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166899] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[25]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166616] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[53]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166659] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[41]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166584] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[1]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166619] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[21]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166659] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[44]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166707] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[32]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166672] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[17]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166644] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[54]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166620] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[28]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166679] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[36]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166735] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[42]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166724] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[2]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166651] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[8]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166631] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[49]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166673] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[33]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167130] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[16]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167358] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[24]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167036] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[13]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166601] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[29]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166752] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[37]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166713] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[43]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166763] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[0]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166712] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[9]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167091] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[20]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166987] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[5]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166966] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[45]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166752] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[34]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167167] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[19]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167423] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[26]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167244] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[55]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167086] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[12]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166666] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[30]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166638] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[38]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167040] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[3]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166693] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[10]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167103] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[23]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167004] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[7]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167005] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[46]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166685] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[35]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167218] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[18]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167397] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[27]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167061] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[14]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167232] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[31]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.166705] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[39]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167127] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[11]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167138] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[22]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167078] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[6]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167035] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[47]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167172] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[48]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167072] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[15]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167202] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[51]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.167224] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[50]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.170246] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[56]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.170466] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[57]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.171048] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[60]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.171265] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[58]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.171456] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[61]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.171815] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[62]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.172394] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[63]: transfer_request_metadata_query_init: invalid n_objs 0
+[21:25:24.172829] [ERROR] [pdc_server_region_transfer_metadata_query.c:83] PDC_SERVER[59]: transfer_request_metadata_query_init: invalid n_objs 0
+[INFO] PDC_SERVER[0]: Server restarted from saved session, successfully loaded 0 containers, 10 objects, 0 regions...
+[INFO] PDC_SERVER[0]: Max cache size: 68719476736
+[INFO] PDC_SERVER[0]: Successfully established connection to 63 other PDC servers
+[INFO] PDC_SERVER[0]: Server ready!
+
+
+[INFO] PDC_SERVER[0]: Checkpoint file [/pscratch/sd/n/nlewi26/async_io/p1/restart_n16/pdc.async.shared/pdc_tmp//0/metadata_checkpoint.0]
+[INFO] PDC_SERVER[0]: Checkpointed         10 objects, with          0 regions 

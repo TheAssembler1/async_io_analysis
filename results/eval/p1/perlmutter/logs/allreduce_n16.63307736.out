@@ -1,0 +1,17 @@
+Tue Dec 15 09:19:18 PM PST 2026 nid004333 perlmutter: run_p1.py --workload allreduce --nodes 16 --dms pdc
+ok   pdc.alone              compute 0.0000 s, I/O 0.9317 s per step, total 19.6397 s (43 s with setup)
+note: pdc.sync.none: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/allreduce_n16/pdc.sync.none/close.log
+ok   pdc.sync.none          compute 4.1916 s, I/O 3.2230 s per step, total 172.1860 s (1149 s with setup)
+FAIL pdc.async.shared: did not finish in 860 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n16/logs/pdc.async.shared.log.stacks
+srun: error: nid004716: tasks 256-287: Killed
+srun: error: nid007047: tasks 480-511: Killed
+srun: error: nid004652: tasks 192-223: Killed
+srun: error: nid004606: tasks 160-191: Killed
+srun: error: nid004672: tasks 224-255: Killed
+srun: error: nid006861: tasks 416-447: Killed
+srun: error: nid007046: tasks 448-479: Killed
+srun: error: nid004761: tasks 288-319: Killed
+
+ok   pdc.async.reserved     compute 4.5070 s, I/O 0.8716 s per step, total 151.6155 s (216 s with setup)
+1 failed: pdc.async.shared
+exit code 1
