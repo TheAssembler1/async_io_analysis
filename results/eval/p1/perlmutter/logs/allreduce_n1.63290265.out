@@ -1,3 +1,24 @@
 Tue Dec 15 06:06:14 PM PST 2026 nid004404 perlmutter: run_p1.py --workload allreduce --nodes 1
 ok   hdf5.alone             compute 0.0000 s, I/O 10.4287 s per step, total 52.1635 s (70 s with setup)
 ok   hdf5.sync.none         compute 10.2056 s, I/O 11.4271 s per step, total 432.7505 s (483 s with setup)
+ok   hdf5.async.shared      compute 22.1447 s, I/O 5.2724 s per step, total 559.9194 s (609 s with setup)
+ok   hdf5.async.reserved    compute 13.3658 s, I/O 0.1409 s per step, total 281.2072 s (332 s with setup)
+ok   adios2.alone           compute 0.0000 s, I/O 9.3967 s per step, total 47.2234 s (64 s with setup)
+ok   adios2.sync.none       compute 9.4496 s, I/O 10.5066 s per step, total 399.1927 s (454 s with setup)
+ok   adios2.async.shared    compute 23.8909 s, I/O 0.4080 s per step, total 496.9891 s (547 s with setup)
+ok   adios2.async.reserved  compute 9.7508 s, I/O 2.0626 s per step, total 247.3339 s (295 s with setup)
+ok   pdc.alone              compute 0.0000 s, I/O 0.8821 s per step, total 19.2295 s (39 s with setup)
+ok   pdc.sync.none          compute 3.8369 s, I/O 2.8113 s per step, total 162.7307 s (225 s with setup)
+FAIL pdc.async.shared: did not finish in 813 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n1/logs/pdc.async.shared.log.stacks
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/allreduce_n1/pdc.async.shared/pdc_tmp] as tmp dir, 8 clients per server
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T03:12:23.718] error: *** STEP 63290265.16 ON nid004404 CANCELLED AT 2026-12-16T03:12:23 DUE to SIGNAL Killed ***
+srun: error: nid004404: tasks 0-31: Killed
+srun: Terminating StepId=63290265.16
+
+ok   pdc.async.reserved     compute 3.9588 s, I/O 0.7620 s per step, total 145.2747 s (202 s with setup)
+1 failed: pdc.async.shared
+exit code 1

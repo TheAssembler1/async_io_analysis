@@ -1,0 +1,70 @@
+$ srun --overlap -N 1 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io pdc --mode sync --kernel allreduce --op write --layout flat --mb 256 --steps 20 --dir /pscratch/sd/n/nlewi26/async_io/p1/allreduce_n1/pdc.sync.none --fsync-end --tag none --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n1/steps/pdc.sync.none.summary.csv --steps-csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n1/steps/pdc.sync.none.csv --tcomp 3.8459 --units-file /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/allreduce_n1/units/pdc
+[INFO] PDC_CLIENT[0]: PDC_DEBUG set to 0
+[INFO] PDC_CLIENT[0]: Found 4 PDC Metadata servers, running with 32 PDC clients
+[INFO] PDC_CLIENT[0]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[0]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Connection string: ofi+cxi://cxi0:0:8000
+[INFO] PDC_CLIENT[1]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[1]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[2]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[4]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[5]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[6]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[10]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[11]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[12]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[14]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[19]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[3]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[7]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[8]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[9]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[13]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[15]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[16]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[17]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[18]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[20]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[21]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[22]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[23]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[24]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[25]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[26]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[27]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[28]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[29]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[30]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/allreduce_n1/pdc.sync.none/pdc_tmp] as tmp dir, 8 clients per server
+pdc/sync/allreduce[none] P=32 alone=3.840 comp=3.837 (x1.00) io/step=2.811 final=29.768 total=162.731

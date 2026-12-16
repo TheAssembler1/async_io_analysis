@@ -1,0 +1,22 @@
+Tue Dec 15 06:22:39 PM PST 2026 nid004169 perlmutter: run_p1.py --workload halo --nodes 64 --placements shared,reserved
+ok   hdf5.alone             compute 0.0000 s, I/O 27.1008 s per step, total 135.6476 s (166 s with setup)
+ok   hdf5.sync.none         compute 26.5835 s, I/O 26.8691 s per step, total 1069.7867 s (1185 s with setup)
+ok   hdf5.async.shared      compute 26.7332 s, I/O 45.3011 s per step, total 1443.6643 s (1553 s with setup)
+ok   hdf5.async.reserved    compute 32.7218 s, I/O 12.6127 s per step, total 907.5169 s (1017 s with setup)
+ok   adios2.alone           compute 0.0001 s, I/O 10.3569 s per step, total 51.9324 s (73 s with setup)
+ok   adios2.sync.none       compute 10.5226 s, I/O 11.4502 s per step, total 441.1818 s (505 s with setup)
+ok   adios2.async.shared    compute 27.9303 s, I/O 0.6108 s per step, total 583.2107 s (641 s with setup)
+ok   adios2.async.reserved  compute 10.7455 s, I/O 3.1822 s per step, total 291.4609 s (351 s with setup)
+FAIL pdc.alone: exit code 1
+srun: error: task 760 launch failed: Error configuring interconnect
+srun: error: task 761 launch failed: Error configuring interconnect
+srun: error: task 762 launch failed: Error configuring interconnect
+srun: error: task 763 launch failed: Error configuring interconnect
+srun: error: task 764 launch failed: Error configuring interconnect
+srun: error: task 765 launch failed: Error configuring interconnect
+srun: error: task 766 launch failed: Error configuring interconnect
+srun: error: task 767 launch failed: Error configuring interconnect
+
+FAIL pdc: no I/O time to size the compute phase with, skipping this data manager
+1 failed: pdc.alone
+exit code 1

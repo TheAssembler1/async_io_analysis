@@ -1,0 +1,2 @@
+io,mode,kernel,tag,durable,nranks,mib_per_rank,steps,tcomp_target,units,t_alone,t_comp,slowdown,t_io_step,t_final,t_io_obs,t_total,t_init,gb,op,layout,storage_read_gb,bad,cached_gb
+adios2,sync,allreduce,none,0,128,256.0,20,9.778,6128.65,9.6360,9.6174,0.9981,10.6066,0.1226,212.2552,404.6036,0.0712,687.195,write,flat,0.000,0,0.000

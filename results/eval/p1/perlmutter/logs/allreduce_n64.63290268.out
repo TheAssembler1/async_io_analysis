@@ -1,0 +1,22 @@
+Tue Dec 15 06:56:33 PM PST 2026 nid004146 perlmutter: run_p1.py --workload allreduce --nodes 64
+ok   hdf5.alone             compute 0.0000 s, I/O 27.7392 s per step, total 138.8411 s (169 s with setup)
+ok   hdf5.sync.none         compute 18.8406 s, I/O 26.1909 s per step, total 901.1521 s (997 s with setup)
+ok   hdf5.async.shared      compute 18.7847 s, I/O 46.0545 s per step, total 1299.9328 s (1389 s with setup)
+ok   hdf5.async.reserved    compute 27.6635 s, I/O 15.2014 s per step, total 857.8896 s (946 s with setup)
+ok   adios2.alone           compute 0.0001 s, I/O 10.9892 s per step, total 57.0669 s (78 s with setup)
+ok   adios2.sync.none       compute 7.6818 s, I/O 11.2016 s per step, total 378.7962 s (438 s with setup)
+ok   adios2.async.shared    compute 27.6791 s, I/O 0.6130 s per step, total 577.7736 s (634 s with setup)
+ok   adios2.async.reserved  compute 10.4162 s, I/O 2.4271 s per step, total 269.0022 s (322 s with setup)
+FAIL pdc.alone: exit code 1
+srun: error: task 504 launch failed: Error configuring interconnect
+srun: error: task 505 launch failed: Error configuring interconnect
+srun: error: task 506 launch failed: Error configuring interconnect
+srun: error: task 507 launch failed: Error configuring interconnect
+srun: error: task 508 launch failed: Error configuring interconnect
+srun: error: task 509 launch failed: Error configuring interconnect
+srun: error: task 510 launch failed: Error configuring interconnect
+srun: error: task 511 launch failed: Error configuring interconnect
+
+FAIL pdc: no I/O time to size the compute phase with, skipping this data manager
+1 failed: pdc.alone
+exit code 1
