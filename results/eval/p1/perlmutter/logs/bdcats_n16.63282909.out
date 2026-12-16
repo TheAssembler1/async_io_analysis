@@ -1,3 +1,5 @@
 Tue Dec 15 03:23:06 PM PST 2026 nid004212 perlmutter: run_p1.py --workload bdcats --nodes 16 --dms hdf5
 ok   hdf5.alone             compute 0.0000 s, I/O 8.5690 s per step, total 42.8463 s (145 s with setup)
 ok   hdf5.sync.none         compute 8.5600 s, I/O 9.6740 s per step, total 364.5472 s (768 s with setup)
+ok   hdf5.async.shared      compute 17.2847 s, I/O 3.1968 s per step, total 403.6177 s (767 s with setup)
+ok   hdf5.async.smt         compute 8.7640 s, I/O 2.5539 s per step, total 223.4409 s (612 s with setup)

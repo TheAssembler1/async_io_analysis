@@ -6,3 +6,16 @@ ok   hdf5.async.smt         compute 13.6757 s, I/O 10.3052 s per step, total 479
 ok   hdf5.async.reserved    compute 15.2820 s, I/O 3.7990 s per step, total 381.7241 s (452 s with setup)
 ok   adios2.alone           compute 0.0000 s, I/O 9.8091 s per step, total 49.1073 s (65 s with setup)
 ok   adios2.sync.none       compute 10.0688 s, I/O 10.7466 s per step, total 416.5329 s (485 s with setup)
+ok   adios2.async.shared    compute 26.7375 s, I/O 0.5020 s per step, total 556.7279 s (621 s with setup)
+FAIL adios2.async.smt: rank 499 on nid006984: bg thread on CPU , planned 199
+$ srun --overlap -N 16 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io adios2 --mode async --kernel halo --op write --layout flat --mb 256 --steps 20 --dir /pscratch/sd/n/nlewi26/async_io/p1/halo_n16/adios2.async.smt --fsync-end --tag smt --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/steps/adios2.async.smt.summary.csv --steps-csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/steps/adios2.async.smt.csv --tcomp 9.8215 --units-file /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/units/adios2
+[adios2] BP5 AsyncWrite=Guided NumAggregators=16;BufferChunkSize=134217728;AggregationType=TwoLevelShm
+adios2/async/halo[smt] P=512 alone=9.949 comp=10.262 (x1.03) io/step=4.118 final=12.234 total=299.678
+
+FAIL adios2.async.reserved: rank 249 on nid005992: bg thread on CPU , planned 100
+$ srun --overlap -N 16 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/sd/n/nlewi26/src/async_io_analysis/scripts/perlmutter/cxi_env.sh /pscratch/sd/n/nlewi26/aio_eval/bin/aio_bench --io adios2 --mode async --kernel halo --op write --layout flat --mb 256 --steps 20 --dir /pscratch/sd/n/nlewi26/async_io/p1/halo_n16/adios2.async.reserved --fsync-end --tag reserved --csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/steps/adios2.async.reserved.summary.csv --steps-csv /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/steps/adios2.async.reserved.csv --tcomp 9.8215 --units-file /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/units/adios2
+[adios2] BP5 AsyncWrite=Guided NumAggregators=16;BufferChunkSize=134217728;AggregationType=TwoLevelShm
+adios2/async/halo[reserved] P=512 alone=9.892 comp=10.266 (x1.04) io/step=2.264 final=12.165 total=262.576
+
+2 failed: adios2.async.smt, adios2.async.reserved
+exit code 1

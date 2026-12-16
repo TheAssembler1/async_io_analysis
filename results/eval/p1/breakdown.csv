@@ -1,4 +1,6 @@
 machine,workload,nodes,dm,mode,placement,steps,wall,base_compute,compute_inflation,base_io,io_inflation,speedup
+perlmutter,bdcats,16,hdf5,async,shared,20,20.1810,8.5606,8.7241,1.5348,1.3616,0.9032
+perlmutter,bdcats,16,hdf5,async,smt,20,11.1720,8.5606,0.2034,1.5348,0.8732,1.6315
 perlmutter,bdcats,16,hdf5,sync,none,20,18.2274,8.5606,-0.0006,9.6673,0.0000,1.0000
 perlmutter,dgemm,16,adios2,async,reserved,20,12.9529,8.9277,0.9429,2.2281,0.8541,1.5099
 perlmutter,dgemm,16,adios2,async,shared,20,22.0262,8.9277,11.2054,2.2281,-0.3349,0.8879
@@ -16,6 +18,7 @@ perlmutter,halo,1,hdf5,async,shared,20,28.8291,10.9684,12.0165,0.5386,5.3056,0.7
 perlmutter,halo,1,hdf5,sync,none,20,21.8019,10.9684,0.1059,10.7276,0.0000,1.0000
 perlmutter,halo,1,pdc,async,reserved,20,6.9625,3.7208,-0.1892,2.4027,1.0282,1.0696
 perlmutter,halo,1,pdc,sync,none,20,7.4469,3.7208,-0.0139,3.7400,0.0000,1.0000
+perlmutter,halo,16,adios2,async,shared,20,27.8437,9.7776,16.9599,1.4691,-0.3630,0.7480
 perlmutter,halo,16,adios2,sync,none,20,20.8267,9.7776,0.2912,10.7579,0.0000,1.0000
 perlmutter,halo,16,hdf5,async,reserved,20,19.0868,12.0964,3.1856,1.6483,2.1565,1.3220
 perlmutter,halo,16,hdf5,async,shared,20,33.9806,12.0964,4.0435,1.6483,16.1923,0.7426
