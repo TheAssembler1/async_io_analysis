@@ -171,6 +171,12 @@ class PdcServers:
         # whole node (shared with the clients through --overlap): pin_server.sh then
         # pins each to its planned CPU.  2 CPUs each left CPU 64 and 96 outside the step.
         cmd = mpi(self.nodes, self.per_node, argv, cores_per_rank=None if LAUNCHER == "srun" else 2, share=True, first=self.first)
+        if LAUNCHER == "srun":
+            # Slingshot reserves NIC resources per CPU of a step (depth = CPUs per task),
+            # so a whole-node server step left none for the application's step on the
+            # same node ("Error configuring interconnect").  depth=1 fixes that
+            # (scripts/perlmutter/probe_steps.sh); job_vni keeps servers and clients on one VNI.
+            cmd.insert(1, "--network=job_vni,depth=1")
         self.log = self.dir + "/server.log"
         with open(self.log, "ab") as f:
             self.proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **self.env))
