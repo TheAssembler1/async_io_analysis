@@ -24,3 +24,6 @@ srun: error: nid005927: tasks 320-351: Killed
 srun: error: nid005972: tasks 352-383: Killed
 
 FAIL pdc.async.server: staging failed
+note: pdc.async.server: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/restart_n16/pdc.async.server/close.log
+3 failed: pdc.async.shared, pdc.async.server.stage, pdc.async.server
+exit code 1

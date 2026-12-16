@@ -1027,3 +1027,5 @@ $ srun --overlap -N 16 -r 0 --ntasks-per-node=32 -c 8 --cpu-bind=none /pscratch/
 [INFO] PDC_CLIENT[440]: Environment variable HG_TRANSPORT was set
 [INFO] PDC_CLIENT[440]: Environment variable HG_HOST was set
 [INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/stream_n16/pdc.async.shared/pdc_tmp] as tmp dir, 8 clients per server
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T06:26:48.350] error: *** STEP 63307724.10 ON nid005579 CANCELLED AT 2026-12-16T06:26:48 DUE to SIGNAL Terminated ***

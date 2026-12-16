@@ -20,9 +20,9 @@
   "argobots 1.2",
   "hdf5 1.14.6",
   "adios2 2.12.1 + opt-in fsync patch",
-  "pdc dc19214f77896505e27509124115f4030389ca14 + 6 patches",
   "vol-async 6312630ed645b09fbadd3d1b7e96f98f2e9928be",
-  "aio_bench 3d97608"
+  "aio_bench 3d97608",
+  "pdc dc19214f77896505e27509124115f4030389ca14 + 7 patches"
  ],
  "cores": [
   [

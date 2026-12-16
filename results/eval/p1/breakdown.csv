@@ -35,6 +35,7 @@ perlmutter,bdcats,16,hdf5,async,reserved,20,10.2348,8.5606,0.1455,1.5348,-0.0061
 perlmutter,bdcats,16,hdf5,async,shared,20,20.1810,8.5606,8.7241,1.5348,1.3616,0.9032
 perlmutter,bdcats,16,hdf5,async,smt,20,11.1720,8.5606,0.2034,1.5348,0.8732,1.6315
 perlmutter,bdcats,16,hdf5,sync,none,20,18.2274,8.5606,-0.0006,9.6673,0.0000,1.0000
+perlmutter,bdcats,16,pdc,async,smt,20,9.6832,3.7429,0.0847,1.5904,4.2651,0.9260
 perlmutter,bdcats,16,pdc,sync,none,20,8.9669,3.7429,0.0778,5.1462,-0.0000,1.0000
 perlmutter,dgemm,16,adios2,async,reserved,20,12.9529,8.9277,0.9429,2.2281,0.8541,1.5099
 perlmutter,dgemm,16,adios2,async,shared,20,22.0262,8.9277,11.2054,2.2281,-0.3349,0.8879

@@ -11,3 +11,4 @@ srun: error: nid005817: tasks 448-479: Killed
 srun: error: nid005717: tasks 256-287: Killed
 
 note: pdc.sync.none: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/stream_n16/pdc.sync.none/close.log
+[2026-12-16T06:26:48.353] error: *** JOB 63307724 ON nid005579 CANCELLED AT 2026-12-16T06:26:48 DUE to SIGNAL Terminated ***

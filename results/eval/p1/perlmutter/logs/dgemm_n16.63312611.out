@@ -1,0 +1,3 @@
+Tue Dec 15 10:25:47 PM PST 2026 nid004240 perlmutter: run_p1.py --workload dgemm --nodes 16 --dms pdc
+have pdc.alone
+[2026-12-16T06:26:48.353] error: *** JOB 63312611 ON nid004240 CANCELLED AT 2026-12-16T06:26:48 DUE to SIGNAL Terminated ***

@@ -12,3 +12,6 @@ srun: error: nid005020: tasks 32-63: Killed
 srun: error: nid005385: tasks 384-415: Killed
 
 FAIL pdc.async.shared: staging failed
+note: pdc.async.shared: close_server failed (124), see /pscratch/sd/n/nlewi26/async_io/p1/bdcats_n16/pdc.async.shared/close.log
+ok   pdc.async.smt          compute 3.8276 s, I/O 5.9335 s per step, total 193.6625 s (480 s with setup)
+[2026-12-16T06:26:48.361] error: *** JOB 63307728 ON nid004988 CANCELLED AT 2026-12-16T06:26:48 DUE to SIGNAL Terminated ***
