@@ -1,0 +1,14 @@
+Tue Dec 15 04:53:00 PM PST 2026 nid005710 perlmutter: run_p1.py --workload dgemm --nodes 16 --dms pdc
+FAIL pdc.alone: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/dgemm_n16/logs/pdc.alone.log.stacks
+Tue Dec 15 17:23:44 2026: [PE_501]:control_nets_join:_pmi_smp_barrier failed -1
+Tue Dec 15 17:23:44 2026: [PE_502]:control_nets_join:_pmi_smp_barrier failed -1
+Tue Dec 15 17:23:44 2026: [PE_504]:control_nets_join:_pmi_smp_barrier failed -1
+Tue Dec 15 17:23:44 2026: [PE_505]:control_nets_join:_pmi_smp_barrier failed -1
+Tue Dec 15 17:23:44 2026: [PE_508]:control_nets_join:_pmi_smp_barrier failed -1
+srun: error: nid005710: tasks 0-31: Killed
+srun: Terminating StepId=63290253.2
+srun: error: nid006251: tasks 480-511: Killed
+
+FAIL pdc: no I/O time to size the compute phase with, skipping this data manager
+1 failed: pdc.alone
+exit code 1

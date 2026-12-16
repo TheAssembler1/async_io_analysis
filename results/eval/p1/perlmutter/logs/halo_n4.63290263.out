@@ -1,0 +1,4 @@
+Tue Dec 15 05:54:05 PM PST 2026 nid005730 perlmutter: run_p1.py --workload halo --nodes 4 --placements shared,reserved
+ok   hdf5.alone             compute 0.0000 s, I/O 11.2828 s per step, total 56.4288 s (75 s with setup)
+ok   hdf5.sync.none         compute 10.7540 s, I/O 11.2133 s per step, total 439.4480 s (529 s with setup)
+ok   hdf5.async.shared      compute 22.3322 s, I/O 6.5842 s per step, total 590.4970 s (673 s with setup)

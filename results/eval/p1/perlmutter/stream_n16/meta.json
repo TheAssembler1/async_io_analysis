@@ -4,7 +4,7 @@
   "nodes": 16,
   "ranks": 32,
   "servers": 4,
-  "dms": "hdf5,adios2",
+  "dms": "pdc",
   "placements": "shared,smt,reserved,server",
   "steps": 20,
   "mb": 256,
@@ -22,7 +22,7 @@
   "adios2 2.12.1 + opt-in fsync patch",
   "pdc dc19214f77896505e27509124115f4030389ca14 + 6 patches",
   "vol-async 6312630ed645b09fbadd3d1b7e96f98f2e9928be",
-  "aio_bench d47e3a2"
+  "aio_bench 3d97608"
  ],
  "cores": [
   [

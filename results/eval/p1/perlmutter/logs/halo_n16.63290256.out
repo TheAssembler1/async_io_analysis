@@ -1,0 +1,14 @@
+Tue Dec 15 05:08:58 PM PST 2026 nid005501 perlmutter: run_p1.py --workload halo --nodes 16 --dms pdc
+FAIL pdc.alone: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n16/logs/pdc.alone.log.stacks
+internal_Init_thread(71): MPI_Init_thread(argc=0x7ffc090055cc, argv=0x7ffc090055c0, required=3, provided=0x7ffc090055d4) failed
+MPII_Init_thread(215)...: 
+MPIR_pmi_init(153)......: 
+(unknown)(): Other MPI error
+
+srun: error: nid005501: tasks 0-31: Killed
+srun: Terminating StepId=63290256.2
+srun: error: nid006434: tasks 480-511: Killed
+
+FAIL pdc: no I/O time to size the compute phase with, skipping this data manager
+1 failed: pdc.alone
+exit code 1

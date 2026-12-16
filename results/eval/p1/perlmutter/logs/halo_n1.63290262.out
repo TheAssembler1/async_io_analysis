@@ -1,0 +1,24 @@
+Tue Dec 15 05:52:50 PM PST 2026 nid006750 perlmutter: run_p1.py --workload halo --nodes 1 --placements shared,reserved
+have hdf5.alone
+have hdf5.sync.none
+have hdf5.async.shared
+have hdf5.async.reserved
+have adios2.alone
+have adios2.sync.none
+have adios2.async.shared
+have adios2.async.reserved
+have pdc.alone
+have pdc.sync.none
+FAIL pdc.async.shared: did not finish in 744 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/halo_n1/logs/pdc.async.shared.log.stacks
+[INFO] PDC_CLIENT[31]: Environment variable HG_TRANSPORT was set
+[INFO] PDC_CLIENT[31]: Environment variable HG_HOST was set
+[INFO] PDC_CLIENT[0]: Using [/pscratch/sd/n/nlewi26/async_io/p1/halo_n1/pdc.async.shared/pdc_tmp] as tmp dir, 8 clients per server
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T02:06:15.138] error: *** STEP 63290262.2 ON nid006750 CANCELLED AT 2026-12-16T02:06:15 DUE to SIGNAL Killed ***
+srun: error: nid006750: tasks 0-31: Killed
+srun: Terminating StepId=63290262.2
+
+have pdc.async.reserved
+1 failed: pdc.async.shared
+exit code 1

@@ -1,0 +1,14 @@
+Tue Dec 15 05:19:27 PM PST 2026 nid004487 perlmutter: run_p1.py --workload vpic --nodes 16 --dms pdc
+FAIL pdc.alone: did not finish in 1800 s (DNF): threads at the time in /pscratch/sd/n/nlewi26/src/async_io_analysis/results/eval/p1/perlmutter/vpic_n16/logs/pdc.alone.log.stacks
+internal_Init_thread(71): MPI_Init_thread(argc=0x7ffd94107a0c, argv=0x7ffd94107a00, required=3, provided=0x7ffd94107a14) failed
+MPII_Init_thread(215)...: 
+MPIR_pmi_init(153)......: 
+(unknown)(): Other MPI error
+
+srun: error: nid006450: tasks 480-511: Killed
+srun: Terminating StepId=63290258.2
+srun: error: nid004487: tasks 0-31: Killed
+
+FAIL pdc: no I/O time to size the compute phase with, skipping this data manager
+1 failed: pdc.alone
+exit code 1
