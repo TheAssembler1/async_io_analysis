@@ -75,7 +75,13 @@ _aio_build_cmd() {
       # resources a step reserves scale with CPUs per task; a whole-node server step otherwise
       # leaves none for the client step ("Error configuring interconnect").
       if [ "$AIO_DM" = pdc ]; then
-        if [ "$role" = server ]; then AIO_CMD+=(--network=job_vni,depth=1 --kill-on-bad-exit=1); else AIO_CMD+=(--network=job_vni); fi
+        # Clients (2 threads that communicate: main + PDC progress): depth=2. The previous step's
+        # share is released some seconds after it ends, so two full shares must not be needed.
+        case $role in
+          server) AIO_CMD+=(--network=job_vni,depth=1 --kill-on-bad-exit=1 -J pdc_server) ;;
+          util)   AIO_CMD+=(--network=job_vni,depth=1) ;;
+          *)      AIO_CMD+=(--network=job_vni,depth=2) ;;
+        esac
       fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
       [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
@@ -198,13 +204,25 @@ aio_pdc_start() {
 
 aio_pdc_stop() {
   [ -n "${AIO_PDC_PID:-}" ] || return 0
-  _aio_build_cmd util 1 1 0 1 -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/close_server"
+  # One close_server rank per server, on the server's node: a single rank closes them one by one,
+  # and one lost message then leaves the others waiting in their final collective forever.
+  local S=$AIO_PDC_SERVERS_PER_NODE nodes=$AIO_NODES rel=0 ppn
+  ppn=$S
+  if [ "$AIO_PLACEMENT" = server-node ] && [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ]; then
+    if [ "$AIO_LAUNCHER" = flux ]; then nodes=1 ppn=$(( S * AIO_PDC_SERVER_NODES ))  # server nodes are exclusive
+    else nodes=$AIO_PDC_SERVER_NODES rel=$AIO_NODES; fi
+  fi
+  _aio_build_cmd util "$nodes" "$ppn" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/close_server"
   _aio_log "stopping pdc servers: ${AIO_CMD[*]}"
   if [ "$AIO_PDC_PID" = dryrun ]; then AIO_PDC_PID=; return 0; fi
-  (cd "$AIO_DATADIR" && timeout 120 "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 || _aio_log "close_server failed"
+  (cd "$AIO_DATADIR" && timeout "${AIO_PDC_CLOSE_TIMEOUT:-120}" "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 || _aio_log "close_server failed"
   local t=0
   while kill -0 "$AIO_PDC_PID" 2>/dev/null && [ $t -lt 60 ]; do sleep 1; t=$((t + 1)); done
-  kill -0 "$AIO_PDC_PID" 2>/dev/null && { _aio_log "killing pdc_server launcher"; kill "$AIO_PDC_PID"; sleep 2; kill -9 "$AIO_PDC_PID" 2>/dev/null; }
+  kill -0 "$AIO_PDC_PID" 2>/dev/null && { _aio_log "killing pdc_server launcher"; kill "$AIO_PDC_PID"; sleep 2; kill -9 "$AIO_PDC_PID" 2>/dev/null
+    # killing srun can leave the step running, holding NIC resources that later steps need
+    if [ "$AIO_LAUNCHER" = srun ]; then
+      squeue -h -s -j "$SLURM_JOB_ID" -o '%i %j' | awk '$2 == "pdc_server" { print $1 }' | xargs -r scancel -s KILL
+    fi; }
   wait "$AIO_PDC_PID" 2>/dev/null || true
   [ -d "$AIO_OUTDIR" ] && cp "$AIO_DATADIR/pdc_server.log" "$AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.log" 2>/dev/null
   AIO_PDC_PID=

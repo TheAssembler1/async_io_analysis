@@ -29,7 +29,7 @@ export AIO_ROOT=${AIO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 LIST=0; [ "${1:-}" = -l ] && { LIST=1; shift; }
 : "${AIO_MACHINE:?}"; [ "$LIST" = 1 ] || : "${AIO_SCRATCH:?}"
 export AIO_OUTDIR=${AIO_OUTDIR:-${AIO_SCRATCH:-}/results} AIO_TIER=S
-export AIO_SAMPLE=1 AIO_COUNTERS=1
+export AIO_SAMPLE=1 AIO_COUNTERS=1 AIO_PDC_CLOSE_TIMEOUT=${AIO_PDC_CLOSE_TIMEOUT:-45}
 CSV=$AIO_OUTDIR/smoke.csv
 if [ "$LIST" = 0 ]; then
   mkdir -p "$AIO_OUTDIR"
