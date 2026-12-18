@@ -20,8 +20,9 @@ the time-breakdown segments used by the figures:
   datamove_s / datamove_alone_s / datamove_inflation_s   GPU host<->device copies
   ref_compute_alone_s   base_compute_s of the HDF5 sync run of the same machine/nodes/workload
                         (compute per step is common across DMs; use it when a run's own
-                        "alone" baseline is itself contaminated, e.g. PDC servers sharing the
-                        rank's cores: shared/smt placements)
+                        "alone" baseline is itself contaminated: baseline_contaminated = 1 for
+                        PDC shared/smt runs whose servers busy-poll on the ranks' cores, i.e.
+                        without PDC_SERVER_PROGRESS_SLEEP_US in the run's env.json)
   base_source           "alone" (measured in this run) or "sync_twin" (apps: compute of the sync
                         run of the same machine/nodes/app/DM, which has no output overlap)
   compute_slowdown      (base_compute_s + compute_inflation_s) / base_compute_s
@@ -32,6 +33,7 @@ Identity columns (machine, nodes, workload, dm, mode, placement, result, error) 
 index CSV (smoke.csv) when given, else from the config ID S-<workload>-<...>-<dm>-<mode>-<placement>-N<n>.
 """
 import argparse
+import json
 import csv
 import glob
 import os
@@ -62,6 +64,20 @@ def mean_cols(path):
         if c in ("rank_max_compute_s", "io_issue_s", "io_wait_s") and len(v) > 1:
             out[c + "_sd"] = st.stdev(v)
     return out
+
+
+def pdc_server_idle_sleep(env_json):
+    """True if the run's PDC servers sleep when idle (PDC_SERVER_PROGRESS_SLEEP_US > 0 in its env)."""
+    try:
+        with open(env_json) as f:
+            e = json.load(f)
+    except (OSError, ValueError):
+        return False
+    e = e.get("env", e) if isinstance(e, dict) else {}
+    try:
+        return int(str(e.get("PDC_SERVER_PROGRESS_SLEEP_US") or 0)) > 0
+    except ValueError:
+        return False
 
 
 def ident_from_id(cid):
@@ -102,6 +118,7 @@ def main():
         d.update({k: v for k, v in index.get(cid, {}).items() if v not in (None, "")})
         d.setdefault("machine", a.machine)
         d.update(mean_cols(p))
+        d["pdc_server_idle_sleep"] = pdc_server_idle_sleep(os.path.join(a.runs, cid + ".env.json"))
         rows.append(d)
     if a.index:  # configs that failed (no steps file)
         seen = {r["config"] for r in rows}
@@ -158,7 +175,10 @@ def main():
         dm, dma = r.get("datamove_s"), r.get("datamove_alone_s")
         r["datamove_inflation_s"] = None if dm is None or dma is None else dm - dma
         r["step_s"] = None if c is None else c + (io or 0) + (dm or 0)
-        r["baseline_contaminated"] = int(r.get("dm") == "pdc" and r.get("placement") in ("shared", "smt"))
+        # PDC servers on the ranks' cores slow the "alone" compute too, unless their loop sleeps when
+        # idle (defaults.sh since Dec 18; before that they spun a whole core each)
+        r["baseline_contaminated"] = int(r.get("dm") == "pdc" and r.get("placement") in ("shared", "smt")
+                                         and not r.get("pdc_server_idle_sleep"))
 
     cols = ["machine", "nodes", "workload", "dm", "mode", "placement", "config", "result", "error", "n_steps",
             "base_compute_s", "compute_inflation_s", "compute_slowdown", "ref_compute_alone_s",
