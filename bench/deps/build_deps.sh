@@ -137,8 +137,17 @@ pin_mercury() { echo "$MERCURY_VERSION+ofi"; }
 #   Cray clang (cce 20, -O3) therefore drops the "global?" test, every rank of PDCobj_create_coll
 #   creates the object, and the server's "identical metadata" message then prints its rank as %s:
 #   segfault of every server but 0 at the first object. GCC keeps the test.
+# pdc-client-progress-timeout: the client's progress thread calls HG_Progress with timeout 0 instead of
+#   100 ms (sleep between calls stays 1 ms). In PDC's busy mode the timeout is time spent spinning on
+#   the rank's core. Best setting of the knob sweep on Perlmutter (branch perlmutter-jobs,
+#   results/perlmutter/knobs*.csv, ofi+cxi, 32 clients): thread CPU 50% -> 0%, compute slowdown on a
+#   shared core 1.96x -> 1.01x (STREAM 1.35x -> 1.04x), transfer close 30-60 ms -> 1 ms. The transfer
+#   itself runs slower while the rank computes (fma 26.7 -> 21.8 GiB/s), but compute + transfer drops
+#   4.6 s -> 2.3 s. The sweep did not cover the servers, which still busy-poll.
+# pdc-timing.patch is applied only by build_pdc-timing (it touches PDC_TIMING code alone).
+pdc_patches() { local f; for f in "$AIO_ROOT"/bench/deps/pdc-*.patch; do [ "${f##*/}" = pdc-timing.patch ] || echo "$f"; done; }
 patch_pdc() {  # <dir>
-  local f; for f in "$AIO_ROOT"/bench/deps/pdc-*.patch; do patch -p1 -d "$1" < "$f" || return 1; done
+  local f; for f in $(pdc_patches); do patch -p1 -d "$1" < "$f" || return 1; done
 }
 
 build_pdc() {
@@ -163,7 +172,7 @@ build_pdc() {
   # every client and server then believes it is alone (hence MPI_C_COMPILER above and this check).
   nm -D "$AIO_PREFIX/lib/libpdc.so" | grep MPI_Comm_ > /dev/null || { echo "PDC was built without MPI"; return 1; }
 }
-pin_pdc() { echo "$PDC_COMMIT+$(cat "$AIO_ROOT"/bench/deps/pdc-*.patch | md5sum | cut -c1-8)"; }
+pin_pdc() { echo "$PDC_COMMIT+$(cat $(pdc_patches) | md5sum | cut -c1-8)"; }
 
 build_h5bench() {  # VPIC-IO / BD-CATS-IO kernels with async VOL support
   git_at "$H5BENCH_REPO" h5bench "$H5BENCH_TAG"

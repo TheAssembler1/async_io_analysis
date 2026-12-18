@@ -1,0 +1,11 @@
+--- a/src/api/pdc_client_connect.c
++++ b/src/api/pdc_client_connect.c
+@@ -275,7 +275,7 @@
+             ret = HG_Trigger(hg_context, 0, 1, &actual_count);
+         } while ((ret == HG_SUCCESS) && actual_count && hg_progress_flag_g != 1);
+         if (hg_progress_flag_g != 1)
+-            HG_Progress(hg_context, 100);
++            HG_Progress(hg_context, 0);
+         usleep(1000);
+     }
+ 
