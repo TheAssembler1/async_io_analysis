@@ -44,7 +44,9 @@ if [ -f "$AIO_PREFIX/lib/libhdf5.so" ]; then
   # --no-build-isolation (h5py must build against the mpi4py above) needs the build tools here.
   # No wheel fallback: the wheel bundles a second libhdf5 that the async VOL does not know.
   "$P" install -q "Cython>=3.0,<4" "numpy>=1.23.5" pkgconfig
-  HDF5_MPI=ON HDF5_DIR=$AIO_PREFIX CC=$AIO_MPICC \
+  # LDSHARED: conda Pythons link with their own lib dir first in RPATH, which holds another libhdf5
+  # and wins over LD_LIBRARY_PATH.
+  HDF5_MPI=ON HDF5_DIR=$AIO_PREFIX CC=$AIO_MPICC LDSHARED="$AIO_MPICC -shared -L$AIO_PREFIX/lib -Wl,-rpath,$AIO_PREFIX/lib" \
     "$P" install -q --no-cache-dir --no-binary=h5py --no-build-isolation --no-deps --force-reinstall "h5py==$ML_H5PY_VERSION"
   ldd "$("$VENV/bin/python" -c 'import h5py.h5 as m; print(m.__file__)')" | grep -q "$AIO_PREFIX/lib/libhdf5" \
     || { echo "ERROR: h5py does not use $AIO_PREFIX/lib/libhdf5.so" >&2; exit 1; }
