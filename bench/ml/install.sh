@@ -18,6 +18,8 @@ source "$AIO_ROOT/bench/machines/$AIO_MACHINE.sh"
 source "$AIO_ROOT/bench/ml/ml_versions.sh"
 : "${AIO_PREFIX:?set AIO_PREFIX}"
 VENV=${AIO_ML_VENV:-$AIO_PREFIX/venv-ml}
+# Ahead of any other HDF5 in the user's LD_LIBRARY_PATH, as bench/common/defaults.sh does at run time
+export LD_LIBRARY_PATH="$AIO_PREFIX/lib:$AIO_PREFIX/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 case $AIO_MACHINE in
   perlmutter) module load python/3.11 2>/dev/null || module load python ;;  # CONFIRM module name
