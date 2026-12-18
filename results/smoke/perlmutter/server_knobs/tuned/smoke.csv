@@ -1,0 +1,10 @@
+machine,nodes,workload,dm,mode,placement,config,result,seconds,error
+perlmutter,2,STREAM + VPIC-IO,pdc,sync,reserved,S-stream-vpic-pdc-sync-reserved-N2,pass,80,
+perlmutter,2,STREAM + VPIC-IO,pdc,async,reserved,S-stream-vpic-pdc-async-reserved-N2,pass,70,
+perlmutter,2,STREAM + VPIC-IO,pdc,async,shared,S-stream-vpic-pdc-async-shared-N2,pass,79,
+perlmutter,2,STREAM + VPIC-IO,pdc,async,smt,S-stream-vpic-pdc-async-smt-N2,pass,80,
+perlmutter,1,STREAM + VPIC-IO,pdc,sync,reserved,S-stream-vpic-pdc-sync-reserved-N1,pass,81,
+perlmutter,1,STREAM + VPIC-IO,pdc,async,reserved,S-stream-vpic-pdc-async-reserved-N1,pass,73,
+perlmutter,1,STREAM + VPIC-IO,pdc,async,shared,S-stream-vpic-pdc-async-shared-N1,pass,75,
+perlmutter,2,STREAM + VPIC-IO,pdc,async,server-node,S-stream-vpic-pdc-async-server-node-N2,pass,75,
+perlmutter,1,STREAM + VPIC-IO,pdc,async,server-node,S-stream-vpic-pdc-async-server-node-N1,pass,62,
