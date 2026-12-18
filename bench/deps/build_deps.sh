@@ -137,8 +137,9 @@ pin_mercury() { echo "$MERCURY_VERSION+ofi"; }
 #   Cray clang (cce 20, -O3) therefore drops the "global?" test, every rank of PDCobj_create_coll
 #   creates the object, and the server's "identical metadata" message then prints its rank as %s:
 #   segfault of every server but 0 at the first object. GCC keeps the test.
-# pdc-client-progress-timeout: the client's progress thread calls HG_Progress with timeout 0 instead of
-#   100 ms (sleep between calls stays 1 ms). In PDC's busy mode the timeout is time spent spinning on
+# pdc-client-progress-timeout: env PDC_CLIENT_PROGRESS_TIMEOUT_MS / PDC_CLIENT_PROGRESS_SLEEP_US for the
+#   client's progress thread. Unset = HG_Progress timeout 0 instead of 100 ms (sleep between calls stays
+#   1 ms). In PDC's busy mode the timeout is time spent spinning on
 #   the rank's core. Best setting of the knob sweep on Perlmutter (branch perlmutter-jobs,
 #   results/perlmutter/knobs*.csv, ofi+cxi, 32 clients): thread CPU 50% -> 0%, compute slowdown on a
 #   shared core 1.96x -> 1.01x (STREAM 1.35x -> 1.04x), transfer close 30-60 ms -> 1 ms. The transfer
