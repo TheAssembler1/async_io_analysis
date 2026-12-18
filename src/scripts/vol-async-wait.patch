@@ -1,5 +1,5 @@
 diff --git a/src/h5_async_vol.c b/src/h5_async_vol.c
-index fea0436..d3924c9 100644
+index fea0436..6e53503 100644
 --- a/src/h5_async_vol.c
 +++ b/src/h5_async_vol.c
 @@ -2027,10 +2027,9 @@ free_async_task(async_task_t *task, const char *call_func)
@@ -24,6 +24,34 @@ index fea0436..d3924c9 100644
  
      func_leave(__func__);
      return;
+@@ -6322,6 +6320,13 @@ done:
+         H5Tclose(args->mem_type_id);
+     if (args->dxpl_id > 0)
+         H5Pclose(args->dxpl_id);
++    /* aio_bench patch: was after free(args) */
++#ifdef ENABLE_WRITE_MEMCPY
++    if (args->free_buf && args->buf) {
++        free(args->buf);
++        async_instance_g->used_mem -= args->data_size;
++    }
++#endif
+     free(args);
+     task->args = NULL;
+ 
+@@ -6343,13 +6348,6 @@ done:
+     if (async_instance_g && NULL != async_instance_g->qhead.queue && async_instance_g->start_abt_push)
+         push_task_to_abt_pool(&async_instance_g->qhead, *pool_ptr, __func__);
+ 
+-#ifdef ENABLE_WRITE_MEMCPY
+-    if (args->free_buf && args->buf) {
+-        free(args->buf);
+-        async_instance_g->used_mem -= args->data_size;
+-    }
+-#endif
+-
+ #ifdef ENABLE_TIMING
+     task->end_time = clock();
+ #endif
 @@ -22728,10 +22726,13 @@ H5VL_async_request_wait(void *obj, uint64_t timeout, H5VL_request_status_t *stat
  
          // There is a chance that the background task is finishing up, so check it twice
