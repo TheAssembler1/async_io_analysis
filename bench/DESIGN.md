@@ -21,7 +21,8 @@ Not studied: Lustre, MPI-IO. Storage settings are fixed (see "I-O Config" sheet)
 AIO_MACHINE=perlmutter|tuolumne|local, AIO_ROOT (repo root), AIO_PREFIX (deps install),
 AIO_DM=hdf5|adios2|pdc, AIO_MODE=sync|async, AIO_DIRECTION=write|read|mixed,
 AIO_NODES, AIO_PPN, AIO_STEPS, AIO_MIB_PER_RANK, AIO_RATIO (compute:I/O, e.g. 2:1),
-AIO_PLACEMENT=shared|smt|reserved|server-node (default shared for hdf5/adios2, reserved for pdc),
+AIO_PLACEMENT=shared|smt|reserved|server-node (default shared for hdf5/adios2, reserved for pdc;
+for pdc, reserved gives both the servers and each client's progress thread idle cores),
 AIO_PDC_SERVERS_PER_NODE=4, AIO_CONFIG_ID (e.g. T1-0001), AIO_OUTDIR (results dir),
 AIO_DATADIR (scratch dir for this config; created + striped by launch.sh, removed after).
 
@@ -56,7 +57,8 @@ runnable"). Three layers, all joined on absolute CLOCK_REALTIME seconds:
 The measurement must not cause the slowdown it is explaining.
 - **Timed runs** use only layers 1-3. In-process counters cost ~1 us per snapshot, 4 snapshots
   per step per rank (counters are read at phase boundaries only, no sampling interrupts). The
-  sampler uses ~1-2% of ONE core at 100 ms and is pinned (sampler.py `pin_housekeeping`) to
+  sampler uses a few percent of ONE core at 100 ms (measured on Perlmutter: 6-8% with 32 ranks on
+  a CPU node, 2.5% with 4 ranks on a GPU node) and is pinned (sampler.py `pin_housekeeping`) to
   `AIO_SAMPLE_CPU` or the last usable physical core, at nice 10. For CPU workloads that core is
   never in a rank's group (ranks use the first 1-2 cores of their group); aio_bind.sh warns if a
   binding ever includes it. Its /proc reads touch no workload memory.
@@ -101,9 +103,9 @@ Sampler overhead (measured; every run records it in `<config>.node<host>.sampler
 `overhead_pct_of_one_core` = sampler CPU / wall, incl. Python start-up): 0.85-0.95% of one
 core for the local 4-rank runs (12-51 threads); with 32 ranks x (2 busy + 3 idle) threads,
 2.0% of one core at 100 ms (1.7% with AIO_SAMPLE_FAST_IO=0, 1.3% at AIO_SAMPLE_MS=200), i.e.
-~0.03% of a core per busy thread per 100 ms tick on a contended 4-core VM (expected lower on
-Milan / Zen4 nodes; check sampler.json on the first HPC runs). The sampler is not pinned, so on
-a fully subscribed node it competes with ranks: compare with AIO_SAMPLE=0 on one config per DM.
+~0.03% of a core per busy thread per 100 ms tick on a contended 4-core VM. On
+Perlmutter (2026-12) it is higher: 5.8-8.2% on CPU nodes (32 ranks, 32-238 threads), 2.4-2.5% on
+GPU nodes (4 ranks). The sampler has a core of its own there, so this costs the ranks no CPU time.
 
 Trace mode (`AIO_TRACE=none|darshan|adios2|asyncvol|pdc|gpu|all`, comma list, for the traced
 subset only; outputs in `$AIO_OUTDIR/trace/<config>/`):
