@@ -29,7 +29,9 @@
 #   AIO_GPU_EXE             default bench/gpu/build/$AIO_MACHINE/gpu_dlio (bench/gpu/build.sh)
 #   AIO_NO_FSYNC=1          non-durable checkpoints
 # Output: $AIO_OUTDIR/$AIO_CONFIG_ID.csv (summary) and .steps.csv (DESIGN.md columns +
-# datamove_alone_s, h2d_s, d2h_s, kernel_s, sync_s, step_s, ckpt).
+# datamove_alone_s, h2d_s, d2h_s, kernel_s, sync_s, step_s, ckpt, then the root-cause columns of
+# bench/synthetic/README.md) and .ranks.csv (step x rank; AIO_RANKS_CSV=0: none).
+#   AIO_COUNTERS=0          no perf / CPU-time counters
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export AIO_ROOT=${AIO_ROOT:-$(cd "$here/../.." && pwd)}
@@ -143,6 +145,8 @@ rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv"
 args=(--io "$AIO_DM" --mode "$AIO_MODE" --dir "$AIO_DATADIR" "${common[@]}" "${sizing[@]}"
       --config-id "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
 if [ "$AIO_DM" = hdf5 ]; then staged_input; args+=(--reuse --data-dir "$STAGE_DIR"); fi
+[ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
+rm -f "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"
 if [ "$is_baseline" = 1 ] && [ "$tmode" = ratio ] && [ ! -s "$units_file" ]; then
   cp "$AIO_OUTDIR/$cfg.csv" "$units_file"

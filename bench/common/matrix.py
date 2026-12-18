@@ -176,9 +176,10 @@ def header_lines(machine, name, nodes, minutes, ntype, account, outdir):
     return h
 
 
-def write_job(path, machine, name, rows, account, aio_root, outdir_expr):
+def write_job(path, machine, name, rows, account, aio_root, outdir_expr, profiling="on"):
     total_nodes = max(int(r["Total nodes"] or r["Compute nodes"]) for r in rows)
-    minutes = sum(float(r["Est. runtime per run (min)"] or 0) for r in rows) * (1 + OVERHEAD) + MARGIN_MIN
+    reps = 2 if profiling == "both" else 1
+    minutes = sum(float(r["Est. runtime per run (min)"] or 0) for r in rows) * reps * (1 + OVERHEAD) + MARGIN_MIN
     if minutes > MAX_MIN[machine]:
         print(f"warning: {name}: {minutes:.0f} min exceeds the {machine} limit; split with --per-config",
               file=sys.stderr)
@@ -215,7 +216,16 @@ def write_job(path, machine, name, rows, account, aio_root, outdir_expr):
         env = config_env(r)
         runsh = runsh_for(str(r["Workload"]))
         exports = " ".join(f"{k}={shlex.quote(str(v))}" for k, v in env.items())
-        lines.append(f"( export {exports}; run_config {runsh} )")
+        if profiling in ("on", "both"):
+            lines.append(f"( export {exports} AIO_SAMPLE=1 AIO_COUNTERS=1; run_config {runsh} )")
+        if profiling in ("off", "both"):
+            # overhead control: same config, sampler + counters + per-rank rows off. Compare
+            # <id>.csv with <id>-noprof.csv (collect.py --overhead); differences must stay within
+            # the per-step spread or the profiled results are not used.
+            cid = shlex.quote(str(env["AIO_CONFIG_ID"]) + "-noprof")
+            lines.append(f"( export {exports} AIO_SAMPLE=0 AIO_COUNTERS=0 AIO_RANKS_CSV=0 "
+                         f"AIO_CONFIG_ID={cid} AIO_BASE_CONFIG_ID={shlex.quote(str(env['AIO_CONFIG_ID']))}; "
+                         f"run_config {runsh} )")
     lines.append("")
     with open(path, "w") as f:
         f.write("\n".join(lines))
@@ -238,6 +248,12 @@ def main():
                     help="AIO_ROOT default written into scripts (overridable at run time)")
     ap.add_argument("--outdir-expr", default="${AIO_RESULTS:-$AIO_SCRATCH/results}",
                     help="shell expression for AIO_OUTDIR inside the job")
+    ap.add_argument("--profiling", choices=["on", "off", "both"], default="on",
+                    help="on: sampler + in-process counters (default); off: neither; both: each config "
+                         "twice (on, then off as <id>-noprof) to measure profiling overhead")
+    ap.add_argument("--trace", default="",
+                    help="AIO_TRACE for every config (darshan,adios2,asyncvol,pdc,gpu|all). Heavy: use only "
+                         "for separate root-cause runs; traced results are never used for timing figures")
     a = ap.parse_args()
 
     def csv(s):
@@ -282,7 +298,18 @@ def main():
         ext = "sbatch" if machine == "perlmutter" else "flux"
         path = os.path.join(a.out, machine, f"{name}.{ext}")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        nodes, minutes = write_job(path, machine, name, grp, a.account, a.aio_root, a.outdir_expr)
+        if a.trace:
+            name += "-trace"
+            path = path.replace(f".{ext}", f"-trace.{ext}")
+        nodes, minutes = write_job(path, machine, name, grp, a.account, a.aio_root, a.outdir_expr, a.profiling)
+        if a.trace:
+            with open(path) as f:
+                txt = f.read()
+            txt = txt.replace("( export ", f"( export AIO_TRACE={shlex.quote(a.trace)} ")
+            # separate IDs so traced runs never overwrite / mix with timed results
+            txt = txt.replace("; run_config ", '; export AIO_CONFIG_ID="$AIO_CONFIG_ID-trace"; run_config ')
+            with open(path, "w") as f:
+                f.write(txt)
         per_machine[machine] += 1
         nh[machine] += nodes * minutes / 60
         index.append(f"{os.path.relpath(path, a.out)},{machine},{len(grp)},{nodes},{minutes:.0f},"

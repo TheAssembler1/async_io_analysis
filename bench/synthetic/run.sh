@@ -25,6 +25,11 @@
 #   AIO_STAGE_ROOT     persistent staging root (default $AIO_SCRATCH/stage)
 #   AIO_NO_FSYNC=1     non-durable writes (--no-fsync)
 #   AIO_DGEMM_N, AIO_STREAM_N, AIO_MG_N, AIO_MG_VARS   kernel problem sizes (aio_bench defaults)
+#   AIO_RANKS_CSV=0    do not write the per-rank root-cause file $AIO_OUTDIR/<config>.ranks.csv
+#   AIO_COUNTERS=0     no perf / CPU-time counters (root-cause counter columns stay empty)
+#
+# Output: $AIO_OUTDIR/<config>.csv (summary), <config>.steps.csv (DESIGN.md columns + root-cause
+# columns, max over ranks), <config>.ranks.csv (step x rank); see README.md "Root-cause columns".
 #
 # Compute sizing (common across DMs; DESIGN.md rule), two passes, cached per
 # (machine, kernel, pattern, nodes, ppn, MiB/rank, ratio) in $AIO_CALIB_DIR/<key>.*:
@@ -173,7 +178,8 @@ fi
 args=(--io "$AIO_DM" --mode "$AIO_MODE" --kernel "$kernel" --dir "$AIO_DATADIR" "${common[@]}"
       "${sizing[@]}" --config "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
 if reads_input; then staged_input; args+=(--stage-dir "$STAGE_DIR"); fi
-rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv"
+[ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
+rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv" "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"
 # The sync HDF5 run sized its compute itself: it is pass 2 for every other DM / mode.
 if [ "$is_baseline" = 1 ] && [ "$kernel" != none ] && [ ! -s "$units_file" ]; then

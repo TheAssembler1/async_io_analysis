@@ -1,5 +1,5 @@
 # third-party sources and builds (rebuild with src/scripts/build_deps.sh)
-deps/
+/deps/
 # build products
 *.o
 src/aio_bench
@@ -16,6 +16,6 @@ __pycache__/
 !results/*.out
 *.o
 src/aio_bench
-deps/
+/deps/
 bench/gpu/build/
 __pycache__/

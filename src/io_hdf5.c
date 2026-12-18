@@ -22,7 +22,15 @@
 typedef struct {
     hid_t file, fapl, dxpl, esw, esr;
     int dirty; /* async: a durable step awaits its flush */
+    int avol;  /* the async VOL connector is active */
 } hdf5_state;
+
+/* Event-set statistics (io_stats): count = events not yet retired by a wait. */
+static double es_count(hid_t es)
+{
+    size_t n = 0;
+    return H5ESget_count(es, &n) < 0 ? NAN : (double)n;
+}
 
 static hid_t h5type(vtype_t t)
 {
@@ -49,6 +57,11 @@ static int hdf5_open(io_ctx *c, int how)
         s->file = H5Fcreate_async(path, H5F_ACC_TRUNC, H5P_DEFAULT, s->fapl, s->esw);
     if (s->file < 0) return -1;
     c->priv = s;
+    {
+        char vname[64] = "";
+        H5VLget_connector_name(s->file, vname, sizeof vname);
+        s->avol = !strcmp(vname, "async");
+    }
     if (c->rank == 0) {
         char name[64] = "";
         H5VLget_connector_name(s->file, name, sizeof name);
@@ -95,6 +108,7 @@ static void hdf5_write_issue(io_ctx *c, int step, void *const *bufs)
     char name[64];
     hid_t fspace, mspace;
     snprintf(name, sizeof name, "Timestep_%d", step);
+    io_stat_add(&c->st.pending_at_issue, es_count(s->esw));
     selection(c, &fspace, &mspace);
     hid_t grp = H5Gcreate_async(s->file, name, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT, s->esw);
     for (int v = 0; v < c->nvars; v++) {
@@ -109,6 +123,10 @@ static void hdf5_write_issue(io_ctx *c, int step, void *const *bufs)
     s->dirty = c->durable && c->async;
     H5Sclose(mspace);
     H5Sclose(fspace);
+    io_stat_add(&c->st.queued_ops, es_count(s->esw));
+    /* vol-async built with ENABLE_WRITE_MEMCPY=ON (bench/deps/build_deps.sh)
+     * copies every H5Dwrite_async buffer in the calling thread at issue. */
+    io_stat_add(&c->st.memcpy_bytes, s->avol ? (double)step_bytes(c) : 0);
     if (!c->async) hdf5_write_wait(c);
 }
 
@@ -117,6 +135,7 @@ static void hdf5_read_issue(io_ctx *c, int step, void *const *bufs)
     hdf5_state *s = c->priv;
     char name[128];
     hid_t fspace, mspace;
+    io_stat_add(&c->st.pending_at_issue, es_count(s->esr));
     selection(c, &fspace, &mspace);
     for (int v = 0; v < c->nvars; v++) {
         hid_t t = h5type(c->vars[v].type);
@@ -127,6 +146,8 @@ static void hdf5_read_issue(io_ctx *c, int step, void *const *bufs)
     }
     H5Sclose(mspace);
     H5Sclose(fspace);
+    io_stat_add(&c->st.queued_ops, es_count(s->esr));
+    io_stat_add(&c->st.memcpy_bytes, 0); /* reads land in the user buffer */
     if (!c->async) hdf5_read_wait(c);
 }
 

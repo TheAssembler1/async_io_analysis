@@ -26,9 +26,14 @@
  * Output: one summary CSV row (--csv, rank 0) and a per-step CSV
  * (--steps-csv): step,rank_max_compute_s,compute_alone_s,io_issue_s,
  * io_wait_s,datamove_s,bytes (each time is the max over ranks; the final
- * drain + close is charged to the last step's io_wait_s). */
+ * drain + close is charged to the last step's io_wait_s), followed by the
+ * root-cause columns (absolute phase timestamps, per-phase thread/process
+ * counters, halo MPI split, DM internals; bench/synthetic/README.md); with
+ * --ranks-csv the same per rank (step x rank).  AIO_COUNTERS=0 disables the
+ * counters. */
 #define _GNU_SOURCE
 #include "aio_bench.h"
+#include "aio_metrics.h"
 #include <errno.h>
 #include <getopt.h>
 #include <stdio.h>
@@ -138,15 +143,41 @@ static double parse_ratio(const char *s)
     return b > 0 ? a / b : 0;
 }
 
+/* Root-cause counters of the standalone runs (summed over the alone reps
+ * while alone_on is set): CTR_N counters, then halo MPI seconds, halo run
+ * seconds, kernel seconds of this rank. */
+enum { A_HMPI = CTR_N, A_HRUN, A_KERN, A_N };
+static int alone_on;
+static double alone_acc[A_N];
+
+/* x < 0 -> 0, NaN stays NaN */
+static double clamp0(double x) { return x < 0 ? 0 : x; }
+
+static void halo_times(kernel_t k, double *mpi, double *run)
+{
+    if (k == K_HALO) minighost_times(mpi, run);
+    else *mpi = *run = NAN;
+}
+
 /* Standalone (no I/O) kernel time, max over ranks; *dm gets the output
  * (data movement) part. */
 static double timed_max(kernel_t k, double units, MPI_Comm comm, void *buf, size_t bytes, double *dm)
 {
-    double t[2], tmax[2];
+    double t[2], tmax[2], h0[2], h1[2];
+    ctr_snap c0, c1;
     MPI_Barrier(comm);
+    if (alone_on) { ctr_read(&c0); halo_times(k, &h0[0], &h0[1]); }
     double t0 = now();
     kernel_run(k, units);
     double t1 = now();
+    if (alone_on) {
+        ctr_read(&c1);
+        halo_times(k, &h1[0], &h1[1]);
+        ctr_accum(alone_acc, &c0, &c1);
+        alone_acc[A_HMPI] += h1[0] - h0[0];
+        alone_acc[A_HRUN] += h1[1] - h0[1];
+        alone_acc[A_KERN] += t1 - t0;
+    }
     kernel_output(k, buf, bytes);
     t[0] = now() - t0;
     t[1] = now() - t1;
@@ -195,6 +226,7 @@ static void usage(void)
             "         [--mb MiB/rank=64] [--steps n=5] [--dir path=.] [--stage-dir path=dir]\n"
             "         [--stage | --stage-inline] [--no-fsync] [--alone-reps n=3]\n"
             "         [--tag label] [--config id] [--workload name] [--csv file] [--steps-csv file]\n"
+            "         [--ranks-csv file (per-rank root-cause rows)]\n"
             "         [--dgemm-n N=256] [--stream-n elems=4194304] [--mg-n n=100] [--mg-vars v=5]\n");
 }
 
@@ -210,11 +242,11 @@ int main(int argc, char **argv)
 
     const char *io_name = "none", *mode = "sync", *kname = "sleep", *dir = ".", *tag = "", *csv = NULL;
     const char *steps_csv = NULL, *pname = "vpic", *stage_dir = NULL, *units_from = NULL, *io_from = NULL;
-    const char *ratio_s = NULL, *config = "", *workload = "";
+    const char *ratio_s = NULL, *config = "", *workload = "", *ranks_csv = NULL;
     double tcomp = 2.0, units = -1, mb = 64;
     int steps = 5, durable = 1, alone_reps = 3, stage = 0, stage_inline = 0;
     enum { O_PATTERN = 256, O_STEPSCSV, O_STAGEDIR, O_STAGE, O_STAGEINL, O_UNITSFROM, O_IOFROM,
-           O_RATIO, O_CONFIG, O_WORKLOAD, O_DGEMMN, O_STREAMN, O_MGN, O_MGVARS };
+           O_RATIO, O_CONFIG, O_WORKLOAD, O_DGEMMN, O_STREAMN, O_MGN, O_MGVARS, O_RANKSCSV };
     static struct option opts[] = {
         {"io", 1, 0, 'i'}, {"mode", 1, 0, 'm'}, {"kernel", 1, 0, 'k'}, {"tcomp", 1, 0, 't'},
         {"mb", 1, 0, 'b'}, {"steps", 1, 0, 's'}, {"dir", 1, 0, 'd'}, {"units", 1, 0, 'u'},
@@ -224,6 +256,7 @@ int main(int argc, char **argv)
         {"units-from", 1, 0, O_UNITSFROM}, {"io-from", 1, 0, O_IOFROM}, {"ratio", 1, 0, O_RATIO},
         {"config", 1, 0, O_CONFIG}, {"workload", 1, 0, O_WORKLOAD}, {"dgemm-n", 1, 0, O_DGEMMN},
         {"stream-n", 1, 0, O_STREAMN}, {"mg-n", 1, 0, O_MGN}, {"mg-vars", 1, 0, O_MGVARS},
+        {"ranks-csv", 1, 0, O_RANKSCSV},
         {0, 0, 0, 0}};
     for (int o; (o = getopt_long(argc, argv, "", opts, NULL)) != -1;) {
         switch (o) {
@@ -253,6 +286,7 @@ int main(int argc, char **argv)
         case O_STREAMN: kparams.stream_n = atol(optarg); break;
         case O_MGN: kparams.mg_n = atoi(optarg); break;
         case O_MGVARS: kparams.mg_vars = atoi(optarg); break;
+        case O_RANKSCSV: ranks_csv = optarg; break;
         default: if (!rank) usage(); MPI_Abort(MPI_COMM_WORLD, 1);
         }
     }
@@ -264,11 +298,26 @@ int main(int argc, char **argv)
     }
     if (!stage_dir) stage_dir = dir;
     if (provided < MPI_THREAD_MULTIPLE && !rank) fprintf(stderr, "warning: MPI_THREAD_MULTIPLE not provided\n");
+    /* Counters of the main thread (perf_event_open is per thread; the other
+     * threads, including those the DM starts later, are covered by process
+     * CPU time minus main-thread CPU time). */
+    ctr_init(rank);
+    int nnodes;
+    {
+        MPI_Comm node;
+        int lrank, leader;
+        MPI_Comm_split_type(MPI_COMM_WORLD, MPI_COMM_TYPE_SHARED, rank, MPI_INFO_NULL, &node);
+        MPI_Comm_rank(node, &lrank);
+        leader = lrank == 0;
+        MPI_Allreduce(&leader, &nnodes, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+        MPI_Comm_free(&node);
+    }
 
     /* ---- I/O layout ---- */
     int rd = (pat == P_BDCATS || pat == P_RESTART);
     io_ctx ctx = {MPI_COMM_WORLD, rank, nranks, !strcmp(mode, "async"), durable,
-                  rd ? stage_dir : dir, pat == P_RESTART ? "restart" : "vpic", 0, NULL, 0, NULL};
+                  rd ? stage_dir : dir, pat == P_RESTART ? "restart" : "vpic", 0, NULL, 0, NULL,
+                  {NAN, NAN, NAN, NAN, NAN, NAN}};
     if (pat == P_RESTART) { ctx.nvars = 1; ctx.vars = restart_vars; }
     else { ctx.nvars = 8; ctx.vars = vpic_vars; }
     size_t rec = 0;
@@ -349,11 +398,15 @@ int main(int argc, char **argv)
     if (k != K_NONE) {
         if (units < 0) units = calibrate(k, tcomp, MPI_COMM_WORLD, mem[0], sb);
         MPI_Bcast(&units, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+        ctr_nan(alone_acc);
+        alone_acc[A_HMPI] = alone_acc[A_HRUN] = alone_acc[A_KERN] = 0;
+        alone_on = 1;
         for (int r = 0; r < alone_reps; r++) {
             double dm;
             t_alone += timed_max(k, units, MPI_COMM_WORLD, mem[0], sb, &dm) / alone_reps;
             t_dm_alone += dm / alone_reps;
         }
+        alone_on = 0;
     } else {
         units = 0;
     }
@@ -390,9 +443,23 @@ int main(int argc, char **argv)
     enum { TC, TI, TW, TD, NT };
     double *tm = calloc((size_t)steps * NT, sizeof *tm);
 #define T(s, x) tm[(size_t)(s) * NT + (x)]
-    double a, b;
+    /* Root-cause table, per step and rank (see README "Root-cause columns").
+     * Phases: compute = the COMPUTE interval (kernel + output + DM compute
+     * hooks); io = the rest of the step (issue, wait, barrier, reads of
+     * vpic+bdcats). */
+    enum { R_TSS, R_TCS, R_TCE, R_TIE, R_TSE, R_COMP, R_ISSUE, R_WAIT, R_CC, R_CI = R_CC + CTR_N,
+           R_IPC = R_CI + CTR_N, R_LLCK, R_KBW, R_HMPI, R_HSTEN, R_ST, R_N = R_ST + (int)IO_STATS_N };
+    double *rt = malloc((size_t)steps * R_N * sizeof *rt);
+#define RT(s, x) rt[(size_t)(s) * R_N + (x)]
+    for (size_t i = 0; i < (size_t)steps * R_N; i++) rt[i] = NAN;
+    double kbpu = kernel_bytes_per_unit(k);
+    double a, b, h0[2], h1[2];
+    ctr_snap cs_step, cs_c0, cs_c1, cs_end;
 #define COMPUTE(s, outbuf)                                                   \
     do {                                                                     \
+        ctr_read(&cs_c0);                                                    \
+        halo_times(k, &h0[0], &h0[1]);                                       \
+        RT(s, R_TCS) = rt_now();                                             \
         a = now();                                                           \
         if (be && be->compute_begin) be->compute_begin(&ctx);                \
         if (k != K_NONE) kernel_run(k, units);                               \
@@ -401,14 +468,29 @@ int main(int argc, char **argv)
         if (be && be->compute_end) be->compute_end(&ctx);                    \
         T(s, TD) += now() - b;                                               \
         T(s, TC) += b - a;                                                   \
+        RT(s, R_TCE) = rt_now();                                             \
+        halo_times(k, &h1[0], &h1[1]);                                       \
+        ctr_read(&cs_c1);                                                    \
+        ctr_accum(&RT(s, R_CC), &cs_c0, &cs_c1);                             \
+        RT(s, R_HMPI) = h1[0] - h0[0];                                       \
+        RT(s, R_HSTEN) = (h1[1] - h0[1]) - (h1[0] - h0[0]);                  \
+        RT(s, R_KBW) = kbpu > 0 && b > a ? kbpu * units / (b - a) / 1e9 : NAN; \
+        ctr_accum(&RT(s, R_CI), &cs_step, &cs_c0);                           \
+        cs_step = cs_c1;                                                     \
     } while (0)
-#define TIMED(s, x, stmt) do { a = now(); stmt; T(s, x) += now() - a; } while (0)
+    /* TIMED is used for I/O calls and the I/O-phase barrier only. */
+#define TIMED(s, x, stmt) do { a = now(); stmt; T(s, x) += now() - a; RT(s, R_TIE) = rt_now(); } while (0)
 #define BARRIER(s) TIMED(s, TW, MPI_Barrier(MPI_COMM_WORLD))
 
     MPI_Barrier(MPI_COMM_WORLD);
     double t0 = now();
     for (int s = 0; s < steps; s++) {
         void **cur = bufs[s % 2];
+        for (size_t i = 0; i < IO_STATS_N; i++) ((double *)&ctx.st)[i] = NAN;
+        ctr_nan(&RT(s, R_CC));
+        ctr_nan(&RT(s, R_CI));
+        RT(s, R_TSS) = rt_now();
+        ctr_read(&cs_step);
         switch (pat) {
         case P_VPIC:
             COMPUTE(s, cur[0]);
@@ -454,11 +536,16 @@ int main(int argc, char **argv)
             }
             break;
         }
+        ctr_read(&cs_end);
+        ctr_accum(&RT(s, R_CI), &cs_step, &cs_end);
+        RT(s, R_TSE) = rt_now();
+        if (s + 1 < steps) memcpy(&RT(s, R_ST), &ctx.st, sizeof ctx.st);
         if (rank == 0 && getenv("AIO_DEBUG"))
             fprintf(stderr, "[aio] step %d comp=%.4f issue=%.4f wait=%.4f dm=%.4f\n", s, T(s, TC),
                     T(s, TI), T(s, TW), T(s, TD));
     }
     double tf = now();
+    ctr_read(&cs_step);
     if (be) {
         be->write_wait(&ctx);
         be->read_wait(&ctx);
@@ -469,6 +556,22 @@ int main(int argc, char **argv)
     tf = t_end - tf;
     T(steps - 1, TW) += tf;
     double total = t_end - t0;
+    /* The final drain + close belongs to the last step's I/O phase. */
+    ctr_read(&cs_end);
+    ctr_accum(&RT(steps - 1, R_CI), &cs_step, &cs_end);
+    RT(steps - 1, R_TIE) = RT(steps - 1, R_TSE) = rt_now();
+    memcpy(&RT(steps - 1, R_ST), &ctx.st, sizeof ctx.st);
+    for (int s = 0; s < steps; s++) {
+        RT(s, R_COMP) = T(s, TC);
+        RT(s, R_ISSUE) = T(s, TI);
+        RT(s, R_WAIT) = T(s, TW);
+        /* process and thread CPU clocks are read a few ns apart: clamp the
+         * resulting sub-microsecond negative background CPU */
+        RT(s, R_CC + CTR_BG_CPU) = clamp0(RT(s, R_CC + CTR_BG_CPU));
+        RT(s, R_CI + CTR_BG_CPU) = clamp0(RT(s, R_CI + CTR_BG_CPU));
+        RT(s, R_IPC) = RT(s, R_CC + CTR_INSTR) / RT(s, R_CC + CTR_CYCLES);
+        RT(s, R_LLCK) = 1e3 * RT(s, R_CC + CTR_LLC) / RT(s, R_CC + CTR_INSTR);
+    }
 
     /* ---- reduce: per-step max over ranks ---- */
     double *tmax = calloc((size_t)steps * NT, sizeof *tmax), *iorank = calloc(steps, sizeof *iorank);
@@ -478,6 +581,49 @@ int main(int argc, char **argv)
     MPI_Reduce(iorank, iomax, steps, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     MPI_Reduce(&tf, &tf_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     MPI_Reduce(&total, &total_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+
+    /* ---- root-cause table: gather every rank (who was slow), aggregate per step ---- */
+    static char cnames[2 * CTR_N][40];
+    mcol rcol[R_N];
+    {
+        static const char *const stn[IO_STATS_N] = {"dm_pending_at_issue", "dm_queued_ops", "adios_begin_step_s",
+                                                    "adios_puts_s", "adios_end_step_s", "io_memcpy_bytes"};
+        const mcol fixed[] = {{"t_step_start", AGG_MIN}, {"t_compute_start", AGG_MIN}, {"t_compute_end", AGG_MAX},
+                              {"t_io_end", AGG_MAX},     {"t_step_end", AGG_MAX},      {"compute_s", AGG_MAX},
+                              {"io_issue_s", AGG_MAX},   {"io_wait_s", AGG_MAX}};
+        for (int i = 0; i < R_CC; i++) rcol[i] = fixed[i];
+        for (int i = 0; i < CTR_N; i++) {
+            snprintf(cnames[i], sizeof cnames[i], "%s_compute", ctr_names[i]);
+            snprintf(cnames[CTR_N + i], sizeof cnames[i], "%s_io", ctr_names[i]);
+            rcol[R_CC + i] = (mcol){cnames[i], AGG_MAX};
+            rcol[R_CI + i] = (mcol){cnames[CTR_N + i], AGG_MAX};
+        }
+        rcol[R_IPC] = (mcol){"ipc_compute", AGG_NONE};
+        rcol[R_LLCK] = (mcol){"llc_miss_per_kinst_compute", AGG_NONE};
+        rcol[R_KBW] = (mcol){"kernel_bw_gbs", AGG_SUM};
+        rcol[R_HMPI] = (mcol){"halo_mpi_s", AGG_MAX};
+        rcol[R_HSTEN] = (mcol){"halo_stencil_s", AGG_MAX};
+        for (int i = 0; i < (int)IO_STATS_N; i++) rcol[R_ST + i] = (mcol){stn[i], AGG_MAX};
+        rcol[R_ST + (int)IO_STATS_N - 1].agg = AGG_SUM; /* io_memcpy_bytes: summed like `bytes` */
+    }
+    char *hosts = NULL;
+    int *pids = NULL;
+    double *rall = mt_gather(rt, steps, R_N, MPI_COMM_WORLD, &hosts, &pids);
+    /* standalone counters: sums (for ratios) and max over ranks, per rep */
+    double asum[A_N + 1], amax[A_N + 1];
+    for (int i = 0; i < A_N; i++) alone_acc[i] /= alone_reps > 0 ? alone_reps : 1;
+    if (k == K_NONE || alone_reps < 1) for (int i = 0; i < A_N; i++) alone_acc[i] = NAN;
+    {
+        double loc[A_N + 1];
+        memcpy(loc, alone_acc, sizeof alone_acc);
+        loc[CTR_BG_CPU] = clamp0(loc[CTR_BG_CPU]);
+        loc[A_HRUN] -= loc[A_HMPI]; /* stencil part of the halo kernel */
+        /* achieved kernel bandwidth of this rank alone (same definition as kernel_bw_gbs) */
+        loc[A_N] = kbpu > 0 && loc[A_KERN] > 0 ? kbpu * units / loc[A_KERN] / 1e9 : NAN;
+        MPI_Reduce(loc, asum, A_N + 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
+        MPI_Reduce(loc, amax, A_N + 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    }
+    double kbw_alone = asum[A_N] / nnodes;
 
     if (!rank) {
         double comp = 0, io = 0, iss = 0, wt = 0, dm = 0;
@@ -489,36 +635,105 @@ int main(int argc, char **argv)
             dm += TM(s, TD) / steps; io += iomax[s] / steps;
         }
         double gb = step_b * steps / 1e9;
+        /* Per-step root-cause values (appended to the steps CSV; their means
+         * over steps 1.. go to the summary). */
+        enum { NSV_MAX = 64 };
+        const char *svn[NSV_MAX];
+        int nsv = 0;
+        double *sv = malloc((size_t)steps * NSV_MAX * sizeof *sv);
+#define SV(s, j) sv[(size_t)(s) * NSV_MAX + (j)]
+        for (int s = 0; s < steps; s++) {
+            int j = 0;
+#define ADD(nm, v) do { svn[j] = (nm); SV(s, j) = (v); j++; } while (0)
+#define AGG(c) mt_agg(rall, nranks, steps, R_N, s, (c), rcol[c].agg)
+#define SUMC(c) mt_agg(rall, nranks, steps, R_N, s, (c), AGG_SUM)
+            for (int c = R_TSS; c <= R_TSE; c++) ADD(rcol[c].name, AGG(c));
+            ADD("slowest_rank", mt_argmax(rall, nranks, steps, R_N, s, R_COMP));
+            for (int c = R_CC; c < R_CC + 2 * CTR_N; c++) ADD(rcol[c].name, AGG(c));
+            ADD("ipc_compute", SUMC(R_CC + CTR_INSTR) / SUMC(R_CC + CTR_CYCLES));
+            ADD("llc_miss_per_kinst_compute", 1e3 * SUMC(R_CC + CTR_LLC) / SUMC(R_CC + CTR_INSTR));
+            ADD("kernel_bw_node_gbs", SUMC(R_KBW) / nnodes);
+            ADD("kernel_bw_alone_node_gbs", kbw_alone);
+            for (int c = R_HMPI; c < R_N; c++) ADD(rcol[c].name, AGG(c));
+            nsv = j;
+#undef ADD
+#undef AGG
+#undef SUMC
+        }
         if (steps_csv) {
             FILE *f = fopen(steps_csv, "w");
             if (!f) fprintf(stderr, "cannot write %s: %s\n", steps_csv, strerror(errno));
             else {
-                fprintf(f, "step,rank_max_compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes\n");
-                for (int s = 0; s < steps; s++)
-                    fprintf(f, "%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.0f\n", s, TM(s, TC), alone, TM(s, TI),
+                fprintf(f, "step,rank_max_compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes");
+                for (int j = 0; j < nsv; j++) fprintf(f, ",%s", svn[j]);
+                fprintf(f, ",counters\n");
+                for (int s = 0; s < steps; s++) {
+                    fprintf(f, "%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.0f", s, TM(s, TC), alone, TM(s, TI),
                             TM(s, TW), TM(s, TD), step_b);
+                    for (int j = 0; j < nsv; j++) { fputc(',', f); mt_put(f, svn[j], SV(s, j)); }
+                    fprintf(f, ",%s\n", ctr_status());
+                }
                 fclose(f);
             }
         }
+        if (ranks_csv) mt_write_ranks(ranks_csv, rcol, R_N, rall, nranks, steps, hosts, pids);
         FILE *f = csv ? fopen(csv, "a") : stdout;
         if (!f) { fprintf(stderr, "cannot write %s: %s\n", csv, strerror(errno)); f = stdout; }
-        if (f != stdout && ftell(f) == 0)
+        int new_file = f != stdout && ftell(f) == 0;
+        if (new_file)
             fprintf(f, "config,workload,io,mode,pattern,kernel,tag,durable,nranks,mib_per_rank,steps,"
                        "ratio,tcomp_target,units,t_alone,t_read_alone,t_dm_alone,t_comp,slowdown,t_dm,"
-                       "t_io_issue,t_io_wait,t_io_step,t_final,t_total,t_init,gb,gbs\n");
+                       "t_io_issue,t_io_wait,t_io_step,t_final,t_total,t_init,gb,gbs");
+        /* root-cause summary: means over steps 1.. (step 0 = warm-up) of the
+         * steps-CSV columns below, plus the standalone (alone) counterparts */
+        static const char *const sumcols[] = {
+            "main_cpu_s_compute", "bg_cpu_s_compute", "main_cpu_s_io", "bg_cpu_s_io", "vcsw_compute",
+            "ivcsw_compute", "vcsw_io", "ivcsw_io", "task_clock_s_compute", "ctx_switches_compute",
+            "cpu_migrations_compute", "ipc_compute", "llc_miss_per_kinst_compute", "kernel_bw_node_gbs",
+            "halo_mpi_s", "halo_stencil_s", "dm_pending_at_issue", "dm_queued_ops", "adios_begin_step_s",
+            "adios_puts_s", "adios_end_step_s", "io_memcpy_bytes"};
+        const int nsum = (int)(sizeof sumcols / sizeof *sumcols);
+        if (new_file) {
+            for (int i = 0; i < nsum; i++) fprintf(f, ",%s", sumcols[i]);
+            fprintf(f, ",ipc_alone,llc_miss_per_kinst_alone,main_cpu_s_alone,bg_cpu_s_alone,"
+                       "kernel_bw_alone_node_gbs,halo_mpi_alone_s,halo_stencil_alone_s,nnodes,counters\n");
+        }
         fprintf(f, "%s,%s,%s,%s,%s,%s,%s,%d,%d,%.3f,%d,%.4g,%.4f,%.6g,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,"
-                   "%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n",
+                   "%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f",
                 config, workload, io_name, mode, pattern_names[pat], kname, tag, durable, nranks,
                 sb / 1048576.0, steps, ratio, tcomp, units, t_alone, t_read_alone, t_dm_alone, comp,
                 alone > 0 ? comp / alone : 0, dm, iss, wt, io, tf_max, total_max, t_init, gb,
                 total_max > 0 ? gb / total_max : 0);
+        /* (the row has no trailing newline yet) */
+        {
+            double *col = malloc(steps * sizeof *col);
+            for (int i = 0; i < nsum; i++) {
+                int j = 0;
+                while (j < nsv && strcmp(svn[j], sumcols[i])) j++;
+                for (int s = 0; s < steps; s++) col[s] = j < nsv ? SV(s, j) : NAN;
+                fputc(',', f);
+                mt_put(f, sumcols[i], mt_mean(col, steps, 1));
+            }
+            free(col);
+            double av[] = {asum[CTR_INSTR] / asum[CTR_CYCLES], 1e3 * asum[CTR_LLC] / asum[CTR_INSTR],
+                           amax[CTR_MAIN_CPU], amax[CTR_BG_CPU],
+                           kbw_alone, amax[A_HMPI], amax[A_HRUN]};
+            for (size_t i = 0; i < sizeof av / sizeof *av; i++) { fputc(',', f); mt_put(f, "", av[i]); }
+            fprintf(f, ",%d,%s\n", nnodes, ctr_status());
+        }
         if (f != stdout) fclose(f);
+        free(sv);
         fprintf(stderr,
                 "%s/%s/%s/%s P=%d alone=%.3f comp=%.3f (x%.2f) io/step=%.3f (issue %.3f wait %.3f) "
                 "final=%.3f total=%.3f\n",
                 io_name, mode, pattern_names[pat], kname, nranks, alone, comp, alone > 0 ? comp / alone : 0,
                 io, iss, wt, tf_max, total_max);
     }
+    free(rall);
+    free(hosts);
+    free(pids);
+    free(rt);
+    ctr_finalize();
     kernel_teardown(k);
     for (int bb = 0; bb < NSETS; bb++) free(mem[bb]);
     MPI_Finalize();

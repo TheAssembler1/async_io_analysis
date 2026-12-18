@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Merge per-config result CSVs with the run matrix.
 
-  bench/common/collect.py [--outdir $AIO_OUTDIR] [--xlsx eval_run_matrix.xlsx] [-o results.csv] [--steps]
+  bench/common/collect.py [--outdir $AIO_OUTDIR] [--xlsx eval_run_matrix.xlsx] [-o results.csv] [--steps] [--why]
 
 Reads $AIO_OUTDIR/<config>.csv (one summary row per config, DESIGN.md contract; the config ID is
 taken from a config/config_id column if present, else from the file name) and writes one table:
 matrix columns (Config ID, Workload, Data manager, Mode, ...) + every result column, prefixed
 "r_" when a name clashes. Also adds the job status (rc, wall seconds) from *.status files.
 With --steps, also concatenates <config>.steps.csv into <output>.steps.csv with a config column.
+With --why, joins the per-node sampler files (bench/common/sampler.py) with the step phase
+timestamps and writes <output>.why_threads.csv and <output>.why_node.csv (see why.py and
+DESIGN.md "Root-cause data"), and prints a short per-config summary.
 Stdlib + openpyxl only (no pandas needed on login nodes).
 """
 import argparse
@@ -41,12 +44,61 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def overhead(outdir, out):
+    """Profiling overhead: per config, mean per-step compute / I/O / step time with profiling on
+    (<id>.steps.csv) vs off (<id>-noprof.steps.csv), skipping step 0 (warm-up). A difference is
+    flagged when it exceeds 2 standard errors of the profiling-off steps (step-to-step spread)."""
+    import statistics as st
+
+    def series(path):
+        rows = read_csv(path)[1:]
+        def col(*names):
+            for n in names:
+                v = [float(r[n]) for r in rows if r.get(n) not in (None, "")]
+                if v:
+                    return v
+            return []
+        comp = col("rank_max_compute_s")
+        io = [a + b for a, b in zip(col("io_issue_s"), col("io_wait_s"))]
+        return {"compute_s": comp, "io_s": io, "step_s": [a + b for a, b in zip(comp, io)]}
+
+    rows = []
+    for off in sorted(glob.glob(os.path.join(outdir, "*-noprof.steps.csv"))):
+        cid = os.path.basename(off)[:-len("-noprof.steps.csv")]
+        on = os.path.join(outdir, cid + ".steps.csv")
+        if not os.path.exists(on):
+            continue
+        s_on, s_off = series(on), series(off)
+        for k in ("compute_s", "io_s", "step_s"):
+            x, y = s_on[k], s_off[k]
+            if len(x) < 2 or len(y) < 2:
+                continue
+            mx, my = st.mean(x), st.mean(y)
+            se = st.stdev(y) / len(y) ** 0.5
+            rows.append({"config": cid, "metric": k, "mean_profiled": f"{mx:.6g}", "mean_unprofiled": f"{my:.6g}",
+                         "diff_pct": f"{100 * (mx - my) / my:.2f}" if my else "",
+                         "unprofiled_cv_pct": f"{100 * st.stdev(y) / my:.2f}" if my else "",
+                         "significant": int(abs(mx - my) > 2 * se)})
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["config", "metric", "mean_profiled", "mean_unprofiled", "diff_pct",
+                                          "unprofiled_cv_pct", "significant"])
+        w.writeheader()
+        w.writerows(rows)
+    sig = sum(int(r["significant"]) for r in rows)
+    print(f"overhead: {len(rows)} comparisons, {sig} beyond 2 s.e. of the unprofiled per-step spread -> {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--outdir", default=os.environ.get("AIO_OUTDIR", "."))
     ap.add_argument("--xlsx", default="/mnt/project-files/eval-plan/eval_run_matrix.xlsx")
     ap.add_argument("-o", "--output", default="results.csv")
     ap.add_argument("--steps", action="store_true")
+    ap.add_argument("--why", action="store_true", help="root-cause tables from the sampler files")
+    ap.add_argument("--why-per-step", action="store_true", help="with --why: one row per step too")
+    ap.add_argument("--overhead", action="store_true",
+                    help="compare <id> with <id>-noprof (matrix.py --profiling both) -> <o>.overhead.csv")
+    ap.add_argument("--quiet", action="store_true", help="with --why: no per-config summary")
     a = ap.parse_args()
 
     matrix = load_matrix(a.xlsx) if os.path.exists(a.xlsx) else {}
@@ -59,7 +111,8 @@ def main():
 
     out_rows, res_cols = [], []
     files = sorted(p for p in glob.glob(os.path.join(a.outdir, "*.csv"))
-                   if not p.endswith(".steps.csv") and os.path.abspath(p) != os.path.abspath(a.output))
+                   if "." not in os.path.basename(p)[:-4]  # <id>.csv only (not .steps/.ranks/.node*/.bind)
+                   and os.path.abspath(p) != os.path.abspath(a.output))
     for p in files:
         stem = os.path.basename(p)[:-4]
         for r in read_csv(p):
@@ -102,6 +155,14 @@ def main():
             w.writeheader()
             w.writerows(all_rows)
         print(f"{n} step rows -> {steps_out}")
+
+    if a.overhead:
+        overhead(a.outdir, os.path.splitext(a.output)[0] + ".overhead.csv")
+
+    if a.why:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import why
+        why.run(a.outdir, os.path.splitext(a.output)[0], per_step=a.why_per_step, quiet=a.quiet)
 
 
 if __name__ == "__main__":

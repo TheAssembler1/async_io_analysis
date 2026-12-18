@@ -64,6 +64,15 @@ static MG_REAL *SEND_BUFFER[MAX_NUM_NEIGHBORS], *RECV_BUFFER[MAX_NUM_NEIGHBORS];
 static int COUNT_SEND[MAX_NUM_NEIGHBORS];
 static MPI_Request MSG_REQS[2 * MAX_NUM_NEIGHBORS]; /* recvs, then sends */
 static volatile MG_REAL GSUM;
+/* aio_bench: cumulative seconds in MPI (Irecv/Isend posting, Waitany,
+ * Allreduce) and in minighost_run, for the halo_mpi_s / halo_stencil_s split. */
+static double MG_MPI_S, MG_RUN_S;
+
+void minighost_times(double *mpi_s, double *run_s)
+{
+    *mpi_s = MG_MPI_S;
+    *run_s = MG_RUN_S;
+}
 
 /* Fortran column-major GRID(I,J,K) of one variable. */
 #define G(g, I, J, K) (g)[(size_t)(I) + (size_t)(NX + 2) * ((size_t)(J) + (size_t)(NY + 2) * (size_t)(K))]
@@ -222,7 +231,9 @@ static void MG_UNPACK_BSPMA(void)
 {
     for (int L = 0; L < 2 * MAX_NUM_NEIGHBORS; L++) {
         int IWHICH;
+        double t0 = now();
         MPI_Waitany(2 * MAX_NUM_NEIGHBORS, MSG_REQS, &IWHICH, MPI_STATUS_IGNORE);
+        MG_MPI_S += now() - t0;
         if (IWHICH == MPI_UNDEFINED) break;
         if (IWHICH < MAX_NUM_NEIGHBORS) {
             size_t OFFSET = 0;
@@ -235,10 +246,14 @@ static void MG_UNPACK_BSPMA(void)
 static void MG_BSPMA(void)
 {
     if (NUMPES == 1) return;
+    double t0 = now();
     MG_IRECV();
+    MG_MPI_S += now() - t0;
     for (int d = 0; d < MAX_NUM_NEIGHBORS; d++) COUNT_SEND[d] = 0;
     for (int IVAR = 0; IVAR < NVARS; IVAR++) MG_PACK(VAR(IVAR));
+    t0 = now();
     MG_SEND_BSPMA();
+    MG_MPI_S += now() - t0;
     MG_UNPACK_BSPMA();
 }
 
@@ -267,13 +282,16 @@ static MG_REAL MG_SUM_GRID(const MG_REAL *grid)
     for (int K = 1; K <= NZ; K++)
         for (int J = 1; J <= NY; J++)
             for (int I = 1; I <= NX; I++) LSUM += G(grid, I, J, K);
+    double t0 = now();
     MPI_Allreduce(&LSUM, &gsum, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_MG);
+    MG_MPI_S += now() - t0;
     return gsum;
 }
 
 /* DRIVER_BSPMA time-step loop body. */
 void minighost_run(long tsteps)
 {
+    double t0 = now();
     for (long TSTEP = 0; TSTEP < tsteps; TSTEP++) {
         MG_BSPMA();
         for (int IVAR = 0; IVAR < NVARS; IVAR++) {
@@ -281,4 +299,5 @@ void minighost_run(long tsteps)
             GSUM = MG_SUM_GRID(VAR(IVAR));
         }
     }
+    MG_RUN_S += now() - t0;
 }

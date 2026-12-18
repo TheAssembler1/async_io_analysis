@@ -103,10 +103,25 @@ static void bp5_write_issue(io_ctx *c, int step, void *const *bufs)
     adios2_step_status st;
     (void)step;
     /* In async mode, BeginStep/EndStep block only if the previous step's
-     * background write is still running. */
+     * background write is still running.  Root-cause stats: time in
+     * BeginStep, Put (+PerformPuts) and EndStep.  Async: PerformPuts is
+     * called explicitly so that the copy of the deferred blocks into the BP5
+     * buffer (BP5Serializer::DumpDeferredBlocks, forced by AsyncWrite) is
+     * timed apart from EndStep; EndStep would make the same copy.  Sync:
+     * no PerformPuts (it would force a copy that EndStep avoids: large
+     * deferred blocks are written from the user buffer). */
+    double t0 = now();
     CHK(adios2_begin_step(s->eng, adios2_step_mode_append, -1.0f, &st));
+    double t1 = now();
     for (int v = 0; v < c->nvars; v++) CHK(adios2_put(s->eng, s->var[v], bufs[v], adios2_mode_deferred));
+    if (c->async) CHK(adios2_perform_puts(s->eng));
+    double t2 = now();
     CHK(adios2_end_step(s->eng));
+    double t3 = now();
+    io_stat_add(&c->st.a2_begin_s, t1 - t0);
+    io_stat_add(&c->st.a2_puts_s, t2 - t1);
+    io_stat_add(&c->st.a2_end_s, t3 - t2);
+    io_stat_add(&c->st.memcpy_bytes, c->async ? (double)step_bytes(c) : 0);
 }
 
 static void bp5_write_wait(io_ctx *c) { (void)c; /* completion is only observable at Close */ }
@@ -118,7 +133,9 @@ static void bp5_read_issue(io_ctx *c, int step, void *const *bufs)
     size_t start = c->n * c->rank, count = c->n;
     if (step != s->rstep && c->rank == 0)
         fprintf(stderr, "[adios2] WARNING: streaming reader at step %d, asked for %d\n", s->rstep, step);
+    double t0 = now();
     CHK(adios2_begin_step(s->eng, adios2_step_mode_read, -1.0f, &st));
+    io_stat_add(&c->st.a2_begin_s, now() - t0);
     if (st != adios2_step_status_ok) {
         fprintf(stderr, "[adios2] no step %d in staged file (status %d)\n", step, (int)st);
         MPI_Abort(c->comm, 5);
@@ -131,13 +148,23 @@ static void bp5_read_issue(io_ctx *c, int step, void *const *bufs)
         CHK(adios2_set_selection(var, 1, &start, &count));
         CHK(adios2_get(s->eng, var, bufs[v], c->async ? adios2_mode_deferred : adios2_mode_sync));
     }
-    if (!c->async) { CHK(adios2_end_step(s->eng)); s->in_step = 0; }
+    if (!c->async) {
+        double t1 = now();
+        CHK(adios2_end_step(s->eng));
+        io_stat_add(&c->st.a2_end_s, now() - t1);
+        s->in_step = 0;
+    }
 }
 
 static void bp5_read_wait(io_ctx *c)
 {
     bp5_state *s = c->priv;
-    if (s->in_step) { CHK(adios2_end_step(s->eng)); s->in_step = 0; }
+    if (s->in_step) {
+        double t1 = now();
+        CHK(adios2_end_step(s->eng));
+        io_stat_add(&c->st.a2_end_s, now() - t1);
+        s->in_step = 0;
+    }
 }
 
 static void bp5_close(io_ctx *c)

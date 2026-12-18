@@ -81,6 +81,11 @@ void kernel_output(kernel_t k, void *out, size_t bytes)
     else if (out && bytes) ((volatile char *)out)[0] ^= 1; /* host data is already in place */
 }
 
+double kernel_bytes_per_unit(kernel_t k)
+{
+    return k == K_STREAM ? stream_bytes_per_sweep() : 0;
+}
+
 void kernel_teardown(kernel_t k)
 {
     if (k == K_GPU_SPIN || k == K_GPU_BLOCK) gpu_teardown();

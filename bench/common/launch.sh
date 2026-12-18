@@ -22,6 +22,21 @@
 # AIO_DRYRUN=1 prints the launcher commands without running anything (test generated jobs).
 # AIO_LAUNCH_BIND=launcher keeps the launcher's own binding instead (srun --cpu-bind=cores,
 # flux default mpibind, mpiexec --bind-to core) and disables aio_bind.sh.
+#
+# Root-cause data (DESIGN.md "Root-cause data"):
+#   AIO_SAMPLE=1 (default) runs bench/common/sampler.py on every node of the allocation for the
+#     whole config (started at the first aio_launch, stopped in aio_finalize; 100 ms,
+#     AIO_SAMPLE_MS) -> $AIO_OUTDIR/<config>.node<host>.{samples,node,cpu}.csv.gz, .threads.csv,
+#     .gpu.csv, .sampler.json. Launched with `srun --overlap` (Slurm), `flux exec -r all` (Flux:
+#     outside the scheduler, so it cannot block --exclusive steps) or in the background (local).
+#   $AIO_OUTDIR/<config>.env.json: hosts, topology, binding applied per process, DM env, modules,
+#     library versions, Lustre striping / lfs df, kernel, perf_event_paranoid (envsnap.py).
+#   AIO_TRACE=none|darshan|adios2|asyncvol|pdc|gpu|all (comma list; default none): traces into
+#     $AIO_OUTDIR/trace/<config>/. darshan: LD_PRELOAD libdarshan + DXT; adios2: Profile=On
+#     (profiling.json); asyncvol: vol-async ENABLE_DBG_MSG build (task timeline, rank 0);
+#     pdc: PDC_TIMING build of PDC (server/client timestamp logs); gpu: nsys (CUDA) / rocprofv3
+#     (HIP) on local rank 0 of each node. The trace builds come from build_deps.sh components
+#     darshan, vol-async-trace, pdc-timing.
 
 # shellcheck source=defaults.sh
 source "$(dirname "${BASH_SOURCE[0]}")/defaults.sh"
@@ -149,7 +164,7 @@ aio_pdc_start() {
   fi
   local n=$(( nodes * S ))
   rm -f "$PDC_TMPDIR/server.cfg"
-  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "$AIO_PREFIX/bin/pdc_server"
+  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server"
   _aio_log "starting $n pdc_server: ${AIO_CMD[*]}"
   if [ "${AIO_DRYRUN:-0}" = 1 ]; then AIO_PDC_PID=dryrun; return 0; fi
   (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") > "$AIO_DATADIR/pdc_server.log" 2>&1 &
@@ -169,7 +184,7 @@ aio_pdc_start() {
 
 aio_pdc_stop() {
   [ -n "${AIO_PDC_PID:-}" ] || return 0
-  _aio_build_cmd util 1 1 0 1 -- "$AIO_PREFIX/bin/close_server"
+  _aio_build_cmd util 1 1 0 1 -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/close_server"
   _aio_log "stopping pdc servers: ${AIO_CMD[*]}"
   if [ "$AIO_PDC_PID" = dryrun ]; then AIO_PDC_PID=; return 0; fi
   (cd "$AIO_DATADIR" && timeout 120 "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 || _aio_log "close_server failed"
@@ -181,12 +196,145 @@ aio_pdc_stop() {
   AIO_PDC_PID=
 }
 
+# ---------------------------------------------------------------- root-cause data
+_aio_has_trace() {  # <kind>: is it in AIO_TRACE (comma list, or all)?
+  local t=",${AIO_TRACE:-none},"
+  [[ $t == *",all,"* || $t == *",$1,"* ]]
+}
+
+# Trace mode: export what the workload / aio_bind.sh need. Kinds that do not apply to this
+# config (adios2 for hdf5, gpu without GPUs, ...) are skipped silently.
+aio_trace_env() {
+  unset AIO_TRACE_DIR AIO_TRACE_PRELOAD AIO_TRACE_GPU AIO_TRACE_ASYNCVOL
+  [ "${AIO_TRACE:-none}" != none ] || return 0
+  export AIO_TRACE_DIR=$AIO_OUTDIR/trace/$AIO_CONFIG_ID
+  mkdir -p "$AIO_TRACE_DIR"
+  if _aio_has_trace darshan; then
+    # Darshan DXT: per-operation POSIX / MPI-IO (and HDF5 module) trace with timestamps. Our own
+    # HDF5 needs a darshan-runtime built against it (build_deps.sh darshan); the system darshan
+    # module (Perlmutter) only covers POSIX/MPI-IO of our HDF5 build.
+    local lib=${AIO_DARSHAN_LIB:-$AIO_PREFIX/darshan/lib/libdarshan.so}
+    if [ -e "$lib" ] || [ "${AIO_DRYRUN:-0}" = 1 ]; then
+      export AIO_TRACE_PRELOAD=$lib DXT_ENABLE_IO_TRACE=1 DARSHAN_LOGPATH=$AIO_TRACE_DIR/darshan
+      export DARSHAN_MODMEM=${DARSHAN_MODMEM:-64}   # MiB per module; DXT records fill the default 2 MiB fast
+      mkdir -p "$DARSHAN_LOGPATH"
+    else
+      _aio_log "AIO_TRACE darshan: $lib missing (bench/deps/build_deps.sh darshan); skipped"
+    fi
+  fi
+  if _aio_has_trace adios2 && [ "$AIO_DM" = adios2 ]; then
+    # BP5 writes <name>.bp/profiling.json (per-rank transport / aggregation timings); copied at the end
+    AIO_ADIOS2_PARAMS="${AIO_ADIOS2_PARAMS:+$AIO_ADIOS2_PARAMS;}Profile=On;ProfileUnits=Microseconds"
+    export AIO_ADIOS2_PARAMS
+  fi
+  if _aio_has_trace asyncvol && [ "$AIO_DM" = hdf5 ] && [ "$AIO_MODE" = async ]; then
+    # vol-async has no runtime trace switch (v1.9: only compile-time ENABLE_DBG_MSG, which logs
+    # every VOL call and background task_fn entry/exit with gettimeofday() on rank 0).
+    if [ -d "$AIO_PREFIX/lib/hdf5_plugin_trace" ] || [ "${AIO_DRYRUN:-0}" = 1 ]; then
+      export HDF5_PLUGIN_PATH=$AIO_PREFIX/lib/hdf5_plugin_trace AIO_TRACE_ASYNCVOL=1
+    else
+      _aio_log "AIO_TRACE asyncvol: $AIO_PREFIX/lib/hdf5_plugin_trace missing (build_deps.sh vol-async-trace); skipped"
+    fi
+  fi
+  if _aio_has_trace pdc && [ "$AIO_DM" = pdc ]; then
+    # PDC has no runtime timing switch either (PDC_TIMING is a CMake option): use the pdc-timing
+    # build (server + client library); servers write pdc_server_{log_rank,timings}_<r>.csv into
+    # their cwd ($AIO_DATADIR), clients pdc_client_log_rank_<r>.csv into theirs.
+    if [ -x "$AIO_PREFIX/pdc-timing/bin/pdc_server" ] || [ "${AIO_DRYRUN:-0}" = 1 ]; then
+      export AIO_PDC_BIN=$AIO_PREFIX/pdc-timing/bin
+      export LD_LIBRARY_PATH=$AIO_PREFIX/pdc-timing/lib:$LD_LIBRARY_PATH  # CONFIRM: exe linked with RUNPATH (not RPATH) so this wins
+    else
+      _aio_log "AIO_TRACE pdc: $AIO_PREFIX/pdc-timing missing (build_deps.sh pdc-timing); skipped"
+    fi
+  fi
+  if _aio_has_trace gpu && [ "${AIO_GPUS_PER_NODE:-0}" -gt 0 ]; then
+    case ${AIO_GPU_RUNTIME:-} in
+      cuda) export AIO_TRACE_GPU=nsys ;;
+      hip)  export AIO_TRACE_GPU=rocprofv3 ;;
+    esac
+  fi
+  _aio_log "AIO_TRACE=$AIO_TRACE -> $AIO_TRACE_DIR"
+}
+
+# Copy trace artifacts that tools write next to the data / into cwd.
+aio_trace_collect() {
+  [ -n "${AIO_TRACE_DIR:-}" ] && [ -d "$AIO_TRACE_DIR" ] || return 0
+  local f
+  if [ -d "$AIO_DATADIR" ]; then
+    while IFS= read -r f; do
+      cp "$f" "$AIO_TRACE_DIR/$(basename "$(dirname "$f")").profiling.json" 2>/dev/null
+    done < <(find "$AIO_DATADIR" -name profiling.json 2>/dev/null)
+    for f in "$AIO_DATADIR"/pdc_server_*.csv; do [ -e "$f" ] && cp "$f" "$AIO_TRACE_DIR/"; done
+  fi
+  for f in pdc_client_log_rank_*.csv pdc_client_timings_*.csv; do [ -e "$f" ] && mv "$f" "$AIO_TRACE_DIR/"; done
+  return 0
+}
+
+# Per-node sampler for this config: one process per node of the allocation.
+aio_sampler_start() {  # [exe]
+  [ "${AIO_SAMPLE:-1}" = 1 ] || return 0
+  [ "${_AIO_SAMPLER_CFG:-}" != "$AIO_CONFIG_ID" ] || return 0
+  local comm=aio_bench,pdc_server,python,python3
+  if [ -n "${1:-}" ] && [[ ",$comm," != *",$(basename "$1"),"* ]]; then comm="$(basename "$1"),$comm"; fi
+  export AIO_SAMPLE=1 AIO_SAMPLE_PREFIX=$AIO_OUTDIR/$AIO_CONFIG_ID
+  export AIO_SAMPLE_STOP=$AIO_OUTDIR/.sampler-stop.$AIO_CONFIG_ID.$$
+  rm -f "$AIO_SAMPLE_STOP"
+  local s=(python3 "$AIO_COMMON/sampler.py" --prefix "$AIO_SAMPLE_PREFIX.node{host}" --config "$AIO_CONFIG_ID"
+           --comm "${AIO_SAMPLE_COMM:-$comm}" --stop-file "$AIO_SAMPLE_STOP" --gpu-ms 0)
+  local cmd=()
+  case $AIO_LAUNCHER in
+    srun)
+      # --overlap: shares CPUs, memory and GRES with every other step (Slurm >= 20.11; CONFIRM it
+      # never delays the client/server steps on Perlmutter). GPUs are sampled from
+      # inside the client step (aio_bind.sh), where the step's GPUs are visible.
+      cmd=(srun --overlap -N "${SLURM_JOB_NUM_NODES:-$(( AIO_NODES + ${AIO_PDC_SERVER_NODES:-0} ))}"
+           --ntasks-per-node=1 -c 1 --cpu-bind=none --kill-on-bad-exit=0 "${s[@]}") ;;
+    flux)
+      # flux exec runs on every broker (node) without allocating resources, so it never delays a
+      # `flux run --exclusive` step. CONFIRM: flux exec allowed for users inside a batch instance.
+      cmd=(flux exec -r all "${s[@]}") ;;
+    *) cmd=("${s[@]}") ;;
+  esac
+  _aio_log "sampler: ${cmd[*]}"
+  _AIO_SAMPLER_CFG=$AIO_CONFIG_ID
+  if [ "${AIO_DRYRUN:-0}" = 1 ]; then AIO_SAMPLER_PID=dryrun; return 0; fi
+  "${cmd[@]}" > "$AIO_OUTDIR/$AIO_CONFIG_ID.sampler.log" 2>&1 &
+  AIO_SAMPLER_PID=$!
+}
+
+aio_sampler_stop() {
+  [ -n "${AIO_SAMPLER_PID:-}" ] || return 0
+  if [ "$AIO_SAMPLER_PID" != dryrun ]; then
+    touch "$AIO_SAMPLE_STOP"
+    local t=0
+    while kill -0 "$AIO_SAMPLER_PID" 2>/dev/null && [ $t -lt 30 ]; do sleep 0.5; t=$((t + 1)); done
+    kill -0 "$AIO_SAMPLER_PID" 2>/dev/null && { _aio_log "sampler did not stop; killing"; kill "$AIO_SAMPLER_PID"; sleep 1; }
+    wait "$AIO_SAMPLER_PID" 2>/dev/null || true
+    rm -f "$AIO_SAMPLE_STOP"
+  fi
+  AIO_SAMPLER_PID= _AIO_SAMPLER_CFG=
+}
+
+# Static environment of the run -> <config>.env.json (binding / sampler summary added at the end)
+aio_env_snapshot() {  # [exe]
+  [ "${AIO_ENV_SNAPSHOT:-1}" = 1 ] || return 0
+  [ "${AIO_DRYRUN:-0}" = 1 ] && return 0
+  local mods=$AIO_OUTDIR/.modules.$AIO_CONFIG_ID.$$
+  { command -v module >/dev/null 2>&1 && module list 2>&1 || echo "${LOADEDMODULES:-}"; } > "$mods" 2>&1
+  timeout 120 python3 "$AIO_COMMON/envsnap.py" snapshot --out "$AIO_OUTDIR/$AIO_CONFIG_ID.env.json" \
+    ${1:+--exe "$1"} --modules "$mods" 2>/dev/null || _aio_log "envsnap failed"
+  rm -f "$mods"
+}
+
 aio_setup() {
   [ -z "${_AIO_SETUP_DONE:-}" ] || return 0
   mkdir -p "$AIO_OUTDIR"
   rm -rf "$AIO_DATADIR"
   "$AIO_COMMON/stripe.sh" "$AIO_DATADIR" "$(_aio_stripe_count)" "$AIO_STRIPE_SIZE"
   aio_dm_env
+  aio_trace_env
+  export AIO_BIND_LOG=$AIO_OUTDIR/$AIO_CONFIG_ID.bind.csv
+  rm -f "$AIO_BIND_LOG"
   local prev; prev=$(trap -p EXIT | sed -e "s/^trap -- '//" -e "s/' EXIT\$//")
   # shellcheck disable=SC2064
   trap "aio_finalize; ${prev:-:}" EXIT
@@ -194,11 +342,19 @@ aio_setup() {
   _AIO_SETUP_DONE=1
   env | grep -E '^(AIO_|HDF5_|ABT_|ADIOS2_|PDC_|HG_|MPICH_|ROMIO_|FI_|SLURM_JOB_ID|FLUX_JOB_ID)' | sort \
     > "$AIO_OUTDIR/$AIO_CONFIG_ID.env"
+  aio_env_snapshot "${1:-}"
+  aio_sampler_start "${1:-}"
   if [ "$AIO_DM" = pdc ]; then aio_pdc_start || return 1; fi
 }
 
 aio_finalize() {
   aio_pdc_stop
+  aio_sampler_stop
+  if [ -n "${_AIO_SETUP_DONE:-}" ] && [ "${AIO_DRYRUN:-0}" != 1 ]; then
+    aio_trace_collect
+    python3 "$AIO_COMMON/envsnap.py" bind --out "$AIO_OUTDIR/$AIO_CONFIG_ID.env.json" \
+      --bind-log "$AIO_BIND_LOG" --sampler-json "$AIO_OUTDIR/$AIO_CONFIG_ID.node*.sampler.json" 2>/dev/null || true
+  fi
   if [ -n "${_AIO_SETUP_DONE:-}" ] && [ "${AIO_KEEP_DATA:-0}" != 1 ]; then
     cd / && rm -rf "$AIO_DATADIR"
   fi
@@ -209,7 +365,7 @@ aio_launch() {
   local ntasks=
   if [ "${1:-}" = -n ]; then ntasks=$2; shift 2; fi
   [ $# -ge 1 ] || { _aio_log "usage: aio_launch [-n ranks] <exe> [args...]"; return 2; }
-  aio_setup || return 1
+  aio_setup "$1" || return 1
   local nodes=$AIO_NODES ppn=$AIO_PPN
   if [ -n "$ntasks" ] && [ "$ntasks" -lt "$ppn" ]; then nodes=1 ppn=$ntasks; fi
   _aio_build_cmd client "$nodes" "$ppn" 0 "$ntasks" -- "$@"

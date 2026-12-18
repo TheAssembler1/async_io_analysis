@@ -25,7 +25,37 @@ role=$1; shift
 lr=${SLURM_LOCALID:-${FLUX_TASK_LOCAL_ID:-${OMPI_COMM_WORLD_LOCAL_RANK:-${MPI_LOCALRANKID:-${PALS_LOCAL_RANKID:-${PMI_LOCAL_RANK:-0}}}}}}
 gr=${SLURM_PROCID:-${FLUX_TASK_RANK:-${OMPI_COMM_WORLD_RANK:-${PMI_RANK:-${PALS_RANKID:-0}}}}}
 
-if [ "${AIO_BIND:-on}" = off ]; then exec "$@"; fi
+host=$(hostname -s 2>/dev/null || hostname)
+
+# Root-cause data (see DESIGN.md "Root-cause data"), applied right before exec:
+#  - GPU monitor (sampler.py --gpu-only) on local rank 0 of the client step: it sees the step's GPUs
+#  - AIO_TRACE wrappers: LD_PRELOAD (darshan), nsys / rocprofv3 on local rank 0 of each node,
+#    async VOL debug trace (stderr of global rank 0 -> trace dir)
+wrap=()
+if [ "$role" = client ] && [ "$lr" = 0 ] && [ "${AIO_SAMPLE:-0}" = 1 ] && [ "${AIO_GPUS_PER_NODE:-0}" -gt 0 ] \
+   && [ -n "${AIO_SAMPLE_PREFIX:-}" ]; then
+  python3 "$(dirname "${BASH_SOURCE[0]}")/sampler.py" --gpu-only --prefix "$AIO_SAMPLE_PREFIX.node$host" \
+    ${AIO_SAMPLE_STOP:+--stop-file "$AIO_SAMPLE_STOP"} </dev/null >/dev/null 2>&1 &
+fi
+if [ -n "${AIO_TRACE_DIR:-}" ]; then
+  [ -n "${AIO_TRACE_PRELOAD:-}" ] && wrap+=(env "LD_PRELOAD=$AIO_TRACE_PRELOAD${LD_PRELOAD:+:$LD_PRELOAD}")
+  if [ "$role" = client ] && [ "$lr" = 0 ] && [ -n "${AIO_TRACE_GPU:-}" ]; then
+    case $AIO_TRACE_GPU in
+      nsys)  wrap+=(nsys profile --trace=cuda,nvtx,osrt --sample=none --cpuctxsw=none --force-overwrite=true
+                    -o "$AIO_TRACE_DIR/nsys.$host.r$gr") ;;
+      rocprofv3) wrap+=(rocprofv3 --kernel-trace --memory-copy-trace --output-format csv
+                    -d "$AIO_TRACE_DIR/rocprof.$host.r$gr" -o "r$gr" --) ;;  # CONFIRM: rocprofv3 flags on Tuolumne's ROCm
+    esac
+  fi
+  if [ "$role" = client ] && [ "$gr" = 0 ] && [ "${AIO_TRACE_ASYNCVOL:-0}" = 1 ]; then
+    # vol-async built with ENABLE_DBG_MSG prints "[ABT DBG] <sec.usec>: entering/leaving [task_fn]" on rank 0
+    exec 2> >(tee -a "$AIO_TRACE_DIR/asyncvol.rank0.log" >&2)
+  fi
+fi
+
+# Marker for bench/common/sampler.py: processes carrying AIO_BIND_ROLE are workload processes
+# (exported only right before exec, so helper commands of this script do not carry it).
+if [ "${AIO_BIND:-on}" = off ]; then export AIO_BIND_ROLE=$role; exec "${wrap[@]}" "$@"; fi
 
 expand() {  # "0-3,8,10-11" -> "0 1 2 3 8 10 11"
   local IFS=, part a b out=()
@@ -90,6 +120,12 @@ else  # PDC server
 fi
 
 export AIO_MAIN_CPU=$main AIO_ASYNC_CPU=$async AIO_BIND_CPUS=$mask
+# The node sampler (sampler.py) pins itself to AIO_SAMPLE_CPU or the last usable physical core;
+# no workload thread should share it (profiling overhead must stay off the measured cores).
+if [ "${AIO_SAMPLE:-0}" = 1 ]; then
+  hk=${AIO_SAMPLE_CPU:-${cores[$((ncores - 1))]}}
+  [[ ",$mask," == *",$hk,"* ]] && warn "binding $mask includes the sampler's cpu $hk (set AIO_SAMPLE_CPU or AIO_SAMPLE=0)"
+fi
 if [ "$role" = client ] && [ "${AIO_DM:-}" = hdf5 ] && [ "${AIO_MODE:-}" = async ]; then
   # Argobots ids are indices into the process's initial cpuset (sorted mask), not CPU numbers.
   # Primary ES (main thread) -> the compute cores; ES 1 (async VOL progress) -> async CPU.
@@ -109,4 +145,10 @@ if [ "${AIO_GPUS_PER_NODE:-0}" -gt 0 ] && [ "$role" = client ] && [ "${AIO_GPU_B
   esac
 fi
 [ "${AIO_BIND_VERBOSE:-0}" = 1 ] && warn "role=$role local=$lr placement=$pl group=$G usable_cores=$ncores mask=$mask main=$main async=$async${ABT_SET_AFFINITY:+ ABT_SET_AFFINITY=$ABT_SET_AFFINITY}"
-exec taskset -c "$mask" "$@"
+# Binding actually applied, one line per process (folded into <config>.env.json by launch.sh)
+if [ -n "${AIO_BIND_LOG:-}" ]; then
+  printf '%s,%s,%s,%s,%s,%s,"%s","%s",%s,"%s"\n' "$host" "$role" "$gr" "$lr" "$pl" "$main" "$async" "$mask" \
+    "$ncores" "${ABT_SET_AFFINITY:-}" >> "$AIO_BIND_LOG" 2>/dev/null || true
+fi
+export AIO_BIND_ROLE=$role
+exec taskset -c "$mask" "${wrap[@]}" "$@"

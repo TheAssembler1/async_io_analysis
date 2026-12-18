@@ -15,7 +15,7 @@ AIO_MACHINE=local AIO_PREFIX=$HOME/deps-local J=4 bench/deps/build_deps.sh
 ```
 
 Components: argobots hdf5 vol-async adios2 libfabric(local only) mercury pdc h5bench. Pass names to
-build a subset. Each one logs to `$AIO_PREFIX/logs/<c>.log` and writes `$AIO_PREFIX/.ready-<c>`
+build a subset. Trace-mode builds (only on request): darshan vol-async-trace pdc-timing. Each one logs to `$AIO_PREFIX/logs/<c>.log` and writes `$AIO_PREFIX/.ready-<c>`
 when it succeeds. A rerun skips a component whose pin is unchanged; `FORCE=1` rebuilds it.
 The default `AIO_PREFIX` comes from `bench/machines/<machine>.sh`.
 
@@ -73,6 +73,26 @@ python3 bench/common/collect.py --outdir $PSCRATCH/async_io/results -o results.c
 
 This joins every `<config>.csv` with the matrix columns and the job's return code. With `--steps`
 it also writes `results.steps.csv` with all per-step rows.
+
+## 5. Root-cause data (why a result happens)
+
+Every config also writes, per node, `$AIO_OUTDIR/<config>.node<host>.{samples,node,cpu}.csv.gz`,
+`.threads.csv`, `.gpu.csv` (GPU nodes), `.sampler.json`, plus `<config>.env.json` and
+`<config>.bind.csv`. Signals and meaning: DESIGN.md "Root-cause data".
+
+```bash
+python3 bench/common/collect.py --outdir $AIO_OUTDIR -o results.csv --steps --why [--why-per-step]
+#  -> results.why_threads.csv (phase x thread class: cpu_s, run_delay_s, cpu_s_on_own_main_cpu,
+#     write_syscall_bytes, cpus, ...), results.why_node.csv (Lustre llite/osc bytes, dirty /
+#     writeback pages, net / CXI, PSI per phase), and a per-config summary on stdout
+```
+
+Switches: `AIO_SAMPLE=0` (off), `AIO_SAMPLE_MS` (100), `AIO_SAMPLE_SLOW_MS` (1000: csw, osc,
+idle threads), `AIO_SAMPLE_FAST_IO=0` (per-thread write bytes only every slow tick), `AIO_SAMPLE_COMM` (extra process names), `AIO_SAMPLE_CXI` (CXI counter names),
+`AIO_ENV_SNAPSHOT=0`.
+Trace mode for a traced subset: `AIO_TRACE=darshan,adios2,asyncvol,pdc,gpu` or `all`
+(-> `$AIO_OUTDIR/trace/<config>/`). Build the trace variants once:
+`bench/deps/build_deps.sh darshan vol-async-trace pdc-timing`.
 
 ## Local smoke test
 

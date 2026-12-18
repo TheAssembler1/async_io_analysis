@@ -54,7 +54,7 @@ endif
 CFLAGS += $(BLAS_CFLAGS)
 LIBS   += $(BLAS_LIBS)
 
-OBJS = aio_bench.o kernels.o io_hdf5.o io_adios2.o io_pdc.o \
+OBJS = aio_bench.o aio_metrics.o kernels.o io_hdf5.o io_adios2.o io_pdc.o \
        kernels/mt_dgemm.o kernels/stream_triad.o kernels/minighost_bspma.o
 
 ifeq ($(ADIOS2),1)
@@ -89,7 +89,7 @@ endif
 aio_bench: $(OBJS)
 	$(CC) -o $@ $^ $(LDFLAGS) $(LIBS)
 
-%.o: %.c aio_bench.h
+%.o: %.c aio_bench.h aio_metrics.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 gpu_stub.o: gpu_stub.c gpu_api.h aio_bench.h

@@ -94,6 +94,12 @@ static void batch_start(io_ctx *c, pdc_batch *b, int step, void *const *bufs, pd
         if (!b->obj[v]) { fprintf(stderr, "[pdc] object %s unavailable\n", name); MPI_Abort(c->comm, 7); }
         b->xfer[v] = PDCregion_transfer_create(bufs[v], acc, b->obj[v], s->local, s->remote);
     }
+    io_stat_add(&c->st.queued_ops, c->nvars);
+    /* PDC_REGION_STATIC partitioning copies every written region into
+     * per-server buffers at start (static_region_partition, memcpy_subregion)
+     * and every read region from the bulk buffers at completion
+     * (pdc_region_transfer.c): one client-side copy of the step's bytes. */
+    io_stat_add(&c->st.memcpy_bytes, (double)step_bytes(c));
     if (PDCregion_transfer_start_all(b->xfer, c->nvars) != SUCCEED) {
         fprintf(stderr, "[pdc] PDCregion_transfer_start_all failed\n");
         MPI_Abort(c->comm, 7);

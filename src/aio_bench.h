@@ -4,6 +4,7 @@
 #ifndef AIO_BENCH_H
 #define AIO_BENCH_H
 
+#include <math.h>
 #include <mpi.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -32,6 +33,21 @@ typedef enum {
 
 #define IO_MAXVARS 8
 
+/* Data-manager internals observable at the API, per step and rank.  The
+ * harness sets every field to NaN at the start of a step (NaN = not
+ * applicable / not measured, written as an empty CSV field); backends add
+ * with io_stat_add.  See bench/synthetic/README.md "Root-cause columns". */
+typedef struct io_stats {
+    double pending_at_issue; /* hdf5: H5ESget_count of the event set before issuing */
+    double queued_ops;       /* hdf5: H5ESget_count after issuing; pdc: transfer requests started */
+    double a2_begin_s;       /* adios2: seconds in BeginStep (blocks on the previous async write) */
+    double a2_puts_s;        /* adios2: seconds in Put (+ PerformPuts in async mode: copy into the BP5 buffer) */
+    double a2_end_s;         /* adios2: seconds in EndStep */
+    double memcpy_bytes;     /* bytes the DM copies in this process (estimate, see backends) */
+} io_stats;
+#define IO_STATS_N (sizeof(io_stats) / sizeof(double))
+static inline void io_stat_add(double *x, double v) { *x = isnan(*x) ? v : *x + v; }
+
 typedef struct io_ctx {
     MPI_Comm comm;
     int rank, nranks;
@@ -43,9 +59,12 @@ typedef struct io_ctx {
     const io_var *vars;
     size_t n;          /* elements per rank per variable */
     void *priv;        /* backend state */
+    io_stats st;       /* this step's DM internals (reset by the harness) */
 } io_ctx;
 
 enum { IO_WRITE = 1, IO_READ = 2, IO_RDWR = 3 };
+
+
 
 size_t vtype_size(vtype_t t);
 size_t step_bytes(const io_ctx *c); /* bytes per rank per step */
@@ -110,6 +129,13 @@ void stream_setup(long n);
 void stream_triad_run(long ntimes);
 void minighost_setup(MPI_Comm comm, int n, int nvars);
 void minighost_run(long tsteps);
+/* Cumulative seconds spent in MPI (halo posting + Waitany + Allreduce) and in
+ * minighost_run in total (stencil/pack/unpack/sum = run - mpi). */
+void minighost_times(double *mpi_s, double *run_s);
+double stream_bytes_per_sweep(void);
+/* Memory bytes one work unit moves by the kernel's own accounting (STREAM:
+ * 24 B/element); 0 if not modelled. */
+double kernel_bytes_per_unit(kernel_t k);
 
 /* GPU entry points (gpu_kernels.cu / gpu_*.c, or gpu_stub.c without a GPU). */
 int  gpu_available(void);

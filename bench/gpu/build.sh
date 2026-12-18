@@ -46,6 +46,7 @@ cc_obj() { "$CC" "${CFLAGS[@]}" -c "$1" -o "$out/$(basename "${1%.*}").o"; objs+
 cc_obj "$here/gpu_dlio.c"
 cc_obj "$here/dl_io_hdf5.c"
 cc_obj "$here/dl_io_pdc.c"
+cc_obj "$src/aio_metrics.c"
 
 case $rt in
   cuda)

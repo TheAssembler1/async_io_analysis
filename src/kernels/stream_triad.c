@@ -77,6 +77,10 @@ void stream_setup(long n)
         a[j] = 2.0E0 * a[j];
 }
 
+/* aio_bench: bytes one Triad sweep moves, STREAM's own accounting
+ * (2 reads + 1 write of STREAM_TYPE per element; write-allocate traffic not counted). */
+double stream_bytes_per_sweep(void) { return 3.0 * sizeof(STREAM_TYPE) * (double)STREAM_ARRAY_SIZE; }
+
 void stream_triad_run(long ntimes)
 {
     long j, k;

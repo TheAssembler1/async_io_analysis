@@ -11,7 +11,7 @@ Not studied: Lustre, MPI-IO. Storage settings are fixed (see "I-O Config" sheet)
 |---|---|
 | bench/machines/{perlmutter,tuolumne,local}.sh | modules, compilers, MPI, GPU arch, scratch root, `AIO_LAUNCHER` |
 | bench/deps/build_deps.sh | builds argobots, hdf5, vol-async, adios2, mercury(+libfabric/CXI on HPC), pdc, h5bench into `$AIO_PREFIX` |
-| bench/common/ | `launch.sh` (aio_launch: srun/flux + placement binding + DM env + PDC servers), `stripe.sh`, `matrix.py` (run-matrix row -> job script), `collect.py` |
+| bench/common/ | `launch.sh` (aio_launch: srun/flux + placement binding + DM env + PDC servers), `stripe.sh`, `matrix.py` (run-matrix row -> job script), `collect.py`; root-cause data: `sampler.py` (per-node /proc sampler), `envsnap.py` (env.json), `why.py` (`collect.py --why`) |
 | src/ | aio_bench harness: public kernels (mt-dgemm, STREAM, miniGhost) + I/O patterns (VPIC-IO write, BD-CATS-IO read, restart read) for hdf5/adios2/pdc |
 | src/gpu_* + bench/gpu/ | BabelStream (CUDA/HIP) kernel + timed host-device copies, GPU kernel + DLIO pairing |
 | bench/ml/ | MLPerf Storage v2 / DLIO workloads (HDF5 format, async checkpoint), PDC port |
@@ -37,3 +37,91 @@ I/O inflation, (GPU) data movement + data movement inflation.
 - Never hard-code Noah's paths/accounts; account comes from `AIO_ACCOUNT` (Slurm -A / Flux bank).
 - Compute time per step is common across DMs (sized from the sync HDF5 baseline, not per-DM).
 - Nothing here submits jobs; scripts generate job files and run locally in `local` mode for smoke tests.
+
+## Root-cause data
+Goal: for every result, enough data to say *why* (e.g. "compute was inflated 1.7x because the
+Argobots thread used 3.4 s of CPU on the ranks' own cores and the main threads waited 3.4 s
+runnable"). Three layers, all joined on absolute CLOCK_REALTIME seconds:
+
+1. In-process (src/, other owner): per step and rank `t_compute_start`, `t_compute_end`, `t_io_end`
+   (+ per-phase rusage / perf counters) in `<config>.steps.csv` (max/min over ranks) and
+   `<config>.ranks.csv` (step x rank, with host + pid).
+2. Per-node sampler (`bench/common/sampler.py`, AIO_SAMPLE=1 default, AIO_SAMPLE_MS=100): one
+   process per node for the whole config (`srun --overlap` / `flux exec -r all` / background).
+   Finds the workload processes by the `AIO_BIND_ROLE` marker aio_bind.sh exports right before
+   exec (any exe name) or by name (AIO_SAMPLE_COMM), and writes `<config>.node<host>.*`.
+3. Static context (`envsnap.py`): `<config>.env.json` + `<config>.bind.csv`.
+
+### Profiling overhead policy
+The measurement must not cause the slowdown it is explaining.
+- **Timed runs** use only layers 1-3. In-process counters cost ~1 us per snapshot, 4 snapshots
+  per step per rank (counters are read at phase boundaries only, no sampling interrupts). The
+  sampler uses ~1-2% of ONE core at 100 ms and is pinned (sampler.py `pin_housekeeping`) to
+  `AIO_SAMPLE_CPU` or the last usable physical core, at nice 10. For CPU workloads that core is
+  never in a rank's group (ranks use the first 1-2 cores of their group); aio_bind.sh warns if a
+  binding ever includes it. Its /proc reads touch no workload memory.
+- **Overhead control:** `matrix.py --profiling both --config <ids>` runs each selected config
+  twice (profiled, then `<id>-noprof` with sampler, counters and per-rank rows off);
+  `collect.py --overhead` reports the per-step compute / I/O / step time difference and flags any
+  beyond 2 standard errors of the unprofiled step-to-step spread. Plan: one Tier 1 config per
+  workload x DM x machine in the first P1 jobs; if any flag, raise AIO_SAMPLE_MS to 200-500 or
+  set AIO_SAMPLE=0 for that workload. Local check (2 ranks, hdf5 async, 3 pairs): compute
+  -3.3%, -0.7%, +0.9%, none significant (step-to-step CV 9-16%).
+- **Trace mode** (`AIO_TRACE`, `matrix.py --trace`: Darshan DXT, async VOL debug log, PDC timing,
+  ADIOS2 profiling, nsys/rocprofv3) is heavy. It only runs in separate jobs, under
+  `<id>-trace` config IDs, and traced results are never used for timing figures.
+
+| signal (file) | source | the "why" it answers |
+|---|---|---|
+| per-thread run_s, cpu (samples.csv.gz) | schedstat f1, stat f39 | who used the rank's core during compute: main vs async thread (Argobots ES, BP5 writer) vs pdc_server; `cpu_s_on_own_main_cpu` = CPU taken from that rank's compute core |
+| per-thread wait_s (run-delay) | schedstat f2 | was the main thread runnable but not running (core contention) -> compute inflation not explained by memory bandwidth |
+| vcsw / nvcsw (slow rows) | status | blocking (locks, MPI, HDF5 global mutex) vs preemption |
+| per-thread rchar/wchar/syscr/syscw | /proc/.../task/tid/io | which thread issued the write()/read() syscalls and in which phase (async thread writing during compute = true overlap) |
+| minflt/majflt | stat | page-fault cost of staging buffers (ENABLE_WRITE_MEMCPY copies, BP5 buffers) |
+| tid=0 process rows -> class short_lived | /proc/pid/stat | CPU of threads that live < one scan (BP5 AsyncWrite per-step thread, Mercury helpers) |
+| threads.csv affinity, aff_changes | status Cpus_allowed_list | binding actually in effect per thread (vs intended main/async CPU from aio_bind.sh) |
+| node vm_nr_dirtied / vm_nr_written / nr_dirty / nr_writeback, mem Dirty/Writeback | /proc/vmstat, meminfo | did the "write" only reach the page cache (writeback later, possibly during compute) |
+| llite vs osc bytes | Lustre client stats | bytes handed to Lustre vs bytes sent to OSTs per phase = how much I/O really overlapped compute |
+| PSI cpu/memory/io, procs_running/blocked, per-CPU busy/iowait (cpu.csv.gz) | /proc/pressure, /proc/stat | node-level contention / stalls, OS noise on the job CPUs |
+| net / Slingshot CXI counters | /sys/class/net, /sys/class/cxi/*/device/telemetry | PDC client->server and MPI-IO aggregation traffic, pause/backpressure (congestion) during compute |
+| GPU util, PCIe rx/tx (gpu.csv) | `nvidia-smi dmon` / `amd-smi monitor`, 1 s, one process per node from aio_bind.sh local rank 0 | GPU busy vs host-device copies competing with I/O |
+| env.json / bind.csv | envsnap.py, aio_bind.sh | topology, binding applied per rank, dirty_* thresholds, Lustre striping, versions, perf_event_paranoid |
+
+`collect.py --why` (why.py) cuts every step into compute = [t_compute_start, t_compute_end] and
+io = [t_compute_end, t_io_end] (each rank's own windows for its threads when ranks.csv exists),
+splits each sampler row over phases by time overlap and sums per phase x thread class
+(main / async = busiest non-main thread of a client / helper / pdc_server / short_lived) ->
+`<o>.why_threads.csv`, and node counters per phase (+ share of each counter in each phase) ->
+`<o>.why_node.csv`. Without the phase columns a config is skipped with a warning.
+Resolution: 100 ms rows; phases much shorter than that are smeared (see `sample_coverage_s`).
+Context switches and utime/stime/faults of pinned threads are read every AIO_SAMPLE_SLOW_MS
+(1 s), Lustre osc stats too.
+
+Sampler overhead (measured; every run records it in `<config>.node<host>.sampler.json`,
+`overhead_pct_of_one_core` = sampler CPU / wall, incl. Python start-up): 0.85-0.95% of one
+core for the local 4-rank runs (12-51 threads); with 32 ranks x (2 busy + 3 idle) threads,
+2.0% of one core at 100 ms (1.7% with AIO_SAMPLE_FAST_IO=0, 1.3% at AIO_SAMPLE_MS=200), i.e.
+~0.03% of a core per busy thread per 100 ms tick on a contended 4-core VM (expected lower on
+Milan / Zen4 nodes; check sampler.json on the first HPC runs). The sampler is not pinned, so on
+a fully subscribed node it competes with ranks: compare with AIO_SAMPLE=0 on one config per DM.
+
+Trace mode (`AIO_TRACE=none|darshan|adios2|asyncvol|pdc|gpu|all`, comma list, for the traced
+subset only; outputs in `$AIO_OUTDIR/trace/<config>/`):
+- darshan: LD_PRELOAD `$AIO_PREFIX/darshan/lib/libdarshan.so` (build_deps.sh `darshan`, 3.4.7
+  built against our HDF5), DXT_ENABLE_IO_TRACE=1, DARSHAN_LOGPATH=trace dir. DXT gives
+  per-operation POSIX/MPI-IO offsets + start/end times (relative to the log's start_time).
+  Darshan 3.4.7 does not wrap the HDF5 `*_async` API, so the HDF5 module stays empty with the
+  async VOL; POSIX/MPI-IO records show the async thread's real writes.
+- adios2: `Profile=On;ProfileUnits=Microseconds` appended to AIO_ADIOS2_PARAMS; BP5's
+  `<name>.bp/profiling.json` (per-rank ES_WriteData, BS_WaitOnAsync, MDAgg ... timings) is copied.
+- asyncvol: vol-async v1.9 has no runtime trace/timing switch (only HDF5_ASYNC_EXE_*,
+  HDF5_ASYNC_DELAY_MICROSECOND, HDF5_ASYNC_MAX_MEM_MB, ...; ENABLE_TIMING only fills
+  H5ES get_exec_time). The compile-time ENABLE_DBG_MSG build (`vol-async-trace` ->
+  `$AIO_PREFIX/lib/hdf5_plugin_trace`) logs every VOL call and background `*_fn` task
+  entry/exit with gettimeofday() on rank 0 -> `asyncvol.rank0.log` (task timeline of the ES).
+- pdc: PDC has no runtime timing env either (PDC_DEBUG = log level; PROFILE_ENABLE needs
+  PDC_ENABLE_PROFILING). The `pdc-timing` build (PDC_ENABLE_TIMING; bench/deps/pdc-timing.patch
+  fixes an upstream use-after-free in that code) writes `pdc_server_log_rank_<r>.csv` (per-RPC
+  start-end, MPI_Wtime relative to server init) and `pdc_server_timings_<r>.csv` (totals).
+- gpu: rank 0 of each node runs under `nsys profile --trace=cuda,nvtx,osrt` (Perlmutter) or
+  `rocprofv3 --kernel-trace --memory-copy-trace` (Tuolumne).
