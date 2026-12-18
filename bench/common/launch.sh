@@ -225,7 +225,18 @@ aio_pdc_stop() {
     fi; }
   wait "$AIO_PDC_PID" 2>/dev/null || true
   [ -d "$AIO_OUTDIR" ] && cp "$AIO_DATADIR/pdc_server.log" "$AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.log" 2>/dev/null
+  _aio_pdc_backtrace
   AIO_PDC_PID=
+}
+
+# A crashed server leaves a core in $AIO_DATADIR, which is deleted with the data: keep its backtrace
+# (complete only if the job raised `ulimit -c`).
+_aio_pdc_backtrace() {
+  local c; c=$(find "$AIO_DATADIR" -maxdepth 1 \( -name '*.core' -o -name 'core*' \) -type f 2>/dev/null | head -1)
+  [ -n "$c" ] && command -v gdb > /dev/null || return 0
+  timeout 60 gdb -batch -ex bt -ex 'info registers' -ex 'x/6i $rip' "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server" "$c" \
+    > "$AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.bt.txt" 2>&1 || true
+  _aio_log "pdc_server dumped core; backtrace in $AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.bt.txt"
 }
 
 # ---------------------------------------------------------------- root-cause data
@@ -416,6 +427,7 @@ aio_launch() {
       cp "$AIO_DATADIR/pdc_server.log" "$AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.log" 2>/dev/null
       kill "$c" 2>/dev/null; sleep 5; kill -9 "$c" 2>/dev/null
       wait "$c" 2>/dev/null || true
+      _aio_pdc_backtrace
       AIO_PDC_PID=
       return 1
     fi
