@@ -34,7 +34,8 @@ EXTRA_LINK_FLAGS = -fgpu-rdc --offload-arch=gfx942:xnack-:sramecc+ \
   -L$(MPI_HOME)/lib -Wl,-rpath=$(MPI_HOME)/lib -lmpi \
   -L$(CRAY_MPICH_ROOTDIR)/gtl/lib -Wl,-rpath=$(CRAY_MPICH_ROOTDIR)/gtl/lib -lmpi_gtl_hsa \
   -L$(CRAY_LIBSCI_PREFIX_DIR)/lib -Wl,-rpath=$(CRAY_LIBSCI_PREFIX_DIR)/lib $(SW4_LAPACK_LIBS) \
-  -L$(HDF5_HOME)/lib -Wl,-rpath=$(HDF5_HOME)/lib -lhdf5_hl -lhdf5 -lgfortran -ldl
+  -L$(HDF5_HOME)/lib -Wl,-rpath=$(HDF5_HOME)/lib -lhdf5_hl -lhdf5 -lgfortran -ldl \
+  -L$(ROCM_PATH)/lib -Wl,-rpath=$(ROCM_PATH)/lib -lroctracer64  # solve.C calls roctracer_start/stop
 ifeq ($(pdc),yes)
 EXTRA_CXX_FLAGS += -DUSE_PDC -I$(PDC_HOME)/include
 EXTRA_LINK_FLAGS += -L$(PDC_HOME)/lib -Wl,-rpath=$(PDC_HOME)/lib -lpdc -lpdc_commons
