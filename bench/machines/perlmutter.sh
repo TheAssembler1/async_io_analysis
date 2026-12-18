@@ -22,7 +22,7 @@ if command -v module >/dev/null 2>&1 && [ -z "${AIO_SKIP_MODULES:-}" ]; then
     module load cpu                                   # unloads gpu/cudatoolkit/accel defaults
     module load PrgEnv-gnu cray-mpich
   fi
-  module load cmake libfabric                         # CONFIRM: `module load cmake` version >= 3.26
+  module load cmake libfabric                         # cmake/3.30.2, libfabric/2.3.1 (2026-12)
   module unload cray-hdf5 cray-hdf5-parallel darshan 2>/dev/null || true  # we build our own HDF5
 fi
 
@@ -41,6 +41,9 @@ else
   # CPU node: 2x EPYC 7763 (2 x 64 cores, SMT2 -> 256 hw threads), 8 NUMA domains (NPS4)
   export AIO_CORES_PER_NODE=128 AIO_SMT=2 AIO_GPUS_PER_NODE=0
   export AIO_GPU_ARCH=none AIO_GPU_RUNTIME=none
+  # sbatch/srun inherit the login shell, where the default gpu module sets this to 1; a binary
+  # without the CUDA GTL then aborts in MPI_Init.
+  export MPICH_GPU_SUPPORT_ENABLED=0
   export AIO_SLURM_CONSTRAINT=cpu
 fi
 # Logical CPU numbering (Slurm/Linux on Perlmutter): core c has hw threads c and c+AIO_CORES_PER_NODE.
@@ -49,14 +52,16 @@ fi
 export AIO_LIBFABRIC=system
 export AIO_OFI_PROVIDER=cxi
 export AIO_MERCURY_TRANSPORT=${AIO_MERCURY_TRANSPORT:-ofi+cxi}
-# CONFIRM: Mercury/PDC on CXI needs the job's VNI auth key; Slurm exports SLINGSHOT_VNIS and
-# SLINGSHOT_SVC_IDS and Mercury >= 2.2 reads them. Separate srun steps (servers vs clients)
-# only share a VNI within one job allocation (default), which is how launch.sh runs PDC.
+# Separate srun steps (PDC servers vs clients) share a VNI only with --network=job_vni (launch.sh
+# passes it, job scripts request it); aio_bind.sh puts the job VNI first in SLINGSHOT_VNIS.
+# PDC builds its address as <transport>://$HG_HOST:<port>; for cxi the host is the NIC name, and
+# the trailing colon keeps the appended port from being read as part of it.
+export HG_HOST=${HG_HOST:-cxi0:}
 
 export AIO_SCRATCH=${AIO_SCRATCH:-${PSCRATCH:-/pscratch/sd/${USER:0:1}/$USER}/async_io}
 # Software prefix: /global/common/software/<project> is NERSC's recommended install area for
-# software used on compute nodes, but it is per-project; default to $HOME.
-# CONFIRM: set AIO_PREFIX=/global/common/software/<project>/$USER/async_io/deps-$AIO_NODE_TYPE
-export AIO_PREFIX=${AIO_PREFIX:-$HOME/async_io/deps-perlmutter-$AIO_NODE_TYPE}
+# software used on compute nodes, but its quota is shared by the project (full for m2621 in
+# 2026-12) and $HOME is limited to 40 GB; default to scratch (purged when unused for weeks).
+export AIO_PREFIX=${AIO_PREFIX:-${PSCRATCH:-/pscratch/sd/${USER:0:1}/$USER}/aio-deps/$AIO_NODE_TYPE}
 export AIO_SLURM_QOS=${AIO_SLURM_QOS:-regular}
 export AIO_LUSTRE=1

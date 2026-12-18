@@ -68,7 +68,17 @@ _aio_build_cmd() {
   AIO_CMD=()
   case $AIO_LAUNCHER in
     srun)
-      AIO_CMD=(srun -N "$nodes" -n "$ntasks" --ntasks-per-node="$ppn" -c $(( g * ${AIO_SMT:-1} )))
+      local c=$(( g * ${AIO_SMT:-1} ))
+      # A step can only pin to CPUs it was given. Co-located servers are pinned by aio_bind.sh to
+      # cores inside the clients' groups, so give their step the whole node (shared, --overlap).
+      [ "$role" = server ] && [ "$coloc" = 1 ] && c=$(( AIO_CORES_PER_NODE * ${AIO_SMT:-1} / ppn ))
+      AIO_CMD=(srun -N "$nodes" -n "$ntasks" --ntasks-per-node="$ppn" -c "$c")
+      # job_vni: servers and clients (different steps) need a common Slingshot VNI. depth=1: the NIC
+      # resources a step reserves scale with CPUs per task; a whole-node server step otherwise
+      # leaves none for the client step ("Error configuring interconnect").
+      if [ "$AIO_DM" = pdc ]; then
+        if [ "$role" = server ]; then AIO_CMD+=(--network=job_vni,depth=1); else AIO_CMD+=(--network=job_vni); fi
+      fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
       [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
       # servers and clients share nodes/cores within the allocation
@@ -288,7 +298,8 @@ aio_sampler_start() {  # [exe]
       # never delays the client/server steps on Perlmutter). GPUs are sampled from
       # inside the client step (aio_bind.sh), where the step's GPUs are visible.
       cmd=(srun --overlap -N "${SLURM_JOB_NUM_NODES:-$(( AIO_NODES + ${AIO_PDC_SERVER_NODES:-0} ))}"
-           --ntasks-per-node=1 -c 1 --cpu-bind=none --kill-on-bad-exit=0 "${s[@]}") ;;
+           --ntasks-per-node=1 -c $(( AIO_CORES_PER_NODE * ${AIO_SMT:-1} )) --network=job_vni,depth=1
+           --cpu-bind=none --kill-on-bad-exit=0 "${s[@]}") ;;  # all CPUs: the sampler pins itself to the last core
     flux)
       # flux exec runs on every broker (node) without allocating resources, so it never delays a
       # `flux run --exclusive` step. CONFIRM: flux exec allowed for users inside a batch instance.

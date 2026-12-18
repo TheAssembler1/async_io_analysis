@@ -53,6 +53,13 @@ if [ -n "${AIO_TRACE_DIR:-}" ]; then
   fi
 fi
 
+# Slurm gives a multi-node step its own VNI and lists the job VNI second (SLINGSHOT_VNIS=<step>,<job>);
+# libfabric's cxi provider uses the first, so PDC servers and clients (two steps) would sit on
+# different VNIs and never reach each other. Put the job VNI first.
+if [ "${AIO_DM:-}" = pdc ] && [[ ${SLINGSHOT_VNIS:-} =~ ^([0-9]+),([0-9]+)(.*)$ ]]; then
+  export SLINGSHOT_VNIS="${BASH_REMATCH[2]},${BASH_REMATCH[1]}${BASH_REMATCH[3]}"
+fi
+
 # Marker for bench/common/sampler.py: processes carrying AIO_BIND_ROLE are workload processes
 # (exported only right before exec, so helper commands of this script do not carry it).
 if [ "${AIO_BIND:-on}" = off ]; then export AIO_BIND_ROLE=$role; exec "${wrap[@]}" "$@"; fi

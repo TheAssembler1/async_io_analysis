@@ -158,6 +158,7 @@ def header_lines(machine, name, nodes, minutes, ntype, account, outdir):
              f"#SBATCH -q {os.environ.get('AIO_SLURM_QOS', 'regular')}",
              f"#SBATCH -t {fmt_time(minutes)}",
              "#SBATCH --exclusive",
+             "#SBATCH --network=job_vni",  # PDC servers and clients are separate steps
              f"#SBATCH -o {outdir}/%x-%j.out"]
         if ntype == "gpu":
             h.append("#SBATCH --gpus-per-node=4")

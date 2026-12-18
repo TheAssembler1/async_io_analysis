@@ -19,17 +19,17 @@ export AIO_LAUNCHER=flux
 export AIO_NODE_TYPE=${AIO_NODE_TYPE:-apu}
 
 if command -v module >/dev/null 2>&1 && [ -z "${AIO_SKIP_MODULES:-}" ]; then
-  # CONFIRM: default PE on Tuolumne is PrgEnv-cray (cce); switch with AIO_PRGENV=gnu.
+  # Default PE on Tuolumne is PrgEnv-cray (cce/20.0.0, 2026-12); switch with AIO_PRGENV=gnu.
   if [ "${AIO_PRGENV:-cray}" = gnu ]; then
     module load PrgEnv-gnu 2>/dev/null || module swap PrgEnv-cray PrgEnv-gnu
   else
     module load PrgEnv-cray
   fi
   module load cray-mpich
-  module load rocm/${AIO_ROCM_VERSION:-6.4.1}       # CONFIRM: rocm version matching the cce/cray-mpich release
-  module load craype-accel-amd-gfx942               # CONFIRM: module name (Cray PE accel target for MI300A)
-  module load cmake                                 # CONFIRM: cmake/3.29.2 per WarpX doc
-  module load libfabric 2>/dev/null || true         # CONFIRM: libfabric (CXI) normally loaded by craype-network-ofi
+  module load rocm/${AIO_ROCM_VERSION:-6.4.1}
+  module load craype-accel-amd-gfx942
+  module load cmake                                 # cmake/3.24.2
+  module load libfabric 2>/dev/null || true         # libfabric/match_SHS (2.6.0, system), loaded by default
   module unload cray-hdf5 cray-hdf5-parallel 2>/dev/null || true
 fi
 
@@ -52,8 +52,9 @@ export MPICH_OFI_NIC_POLICY=${MPICH_OFI_NIC_POLICY:-GPU}
 export AIO_LIBFABRIC=system
 export AIO_OFI_PROVIDER=cxi
 export AIO_MERCURY_TRANSPORT=${AIO_MERCURY_TRANSPORT:-ofi+cxi}
-# CONFIRM: Flux on Tuolumne allocates Slingshot VNIs per job; check that pdc_server and client
-# `flux run` steps in the same batch job can talk over ofi+cxi (else fall back to ofi+tcp).
+# PDC builds its address as <transport>://$HG_HOST:<port>; for cxi the host is the NIC name, and
+# the trailing colon keeps the appended port from being read as part of it.
+export HG_HOST=${HG_HOST:-cxi0:}
 
 export AIO_SCRATCH=${AIO_SCRATCH:-/p/lustre5/$USER/async_io}
 # /usr/workspace is NFS; the WarpX doc keeps deps on /p/lustre5. CONFIRM preferred install area.

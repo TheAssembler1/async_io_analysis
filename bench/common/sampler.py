@@ -65,7 +65,7 @@ MEMINFO = ("Dirty", "Writeback", "Cached", "MemFree")
 # https://cpe.ext.hpe.com/docs/24.11/getting_started/HPE-Cassini-Performance-Counters.html
 # (lower-cased sysfs names). CONFIRM on a compute node: ls /sys/class/cxi/cxi0/device/telemetry
 # (hni_*_ok_octets are not in that guide; they are read only if present). AIO_SAMPLE_CXI overrides.
-CXI_DEFAULT = ("hni_tx_ok_octets,hni_rx_ok_octets,"
+CXI_DEFAULT = ("hni_sts_tx_ok_octets,hni_sts_rx_ok_octets,"
                "hni_pkts_sent_by_tc_0,hni_pkts_sent_by_tc_1,hni_pkts_recv_by_tc_0,hni_pkts_recv_by_tc_1,"
                "hni_tx_paused_0,hni_tx_paused_1,hni_rx_paused_0,hni_rx_paused_1,"
                "pct_no_tct_nacks,pct_trs_rsp_nack_drops,"
@@ -208,6 +208,10 @@ class Sampler:
                 if subprocess.call(["sh", "-c", f"command -v {c} >/dev/null"]) == 0:
                     self.lctl = c
                     break
+            # stats live in debugfs, which many systems (Perlmutter, Tuolumne) keep root-only: then
+            # lctl exists but returns nothing, so record "none" instead of empty columns.
+            if self.lctl and not self._lctl("llite.*.stats").strip():
+                self.lctl = None
         if self.llite or self.lctl:
             cols += ["llite_read_bytes", "llite_write_bytes", "llite_read_ops", "llite_write_ops"]
         if self.osc or self.lctl:
@@ -252,7 +256,7 @@ class Sampler:
 
     def _lctl(self, what):
         try:
-            return subprocess.run([self.lctl, "get_param", "-n", what], capture_output=True, text=True,
+            return subprocess.run([self.lctl, "get_param", "-n", what], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True,
                                   timeout=5).stdout
         except Exception:
             return ""
@@ -745,7 +749,7 @@ def start_gpu_monitor(prefix, gpu_ms):
     else:
         return None, "none"
     try:
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True, bufsize=1)
     except OSError as e:
         return None, f"failed: {e}"
     out = open(prefix + ".gpu.csv", "a")

@@ -30,7 +30,7 @@ ENV_RE = re.compile(r"^(AIO_|HDF5_|H5_|ABT_|ADIOS2_|PDC_|HG_|NA_|FI_|MPICH_|ROMI
 
 def run(cmd, timeout=20, shell=False):
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, shell=shell)
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=timeout, shell=shell)
         return (p.stdout + (p.stderr if p.returncode else "")).strip()
     except Exception as e:  # missing tool, timeout
         return None

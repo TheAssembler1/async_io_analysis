@@ -136,9 +136,10 @@ build_pdc() {
   # Mercury >= 2.3 no longer ships mercury_list.h; PDC includes it but uses none of its macros.
   grep -rl '#include "mercury_list.h"' pdc/src | xargs -r sed -i 's|#include "mercury_list.h"|/* aio: mercury_list.h dropped (Mercury 2.4) */|'
   rm -rf pdc-build
+  # -lrt: PDC uses shm_open without linking librt, which glibc < 2.34 (Tuolumne, RHEL 8) needs
   CC=$AIO_MPICC CXX=$AIO_MPICXX cmake -S pdc -B pdc-build "${CMAKE_COMMON[@]}" \
     -DMERCURY_DIR="$AIO_PREFIX/share/cmake/mercury" \
-    -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
+    -DCMAKE_C_STANDARD_LIBRARIES=-lrt -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
     -DPDC_SERVER_CACHE=ON -DCMAKE_C_FLAGS="-Wno-error -fcommon ${AIO_PDC_CFLAGS:-}"  # tentative definitions shared across files (gcc>=10 / clang default -fno-common)
   cmake --build pdc-build -j"$J"
   cmake --install pdc-build
@@ -215,7 +216,7 @@ build_pdc-timing() {  # PDC with timing (server/client per-RPC timestamp logs) i
   CC=$AIO_MPICC CXX=$AIO_MPICXX cmake -S pdc-timing -B pdc-timing-build "${CMAKE_COMMON[@]}" \
     -DCMAKE_INSTALL_PREFIX="$AIO_PREFIX/pdc-timing" -DCMAKE_INSTALL_RPATH="$AIO_PREFIX/pdc-timing/lib;$AIO_PREFIX/lib" \
     -DMERCURY_DIR="$AIO_PREFIX/share/cmake/mercury" \
-    -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
+    -DCMAKE_C_STANDARD_LIBRARIES=-lrt -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
     -DPDC_SERVER_CACHE=ON -DPDC_TIMING=ON -DPDC_ENABLE_TIMING=ON -DCMAKE_C_FLAGS="-Wno-error -fcommon ${AIO_PDC_CFLAGS:-}"
   cmake --build pdc-timing-build -j"$J"
   cmake --install pdc-timing-build
