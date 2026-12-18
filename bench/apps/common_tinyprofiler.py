@@ -390,7 +390,8 @@ def tiny(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub = ap.add_subparsers(dest="cmd")
+    sub.required = True   # not a keyword in Python 3.6
     for name in ("warpx", "nyx"):
         p = sub.add_parser(name)
         p.add_argument("--log", required=True)

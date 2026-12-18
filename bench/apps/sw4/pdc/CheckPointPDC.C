@@ -148,7 +148,8 @@ void CheckPoint::write_checkpoint_pdc(float_sw4 a_time, int a_cycle,
   pdcid_t oprop = PDCprop_create(PDC_OBJ_CREATE, m_pdc_id);
   PDCprop_set_obj_type(oprop, sizeof(float_sw4) == 8 ? PDC_DOUBLE : PDC_FLOAT);
   PDCprop_set_obj_app_name(oprop, (char*)"sw4");
-  PDCprop_set_obj_time_step(oprop, (uint32_t)a_cycle);
+  // No PDCprop_set_obj_time_step: PDCobj_open looks for time step 0 only, so a restart (and the
+  // deletion of old checkpoints) would not find the object. The cycle is part of the name.
   // CONFIRM: PDC_REGION_LOCAL keeps each rank's region on a node-local server
   // (closest analogue of the HDF5 file-per-checkpoint, no aggregation);
   // PDC_REGION_STATIC spreads every region over all servers.

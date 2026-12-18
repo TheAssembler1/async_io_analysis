@@ -91,7 +91,9 @@ _aio_build_cmd() {
       [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
       # servers and clients share nodes/cores within the allocation
       [ "$coloc" = 1 ] && AIO_CMD+=(--overlap)
-      [ "$gpu" = 1 ] && AIO_CMD+=(--gpus-per-task=1)
+      # gpu-bind=none: aio_bind.sh picks the GPU. A rank that sees only its own GPU cannot map its
+      # neighbours' memory, and Cray MPICH aborts (cuIpcOpenMemHandle, WarpX)
+      [ "$gpu" = 1 ] && AIO_CMD+=(--gpus-per-task=1 --gpu-bind=none)
       ;;
     flux)
       # Co-located PDC servers hold one core each: leave those free, or Flux queues the client step

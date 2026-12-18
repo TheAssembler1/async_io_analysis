@@ -167,7 +167,11 @@ fi
 if [ "${AIO_GPUS_PER_NODE:-0}" -gt 0 ] && [ "$role" = client ] && [ "${AIO_GPU_BIND:-1}" = 1 ]; then
   d=$(( lr % AIO_GPUS_PER_NODE ))
   case ${AIO_GPU_RUNTIME:-} in
-    cuda) [ -n "${CUDA_VISIBLE_DEVICES:-}" ] || export CUDA_VISIBLE_DEVICES=$d ;;
+    cuda) # unset, or the whole list of the node (srun --gpu-bind=none): take one
+          [ "${AIO_GPU_REVERSE:-0}" = 1 ] && d=$(( AIO_GPUS_PER_NODE - 1 - d ))
+          case ${CUDA_VISIBLE_DEVICES:-,} in
+            *,*) IFS=, read -r -a gpus <<< "${CUDA_VISIBLE_DEVICES:-}"; export CUDA_VISIBLE_DEVICES=${gpus[$d]:-$d} ;;
+          esac ;;
     hip)  [ -n "${ROCR_VISIBLE_DEVICES:-}${HIP_VISIBLE_DEVICES:-}" ] || export ROCR_VISIBLE_DEVICES=$d ;;
   esac
 fi

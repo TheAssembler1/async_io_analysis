@@ -35,6 +35,7 @@ if [ "$AIO_NODE_TYPE" = gpu ]; then
   # GPU node: 1x EPYC 7763 (64 cores, SMT2) + 4x A100 (sm_80)
   export AIO_CORES_PER_NODE=64 AIO_SMT=2 AIO_GPUS_PER_NODE=4
   export AIO_GPU_ARCH=sm_80 AIO_CUDA_ARCH=80 AIO_GPU_RUNTIME=cuda
+  export AIO_GPU_REVERSE=1   # GPU 3 is on the socket quarter of cores 0-15, GPU 0 on 48-63 (nvidia-smi topo -m)
   export MPICH_GPU_SUPPORT_ENABLED=${MPICH_GPU_SUPPORT_ENABLED:-1}
   export AIO_SLURM_CONSTRAINT=gpu
 else
