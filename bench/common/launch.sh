@@ -409,6 +409,25 @@ aio_finalize() {
   _AIO_SETUP_DONE=
 }
 
+# Run AIO_CMD. Slurm returns a step's NIC resources some seconds after the step ends, longer if it
+# was killed; a step that could not be created for lack of them is tried again.
+# The last launch's stderr stays in <config>.srun.err (also copied to this shell's stderr).
+_aio_run() (
+  set +e
+  if [ "$AIO_LAUNCHER" != srun ]; then exec "${AIO_CMD[@]}"; fi
+  e=$AIO_OUTDIR/$AIO_CONFIG_ID.srun.err
+  for t in 1 2 3 4 5; do
+    "${AIO_CMD[@]}" 2> "$e" &
+    p=$!
+    tail -n +1 -f --pid=$p "$e" >&2 &
+    trap 'kill $p 2>/dev/null' TERM
+    wait $p; rc=$?; wait
+    grep -q 'Error configuring interconnect' "$e" && [ $t -lt 5 ] || break
+    _aio_log "no NIC resources for this step yet; retry $t in 10 s"; sleep 10
+  done
+  exit $rc
+)
+
 aio_launch() {
   local ntasks=
   if [ "${1:-}" = -n ]; then ntasks=$2; shift 2; fi
@@ -419,9 +438,9 @@ aio_launch() {
   _aio_build_cmd client "$nodes" "$ppn" 0 "$ntasks" -- "$@"
   _aio_log "${AIO_CMD[*]}"
   [ "${AIO_DRYRUN:-0}" = 1 ] && return 0
-  if [ "$AIO_DM" != pdc ]; then "${AIO_CMD[@]}"; return; fi
+  if [ "$AIO_DM" != pdc ]; then _aio_run; return; fi
   # If a PDC server dies, its clients wait for it forever: stop them instead of using up the job.
-  "${AIO_CMD[@]}" &
+  _aio_run &
   local c=$!
   while kill -0 "$c" 2>/dev/null; do
     if ! kill -0 "$AIO_PDC_PID" 2>/dev/null; then

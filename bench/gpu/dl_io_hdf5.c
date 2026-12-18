@@ -4,9 +4,10 @@
  * as in MLPerf Storage unet3d): <dir>/<name>/img_<i>_of_<n>.h5, each with
  * dataset "records_0" uint8 [1][sample_bytes], opened by one process with
  * the default (sec2) driver like DLIO's h5py reader.  A batch read is, per
- * sample, H5Fopen_async/H5Dopen_async/H5Dread_async/H5Dclose_async/
- * H5Fclose_async into the batch's event set (what bench/ml's
- * HDF5AsyncReader does).
+ * sample, H5Fopen_async/H5Dopen_async/H5Dread_async into the batch's event
+ * set; the handles are closed after the batch was waited for, as in bench/ml's
+ * HDF5AsyncReader: with *_close_async and several files in flight vol-async
+ * v1.9 crashes, and reads failed on 2 Perlmutter nodes.
  * Shared layout (fpp=0): <dir>/<name>.h5, dataset "records" uint8
  * [nsamples][sample_bytes] (contiguous), MPI-IO VFD, one independent
  * H5Dread_async per batch.
@@ -52,6 +53,8 @@ typedef struct {
     hid_t dfile, dset, dspace;   /* dataset (read) */
     hid_t cfile;                 /* checkpoint file */
     hid_t es_read[2], es_ckpt;
+    hid_t *open[2];              /* fpp: file, dataset of each sample in flight */
+    int nopen[2];
 } h5_state;
 
 static void es_wait(dl_ctx *c, hid_t es, const char *what)
@@ -60,6 +63,15 @@ static void es_wait(dl_ctx *c, hid_t es, const char *what)
     hbool_t failed = 0;
     if (H5ESwait(es, H5ES_WAIT_FOREVER, &ninprog, &failed) < 0 || failed) {
         fprintf(stderr, "[gpu_dlio hdf5] rank %d: %s failed\n", c->rank, what);
+#if H5_VERSION_GE(1, 13, 0)
+        H5ES_err_info_t e;
+        size_t n = 0;
+        if (H5ESget_err_info(es, 1, &e, &n) >= 0 && n > 0) {
+            fprintf(stderr, "[gpu_dlio hdf5] rank %d: first failed call: %s(%s)\n", c->rank,
+                    e.api_name ? e.api_name : "?", e.api_args ? e.api_args : "");
+            H5Eprint2(e.err_stack_id, stderr);
+        }
+#endif
         MPI_Abort(c->comm, 4);
     }
 }
@@ -234,11 +246,23 @@ static int h5_open(dl_ctx *c)
     return 0;
 }
 
+static void h5_read_wait(dl_ctx *c, int slot)
+{
+    h5_state *s = state(c);
+    es_wait(c, s->es_read[slot], "read");
+    for (int k = 0; k < s->nopen[slot]; k++) {
+        H5Dclose(s->open[slot][2 * k + 1]);
+        H5Fclose(s->open[slot][2 * k]);
+    }
+    s->nopen[slot] = 0;
+}
+
 static void h5_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
 {
     h5_state *s = state(c);
     if (c->fpp) {
         char p[4096];
+        if (!s->open[slot]) s->open[slot] = malloc(2 * (size_t)c->batch * sizeof(hid_t));
         for (int k = 0; k < c->batch; k++) {
             sample_path(c, row0 + k, p, sizeof p);
             hid_t f = H5Fopen_async(p, H5F_ACC_RDONLY, s->fapl_sample, s->es_read[slot]);
@@ -248,10 +272,11 @@ static void h5_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
                 fprintf(stderr, "[gpu_dlio hdf5] rank %d: H5Dread_async %s failed\n", c->rank, p);
                 MPI_Abort(c->comm, 4);
             }
-            H5Dclose_async(d, s->es_read[slot]);
-            H5Fclose_async(f, s->es_read[slot]);
+            s->open[slot][2 * k] = f;
+            s->open[slot][2 * k + 1] = d;
+            s->nopen[slot] = k + 1;
         }
-        if (!c->async) es_wait(c, s->es_read[slot], "read");
+        if (!c->async) h5_read_wait(c, slot);
         return;
     }
     hsize_t start[2] = {row0, 0}, cnt[2] = {(hsize_t)c->batch, c->sample_bytes};
@@ -266,8 +291,6 @@ static void h5_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
     H5Sclose(fspace);
     if (!c->async) es_wait(c, s->es_read[slot], "read");
 }
-
-static void h5_read_wait(dl_ctx *c, int slot) { es_wait(c, state(c)->es_read[slot], "read"); }
 
 static void h5_ckpt_wait(dl_ctx *c) { es_wait(c, state(c)->es_ckpt, "checkpoint"); }
 
@@ -311,6 +334,8 @@ static void h5_close(dl_ctx *c)
     H5Pclose(s->fapl_sample);
     H5Pclose(s->fapl_gen);
     H5Pclose(s->fapl_sample_gen);
+    free(s->open[0]);
+    free(s->open[1]);
     free(s);
     c->priv = NULL;
 }

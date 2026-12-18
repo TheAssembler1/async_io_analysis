@@ -40,6 +40,9 @@ export AIO_MACHINE=${AIO_MACHINE:-local}
 export AIO_PPN=${AIO_PPN:-4}
 export AIO_MIB_PER_RANK=${AIO_MIB_PER_RANK:-1024}
 export AIO_DIRECTION=mixed
+# As bench/ml: run operations when issued. The default (HDF5_ASYNC_EXE_DCLOSE=1) holds a read back
+# until its dataset is closed, which the reader does only after waiting for it: no overlap.
+export AIO_HDF5_EXE_DCLOSE=${AIO_GPU_EXE_DCLOSE:-0}
 # shellcheck source=../common/launch.sh
 source "$AIO_ROOT/bench/common/launch.sh"
 
