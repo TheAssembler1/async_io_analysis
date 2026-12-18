@@ -31,7 +31,7 @@
 #include "CheckPoint.h"
 #include "EW.h"
 #include "Require.h"
-#include "pdc.h"
+#include "pdc_cxx.h"
 
 namespace {
 const char* kContName = "sw4ckpt";

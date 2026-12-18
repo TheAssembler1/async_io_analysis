@@ -46,7 +46,7 @@ index 7229be1c..bc5464ec 100644
  #include "hdf5.h"
  #endif
 +#ifdef USE_PDC
-+#include "pdc.h"
++#include "pdc_cxx.h"
 +#endif
  
  class EW;

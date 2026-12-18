@@ -103,7 +103,7 @@ git -C "$S" clean -qfdx -e configs/make.inc
 git -C "$S" apply "$HERE/patches/0001-sw4-aio-async-ckpt-restart-timers.patch"
 if [ "$SW4_PDC" = yes ]; then
   git -C "$S" apply "$HERE/pdc/0002-pdc-hooks.patch"
-  cp "$HERE/pdc/CheckPointPDC.C" "$S/src/"
+  cp "$HERE/pdc/CheckPointPDC.C" "$HERE/pdc/pdc_cxx.h" "$S/src/"
   [ -e "$PDC_HOME/include/pdc.h" ] || { echo "ERROR: $PDC_HOME/include/pdc.h missing" >&2; exit 1; }
 fi
 cp "$HERE/configs/make.inc.$AIO_MACHINE" "$S/configs/make.inc"

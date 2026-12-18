@@ -30,7 +30,7 @@ EXTRA_CXX_FLAGS = -O3 -x hip -std=c++20 -fgpu-rdc --offload-arch=gfx942:xnack-:s
 # CONFIRM: LAPACK from cray-libsci (PrgEnv-cray: sci_cray; upstream rzadams: sci_amd_mp) and
 #          the ROCm GTL for cray-mpich (MPICH_GPU_SUPPORT_ENABLED=1 at run time).
 EXTRA_LINK_FLAGS = -fgpu-rdc --offload-arch=gfx942:xnack-:sramecc+ \
-  -L$(RAJA_HOME)/lib -lRAJA -L$(UMPIRE_HOME)/lib -L$(UMPIRE_HOME)/lib64 -lumpire -lcamp \
+  -L$(RAJA_HOME)/lib -lRAJA -L$(UMPIRE_HOME)/lib -L$(UMPIRE_HOME)/lib64 -lumpire -lfmt -lcamp \
   -L$(MPI_HOME)/lib -Wl,-rpath=$(MPI_HOME)/lib -lmpi \
   -L$(CRAY_MPICH_ROOTDIR)/gtl/lib -Wl,-rpath=$(CRAY_MPICH_ROOTDIR)/gtl/lib -lmpi_gtl_hsa \
   -L$(CRAY_LIBSCI_PREFIX_DIR)/lib -Wl,-rpath=$(CRAY_LIBSCI_PREFIX_DIR)/lib $(SW4_LAPACK_LIBS) \
