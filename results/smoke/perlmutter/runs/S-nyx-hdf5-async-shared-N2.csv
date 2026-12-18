@@ -1,2 +1,2 @@
 config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
-S-nyx-hdf5-async-shared-N2,nyx,perlmutter,hdf5,async,2,4,8,3,2,250.000000,2097152000,4.213278,,3.988286,4.267449,0.151655,1.540758,1.774601,13.555838,0.696931,ok
+S-nyx-hdf5-async-shared-N2,nyx,perlmutter,hdf5,async,2,4,8,3,2,250.000000,2097152000,4.226375,,4.235454,4.143523,0.154021,1.541333,1.660046,13.644490,0.686673,ok

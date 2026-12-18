@@ -1,2 +1,2 @@
 config,workload,dm,mode,nodes,ppn,ranks,compute_backend,wall_s,steps,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes
-S-llama3ckpt-hdf5-async-shared-N2,llama3_ckpt,hdf5,async,2,4,8,sleep,2.178,4,0.8004382509679999,0.8,0.08941857103491202,0.6501209190755617,0.0,2555572224
+S-llama3ckpt-hdf5-async-shared-N2,llama3_ckpt,hdf5,async,2,4,8,sleep,2.344,4,0.8005446459865198,0.8,0.08242346299812198,0.6344108199991751,0.0,2555572224

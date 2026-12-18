@@ -1,2 +1,2 @@
 config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
-S-warpx-hdf5-async-shared-N2,warpx,perlmutter,hdf5,async,2,4,8,3,5,253.125000,2123366400,2.566738,,0.678286,19.975000,0.191714,6.185000,,25.418875,0.284606,ok
+S-warpx-hdf5-async-shared-N2,warpx,perlmutter,hdf5,async,2,4,8,3,5,253.125000,2123366400,2.817461,,0.672089,19.510000,0.217911,6.130000,,25.150370,0.290815,ok
