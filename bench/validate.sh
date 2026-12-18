@@ -46,9 +46,10 @@ for w in "$@"; do
     facts) facts > "$AIO_OUTDIR/facts.$(hostname -s).txt" 2>&1 ;;
     stream) synthetic stream 'STREAM + VPIC-IO' ;;
     halo) synthetic halo 'Halo + VPIC-IO' ;;
-    pdc) for k in STREAM Halo; do   # PDC only; reuses the compute sizing in $AIO_CALIB_DIR if set
-           run1 "V-${k,,}-pdc-async" bench/synthetic/run.sh AIO_WORKLOAD="$k + VPIC-IO" AIO_PPN=32 AIO_MIB_PER_RANK=64 AIO_STEPS=5 AIO_DM=pdc AIO_MODE=async
-         done ;;
+    pdc) for r in $(seq "${AIO_VALIDATE_REPS:-1}"); do for k in STREAM Halo; do   # PDC only, repeated;
+           # reuses the compute sizing in $AIO_CALIB_DIR if set
+           run1 "V-${k,,}-pdc-async-r$r" bench/synthetic/run.sh AIO_WORKLOAD="$k + VPIC-IO" AIO_PPN=32 AIO_MIB_PER_RANK=64 AIO_STEPS=5 AIO_DM=pdc AIO_MODE=async
+         done; done ;;
     gpu) for m in sync async; do
            run1 "V-gpu-hdf5-$m" bench/gpu/run.sh AIO_DM=hdf5 AIO_MODE=$m AIO_PPN=4 AIO_STEPS=5 AIO_MIB_PER_RANK=256
          done ;;

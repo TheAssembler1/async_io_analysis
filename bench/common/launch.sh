@@ -75,7 +75,7 @@ _aio_build_cmd() {
       # resources a step reserves scale with CPUs per task; a whole-node server step otherwise
       # leaves none for the client step ("Error configuring interconnect").
       if [ "$AIO_DM" = pdc ]; then
-        if [ "$role" = server ]; then AIO_CMD+=(--network=job_vni,depth=1); else AIO_CMD+=(--network=job_vni); fi
+        if [ "$role" = server ]; then AIO_CMD+=(--network=job_vni,depth=1 --kill-on-bad-exit=1); else AIO_CMD+=(--network=job_vni); fi
       fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
       [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
@@ -386,5 +386,22 @@ aio_launch() {
   _aio_build_cmd client "$nodes" "$ppn" 0 "$ntasks" -- "$@"
   _aio_log "${AIO_CMD[*]}"
   [ "${AIO_DRYRUN:-0}" = 1 ] && return 0
-  "${AIO_CMD[@]}"
+  if [ "$AIO_DM" != pdc ]; then "${AIO_CMD[@]}"; return; fi
+  # If a PDC server dies, its clients wait for it forever: stop them instead of using up the job.
+  "${AIO_CMD[@]}" &
+  local c=$!
+  while kill -0 "$c" 2>/dev/null; do
+    if ! kill -0 "$AIO_PDC_PID" 2>/dev/null; then
+      sleep 3; kill -0 "$c" 2>/dev/null || break
+      _aio_log "pdc_server exited during the run; stopping the clients. Server log:"
+      tail -n 8 "$AIO_DATADIR/pdc_server.log" >&2
+      cp "$AIO_DATADIR/pdc_server.log" "$AIO_OUTDIR/$AIO_CONFIG_ID.pdc_server.log" 2>/dev/null
+      kill "$c" 2>/dev/null; sleep 5; kill -9 "$c" 2>/dev/null
+      wait "$c" 2>/dev/null || true
+      AIO_PDC_PID=
+      return 1
+    fi
+    sleep 1
+  done
+  wait "$c"
 }

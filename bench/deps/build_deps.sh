@@ -133,6 +133,8 @@ pin_mercury() { echo "$MERCURY_VERSION+ofi"; }
 
 build_pdc() {
   git_at "$PDC_REPO" pdc "$PDC_COMMIT"
+  # the idle-flush thread walks the cache list while a client's flush frees it (server segfault)
+  patch -p1 -d pdc < "$AIO_ROOT/bench/deps/pdc-idle-flush-use-after-free.patch"
   # Mercury >= 2.3 no longer ships mercury_list.h; PDC includes it but uses none of its macros.
   grep -rl '#include "mercury_list.h"' pdc/src | xargs -r sed -i 's|#include "mercury_list.h"|/* aio: mercury_list.h dropped (Mercury 2.4) */|'
   rm -rf pdc-build
@@ -152,7 +154,7 @@ build_pdc() {
   # every client and server then believes it is alone (hence MPI_C_COMPILER above and this check).
   nm -D "$AIO_PREFIX/lib/libpdc.so" | grep MPI_Comm_ > /dev/null || { echo "PDC was built without MPI"; return 1; }
 }
-pin_pdc() { echo "$PDC_COMMIT"; }
+pin_pdc() { echo "$PDC_COMMIT+$(md5sum < "$AIO_ROOT/bench/deps/pdc-idle-flush-use-after-free.patch" | cut -c1-8)"; }
 
 build_h5bench() {  # VPIC-IO / BD-CATS-IO kernels with async VOL support
   git_at "$H5BENCH_REPO" h5bench "$H5BENCH_TAG"
@@ -208,6 +210,7 @@ pin_vol-async-trace() { echo "$(pin_vol-async)+dbgmsg"; }
 build_pdc-timing() {  # PDC with timing (server/client per-RPC timestamp logs) in its own prefix.
   # NB: the subdirectories test PDC_ENABLE_TIMING (the top-level option PDC_TIMING alone does nothing)
   git_at "$PDC_REPO" pdc-timing "$PDC_COMMIT"
+  patch -p1 -d pdc-timing < "$AIO_ROOT/bench/deps/pdc-idle-flush-use-after-free.patch"
   # upstream reads freed args in the PDC_TIMING block of transfer_request_wait_all_bulk_transfer_cb
   # (server segfault on the first PDCregion_transfer_wait_all); moved before the free
   git -C pdc-timing apply "$AIO_ROOT/bench/deps/pdc-timing.patch"
@@ -225,7 +228,7 @@ build_pdc-timing() {  # PDC with timing (server/client per-RPC timestamp logs) i
   done
   [ -x "$AIO_PREFIX/pdc-timing/bin/pdc_server" ]
 }
-pin_pdc-timing() { echo "$PDC_COMMIT+enable-timing+$(md5sum < "$AIO_ROOT/bench/deps/pdc-timing.patch" | cut -c1-8)"; }
+pin_pdc-timing() { echo "$(pin_pdc)+enable-timing+$(md5sum < "$AIO_ROOT/bench/deps/pdc-timing.patch" | cut -c1-8)"; }
 
 COMPONENTS=${*:-$AIO_DEPS_COMPONENTS_DEFAULT}
 echo "AIO_MACHINE=$AIO_MACHINE AIO_PREFIX=$AIO_PREFIX J=$J"
