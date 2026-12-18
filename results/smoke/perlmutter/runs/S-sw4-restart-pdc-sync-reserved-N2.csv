@@ -1,2 +1,2 @@
 config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
-S-sw4-restart-pdc-sync-reserved-N2,sw4-restart,perlmutter,pdc,sync,2,4,8,2,10,256.0,2142963456,0.977455,0.977455,0.21585,0.437639,0.803579,,,14.181,6.108,ok
+S-sw4-restart-pdc-sync-reserved-N2,sw4-restart,perlmutter,pdc,sync,2,4,8,2,10,256.0,2142963456,1.011935,1.011935,0.218408,0.395467,0.428132,,,15.272,6.502,ok

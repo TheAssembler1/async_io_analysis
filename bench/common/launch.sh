@@ -88,7 +88,12 @@ _aio_build_cmd() {
         esac
       fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
-      [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
+      # PDC: name the nodes. In an allocation with spare nodes srun may otherwise start the servers
+      # and the clients on different nodes, and a co-located placement silently becomes a remote one
+      # (--relative=0 does not prevent that: srun ignores it).
+      if [ "$AIO_DM" = pdc ] && [ "${SLURM_JOB_NUM_NODES:-1}" -gt 1 ]; then
+        AIO_CMD+=(--nodelist="$(_aio_hosts "$rel" "$nodes")")
+      elif [ "$rel" -gt 0 ]; then AIO_CMD+=(--relative="$rel"); fi
       # servers and clients share nodes/cores within the allocation
       [ "$coloc" = 1 ] && AIO_CMD+=(--overlap)
       # gpu-bind=none: aio_bind.sh picks the GPU. A rank that sees only its own GPU cannot map its
@@ -134,8 +139,10 @@ _aio_build_cmd() {
 }
 
 # Hostlist (comma-separated) of nodes [first, first+count) of this Flux job.
-_aio_hosts() {  # CONFIRM: flux hostlist syntax on Tuolumne's flux-core
-  flux hostlist --expand --delimiter=' ' instance | tr ' ' '\n' | sed -n "$(( $1 + 1 )),$(( $1 + $2 ))p" | paste -sd, -
+_aio_hosts() {  # <first node index> <count>: those nodes of the allocation, comma separated
+  # CONFIRM: flux hostlist syntax on Tuolumne's flux-core
+  if [ "$AIO_LAUNCHER" = srun ]; then scontrol show hostnames "$SLURM_JOB_NODELIST"
+  else flux hostlist --expand --delimiter=' ' instance | tr ' ' '\n'; fi | sed -n "$(( $1 + 1 )),$(( $1 + $2 ))p" | paste -sd, -
 }
 
 _aio_stripe_count() {
