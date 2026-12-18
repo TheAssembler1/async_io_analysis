@@ -27,6 +27,6 @@ EXTRA_CXX_FLAGS = -O3 -lineinfo -use_fast_math -DDISABLE_PREFETCH=1 -ccbin g++ -
   -DSW4_USE_UMPIRE=1 -DENABLE_MPI_TIMING_BARRIER=1 \
   -DSW4_STAGED_MPI_BUFFERS=1 -DUSE_DIRECT_INVERSE=1 -DSW4_GIT_VERSION=\"$(GIT_VERSION)\" \
   -DSW4_USE_CMEM=1 -DSW4_GHCOF_NO_GP_IS_ZERO=1 -DUSE_HDF5_ASYNC=1
-EXTRA_LINK_FLAGS = -L$(CUDA_HOME)/lib64 -lcudart -lcuda -lcudadevrt \
+EXTRA_LINK_FLAGS = -L$(CUDA_HOME)/lib64 -lcudart -lcuda -lcudadevrt -lnvidia-ml \
   -L$(RAJA_HOME)/lib -lRAJA -L$(UMPIRE_HOME)/lib -lumpire -lfmt -lcamp \
   -L$(MPI_HOME)/lib -Wl,-rpath=$(MPI_HOME)/lib -lmpich -lhdf5_hl -lstdc++ -lm -ldl

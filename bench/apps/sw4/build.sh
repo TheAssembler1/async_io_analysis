@@ -102,6 +102,8 @@ echo "== SW4 $SW4_BRANCH@$SW4_COMMIT (pdc=$SW4_PDC)" | tee "$LOG/sw4-build.log"
 clone_at "$SW4_REPO" "$S" "$SW4_COMMIT" >> "$LOG/sw4-build.log" 2>&1
 git -C "$S" clean -qfdx -e configs/make.inc
 git -C "$S" apply "$HERE/patches/0001-sw4-aio-async-ckpt-restart-timers.patch"
+# SW4 rebinds each rank to all cores near its GPU, undoing aio_bind.sh's placement: keep ours when set.
+sed -i 's/nvmlDeviceSetCpuAffinity(nvdev)/(getenv("AIO_GROUP_CORES") ? NVML_SUCCESS : nvmlDeviceSetCpuAffinity(nvdev))/' "$S/src/Mspace.C"
 if [ "$SW4_PDC" = yes ]; then
   git -C "$S" apply "$HERE/pdc/0002-pdc-hooks.patch"
   cp "$HERE/pdc/CheckPointPDC.C" "$HERE/pdc/pdc_cxx.h" "$S/src/"
