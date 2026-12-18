@@ -38,8 +38,9 @@ export AIO_PDC_SERVER_NODES=${AIO_PDC_SERVER_NODES:-0}   # extra nodes (server-n
 # Low-contention = timeout 0 ms + 1 ms sleep: client from Noah's knob sweep (perlmutter-jobs,
 # results/perlmutter/knobs*.csv); server checked on Perlmutter STREAM (results/smoke/perlmutter/
 # server_knobs/: shared/smt compute 7-10 -> 2.6-2.8 s/step). Highest throughput, server = upstream busy
-# loop (200 ms, no sleep): the tuned loop was not faster on own cores. Client on reserved: PENDING the
-# Perlmutter sweep (results/smoke/perlmutter/client_knobs_reserved/); until then 0 ms / 1000 us.
+# loop (200 ms, no sleep): the tuned loop was not faster on own cores. Client on its own core (reserved):
+# 0 ms / 1000 us also gives the highest throughput; it beat 0/0, 100/0 and 100/1000 in sync writes,
+# async writes and async reads (results/smoke/perlmutter/client_knobs_reserved/), so it is used everywhere.
 # Override for a control run: AIO_PDC_CLIENT_PROGRESS / AIO_PDC_SERVER_PROGRESS="<timeout ms> <sleep us>"
 # ("upstream" for PDC's own loop). The PDC_* variables are always recomputed here, so values exported
 # for one placement never leak into the next config.
