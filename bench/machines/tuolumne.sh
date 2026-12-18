@@ -33,6 +33,10 @@ if command -v module >/dev/null 2>&1 && [ -z "${AIO_SKIP_MODULES:-}" ]; then
   module unload cray-hdf5 cray-hdf5-parallel 2>/dev/null || true
 fi
 
+# Programs not linked by the wrappers (Python) also need the Cray runtime libraries to load our
+# libhdf5/libpdc (libfi.so.1, libmpi_cray). Last, so nothing already found changes.
+[ -n "${CRAY_LD_LIBRARY_PATH:-}" ] && export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$CRAY_LD_LIBRARY_PATH"
+
 # Cray compiler wrappers (cc/CC/ftn wrap cce or gcc + cray-mpich)
 export AIO_CC=cc AIO_CXX=CC AIO_FC=ftn
 export AIO_MPICC=cc AIO_MPICXX=CC AIO_MPIFC=ftn
