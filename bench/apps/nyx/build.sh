@@ -73,6 +73,7 @@ echo "backend=$BACKEND CC=$CC CXX=$CXX" | tee -a "$LOG"
 if [ ! -d "$SRC/Nyx/.git" ]; then git clone --quiet "$NYX_REPO" "$SRC/Nyx"; fi
 git -C "$SRC/Nyx" fetch --quiet --tags origin || true
 git -C "$SRC/Nyx" checkout --quiet --force "$NYX_VERSION"
+git -C "$SRC/Nyx" clean -fdq   # files added by the patch survive the checkout and would make it fail
 git -C "$SRC/Nyx" submodule update --init --quiet subprojects/amrex   # not sundials
 git -C "$SRC/Nyx/subprojects/amrex" checkout --quiet --force "$NYX_AMREX_COMMIT"
 apply_patch() {

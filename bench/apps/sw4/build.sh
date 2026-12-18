@@ -3,7 +3,7 @@
 # RAJA + Umpire (CUDA sm_80 on Perlmutter GPU, HIP gfx942 on Tuolumne, OpenMP CPU on local),
 # HDF5 1.14 (+ async VOL at run time) from $AIO_PREFIX (bench/deps/build_deps.sh), optional PDC.
 #
-#   AIO_MACHINE=perlmutter|tuolumne|local [SW4_WITH_PDC=1] [J=16] bench/apps/sw4/build.sh
+#   AIO_MACHINE=perlmutter|tuolumne|local [SW4_WITH_PDC=0|1] [J=16] bench/apps/sw4/build.sh
 #
 # Steps (each skipped when its install exists; FORCE=1 redoes all):
 #   1. RAJA $RAJA_TAG and Umpire $UMPIRE_TAG -> $AIO_APPS_PREFIX/sw4-tpl
@@ -37,6 +37,7 @@ if [ ! -e "$AIO_PREFIX/.ready-hdf5" ] && [ -z "${AIO_SKIP_DEPS_CHECK:-}" ]; then
 fi
 export HDF5_HOME=${HDF5_HOME:-$AIO_PREFIX} PDC_HOME=${PDC_HOME:-$AIO_PREFIX}
 export RAJA_HOME=$TPL UMPIRE_HOME=$TPL
+[ -n "${SW4_WITH_PDC:-}" ] || { [ -e "$PDC_HOME/include/pdc.h" ] && SW4_WITH_PDC=1; }   # default: if PDC is built
 export SW4_PDC=$([ "${SW4_WITH_PDC:-0}" = 1 ] && echo yes || echo no)
 
 clone_at() {  # repo dir ref [--recursive]
