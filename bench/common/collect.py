@@ -28,14 +28,13 @@ MATRIX_COLS = ["Config ID", "Tier", "Run priority (P1 must / P2 should / P3 nice
 
 
 def load_matrix(xlsx):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
-        import openpyxl
-    except ImportError:
-        print("openpyxl missing: matrix columns not joined", file=sys.stderr)
+        from matrix import matrix_rows
+        header, rows = matrix_rows(xlsx)
+    except (ImportError, SystemExit) as e:
+        print(f"matrix not loaded ({e}): matrix columns not joined", file=sys.stderr)
         return {}
-    ws = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)["Run Matrix"]
-    rows = ws.iter_rows(min_row=2, values_only=True)
-    header = [str(h).strip() if h is not None else "" for h in next(rows)]
     return {r[0]: dict(zip(header, r)) for r in rows if r and r[0]}
 
 

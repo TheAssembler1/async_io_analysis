@@ -24,10 +24,10 @@ from collections import Counter, OrderedDict
 
 try:
     import openpyxl
-except ImportError:  # pragma: no cover
-    sys.exit("matrix.py needs openpyxl: python3 -m pip install --user openpyxl")
+except ImportError:  # pragma: no cover  (a CSV export of the sheet works without it)
+    openpyxl = None
 
-DEFAULT_XLSX = "/mnt/project-files/eval-plan/eval_run_matrix.xlsx"
+DEFAULT_XLSX = os.environ.get("AIO_MATRIX", "/mnt/project-files/eval-plan/eval_run_matrix.xlsx")
 OVERHEAD = 0.15        # Assumptions sheet: overhead factor
 MARGIN_MIN = 10        # extra minutes per job (module load, PDC start, cleanup)
 MAX_MIN = {"perlmutter": 48 * 60, "tuolumne": 24 * 60}   # CONFIRM: Perlmutter regular QOS max walltime (48 h assumed); pbatch 24 h per LLNL docs
@@ -85,11 +85,39 @@ def node_type(label):
     return "gpu" if l.startswith("gpu") else "apu" if l.startswith("apu") else "cpu"
 
 
-def load(xlsx):
-    wb = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)
-    ws = wb["Run Matrix"]
-    rows = ws.iter_rows(min_row=2, values_only=True)   # row 1 = column groups, row 2 = header
+def _num(v):
+    """CSV cells are strings: give back int / float where the xlsx would have had a number."""
+    if not isinstance(v, str) or v == "":
+        return None if v == "" else v
+    try:
+        return int(v)
+    except ValueError:
+        try:
+            return float(v)
+        except ValueError:
+            return v
+
+
+def matrix_rows(path):
+    """(header, row iterator) of the "Run Matrix" sheet, from the xlsx or from a CSV export of
+    it (header on the first line; .csv or .csv.gz), e.g. the column subset matrix.py needs."""
+    if path.endswith((".csv", ".csv.gz")):
+        import csv
+        import gzip
+        f = gzip.open(path, "rt", newline="") if path.endswith(".gz") else open(path, newline="")
+        rd = csv.reader(f)
+        header = [h.strip() for h in next(rd)]
+        return header, ([_num(c) for c in r] for r in rd)
+    if openpyxl is None:
+        sys.exit("openpyxl missing: pip install openpyxl, or pass a CSV export with --xlsx")
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    rows = wb["Run Matrix"].iter_rows(min_row=2, values_only=True)   # row 1 = column groups, row 2 = header
     header = [str(h).strip() if h is not None else "" for h in next(rows)]
+    return header, rows
+
+
+def load(xlsx):
+    header, rows = matrix_rows(xlsx)
     out, job = [], 0
     for r in rows:
         if not r or not r[0]:
