@@ -120,7 +120,7 @@ MK=Makefile
    RAJA_HOME="$RAJA_HOME" UMPIRE_HOME="$UMPIRE_HOME") >> "$LOG/sw4-build.log" 2>&1 || {
   echo "ERROR: SW4 build failed, see $LOG/sw4-build.log" >&2; tail -30 "$LOG/sw4-build.log" >&2; exit 1; }
 EXE=$(ls -t "$S"/optimize*/sw4 | head -1)
-cp "$EXE" "$INST/bin/sw4"
+cp "$EXE" "$INST/bin/sw4.new" && mv -f "$INST/bin/sw4.new" "$INST/bin/sw4"   # works while a job runs the old one
 cat > "$INST/env.sh" <<EOF
 # SW4 $SW4_COMMIT built $(date -I) for $AIO_MACHINE (pdc=$SW4_PDC)
 export LD_LIBRARY_PATH=$TPL/lib:$AIO_PREFIX/lib\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}
