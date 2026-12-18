@@ -1,0 +1,18 @@
+# Tiny transformer for CPU smoke tests (same code path as llama3_*_hdf5.yaml).
+model:
+  name: llama_smoke
+  type: transformer
+  num_layers: 4
+  model_datatype: fp16
+  optimizer_datatype: fp32
+  parallelism: {tensor: 1, pipeline: 1, zero_stage: 3}
+  transformer: {vocab_size: 32000, hidden_size: 512, ffn_hidden_size: 1408, num_attention_heads: 8, num_kv_heads: 8}
+framework: pytorch
+workflow: {generate_data: False, train: False, checkpoint: True}
+checkpoint:
+  checkpoint_folder: checkpoints/llama_smoke
+  checkpoint_mechanism_classname: aio_ml.hdf5_checkpoint.HDF5Checkpointing
+  time_between_checkpoints: 0.2
+  num_checkpoints_write: 3
+  num_checkpoints_read: 1
+  fsync: True

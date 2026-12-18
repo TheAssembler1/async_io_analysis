@@ -14,3 +14,8 @@ __pycache__/
 *.toc
 !results/*.log
 !results/*.out
+*.o
+src/aio_bench
+deps/
+bench/gpu/build/
+__pycache__/

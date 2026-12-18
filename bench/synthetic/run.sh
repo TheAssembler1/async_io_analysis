@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+# Synthetic workloads: a public compute kernel paired with a public I/O pattern
+# (src/aio_bench), run through one data manager, sync or async.
+#
+#   AIO_WORKLOAD="DGEMM + VPIC-IO" AIO_DM=hdf5 AIO_MODE=async bench/synthetic/run.sh
+#
+# Workloads (exact run-matrix names) -> aio_bench --kernel / --pattern:
+#   'DGEMM + VPIC-IO'        dgemm  vpic          write  hdf5 adios2 pdc
+#   'STREAM + VPIC-IO'       stream vpic          write  hdf5 adios2 pdc
+#   'Halo + VPIC-IO'         halo   vpic          write  hdf5 adios2 pdc
+#   'DGEMM + BD-CATS-IO'     dgemm  bdcats        read   hdf5 adios2 pdc
+#   'STREAM + BD-CATS-IO'    stream bdcats        read   hdf5 adios2 pdc
+#   'Halo + BD-CATS-IO'      halo   bdcats        read   hdf5 adios2 pdc
+#   'VPIC-IO + BD-CATS-IO'   none   vpic+bdcats   mixed  hdf5 pdc
+#   'Halo + restart read'    halo   restart       read   hdf5 adios2 pdc
+#
+# Environment: the bench/DESIGN.md contract (AIO_DM, AIO_MODE, AIO_NODES, AIO_PPN, AIO_STEPS,
+# AIO_MIB_PER_RANK, AIO_RATIO, AIO_CONFIG_ID, AIO_OUTDIR, AIO_DATADIR, ...) plus
+#   AIO_WORKLOAD       one of the names above (required)
+#   AIO_BENCH_EXE      default $AIO_ROOT/src/aio_bench (build: make -C src [PDC=1] ...)
+#   AIO_UNITS_FILE     summary CSV whose last row's `units` sizes the compute (see below)
+#   AIO_CALIB_DIR      where calibration results are kept (default $AIO_OUTDIR/calib)
+#   AIO_STAGE          auto|job|step: where read inputs come from (see below; default auto)
+#   AIO_STAGE_ONLY=1   only stage the read input (the separate staging job) and exit
+#   AIO_STAGE_ROOT     persistent staging root (default $AIO_SCRATCH/stage)
+#   AIO_NO_FSYNC=1     non-durable writes (--no-fsync)
+#   AIO_DGEMM_N, AIO_STREAM_N, AIO_MG_N, AIO_MG_VARS   kernel problem sizes (aio_bench defaults)
+#
+# Compute sizing (common across DMs; DESIGN.md rule), two passes, cached per
+# (machine, kernel, pattern, nodes, ppn, MiB/rank, ratio) in $AIO_CALIB_DIR/<key>.*:
+#   pass 1  <key>.io.csv     sync HDF5, kernel none: base I/O time per step (t_io_step)
+#   pass 2  <key>.units.csv  sync HDF5 with the kernel, --ratio $AIO_RATIO --io-from pass 1:
+#                            tcomp = ratio x t_io_step; aio_bench calibrates the number of
+#                            kernel work units whose standalone time is tcomp and records it
+#                            (column `units`).  When the config being run is itself the sync
+#                            HDF5 one, its own run is pass 2.
+#   every other DM / mode then runs --units-from <key>.units.csv (same units, no recalibration),
+#   so per-step work is identical; compute_alone_s is re-measured in each run.
+# Run the sync HDF5 config of each key first (or concurrently-run jobs may calibrate twice).
+#
+# Read inputs (BD-CATS-IO reads a VPIC-IO file, restart read reads checkpoints) are written
+# by `aio_bench --stage` with sync I/O.  The page cache cannot be dropped on the HPC systems, so
+# staging is a separate launch: AIO_STAGE=job expects a previous job (AIO_STAGE_ONLY=1, same
+# config) to have staged into $AIO_STAGE_ROOT and fails otherwise; AIO_STAGE=step stages as a
+# separate aio_launch step of this job; auto = use an existing stage, else stage as a step.
+# PDC always stages as a step of this job: its objects live in this job's servers and
+# $AIO_DATADIR (both removed at the end of the job).
+set -euo pipefail
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+export AIO_ROOT=${AIO_ROOT:-$(cd "$here/../.." && pwd)}
+
+: "${AIO_WORKLOAD:?set AIO_WORKLOAD (e.g. 'DGEMM + VPIC-IO')}"
+case $AIO_WORKLOAD in
+  'DGEMM + VPIC-IO')       kernel=dgemm  pattern=vpic        dir=write ;;
+  'STREAM + VPIC-IO')      kernel=stream pattern=vpic        dir=write ;;
+  'Halo + VPIC-IO')        kernel=halo   pattern=vpic        dir=write ;;
+  'DGEMM + BD-CATS-IO')    kernel=dgemm  pattern=bdcats      dir=read ;;
+  'STREAM + BD-CATS-IO')   kernel=stream pattern=bdcats      dir=read ;;
+  'Halo + BD-CATS-IO')     kernel=halo   pattern=bdcats      dir=read ;;
+  'VPIC-IO + BD-CATS-IO')  kernel=none   pattern=vpic+bdcats dir=mixed ;;
+  'Halo + restart read')   kernel=halo   pattern=restart     dir=read ;;
+  *) echo "run.sh: unknown AIO_WORKLOAD '$AIO_WORKLOAD'" >&2; exit 2 ;;
+esac
+export AIO_DIRECTION=$dir
+# shellcheck source=../common/launch.sh
+source "$AIO_ROOT/bench/common/launch.sh"
+
+if [ "$pattern" = vpic+bdcats ] && [ "$AIO_DM" = adios2 ]; then
+  echo "run.sh: '$AIO_WORKLOAD' is defined for hdf5 and pdc only" >&2; exit 3
+fi
+exe=${AIO_BENCH_EXE:-$AIO_ROOT/src/aio_bench}
+[ -x "$exe" ] || { echo "run.sh: $exe missing (make -C $AIO_ROOT/src$([ "$AIO_DM" = pdc ] && echo ' PDC=1'))" >&2; exit 2; }
+# One BLAS / OpenMP thread per rank: the kernels are MPI-only.
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+
+cfg=$AIO_CONFIG_ID
+mkdir -p "$AIO_OUTDIR"
+common=(--pattern "$pattern" --mb "$AIO_MIB_PER_RANK" --steps "$AIO_STEPS"
+        --workload "$AIO_WORKLOAD" --tag "$AIO_PLACEMENT")
+[ "${AIO_NO_FSYNC:-0}" = 1 ] && common+=(--no-fsync)
+[ -n "${AIO_DGEMM_N:-}" ] && common+=(--dgemm-n "$AIO_DGEMM_N")
+[ -n "${AIO_STREAM_N:-}" ] && common+=(--stream-n "$AIO_STREAM_N")
+[ -n "${AIO_MG_N:-}" ] && common+=(--mg-n "$AIO_MG_N")
+[ -n "${AIO_MG_VARS:-}" ] && common+=(--mg-vars "$AIO_MG_VARS")
+
+stage_key() {  # <dm>
+  echo "$1-${pattern/+/_}-N${AIO_NODES}xP${AIO_PPN}-${AIO_MIB_PER_RANK}m-s${AIO_STEPS}"
+}
+reads_input() { [ "$pattern" = bdcats ] || [ "$pattern" = restart ]; }
+
+# Stage the read input for DM $1 into $2 as its own launch (sync I/O, untimed).
+stage_into() {  # <dm> <dir>
+  local d=$2
+  if [ "$1" != pdc ]; then
+    rm -rf "$d"
+    "$AIO_COMMON/stripe.sh" "$d" "$(_aio_stripe_count)" "$AIO_STRIPE_SIZE"
+  fi
+  aio_launch "$exe" --io "$1" --mode sync --stage --stage-dir "$d" --dir "$d" "${common[@]}"
+  [ "$1" = pdc ] || touch "$d/.staged"
+}
+
+# Set STAGE_DIR to the staged input of the current DM, staging it if needed/allowed.
+# (Not called in $(...): a launch in a subshell would stop the PDC servers on exit.)
+staged_input() {
+  if [ "$AIO_DM" = pdc ]; then
+    STAGE_DIR=$AIO_DATADIR/stage
+    stage_into pdc "$STAGE_DIR" >&2
+    return
+  fi
+  STAGE_DIR=${AIO_STAGE_ROOT:-$AIO_SCRATCH/stage}/$(stage_key "$AIO_DM")
+  if [ ! -e "$STAGE_DIR/.staged" ]; then
+    if [ "${AIO_STAGE:-auto}" = job ]; then
+      echo "run.sh: no staged input in $STAGE_DIR; run the staging job first (AIO_STAGE_ONLY=1)" >&2; exit 4
+    fi
+    [ "${AIO_STAGE_ONLY:-0}" = 1 ] || echo "run.sh: staging $STAGE_DIR as a step of this job (page cache stays warm)" >&2
+    stage_into "$AIO_DM" "$STAGE_DIR" >&2
+  fi
+}
+
+# ---------------------------------------------------------------- staging job
+if [ "${AIO_STAGE_ONLY:-0}" = 1 ]; then
+  reads_input || { echo "run.sh: '$AIO_WORKLOAD' reads no staged input"; exit 0; }
+  [ "$AIO_DM" != pdc ] || { echo "run.sh: PDC stages inside the run job; nothing to do" >&2; exit 0; }
+  staged_input
+  exit 0
+fi
+
+# ---------------------------------------------------------------- compute sizing
+calib=${AIO_CALIB_DIR:-$AIO_OUTDIR/calib}
+key="$AIO_MACHINE-$kernel-${pattern/+/_}-N${AIO_NODES}xP${AIO_PPN}-${AIO_MIB_PER_RANK}m-r${AIO_RATIO/:/to}"
+units_file=${AIO_UNITS_FILE:-$calib/$key.units.csv}
+is_baseline=0
+[ "$AIO_DM" = hdf5 ] && [ "$AIO_MODE" = sync ] && is_baseline=1
+sizing=()
+if [ "$kernel" != none ]; then
+  mkdir -p "$calib"
+  if [ -s "$units_file" ]; then
+    sizing=(--units-from "$units_file")
+  else
+    # Pass 1 (and pass 2 unless this is the baseline config) as sync HDF5 launches in a
+    # subshell with its own DM environment and data directory.
+    if [ ! -s "$calib/$key.io.csv" ] || [ "$is_baseline" = 0 ]; then
+      (
+        export AIO_DM=hdf5 AIO_MODE=sync AIO_CONFIG_ID=$cfg-calib AIO_DATADIR=$AIO_DATADIR-calib
+        export AIO_PLACEMENT=shared
+        unset HDF5_VOL_CONNECTOR AIO_ADIOS2_PARAMS; _AIO_SETUP_DONE=; AIO_PDC_PID=
+        rd=()
+        if reads_input; then staged_input; rd=(--stage-dir "$STAGE_DIR"); fi
+        if [ ! -s "$calib/$key.io.csv" ]; then
+          rm -f "$calib/$key.io.csv.tmp"
+          aio_launch "$exe" --io hdf5 --mode sync --kernel none --dir "$AIO_DATADIR" "${rd[@]}" \
+            "${common[@]}" --config "$key-io" --csv "$calib/$key.io.csv.tmp"
+          mv "$calib/$key.io.csv.tmp" "$calib/$key.io.csv"
+        fi
+        if [ "$is_baseline" = 0 ]; then
+          rm -f "$calib/$key.units.csv.tmp"
+          aio_launch "$exe" --io hdf5 --mode sync --kernel "$kernel" --dir "$AIO_DATADIR" "${rd[@]}" \
+            "${common[@]}" --ratio "$AIO_RATIO" --io-from "$calib/$key.io.csv" --config "$key-units" \
+            --csv "$calib/$key.units.csv.tmp" --steps-csv "$calib/$key.units.steps.csv"
+          mv "$calib/$key.units.csv.tmp" "$units_file"
+        fi
+      )
+    fi
+    if [ "$is_baseline" = 1 ]; then
+      sizing=(--ratio "$AIO_RATIO" --io-from "$calib/$key.io.csv")
+    else
+      sizing=(--units-from "$units_file")
+    fi
+  fi
+fi
+
+# ---------------------------------------------------------------- timed run
+args=(--io "$AIO_DM" --mode "$AIO_MODE" --kernel "$kernel" --dir "$AIO_DATADIR" "${common[@]}"
+      "${sizing[@]}" --config "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
+if reads_input; then staged_input; args+=(--stage-dir "$STAGE_DIR"); fi
+rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv"
+aio_launch "$exe" "${args[@]}"
+# The sync HDF5 run sized its compute itself: it is pass 2 for every other DM / mode.
+if [ "$is_baseline" = 1 ] && [ "$kernel" != none ] && [ ! -s "$units_file" ]; then
+  cp "$AIO_OUTDIR/$cfg.csv" "$units_file"
+fi

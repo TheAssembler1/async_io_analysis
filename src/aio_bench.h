@@ -1,5 +1,6 @@
 /* aio_bench: compute/I-O epoch benchmark for evaluating asynchronous I/O
- * under different compute surrogates.  Shared declarations. */
+ * with public compute kernels paired with public I/O patterns.
+ * Shared declarations. */
 #ifndef AIO_BENCH_H
 #define AIO_BENCH_H
 
@@ -11,48 +12,88 @@ double now(void);
 /* MPI_Info with ROMIO hints from AIO_ROMIO_HINTS="key=val,key=val" (or MPI_INFO_NULL). */
 MPI_Info romio_hints(void);
 
-/* ------------------------------------------------------------------ I/O -- */
+/* ------------------------------------------------------- I/O patterns -- */
+/* A step of every pattern is a set of 1-D variables; each rank owns one
+ * contiguous block of n elements of every variable (global extent
+ * n * nranks, offset n * rank), as in h5bench VPIC-IO / BD-CATS-IO. */
+typedef enum { V_FLOAT, V_INT, V_DOUBLE } vtype_t;
+
+typedef struct io_var {
+    const char *name;
+    vtype_t type;
+} io_var;
+
+typedef enum {
+    P_VPIC,    /* VPIC-IO write: 8 particle fields (h5bench)              */
+    P_BDCATS,  /* BD-CATS-IO read: all 8 VPIC fields, prefetch step i+1   */
+    P_RESTART, /* restart read: one checkpoint array, read during step i  */
+    P_MIXED,   /* VPIC-IO + BD-CATS-IO: read step i while i+1 is written  */
+} pattern_t;
+
+#define IO_MAXVARS 8
+
 typedef struct io_ctx {
     MPI_Comm comm;
     int rank, nranks;
-    size_t bytes;      /* bytes written per rank per step */
     int async;         /* 0 = blocking, 1 = asynchronous */
-    int durable;       /* 1 = a step completes only when its data is on the device */
-    const char *dir;   /* output directory */
+    int durable;       /* 1 = a write step completes only when its data is on the device */
+    const char *dir;   /* directory holding the file / container */
+    const char *fname; /* file stem: "vpic" or "restart" */
+    int nvars;
+    const io_var *vars;
+    size_t n;          /* elements per rank per variable */
     void *priv;        /* backend state */
 } io_ctx;
 
+enum { IO_WRITE = 1, IO_READ = 2, IO_RDWR = 3 };
+
+size_t vtype_size(vtype_t t);
+size_t step_bytes(const io_ctx *c); /* bytes per rank per step */
+
 typedef struct io_backend {
     const char *name;
-    int  (*init)(io_ctx *c);
-    /* Write one step.  Blocking backends return when the data is written;
-     * asynchronous backends may return as soon as `buf` can be reused. */
-    void (*issue)(io_ctx *c, int step, const void *buf);
-    /* Wait for all outstanding operations issued so far. */
-    void (*wait)(io_ctx *c);
-    void (*fini)(io_ctx *c);
+    /* Open (IO_WRITE: create), (IO_READ: existing), (IO_RDWR: create, then
+     * write and read back).  Return nonzero if unavailable. */
+    int  (*open)(io_ctx *c, int how);
+    /* Start writing step `step` from bufs[v] (n elements each).  Blocking
+     * backends return when the data is written; asynchronous ones may
+     * return at once, and bufs must stay untouched until write_wait. */
+    void (*write_issue)(io_ctx *c, int step, void *const *bufs);
+    void (*write_wait)(io_ctx *c);
+    /* Start reading step `step` into bufs[v]; data is valid after read_wait. */
+    void (*read_issue)(io_ctx *c, int step, void *const *bufs);
+    void (*read_wait)(io_ctx *c);
+    void (*close)(io_ctx *c);
     /* Optional hints bracketing the compute phase (ADIOS2 "Guided" mode). */
     void (*compute_begin)(io_ctx *c);
     void (*compute_end)(io_ctx *c);
 } io_backend;
 
-extern const io_backend io_posix, io_mpiio, io_hdf5, io_adios2, io_pdc;
+extern const io_backend io_hdf5, io_adios2, io_pdc;
 
 /* -------------------------------------------------------------- kernels -- */
 typedef enum {
     K_NONE,      /* no compute: I/O only */
     K_SLEEP,     /* nanosleep: yields core, no resources */
     K_SPIN,      /* integer ALU loop: one core, no memory traffic */
-    K_DGEMM,     /* cache-resident DGEMM: CPU + caches */
-    K_STREAM,    /* STREAM triad: memory bandwidth */
-    K_HALO,      /* 3-D halo exchange + allreduce: MPI / interconnect */
-    K_HEAT,      /* 3-D Jacobi stencil + halo exchange: mini-app */
-    K_GPU_SPIN,  /* GPU FMA kernel, host spin-waits (CUDA default) */
-    K_GPU_BLOCK, /* GPU FMA kernel, host blocks in the driver */
+    K_DGEMM,     /* mt-dgemm (LANL/NERSC APEX): cblas_dgemm, unit = one multiply */
+    K_STREAM,    /* McCalpin STREAM triad: unit = one triad sweep */
+    K_HALO,      /* miniGhost BSPMA 3D7PT: unit = one miniGhost time step */
+    K_GPU_SPIN,  /* GPU kernel, host spin-waits */
+    K_GPU_BLOCK, /* GPU kernel, host blocks in the driver */
     K_NKERNELS
 } kernel_t;
 
 extern const char *kernel_names[K_NKERNELS];
+
+/* Problem-size knobs (command line). */
+typedef struct kernel_params {
+    int dgemm_n;      /* mt-dgemm matrix order N (default 256, mt-dgemm default) */
+    long stream_n;    /* STREAM_ARRAY_SIZE per rank (default 4M doubles = 32 MiB/array) */
+    int mg_n;         /* miniGhost local NX=NY=NZ (default 100, miniGhost default) */
+    int mg_vars;      /* miniGhost NVARS (default 5, miniGhost default) */
+} kernel_params;
+extern kernel_params kparams;
 
 int    kernel_parse(const char *s);
 void   kernel_setup(kernel_t k, MPI_Comm comm, size_t io_bytes);
@@ -62,7 +103,15 @@ void   kernel_run(kernel_t k, double units);
 void   kernel_output(kernel_t k, void *out, size_t bytes);
 void   kernel_teardown(kernel_t k);
 
-/* GPU entry points (gpu_kernels.cu, or stubs when built without CUDA). */
+/* Vendored public kernels (src/kernels/, see SOURCES.md). */
+void mtdgemm_setup(int n);
+void mtdgemm_run(long repeats);
+void stream_setup(long n);
+void stream_triad_run(long ntimes);
+void minighost_setup(MPI_Comm comm, int n, int nvars);
+void minighost_run(long tsteps);
+
+/* GPU entry points (gpu_kernels.cu / gpu_*.c, or gpu_stub.c without a GPU). */
 int  gpu_available(void);
 void gpu_setup(int blocking_sync, size_t bytes);
 void gpu_run(double units);

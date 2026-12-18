@@ -1,0 +1,13 @@
+# SW4 (raja branch) CPU build (RAJA OpenMP backend) for container/workstation smoke tests and
+# for compile-checking the patches. Verified 2026-12-18: Open MPI 4.1 + GCC 13, HDF5 1.14.6,
+# RAJA v2026.07.0 (CPU), vol-async v1.9.
+FC = mpif90
+CXX = mpicxx
+LINKER = mpicxx
+openmp = yes
+proj = no
+hdf5 = yes
+pdc = $(SW4_PDC)
+EXTRA_CXX_FLAGS = -O2 -std=c++20 -fopenmp -I$(RAJA_HOME)/include -DSW4_CROUTINES \
+  -DUSE_LAPACK_ON_CPU=1 -DUSE_HDF5_ASYNC=1 -DSW4_GIT_VERSION=\"aio-local\" -w
+EXTRA_LINK_FLAGS = -fopenmp -L$(RAJA_HOME)/lib -lRAJA -lcamp -llapack -lblas -lgfortran -lhdf5_hl

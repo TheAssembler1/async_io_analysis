@@ -1,0 +1,41 @@
+# SW4 (raja branch) Make config for Tuolumne (MI300A APU, gfx942), installed as
+# <sw4>/configs/make.inc by bench/apps/sw4/build.sh. Adapted from the upstream configs/make.rzadams
+# (rzAdams = MI300A, hipcc + cray-mpich + GTL), RAJA/Umpire/HDF5 from build.sh / $AIO_PREFIX.
+# Variables from the environment (build.sh): RAJA_HOME UMPIRE_HOME HDF5_HOME PDC_HOME SW4_PDC
+# Built with `make -f Makefile.hipcc` (upstream FRONTIER.INSTALL.txt). Makefile.hipcc has no
+# hdf5=/pdc= switches, so the flags are added here (as upstream make.rzadams does for HDF5).
+# CONFIRM: the whole file on Tuolumne (rocm/6.4.x, PrgEnv-cray, cray-mpich 9.x).
+# CONFIRM: Fortran (quadpack *.f only): upstream uses gfortran (+ -lgfortran); the system
+#          gfortran of TOSS 4 is assumed here (SW4_FC to override).
+FC = $(SW4_FC)
+CXX = hipcc
+LINKER = hipcc
+openmp = no
+proj = no
+hdf5 = yes
+pdc = $(SW4_PDC)
+MPI_HOME = $(MPICH_DIR)
+GIT_VERSION := "$(shell git describe --abbrev=4 --dirty --always --tags)"
+LINKFLAGS =
+# xnack-: SW4's Space::Managed arrays are hipMallocManaged; on the APU host and device share
+# HBM, so no page migration happens for the checkpoint packing (datamove_s ~ host packing only).
+# CONFIRM: upstream rzadams uses gfx942:xnack-:sramecc+ ; keep it.
+EXTRA_CXX_FLAGS = -O3 -x hip -std=c++20 -fgpu-rdc --offload-arch=gfx942:xnack-:sramecc+ \
+  --rocm-path=$(ROCM_PATH) -Wno-inconsistent-missing-override -Wno-unused-result \
+  -I$(RAJA_HOME)/include -I$(UMPIRE_HOME)/include -I$(MPI_HOME)/include -I$(ROCM_PATH)/include \
+  -DENABLE_HIP=1 -DRAJA_USE_RESTRICT_PTR -DCUDA_CODE -DSW4_USE_UMPIRE=1 \
+  -DENABLE_MPI_TIMING_BARRIER=1 -DSW4_MANAGED_MPI_BUFFERS=1 -DUSE_DIRECT_INVERSE=1 \
+  -DCAMP_USE_PLATFORM_DEFAULT_STREAM=1 -DSW4_GHCOF_NO_GP_IS_ZERO=1 \
+  -DSW4_GIT_VERSION=\"$(GIT_VERSION)\" -DUSE_HDF5_ASYNC=1 -DUSE_HDF5=1 -I$(HDF5_HOME)/include
+# CONFIRM: LAPACK from cray-libsci (PrgEnv-cray: sci_cray; upstream rzadams: sci_amd_mp) and
+#          the ROCm GTL for cray-mpich (MPICH_GPU_SUPPORT_ENABLED=1 at run time).
+EXTRA_LINK_FLAGS = -fgpu-rdc --offload-arch=gfx942:xnack-:sramecc+ \
+  -L$(RAJA_HOME)/lib -lRAJA -L$(UMPIRE_HOME)/lib -L$(UMPIRE_HOME)/lib64 -lumpire -lcamp \
+  -L$(MPI_HOME)/lib -Wl,-rpath=$(MPI_HOME)/lib -lmpi \
+  -L$(CRAY_MPICH_ROOTDIR)/gtl/lib -Wl,-rpath=$(CRAY_MPICH_ROOTDIR)/gtl/lib -lmpi_gtl_hsa \
+  -L$(CRAY_LIBSCI_PREFIX_DIR)/lib -Wl,-rpath=$(CRAY_LIBSCI_PREFIX_DIR)/lib $(SW4_LAPACK_LIBS) \
+  -L$(HDF5_HOME)/lib -Wl,-rpath=$(HDF5_HOME)/lib -lhdf5_hl -lhdf5 -lgfortran -ldl
+ifeq ($(pdc),yes)
+EXTRA_CXX_FLAGS += -DUSE_PDC -I$(PDC_HOME)/include
+EXTRA_LINK_FLAGS += -L$(PDC_HOME)/lib -Wl,-rpath=$(PDC_HOME)/lib -lpdc -lpdc_commons
+endif

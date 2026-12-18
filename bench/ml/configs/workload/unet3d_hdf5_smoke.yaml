@@ -1,0 +1,24 @@
+# UNet3D shape scaled down for CPU smoke tests (2 MiB samples, 0.05 s compute).
+model: {name: unet3d_smoke, type: cnn, model_size: 4194304}
+framework: pytorch
+workflow: {generate_data: False, train: True, checkpoint: False}
+dataset:
+  data_folder: data/unet3d_smoke/
+  format: hdf5
+  num_files_train: 56
+  num_samples_per_file: 1
+  record_length_bytes: 2097152
+  record_length_bytes_stdev: 524288
+  record_length_bytes_resize: 262144
+reader:
+  data_loader: pytorch
+  reader_classname: aio_ml.hdf5_async_reader.HDF5AsyncReader
+  batch_size: 7
+  read_threads: 0
+  file_shuffle: seed
+  sample_shuffle: seed
+train: {epochs: 1, computation_time: 0.05}
+checkpoint:
+  checkpoint_folder: checkpoints/unet3d_smoke
+  checkpoint_mechanism_classname: aio_ml.hdf5_checkpoint.HDF5Checkpointing
+  steps_between_checkpoints: 2

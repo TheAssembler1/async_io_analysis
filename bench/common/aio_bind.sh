@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Per-process binding wrapper used by aio_launch:  aio_bind.sh client|server <exe> [args...]
+# Runs under srun/flux/mpiexec with launcher binding OFF; derives the node's usable cores from
+# the inherited CPU mask (so OS-reserved cores on Tuolumne are excluded automatically), carves
+# them into per-rank groups and pins this process according to AIO_PLACEMENT:
+#
+#   group g(r) = AIO_GROUP_CORES consecutive physical cores for local rank r (set by aio_launch)
+#   compute cores = first AIO_RANK_CORES cores of the group (main CPU = first hw thread)
+#   shared   : async thread (Argobots ES / BP5 writer) on the main CPU
+#   smt      : async thread on the SMT sibling of the main CPU
+#   reserved : async thread on the next (idle) physical core of the group
+#   PDC servers (role=server), 4/node, server s sits with client rank r = s*PPN/S:
+#     shared -> that rank's main CPU; smt -> its sibling; reserved -> its idle paired core;
+#     server-node -> dedicated node, cores split evenly between servers.
+#
+# Exports AIO_MAIN_CPU, AIO_ASYNC_CPU, AIO_BIND_CPUS for the workload and, for HDF5 async,
+# ABT_SET_AFFINITY="{<main idx>},{<async idx>}" so the async VOL's ES lands on the async CPU
+# (Argobots binds the primary ES = calling thread to the first entry; needs Argobots built with
+# --enable-affinity, see build_deps.sh). ADIOS2's BP5 writer thread inherits the rank mask
+# (main + async CPU); a workload can pin it exactly using AIO_ASYNC_CPU.
+# AIO_BIND=off disables pinning; AIO_BIND_VERBOSE=1 prints the decision per process.
+set -uo pipefail
+role=$1; shift
+
+lr=${SLURM_LOCALID:-${FLUX_TASK_LOCAL_ID:-${OMPI_COMM_WORLD_LOCAL_RANK:-${MPI_LOCALRANKID:-${PALS_LOCAL_RANKID:-${PMI_LOCAL_RANK:-0}}}}}}
+gr=${SLURM_PROCID:-${FLUX_TASK_RANK:-${OMPI_COMM_WORLD_RANK:-${PMI_RANK:-${PALS_RANKID:-0}}}}}
+
+if [ "${AIO_BIND:-on}" = off ]; then exec "$@"; fi
+
+expand() {  # "0-3,8,10-11" -> "0 1 2 3 8 10 11"
+  local IFS=, part a b out=()
+  for part in $1; do
+    if [[ $part == *-* ]]; then a=${part%-*} b=${part#*-}; out+=($(seq "$a" "$b")); else out+=("$part"); fi
+  done
+  echo "${out[@]}"
+}
+allowed=$(expand "$(awk '/^Cpus_allowed_list/{print $2}' /proc/self/status)")
+declare -A seen=()
+cores=()      # representative (lowest) hw thread of each usable physical core, sorted
+declare -A sib=()
+for c in $allowed; do
+  f=/sys/devices/system/cpu/cpu$c/topology/thread_siblings_list
+  if [ -r "$f" ]; then sl=$(expand "$(cat "$f")"); else sl=$c; fi
+  first=${sl%% *}
+  [ -n "${seen[$first]:-}" ] && continue
+  seen[$first]=1
+  cores+=("$first")
+  # sibling thread that is also in our allowed set
+  s2=; for t in $sl; do [ "$t" != "$first" ] && [[ " $allowed " == *" $t "* ]] && { s2=$t; break; }; done
+  sib[$first]=$s2
+done
+IFS=$'\n' cores=($(printf '%s\n' "${cores[@]}" | sort -n)); unset IFS
+ncores=${#cores[@]}
+
+ppn=${AIO_PPN:-1}
+G=${AIO_GROUP_CORES:-$(( ncores / ppn > 0 ? ncores / ppn : 1 ))}
+K=${AIO_RANK_CORES:-1}
+pl=${AIO_PLACEMENT:-shared}
+warn() { echo "aio_bind[$gr@$(hostname -s)]: $*" >&2; }
+
+core_at() { local i=$1; [ "$i" -lt "$ncores" ] || { warn "core index $i >= $ncores usable cores"; i=$((i % ncores)); }; echo "${cores[$i]}"; }
+
+if [ "$role" = client ]; then
+  base=$(( lr * G ))
+  main=$(core_at "$base")
+  mask=$main
+  for ((k = 1; k < K; k++)); do mask+=",$(core_at $((base + k)))"; done
+  async=$main
+  # PDC clients have no async thread of their own (the servers are the async agents)
+  if [ "${AIO_MODE:-async}" = async ] && [ "${AIO_DM:-}" != pdc ]; then
+    case $pl in
+      smt)      if [ -n "${sib[$main]}" ]; then async=${sib[$main]}; mask+=",$async"; else warn "no SMT sibling for cpu $main; async thread shares the core"; fi ;;
+      reserved) if [ "$G" -gt "$K" ]; then async=$(core_at $((base + K))); mask+=",$async"; else warn "group of $G cores has no idle core for reserved placement"; fi ;;
+    esac
+  fi
+else  # PDC server
+  S=${AIO_PDC_SERVERS_PER_NODE:-4}
+  if [ "$pl" = server-node ]; then
+    Gs=$(( ncores / S > 0 ? ncores / S : 1 ))
+    main=$(core_at $(( lr * Gs )))
+  else
+    r=$(( lr * ppn / S )); base=$(( r * G )); cm=$(core_at "$base")
+    case $pl in
+      shared)   main=$cm ;;
+      smt)      main=${sib[$cm]:-$cm}; [ -n "${sib[$cm]}" ] || warn "no SMT sibling for cpu $cm" ;;
+      *)        if [ "$G" -gt "$K" ]; then main=$(core_at $((base + K))); else warn "no idle core in group for PDC server"; main=$cm; fi ;;
+    esac
+  fi
+  mask=$main async=$main
+fi
+
+export AIO_MAIN_CPU=$main AIO_ASYNC_CPU=$async AIO_BIND_CPUS=$mask
+if [ "$role" = client ] && [ "${AIO_DM:-}" = hdf5 ] && [ "${AIO_MODE:-}" = async ]; then
+  # Argobots ids are indices into the process's initial cpuset (sorted mask), not CPU numbers.
+  # Primary ES (main thread) -> the compute cores; ES 1 (async VOL progress) -> async CPU.
+  sorted=($(tr , '\n' <<< "$mask" | sort -n | uniq))
+  idx() { local i; for i in "${!sorted[@]}"; do [ "${sorted[$i]}" = "$1" ] && { echo "$i"; return; }; done; echo 0; }
+  prim=$(idx "$main")
+  for ((k = 1; k < K; k++)); do prim+=",$(idx "$(core_at $((base + k)))")"; done
+  export ABT_SET_AFFINITY="{$prim},{$(idx "$async")}"
+fi
+# GPU selection when the launcher did not already restrict visibility (one GPU per rank).
+# CONFIRM: GPU<->NUMA/core affinity (rank r's core group vs GPU r) on Perlmutter GPU and Tuolumne nodes.
+if [ "${AIO_GPUS_PER_NODE:-0}" -gt 0 ] && [ "$role" = client ] && [ "${AIO_GPU_BIND:-1}" = 1 ]; then
+  d=$(( lr % AIO_GPUS_PER_NODE ))
+  case ${AIO_GPU_RUNTIME:-} in
+    cuda) [ -n "${CUDA_VISIBLE_DEVICES:-}" ] || export CUDA_VISIBLE_DEVICES=$d ;;
+    hip)  [ -n "${ROCR_VISIBLE_DEVICES:-}${HIP_VISIBLE_DEVICES:-}" ] || export ROCR_VISIBLE_DEVICES=$d ;;
+  esac
+fi
+[ "${AIO_BIND_VERBOSE:-0}" = 1 ] && warn "role=$role local=$lr placement=$pl group=$G usable_cores=$ncores mask=$mask main=$main async=$async${ABT_SET_AFFINITY:+ ABT_SET_AFFINITY=$ABT_SET_AFFINITY}"
+exec taskset -c "$mask" "$@"
