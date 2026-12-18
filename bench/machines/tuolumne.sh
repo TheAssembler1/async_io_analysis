@@ -38,11 +38,13 @@ export AIO_CC=cc AIO_CXX=CC AIO_FC=ftn
 export AIO_MPICC=cc AIO_MPICXX=CC AIO_MPIFC=ftn
 export AIO_MPI_FLAVOR=cray-mpich
 
-# Node: 4 sockets x MI300A (24 Zen4 cores each, SMT2). Flux schedules and exposes all 96 cores and
-# both hardware threads to jobs (checked 2026-12: cpuset 0-191, siblings c and c+96), although LC
-# documents 12 cores as used by system and Lustre processes. 96 keeps groups aligned with sockets:
-# 4 ppn = 24 cores = one APU per rank, 32 ppn = 3 cores per rank.
-export AIO_CORES_PER_NODE=96 AIO_CORES_PHYS=96 AIO_SMT=2
+# Node: 4 sockets x MI300A (24 Zen4 cores each, SMT2, siblings c and c+96). Flux schedules and
+# exposes all 96 cores, but cores 0,8,16,...,88 run the system and Lustre daemons: the kernel
+# leaves them out of nohz_full/rcu_nocbs and LC's mpibind never uses them (checked 2026-12).
+# aio_bind.sh skips AIO_SYS_CORES, leaving 84 = 21 per socket, and spreads ranks over the
+# sockets: 4 ppn = 21 cores = one APU per rank; 32 ppn = 8 ranks x 2 cores + 5 spare per socket.
+export AIO_SYS_CORES=0,8,16,24,32,40,48,56,64,72,80,88 AIO_SOCKETS=4
+export AIO_CORES_PER_NODE=84 AIO_CORES_PHYS=96 AIO_SMT=2
 export AIO_GPUS_PER_NODE=4 AIO_GPU_ARCH=gfx942 AIO_GPU_RUNTIME=hip
 export AMREX_AMD_ARCH=gfx942 HIP_ARCH=gfx942
 export MPICH_GPU_SUPPORT_ENABLED=${MPICH_GPU_SUPPORT_ENABLED:-1}

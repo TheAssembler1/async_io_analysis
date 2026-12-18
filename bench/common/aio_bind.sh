@@ -88,6 +88,11 @@ for c in $allowed; do
   sib[$first]=$s2
 done
 IFS=$'\n' cores=($(printf '%s\n' "${cores[@]}" | sort -n)); unset IFS
+# Drop the cores the machine profile reserves for system daemons (AIO_SYS_CORES, Tuolumne)
+if [ -n "${AIO_SYS_CORES:-}" ]; then
+  keep=(); for c in "${cores[@]}"; do [[ ",$AIO_SYS_CORES," == *",$c,"* ]] || keep+=("$c"); done
+  [ ${#keep[@]} -gt 0 ] && cores=("${keep[@]}")
+fi
 ncores=${#cores[@]}
 
 ppn=${AIO_PPN:-1}
@@ -98,8 +103,17 @@ warn() { echo "aio_bind[$gr@$(hostname -s)]: $*" >&2; }
 
 core_at() { local i=$1; [ "$i" -lt "$ncores" ] || { warn "core index $i >= $ncores usable cores"; i=$((i % ncores)); }; echo "${cores[$i]}"; }
 
+# Index of the first core of local rank r's group. With AIO_SOCKETS=D > 1, ranks and groups are
+# split evenly over the D equal blocks of cores, so groups do not straddle or skip sockets.
+D=${AIO_SOCKETS:-1}; { [ $((ppn % D)) = 0 ] && [ $((ncores % D)) = 0 ] && [ $((ppn / D * G)) -le $((ncores / D)) ]; } || D=1
+rps=$(( ppn / D ))
+base_of() { echo $(( $1 / rps * (ncores / D) + $1 % rps * G )); }
+# k-th core of rank r's socket that no client group uses ("" if there is none; the node's last core
+# is the sampler's)
+spare_of() { local i=$(( $1 / rps * (ncores / D) + rps * G + $2 )); [ $i -lt $(( ($1 / rps + 1) * (ncores / D) )) ] && [ $i -lt $((ncores - 1)) ] && echo $i; }
+
 if [ "$role" = client ]; then
-  base=$(( lr * G ))
+  base=$(base_of "$lr")
   main=$(core_at "$base")
   mask=$main
   for ((k = 1; k < K; k++)); do mask+=",$(core_at $((base + k)))"; done
@@ -118,14 +132,14 @@ else  # PDC server
     Gs=$(( ncores / S > 0 ? ncores / S : 1 ))
     main=$(core_at $(( lr * Gs )))
   else
-    r=$(( lr * ppn / S )); base=$(( r * G )); cm=$(core_at "$base")
+    r=$(( lr * ppn / S )); base=$(base_of "$r"); sp=$(spare_of "$r" "$(( lr % (S > D ? (S + D - 1) / D : 1) ))"); cm=$(core_at "$base")
     case $pl in
       shared)   main=$cm ;;
       smt)      main=${sib[$cm]:-$cm}; [ -n "${sib[$cm]}" ] || warn "no SMT sibling for cpu $cm" ;;
       # base+K belongs to the client's progress thread: take the next core of the group, or, when
-      # groups are too small (Tuolumne: 2 cores), a core after all client groups.
+      # groups are too small (Tuolumne: 2 cores), a spare core of the same socket.
       *)        if [ "$G" -gt $((K + 1)) ]; then main=$(core_at $((base + K + 1)))
-                elif [ $((ppn * G + lr)) -lt $((ncores - 1)) ]; then main=$(core_at $((ppn * G + lr)))
+                elif [ -n "$sp" ]; then main=$(core_at "$sp")
                 elif [ "$G" -gt "$K" ]; then warn "PDC server shares the core of a client progress thread"; main=$(core_at $((base + K))); else warn "no idle core in group for PDC server"; main=$cm; fi ;;
     esac
   fi

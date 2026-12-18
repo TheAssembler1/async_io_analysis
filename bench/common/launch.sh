@@ -16,7 +16,7 @@
 # mpiexec, and lets PDC servers be put on exactly the idle / sibling / shared core of a rank).
 # Resources are still requested with -c / --cores-per-task = AIO_GROUP_CORES cores per rank:
 #   Perlmutter CPU, 32 ppn: srun -c 8 (4 physical cores, SMT2) as in the I-O Config sheet.
-#   Tuolumne, 32 ppn: flux --cores-per-task=3 (96 cores/node), 2 next to co-located PDC servers.
+#   Tuolumne, 32 ppn: flux --cores-per-task=2 (84 cores/node without the 12 system cores).
 # AIO_DRYRUN=1 prints the launcher commands without running anything (test generated jobs).
 # AIO_LAUNCH_BIND=launcher keeps the launcher's own binding instead (srun --cpu-bind=cores,
 # flux default mpibind, mpiexec --bind-to core) and disables aio_bind.sh.
@@ -87,7 +87,8 @@ _aio_build_cmd() {
       # Co-located PDC servers hold one core each: leave those free, or Flux queues the client step
       # behind the servers forever. Binding still uses the full groups (AIO_GROUP_CORES).
       local fc=$g
-      [ "$role" = client ] && [ "$coloc" = 1 ] && fc=$(( (AIO_CORES_PER_NODE - AIO_PDC_SERVERS_PER_NODE) / ppn ))
+      [ "$role" = client ] && [ "$coloc" = 1 ] && fc=$(( (${AIO_CORES_PHYS:-$AIO_CORES_PER_NODE} - AIO_PDC_SERVERS_PER_NODE) / ppn ))
+      [ "$fc" -le "$g" ] || fc=$g
       [ "$fc" -ge 1 ] || fc=1
       # -n, not --tasks-per-node: Flux refuses per-resource options next to --cores-per-task
       AIO_CMD=(flux run -N "$nodes" -n "$ntasks" --cores-per-task="$fc")

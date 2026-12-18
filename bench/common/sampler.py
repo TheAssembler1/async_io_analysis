@@ -806,7 +806,8 @@ def pin_housekeeping():
     rank groups for CPU workloads: ranks use the first 1-2 cores of each group), and lower its
     priority. Returns the CPU or None."""
     try:
-        allowed = sorted(os.sched_getaffinity(0))
+        sysc = {int(c) for c in os.environ.get("AIO_SYS_CORES", "").split(",") if c}
+        allowed = [c for c in sorted(os.sched_getaffinity(0)) if c not in sysc]
         want = os.environ.get("AIO_SAMPLE_CPU")
         if want:
             cpu = int(want)
