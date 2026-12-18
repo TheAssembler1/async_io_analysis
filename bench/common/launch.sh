@@ -77,10 +77,14 @@ _aio_build_cmd() {
       if [ "$AIO_DM" = pdc ]; then
         # Clients (2 threads that communicate: main + PDC progress): depth=2. The previous step's
         # share is released some seconds after it ends, so two full shares must not be needed.
+        # A one-node step gets no Slingshot key at all unless it asks with single_node_vni, so a
+        # server node and the clients could not reach each other (a one-node job refuses the option).
+        local net=job_vni
+        [ "$nodes" = 1 ] && [ "${SLURM_JOB_NUM_NODES:-1}" -gt 1 ] && net+=,single_node_vni
         case $role in
-          server) AIO_CMD+=(--network=job_vni,depth=1 --kill-on-bad-exit=1 -J pdc_server) ;;
-          util)   AIO_CMD+=(--network=job_vni,depth=1) ;;
-          *)      AIO_CMD+=(--network=job_vni,depth=2) ;;
+          server) AIO_CMD+=(--network=$net,depth=1 --kill-on-bad-exit=1 -J pdc_server) ;;
+          util)   AIO_CMD+=(--network=$net,depth=1) ;;
+          *)      AIO_CMD+=(--network=$net,depth=2) ;;
         esac
       fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
