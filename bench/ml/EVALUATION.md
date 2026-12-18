@@ -1,5 +1,10 @@
 # ML workloads: what replaces "BERT (DLIO)" (evaluated 2026-12-18)
 
+> **Status (Dec 18):** the deck, paper and run matrix use **MLPerf CosmoFlow (DLIO)** (training
+> reads) and **MLPerf Llama 3 8B checkpoint (DLIO)**. `bench/ml/run.sh` maps those row names to
+> `cosmoflow/run.sh` and `llama3_ckpt/run.sh`. UNet3D and RetinaNet below remain available as
+> alternatives (`AIO_ML_WORKLOAD=unet3d|retinanet`) but are not in the matrix.
+
 **Noah's concern is right: BERT is outdated.** MLPerf Storage dropped BERT after v0.5. v2.0
 (Aug 2025) had UNet3D, ResNet-50 and CosmoFlow (A100/H100 emulation), plus new Llama 3
 checkpointing (8B/70B/405B/1T). v3.0 (results 2026-09-01) kept UNet3D. It dropped ResNet-50
