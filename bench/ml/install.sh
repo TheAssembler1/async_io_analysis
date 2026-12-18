@@ -39,10 +39,13 @@ MPICC_FOR_PY=$AIO_MPICC
 [ "$AIO_MACHINE" = perlmutter ] && MPICC_FOR_PY="cc -shared"   # NERSC mpi4py recipe
 MPICC="$MPICC_FOR_PY" "$P" install -q --no-cache-dir --no-binary=mpi4py "mpi4py==$ML_MPI4PY_VERSION"
 if [ -f "$AIO_PREFIX/lib/libhdf5.so" ]; then
+  # --no-build-isolation (h5py must build against the mpi4py above) needs the build tools here.
+  # No wheel fallback: the wheel bundles a second libhdf5 that the async VOL does not know.
+  "$P" install -q "Cython>=3.0,<4" "numpy>=1.23.5" pkgconfig
   HDF5_MPI=ON HDF5_DIR=$AIO_PREFIX CC=$AIO_MPICC \
-    "$P" install -q --no-cache-dir --no-binary=h5py --no-build-isolation "h5py==$ML_H5PY_VERSION" \
-    || { echo "h5py source build failed; falling back to the wheel (datagen only, bundles its own HDF5)"; \
-         "$P" install -q "h5py==$ML_H5PY_VERSION"; }
+    "$P" install -q --no-cache-dir --no-binary=h5py --no-build-isolation --no-deps --force-reinstall "h5py==$ML_H5PY_VERSION"
+  ldd "$("$VENV/bin/python" -c 'import h5py.h5 as m; print(m.__file__)')" | grep -q "$AIO_PREFIX/lib/libhdf5" \
+    || { echo "ERROR: h5py does not use $AIO_PREFIX/lib/libhdf5.so" >&2; exit 1; }
 else
   echo "WARNING: $AIO_PREFIX/lib/libhdf5.so missing (run bench/deps/build_deps.sh); using h5py wheel"
   "$P" install -q "h5py==$ML_H5PY_VERSION"
