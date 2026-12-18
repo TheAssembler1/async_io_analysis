@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-node validation of a build: run inside an allocation (nothing here submits jobs).
-#   AIO_MACHINE=perlmutter|tuolumne AIO_SCRATCH=<fresh dir> bench/validate.sh facts|stream|halo|gpu...
+#   AIO_MACHINE=perlmutter|tuolumne AIO_SCRATCH=<fresh dir> bench/validate.sh facts|stream|halo|pdc|gpu...
 # stream / halo: '<kernel> + VPIC-IO' with hdf5 sync, hdf5 async, adios2 async, pdc async (default
 #   placements), hdf5 async reserved, and hdf5 async again without profiling (<id>-noprof).
 # gpu: 'GPU kernel + DLIO', hdf5 sync + async, 4 ranks. facts: counters, SMT, CXI, Lustre stats.
@@ -44,6 +44,9 @@ for w in "$@"; do
     facts) facts > "$AIO_OUTDIR/facts.$(hostname -s).txt" 2>&1 ;;
     stream) synthetic stream 'STREAM + VPIC-IO' ;;
     halo) synthetic halo 'Halo + VPIC-IO' ;;
+    pdc) for k in STREAM Halo; do   # PDC only; reuses the compute sizing in $AIO_CALIB_DIR if set
+           run1 "V-${k,,}-pdc-async" bench/synthetic/run.sh AIO_WORKLOAD="$k + VPIC-IO" AIO_PPN=32 AIO_MIB_PER_RANK=64 AIO_STEPS=5 AIO_DM=pdc AIO_MODE=async
+         done ;;
     gpu) for m in sync async; do
            run1 "V-gpu-hdf5-$m" bench/gpu/run.sh AIO_DM=hdf5 AIO_MODE=$m AIO_PPN=4 AIO_STEPS=5 AIO_MIB_PER_RANK=256
          done ;;

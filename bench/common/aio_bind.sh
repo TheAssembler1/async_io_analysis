@@ -8,9 +8,10 @@
 #   compute cores = first AIO_RANK_CORES cores of the group (main CPU = first hw thread)
 #   shared   : async thread (Argobots ES / BP5 writer) on the main CPU
 #   smt      : async thread on the SMT sibling of the main CPU
-#   reserved : async thread on the next (idle) physical core of the group
+#   reserved : async thread (also PDC's client progress thread) on the next (idle) core of the group
 #   PDC servers (role=server), 4/node, server s sits with client rank r = s*PPN/S:
-#     shared -> that rank's main CPU; smt -> its sibling; reserved -> its idle paired core;
+#     shared -> that rank's main CPU; smt -> its sibling; reserved -> an idle core that is not the
+#     client progress thread's (see below);
 #     server-node -> dedicated node, cores split evenly between servers.
 #
 # Exports AIO_MAIN_CPU, AIO_ASYNC_CPU, AIO_BIND_CPUS for the workload and, for HDF5 async,
@@ -103,8 +104,9 @@ if [ "$role" = client ]; then
   mask=$main
   for ((k = 1; k < K; k++)); do mask+=",$(core_at $((base + k)))"; done
   async=$main
-  # PDC clients have no async thread of their own (the servers are the async agents)
-  if [ "${AIO_MODE:-async}" = async ] && [ "${AIO_DM:-}" != pdc ]; then
+  # PDC too: its client library starts a progress thread per transfer that busy-polls the NIC until
+  # the transfer ends. On the rank's own core it takes half of the CPU (Halo compute 4.4x).
+  if [ "${AIO_MODE:-async}" = async ]; then
     case $pl in
       smt)      if [ -n "${sib[$main]}" ]; then async=${sib[$main]}; mask+=",$async"; else warn "no SMT sibling for cpu $main; async thread shares the core"; fi ;;
       reserved) if [ "$G" -gt "$K" ]; then async=$(core_at $((base + K))); mask+=",$async"; else warn "group of $G cores has no idle core for reserved placement"; fi ;;
@@ -120,7 +122,11 @@ else  # PDC server
     case $pl in
       shared)   main=$cm ;;
       smt)      main=${sib[$cm]:-$cm}; [ -n "${sib[$cm]}" ] || warn "no SMT sibling for cpu $cm" ;;
-      *)        if [ "$G" -gt "$K" ]; then main=$(core_at $((base + K))); else warn "no idle core in group for PDC server"; main=$cm; fi ;;
+      # base+K belongs to the client's progress thread: take the next core of the group, or, when
+      # groups are too small (Tuolumne: 2 cores), a core after all client groups.
+      *)        if [ "$G" -gt $((K + 1)) ]; then main=$(core_at $((base + K + 1)))
+                elif [ $((ppn * G + lr)) -lt $((ncores - 1)) ]; then main=$(core_at $((ppn * G + lr)))
+                elif [ "$G" -gt "$K" ]; then warn "PDC server shares the core of a client progress thread"; main=$(core_at $((base + K))); else warn "no idle core in group for PDC server"; main=$cm; fi ;;
     esac
   fi
   mask=$main async=$main
