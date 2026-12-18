@@ -1,8 +1,47 @@
 diff --git a/src/h5_async_vol.c b/src/h5_async_vol.c
-index 938b00a..dcab80a 100644
+index fea0436..d3924c9 100644
 --- a/src/h5_async_vol.c
 +++ b/src/h5_async_vol.c
-@@ -22800,7 +22800,7 @@ H5VL_async_request_wait(void *obj, uint64_t timeout, H5VL_request_status_t *stat
+@@ -2027,10 +2027,9 @@ free_async_task(async_task_t *task, const char *call_func)
+     if (task->args)
+         free(task->args);
+ 
+-    if (ABT_eventual_free(&task->eventual) != ABT_SUCCESS) {
+-        fprintf(fout_g, "  [ASYNC VOL ERROR] %s with ABT_eventual_free\n", __func__);
+-        return;
+-    }
++    /* aio_bench patch: the eventual and the (zeroed) task stay allocated. The background thread frees
++     * all tasks of a file when it closes it, while H5VL_async_request_wait may be using one of them
++     * without any lock. A zeroed task reads as completed; the eventual is already set. */
+     /* if (task->children) free(task->children); */
+     if (task->dep_tasks)
+         free(task->dep_tasks);
+@@ -2055,7 +2054,6 @@ free_async_task(async_task_t *task, const char *call_func)
+         free(task->name);
+ 
+     memset(task, 0, sizeof(async_task_t));
+-    free(task);
+ 
+     func_leave(__func__);
+     return;
+@@ -22728,10 +22726,13 @@ H5VL_async_request_wait(void *obj, uint64_t timeout, H5VL_request_status_t *stat
+ 
+         // There is a chance that the background task is finishing up, so check it twice
+         int attempt = 2;
+-        if (task->async_obj)
+-            pool_ptr = task->async_obj->pool_ptr;
++        /* aio_bench patch: task->async_obj may be freed once the global lock is released; every
++         * object uses the instance's pool, and only pool_ptr of the argument is read */
++        H5VL_async_t pool_obj;
++        memset(&pool_obj, 0, sizeof(pool_obj));
++        pool_ptr = pool_obj.pool_ptr = &async_instance_g->pool;
+         while (attempt--) {
+-            if (task->async_obj && get_n_running_task_in_queue_obj(task->async_obj, __func__) == 0 &&
++            if (get_n_running_task_in_queue_obj(&pool_obj, __func__) == 0 &&
+                 async_instance_g->qhead.queue && pool_ptr) {
+                 push_task_to_abt_pool(&async_instance_g->qhead, *pool_ptr, __func__);
+ 
+@@ -22799,7 +22800,7 @@ H5VL_async_request_wait(void *obj, uint64_t timeout, H5VL_request_status_t *stat
          }
  
          if (timeout > 0)
@@ -11,7 +50,7 @@ index 938b00a..dcab80a 100644
          now_time = clock();
          elapsed  = (double)(now_time - start_time) / CLOCKS_PER_SEC;
  
-@@ -22824,7 +22824,7 @@ done:
+@@ -22825,7 +22826,7 @@ done:
          func_log_uint64_1(__func__, "                      timeout", timeout);
          func_log_int1(__func__, "                      iter", tmp_cnt);
          if (tmp_cnt > 0)
