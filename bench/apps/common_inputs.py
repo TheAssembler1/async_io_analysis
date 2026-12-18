@@ -12,7 +12,7 @@ def factor3(n):
         if n % px:
             continue
         m = n // px
-        for py in range(px, int(math.isqrt(m)) + 1):
+        for py in range(px, int(m ** 0.5 + 1e-9) + 1):
             if m % py:
                 continue
             pz = m // py

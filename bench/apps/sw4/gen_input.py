@@ -48,7 +48,7 @@ def decompose(nranks):
     """(px, py), px >= py, as square as possible. With nx/px == ny/py SW4's
     proc_decompose_2d (parallelStuff.C) picks exactly this split (cost |nx/p1 - ny/p2| = 0)."""
     best = (nranks, 1)
-    for py in range(1, int(math.isqrt(nranks)) + 1):
+    for py in range(1, int(nranks ** 0.5 + 1e-9) + 1):
         if nranks % py == 0:
             best = (nranks // py, py)
     return best
