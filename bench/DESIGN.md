@@ -37,10 +37,12 @@ I/O inflation, (GPU) data movement + data movement inflation.
 - Use public, well-known codes; pin versions/commits in one place (bench/deps/versions.sh).
 - Never hard-code Noah's paths/accounts; account comes from `AIO_ACCOUNT` (Slurm -A / Flux bank).
 - Compute time per step is common across DMs (sized from the sync HDF5 baseline, not per-DM).
-- PDC clients use the tuned Mercury progress loop from the knob study on branch perlmutter-jobs
-  (src/progress_test, results/perlmutter/knobs*.csv): HG_Progress timeout 0 ms, 1 ms sleep, instead of
-  PDC's 100 ms / 1 ms (bench/deps/pdc-client-progress-timeout.patch). Every PDC run uses it; the PDC
-  servers' own loop is unchanged and still busy-polls.
+- PDC progress loops are set per placement in bench/common/defaults.sh (Noah, Dec 18): a loop that shares
+  a core with the application gets the low-contention setting (HG_Progress timeout 0 ms + 1 ms sleep;
+  client from the knob study on branch perlmutter-jobs, results/perlmutter/knobs*.csv; server checked in
+  results/smoke/perlmutter/server_knobs/), a loop on its own core gets the highest-throughput setting
+  (server: PDC's busy loop). Client thread has its own core only in reserved; servers in reserved and
+  server-node. Override per run with AIO_PDC_CLIENT_PROGRESS / AIO_PDC_SERVER_PROGRESS, never PDC_*.
 - Nothing here submits jobs; scripts generate job files and run locally in `local` mode for smoke tests.
 
 ## Root-cause data

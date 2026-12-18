@@ -30,6 +30,33 @@ fi
 export AIO_PLACEMENT                                # shared|smt|reserved|server-node
 export AIO_PDC_SERVERS_PER_NODE=${AIO_PDC_SERVERS_PER_NODE:-4}
 export AIO_PDC_SERVER_NODES=${AIO_PDC_SERVER_NODES:-0}   # extra nodes (server-node placement)
+# PDC Mercury progress loops (bench/deps/pdc-client-progress-timeout.patch, pdc-server-progress-knobs.patch).
+# Noah (Dec 18): a loop that shares a core with the application uses the low-contention setting; a loop
+# on its own core uses the setting with the highest throughput. Where each loop runs (aio_bind.sh):
+#   client progress thread: own core in reserved; a rank's core (or its SMT sibling) otherwise
+#   servers: own cores in reserved and server-node; a rank's core (or sibling) in shared and smt
+# Low-contention = timeout 0 ms + 1 ms sleep: client from Noah's knob sweep (perlmutter-jobs,
+# results/perlmutter/knobs*.csv); server checked on Perlmutter STREAM (results/smoke/perlmutter/
+# server_knobs/: shared/smt compute 7-10 -> 2.6-2.8 s/step). Highest throughput, server = upstream busy
+# loop (200 ms, no sleep): the tuned loop was not faster on own cores. Client on reserved: PENDING the
+# Perlmutter sweep (results/smoke/perlmutter/client_knobs_reserved/); until then 0 ms / 1000 us.
+# Override for a control run: AIO_PDC_CLIENT_PROGRESS / AIO_PDC_SERVER_PROGRESS="<timeout ms> <sleep us>"
+# ("upstream" for PDC's own loop). The PDC_* variables are always recomputed here, so values exported
+# for one placement never leak into the next config.
+if [ "${AIO_DM:-}" = pdc ]; then
+  case $AIO_PLACEMENT in
+    reserved)    _cl="0 1000"; _sv=upstream ;;
+    server-node) _cl="0 1000"; _sv=upstream ;;
+    *)           _cl="0 1000"; _sv="0 1000" ;;   # shared, smt
+  esac
+  _cl=${AIO_PDC_CLIENT_PROGRESS:-$_cl}; _sv=${AIO_PDC_SERVER_PROGRESS:-$_sv}
+  [ "$_cl" = upstream ] && _cl="100 1000"
+  [ "$_sv" = upstream ] && _sv=" "                # empty = the server's upstream loop (200 ms, no sleep)
+  read -r _clt _cls <<< "$_cl"; read -r _svt _svs <<< "$_sv"
+  export PDC_CLIENT_PROGRESS_TIMEOUT_MS=$_clt PDC_CLIENT_PROGRESS_SLEEP_US=$_cls
+  export PDC_SERVER_PROGRESS_TIMEOUT_MS=${_svt:-} PDC_SERVER_PROGRESS_SLEEP_US=${_svs:-}
+  unset _cl _sv _clt _cls _svt _svs
+fi
 export AIO_RANK_CORES=${AIO_RANK_CORES:-1}          # physical cores in each rank's compute mask
 export AIO_CONFIG_ID=${AIO_CONFIG_ID:-local-test}
 export AIO_TIER=${AIO_TIER:-${AIO_CONFIG_ID%%-*}}   # T1, T2, ... (from the config ID)
