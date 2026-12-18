@@ -113,7 +113,8 @@ _aio_build_cmd() {
       # --exclusive (LLNL recommendation) would serialize co-located pdc_server/client jobs
       [ "$coloc" = 1 ] || AIO_CMD+=(--exclusive)
       [ "$gpu" = 1 ] && AIO_CMD+=(--gpus-per-task=1)
-      if [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ]; then
+      # PDC: name the nodes, so that an allocation with spare nodes cannot split servers and clients
+      if [ "$AIO_DM" = pdc ]; then
         local hosts; hosts=$(_aio_hosts "$rel" "$nodes")
         AIO_CMD+=(--requires="host:$hosts")
       fi
