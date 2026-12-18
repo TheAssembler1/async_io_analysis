@@ -92,3 +92,20 @@ Seconds per step (mean; first step left out when there are 3 or more), one sampl
 | vpic-bdcats-pdc-async-reserved-N2 | 0.205 | 0.205 | 0.443 | 0.221 |
 | vpic-bdcats-pdc-sync-reserved-N1 | 0.246 | 0.160 | 0.521 | 0.246 |
 | vpic-bdcats-pdc-sync-reserved-N2 | 0.258 | 0.153 | 0.492 | 0.244 |
+
+## 2026-12-18: PDC shared and smt rerun with the per-placement progress-loop defaults
+
+- Rerun: stream-vpic-pdc-async in shared and smt placement, N1 and N2 (4 configs); all pass. They replace the slow
+  shared/smt results of the previous entry.
+- The settings came from `bench/common/defaults.sh` (da6b9f5), nothing was set by hand: client 0 ms / 1000 us, server
+  0 ms / 1000 us idle sleep, confirmed in every client and server log. PDC 1e42fbf + patches 50e225cd.
+- Every other PDC config already matches the final settings (reserved and server-node: client 0 ms / 1000 us, upstream's
+  server loop) and was not rerun.
+- "Knob test" is the earlier run of the same setting in `server_knobs/tuned/`. Seconds per step, mean of steps 2 and 3:
+
+| config | compute before | knob test | now | visible I/O before | knob test | now |
+|---|---|---|---|---|---|---|
+| shared N1 | 7.212 | 2.559 | 2.568 | 6.567 | 0.434 | 0.424 |
+| shared N2 | 8.453 | 2.805 | 2.815 | 7.573 | 0.501 | 0.548 |
+| smt N1 | 7.776 | 2.563 | 2.564 | 7.266 | 0.430 | 0.422 |
+| smt N2 | 10.477 | 2.794 | 2.796 | 11.208 | 0.510 | 0.469 |
