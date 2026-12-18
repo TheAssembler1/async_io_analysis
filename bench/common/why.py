@@ -35,6 +35,7 @@ utime/stime: values < 0.02 s are dropped as noise; e.g. per-step worker threads)
 import argparse
 import csv
 import glob
+import json
 import gzip
 import os
 import re
@@ -213,7 +214,14 @@ def one_config(outdir, cid, per_step):
     node_acc = defaultdict(lambda: defaultdict(float))
     cov = defaultdict(float)
     resid = defaultdict(float)                        # (step, phase) -> short-lived thread CPU s
-    for tp in sorted(glob.glob(os.path.join(outdir, f"{cid}.node*.threads.csv"))):
+    tps = sorted(glob.glob(os.path.join(outdir, f"{cid}.node*.threads.csv")))
+    try:      # a config that ran again on other nodes: leave out the earlier attempt's files
+        with open(os.path.join(outdir, f"{cid}.env.json")) as f:
+            hosts = set(json.load(f).get("hostnames") or [])
+    except (OSError, ValueError):
+        hosts = set()
+    mine = [p for p in tps if os.path.basename(p).split(".node")[-1].split(".")[0] in hosts]
+    for tp in mine or tps:
         host_prefix = tp[:-len(".threads.csv")]
         threads = {}
         for r in read_multi(tp):
