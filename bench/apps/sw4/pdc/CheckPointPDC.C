@@ -46,6 +46,15 @@ std::vector<std::string> field_names(int g, int nmech) {
   }
   return nm;
 }
+
+void read_tag(pdcid_t obj, const char* name, void* out, size_t size) {
+  void* v = NULL;
+  pdc_var_type_t ty;
+  psize_t vs = 0;
+  bool ok = PDCobj_get_tag(obj, (char*)name, &v, &ty, &vs) == SUCCEED && v != NULL && vs == size;
+  CHECK_INPUT(ok, "CheckPoint: PDC tag missing or of the wrong size: " << name);
+  memcpy(out, v, size);
+}
 }  // namespace
 
 //-----------------------------------------------------------------------
@@ -196,9 +205,12 @@ void CheckPoint::write_checkpoint_pdc(float_sw4 a_time, int a_cycle,
 }
 
 //-----------------------------------------------------------------------
-// Restart: open objects and start PDC_READ transfers (from EW::setupRun).
-void CheckPoint::prefetch_restart_pdc() {
+// Restart: open objects and start PDC_READ transfers. overlapped: called early, from EW::setupRun
+// (async); otherwise from read_checkpoint_pdc (AIO_SW4_RESTART_PREFETCH=0, the sync baseline).
+void CheckPoint::prefetch_restart_pdc(bool overlapped) {
   if (!mDoRestart || !mUsePDC || m_rd_prefetched) return;
+  const char* e = getenv("AIO_SW4_RESTART_PREFETCH");
+  if (overlapped && e != NULL && atoi(e) == 0) return;
   double t0 = MPI_Wtime();
   init_pdc();
   compute_windows();
@@ -231,8 +243,27 @@ void CheckPoint::prefetch_restart_pdc() {
   }
   PDCregion_transfer_start_all(m_pdc_xfer.data(), (int)m_pdc_xfer.size());
   m_rd_prefetched = true;
-  aio_rd_overlapped = true;
+  aio_rd_overlapped = overlapped;
   aio_t_rd_issue = MPI_Wtime() - t0;
+}
+
+//-----------------------------------------------------------------------
+// Time step of the restart checkpoint (tag on its first object), needed before the read.
+float_sw4 CheckPoint::getDt_pdc() {
+  init_pdc();
+  int myrank;
+  MPI_Comm_rank(MPI_COMM_WORLD, &myrank);
+  pdcid_t obj = m_rd_prefetched ? m_pdc_objs[0] : 0;
+  if (!m_rd_prefetched) {
+    std::string oname = mRestartFile + "/" + field_names(0, 0)[0];
+    obj = PDCobj_open_coll(oname.c_str(), m_pdc_id, MPI_COMM_WORLD);
+    CHECK_INPUT(obj > 0, "getDt_pdc: PDCobj_open_coll failed: " << oname);
+  }
+  double dt = 0;
+  if (myrank == 0) read_tag(obj, "dt", &dt, sizeof(dt));
+  MPI_Bcast(&dt, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+  if (!m_rd_prefetched) PDCobj_close(obj);
+  return (float_sw4)dt;
 }
 
 //-----------------------------------------------------------------------
@@ -241,20 +272,15 @@ void CheckPoint::read_checkpoint_pdc(float_sw4& a_time, int& a_cycle,
                                      std::vector<Sarray>& a_U,
                                      std::vector<Sarray*>& a_AlphaVEm,
                                      std::vector<Sarray*>& a_AlphaVE) {
-  if (!m_rd_prefetched) prefetch_restart_pdc();  // not overlapped
+  if (!m_rd_prefetched) prefetch_restart_pdc(false);
   double tw = MPI_Wtime();
   PDCregion_transfer_wait_all(m_pdc_xfer.data(), (int)m_pdc_xfer.size());
   aio_t_rd_wait = MPI_Wtime() - tw;
   // header tags from <file>/Um0 (first object)
-  void* v = NULL;
-  pdc_var_type_t ty;
-  psize_t vs;
   double t = 0;
   int cyc = 0;
-  if (PDCobj_get_tag(m_pdc_objs[0], (char*)"time", &v, &ty, &vs) == SUCCEED)
-    memcpy(&t, v, sizeof(t));
-  if (PDCobj_get_tag(m_pdc_objs[0], (char*)"cycle", &v, &ty, &vs) == SUCCEED)
-    memcpy(&cyc, v, sizeof(int));
+  read_tag(m_pdc_objs[0], "time", &t, sizeof(t));
+  read_tag(m_pdc_objs[0], "cycle", &cyc, sizeof(cyc));
   a_time = (float_sw4)t;
   a_cycle = cyc;
   double td = MPI_Wtime();
