@@ -36,6 +36,8 @@ facts() {
   echo "online $(cat /sys/devices/system/cpu/online) smt $(cat /sys/devices/system/cpu/smt/control) siblings(cpu0) $(cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list)"
   echo "allowed $(awk '/^Cpus_allowed_list/{print $2}' /proc/self/status)"
   ls -d /sys/class/cxi/cxi*/device/telemetry; ls /sys/class/cxi/cxi0/device/telemetry | grep -E '^hni_sts_.x_ok_octets|^hni_.x_paused_0|^hni_pkts_(sent|recv)_by_tc_0|^pct_no_tct_nacks'
+  if command -v flux > /dev/null; then echo "cmdline $(grep -oE '(isolcpus|nohz_full|rcu_nocbs|irqaffinity)=[^ ]*' /proc/cmdline | tr '\n' ' ')"
+    flux run -N1 -n4 -x -o mpibind=verbose:1 true 2>&1 | head -8; fi
   echo "llite: $( (cat /proc/fs/lustre/llite/*/stats || PATH=$PATH:/usr/sbin lctl get_param -n 'llite.*.stats') 2>&1 | tail -2 | tr '\n' ' ')"
 }
 

@@ -16,9 +16,7 @@
 # mpiexec, and lets PDC servers be put on exactly the idle / sibling / shared core of a rank).
 # Resources are still requested with -c / --cores-per-task = AIO_GROUP_CORES cores per rank:
 #   Perlmutter CPU, 32 ppn: srun -c 8 (4 physical cores, SMT2) as in the I-O Config sheet.
-#   Tuolumne, 32 ppn: flux --cores-per-task=2 (84 user cores/node; the sheet's 3 does not fit,
-#   32 x 3 = 96 > 84).
-# CONFIRM: Tuolumne cores-per-task=2 instead of the I-O Config sheet's 3.
+#   Tuolumne, 32 ppn: flux --cores-per-task=3 (96 cores/node), 2 next to co-located PDC servers.
 # AIO_DRYRUN=1 prints the launcher commands without running anything (test generated jobs).
 # AIO_LAUNCH_BIND=launcher keeps the launcher's own binding instead (srun --cpu-bind=cores,
 # flux default mpibind, mpiexec --bind-to core) and disables aio_bind.sh.
@@ -86,9 +84,14 @@ _aio_build_cmd() {
       [ "$gpu" = 1 ] && AIO_CMD+=(--gpus-per-task=1)
       ;;
     flux)
-      AIO_CMD=(flux run -N "$nodes" --cores-per-task="$g")
-      if [ "$ntasks" = $(( nodes * ppn )) ]; then AIO_CMD+=(--tasks-per-node="$ppn"); else AIO_CMD+=(-n "$ntasks"); fi
-      if [ $own_bind = 0 ]; then AIO_CMD+=(-o cpu-affinity=off -o mpibind=off); fi  # CONFIRM: flux shell option names (cpu-affinity, mpibind) on Tuolumne
+      # Co-located PDC servers hold one core each: leave those free, or Flux queues the client step
+      # behind the servers forever. Binding still uses the full groups (AIO_GROUP_CORES).
+      local fc=$g
+      [ "$role" = client ] && [ "$coloc" = 1 ] && fc=$(( (AIO_CORES_PER_NODE - AIO_PDC_SERVERS_PER_NODE) / ppn ))
+      [ "$fc" -ge 1 ] || fc=1
+      # -n, not --tasks-per-node: Flux refuses per-resource options next to --cores-per-task
+      AIO_CMD=(flux run -N "$nodes" -n "$ntasks" --cores-per-task="$fc")
+      if [ $own_bind = 0 ]; then AIO_CMD+=(-o cpu-affinity=off -o gpu-affinity=off -o mpibind=off); fi  # aio_bind.sh picks CPU and GPU
       # --exclusive (LLNL recommendation) would serialize co-located pdc_server/client jobs
       [ "$coloc" = 1 ] || AIO_CMD+=(--exclusive)
       [ "$gpu" = 1 ] && AIO_CMD+=(--gpus-per-task=1)

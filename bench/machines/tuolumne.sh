@@ -28,7 +28,7 @@ if command -v module >/dev/null 2>&1 && [ -z "${AIO_SKIP_MODULES:-}" ]; then
   module load cray-mpich
   module load rocm/${AIO_ROCM_VERSION:-6.4.1}
   module load craype-accel-amd-gfx942
-  module load cmake                                 # cmake/3.24.2
+  module load cmake/3.29.2                          # default 3.24.2 is too old for WarpX (>= 3.25)
   module load libfabric 2>/dev/null || true         # libfabric/match_SHS (2.6.0, system), loaded by default
   module unload cray-hdf5 cray-hdf5-parallel 2>/dev/null || true
 fi
@@ -38,10 +38,11 @@ export AIO_CC=cc AIO_CXX=CC AIO_FC=ftn
 export AIO_MPICC=cc AIO_MPICXX=CC AIO_MPIFC=ftn
 export AIO_MPI_FLAVOR=cray-mpich
 
-# Node: 4 sockets x MI300A (24 Zen4 cores each, SMT2); 12 cores reserved for OS/Lustre -> 84 user
-# cores. launch.sh discovers the usable cores from the job's cpuset, so the exact reserved
-# core IDs do not need to be hard-coded. CONFIRM: SMT siblings visible to Flux jobs.
-export AIO_CORES_PER_NODE=84 AIO_CORES_PHYS=96 AIO_SMT=2
+# Node: 4 sockets x MI300A (24 Zen4 cores each, SMT2). Flux schedules and exposes all 96 cores and
+# both hardware threads to jobs (checked 2026-12: cpuset 0-191, siblings c and c+96), although LC
+# documents 12 cores as used by system and Lustre processes. 96 keeps groups aligned with sockets:
+# 4 ppn = 24 cores = one APU per rank, 32 ppn = 3 cores per rank.
+export AIO_CORES_PER_NODE=96 AIO_CORES_PHYS=96 AIO_SMT=2
 export AIO_GPUS_PER_NODE=4 AIO_GPU_ARCH=gfx942 AIO_GPU_RUNTIME=hip
 export AMREX_AMD_ARCH=gfx942 HIP_ARCH=gfx942
 export MPICH_GPU_SUPPORT_ENABLED=${MPICH_GPU_SUPPORT_ENABLED:-1}

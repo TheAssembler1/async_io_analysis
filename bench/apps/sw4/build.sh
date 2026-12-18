@@ -64,7 +64,7 @@ case "${AIO_GPU_RUNTIME:-none}" in
     TPL_CXX=$(command -v g++)
     ;;
 esac
-TPL_COMMON=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$TPL" -DCMAKE_INSTALL_LIBDIR=lib
+TPL_COMMON=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$TPL" -DCMAKE_INSTALL_LIBDIR:STRING=lib  # untyped: CMake may make it $PWD/lib
             -DCMAKE_CXX_COMPILER="$TPL_CXX" -DCMAKE_CXX_STANDARD=20 -DENABLE_TESTS=OFF
             -DENABLE_EXAMPLES=OFF -DENABLE_BENCHMARKS=OFF -DENABLE_DOCS=OFF)
 
@@ -73,6 +73,7 @@ if [ ! -e "$TPL/.ready-raja-$RAJA_TAG" ] || [ -n "${FORCE:-}" ]; then
   clone_at "$RAJA_REPO" "$SRC/RAJA" "$RAJA_TAG" recursive >> "$LOG/sw4-raja.log" 2>&1
   rm -rf "$SRC/RAJA-build"
   cmake -S "$SRC/RAJA" -B "$SRC/RAJA-build" "${TPL_COMMON[@]}" "${GPU_CMAKE[@]}" \
+    -DCAMP_USE_PLATFORM_DEFAULT_STREAM=ON `# was a -D in make.inc; camp now refuses that` \
     -DRAJA_ENABLE_TESTS=OFF -DRAJA_ENABLE_EXAMPLES=OFF -DRAJA_ENABLE_EXERCISES=OFF \
     -DRAJA_ENABLE_BENCHMARKS=OFF >> "$LOG/sw4-raja.log" 2>&1
   cmake --build "$SRC/RAJA-build" -j"$J" >> "$LOG/sw4-raja.log" 2>&1

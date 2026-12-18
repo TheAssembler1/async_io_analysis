@@ -93,7 +93,8 @@ cmake -S "$SRC/Nyx" -B "$B" -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_FLAGS="-DAMREX_USE_HDF5_ASYNC" \
   -DCMAKE_BUILD_RPATH="$AIO_PREFIX/lib" -DCMAKE_INSTALL_RPATH="$AIO_PREFIX/lib" \
   "${GPU_ARGS[@]}" 2>&1 | tee -a "$LOG"
-v=$(grep -E "^HDF5_DIR:[A-Z]+=" "$B/CMakeCache.txt" | head -1 | cut -d= -f2- || true)
+# FindHDF5 module mode (amdclang) leaves HDF5_DIR-NOTFOUND and sets HDF5_C_INCLUDE_DIR instead
+v=$(grep -E "^(HDF5_DIR|HDF5_C_INCLUDE_DIR):[A-Z]+=/" "$B/CMakeCache.txt" | head -1 | cut -d= -f2- || true)
 case "$v" in "$AIO_PREFIX"*) echo "ok: HDF5_DIR=$v" ;;
   *) echo "ERROR: HDF5_DIR='$v' not under $AIO_PREFIX" >&2; exit 1 ;; esac
 [ "${AIO_CONFIGURE_ONLY:-0}" = 1 ] && { echo "configure only: done"; exit 0; }
