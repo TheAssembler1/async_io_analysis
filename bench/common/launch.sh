@@ -154,7 +154,7 @@ aio_dm_env() {
         > "$AIO_DATADIR/.romio_hints" && export ROMIO_HINTS=$AIO_DATADIR/.romio_hints  # non-Cray MPICH
       if [ "$AIO_MODE" = async ]; then
         export HDF5_VOL_CONNECTOR="async under_vol=0;under_info={}"
-        export HDF5_PLUGIN_PATH=$AIO_PREFIX/lib/hdf5_plugin
+        export HDF5_PLUGIN_PATH=${AIO_HDF5_PLUGIN_DIR:-$AIO_PREFIX/lib/hdf5_plugin}
         export HDF5_ASYNC_EXE_DCLOSE=$AIO_HDF5_EXE_DCLOSE
       else
         unset HDF5_VOL_CONNECTOR HDF5_ASYNC_EXE_DCLOSE
