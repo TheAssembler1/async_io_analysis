@@ -138,7 +138,7 @@ build_pdc() {
   rm -rf pdc-build
   CC=$AIO_MPICC CXX=$AIO_MPICXX cmake -S pdc -B pdc-build "${CMAKE_COMMON[@]}" \
     -DMERCURY_DIR="$AIO_PREFIX/share/cmake/mercury" \
-    -DPDC_ENABLE_MPI=ON -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
+    -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
     -DPDC_SERVER_CACHE=ON -DCMAKE_C_FLAGS="-Wno-error -fcommon ${AIO_PDC_CFLAGS:-}"  # tentative definitions shared across files (gcc>=10 / clang default -fno-common)
   cmake --build pdc-build -j"$J"
   cmake --install pdc-build
@@ -147,6 +147,9 @@ build_pdc() {
     [ -x "$AIO_PREFIX/bin/$b" ] || { f=$(find pdc-build -name "$b" -type f -perm -u+x | head -1); [ -n "$f" ] && cp "$f" "$AIO_PREFIX/bin/"; }
   done
   [ -x "$AIO_PREFIX/bin/pdc_server" ]
+  # Given just "cc", FindMPI can pick /usr/bin/cc, find no MPI, and PDC silently builds without it:
+  # every client and server then believes it is alone (hence MPI_C_COMPILER above and this check).
+  nm -D "$AIO_PREFIX/lib/libpdc.so" | grep MPI_Comm_ > /dev/null || { echo "PDC was built without MPI"; return 1; }
 }
 pin_pdc() { echo "$PDC_COMMIT"; }
 
@@ -212,7 +215,7 @@ build_pdc-timing() {  # PDC with timing (server/client per-RPC timestamp logs) i
   CC=$AIO_MPICC CXX=$AIO_MPICXX cmake -S pdc-timing -B pdc-timing-build "${CMAKE_COMMON[@]}" \
     -DCMAKE_INSTALL_PREFIX="$AIO_PREFIX/pdc-timing" -DCMAKE_INSTALL_RPATH="$AIO_PREFIX/pdc-timing/lib;$AIO_PREFIX/lib" \
     -DMERCURY_DIR="$AIO_PREFIX/share/cmake/mercury" \
-    -DPDC_ENABLE_MPI=ON -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
+    -DPDC_ENABLE_MPI=ON -DMPI_C_COMPILER="$(command -v "$AIO_MPICC")" -DBUILD_TESTING=OFF -DBUILD_MPI_TESTING=OFF -DPDC_ENABLE_FASTBIT=OFF \
     -DPDC_SERVER_CACHE=ON -DPDC_TIMING=ON -DPDC_ENABLE_TIMING=ON -DCMAKE_C_FLAGS="-Wno-error -fcommon ${AIO_PDC_CFLAGS:-}"
   cmake --build pdc-timing-build -j"$J"
   cmake --install pdc-timing-build
