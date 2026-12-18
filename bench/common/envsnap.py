@@ -28,6 +28,18 @@ ENV_RE = re.compile(r"^(AIO_|HDF5_|H5_|ABT_|ADIOS2_|PDC_|HG_|NA_|FI_|MPICH_|ROMI
                     r"DARSHAN|DXT_|LD_LIBRARY_PATH$|LD_PRELOAD$|PATH$|LOADEDMODULES$)")
 
 
+# Sites put node boot tokens and internal URLs on the kernel command line: keep only the options
+# that change performance.
+CMDLINE_KEEP = ("isolcpus", "nohz", "rcu_nocb", "hugepage", "default_hugepagesz", "transparent_hugepage",
+                "intel_pstate", "amd_pstate", "intel_idle", "processor.", "cpuidle", "idle", "iommu",
+                "intel_iommu", "amd_iommu", "mitigations", "nosmt", "numa", "init_on_", "irqaffinity",
+                "pageblock_order", "preempt", "systemd.unified_cgroup", "turbo", "skew_tick", "tsc")
+
+
+def perf_cmdline(text):
+    return " ".join(w for w in (text or "").split() if w.startswith(CMDLINE_KEEP) and "://" not in w)
+
+
 def run(cmd, timeout=20, shell=False):
     try:
         p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=timeout, shell=shell)
@@ -67,7 +79,7 @@ def snapshot(a):
     env = dict(os.environ)
     d = {"time": time.time(), "config": env.get("AIO_CONFIG_ID"), "batch_host": socket.gethostname(),
          "hostnames": hostnames(), "kernel": os.uname().release, "uname": " ".join(os.uname()),
-         "cmdline": read("/proc/cmdline"),
+         "cmdline": perf_cmdline(read("/proc/cmdline")),
          "perf_event_paranoid": read("/proc/sys/kernel/perf_event_paranoid"),
          "vm": {k: read(f"/proc/sys/vm/{k}") for k in
                 ("dirty_ratio", "dirty_background_ratio", "dirty_bytes", "dirty_background_bytes",
