@@ -144,6 +144,10 @@ pin_mercury() { echo "$MERCURY_VERSION+ofi"; }
 #   shared core 1.96x -> 1.01x (STREAM 1.35x -> 1.04x), transfer close 30-60 ms -> 1 ms. The transfer
 #   itself runs slower while the rank computes (fma 26.7 -> 21.8 GiB/s), but compute + transfer drops
 #   4.6 s -> 2.3 s. The sweep did not cover the servers, which still busy-poll.
+# pdc-server-progress-knobs: env PDC_SERVER_PROGRESS_TIMEOUT_MS / PDC_SERVER_PROGRESS_SLEEP_US for the
+#   server's main loop (HG_Progress timeout; sleep after an idle HG_Progress). Unset = upstream (200 ms,
+#   no sleep): the server spins a whole core even when idle (local check: 100% -> 3% of a core with
+#   0 ms / 1000 us). Not used by any run until a setting is validated on Perlmutter.
 # pdc-timing.patch is applied only by build_pdc-timing (it touches PDC_TIMING code alone).
 pdc_patches() { local f; for f in "$AIO_ROOT"/bench/deps/pdc-*.patch; do [ "${f##*/}" = pdc-timing.patch ] || echo "$f"; done; }
 patch_pdc() {  # <dir>
