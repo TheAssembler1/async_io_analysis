@@ -88,7 +88,9 @@ _aio_build_cmd() {
         esac
       fi
       if [ $own_bind = 1 ]; then AIO_CMD+=(--cpu-bind=cores); else AIO_CMD+=(--cpu-bind=none); fi
-      [ "$rel" -gt 0 ] || [ "${AIO_PDC_SERVER_NODES:-0}" -gt 0 ] && AIO_CMD+=(--relative="$rel")
+      # Always for PDC: in an allocation with spare nodes srun may otherwise start the servers and the
+      # clients on different nodes, and a co-located placement silently becomes a remote one.
+      [ "$rel" -gt 0 ] || [ "$AIO_DM" = pdc ] && AIO_CMD+=(--relative="$rel")
       # servers and clients share nodes/cores within the allocation
       [ "$coloc" = 1 ] && AIO_CMD+=(--overlap)
       # gpu-bind=none: aio_bind.sh picks the GPU. A rank that sees only its own GPU cannot map its
