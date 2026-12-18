@@ -334,8 +334,10 @@ aio_sampler_start() {  # [exe]
       # --overlap: shares CPUs, memory and GRES with every other step (Slurm >= 20.11; CONFIRM it
       # never delays the client/server steps on Perlmutter). GPUs are sampled from
       # inside the client step (aio_bind.sh), where the step's GPUs are visible.
+      # no_vni: the sampler uses no network. On 2-node Perlmutter jobs the NIC took two steps with a
+      # Slingshot service and refused a third of any size, and PDC needs two (servers, clients).
       cmd=(srun --overlap -N "${SLURM_JOB_NUM_NODES:-$(( AIO_NODES + ${AIO_PDC_SERVER_NODES:-0} ))}"
-           --ntasks-per-node=1 -c $(( AIO_CORES_PER_NODE * ${AIO_SMT:-1} )) --network=job_vni,depth=1
+           --ntasks-per-node=1 -c $(( AIO_CORES_PER_NODE * ${AIO_SMT:-1} )) --network=no_vni
            --cpu-bind=none --kill-on-bad-exit=0 "${s[@]}") ;;  # all CPUs: the sampler pins itself to the last core
     flux)
       # flux exec runs on every broker (node) without allocating resources, so it never delays a
