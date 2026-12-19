@@ -119,6 +119,7 @@ else
   CK=$(grep -o 'ck\.cycle=[0-9]*\.sw4checkpoint' "$RUN/prep/sw4.log" | tail -1 || true)
   CYC=$(meta prep steps_per_output)
   [ -n "$CK" ] || { echo "sw4/run.sh: prep wrote no checkpoint" >&2; status=prep-failed; }
+  [ "$status" != ok ] || aio_pdc_restart   # new servers: no checkpoint data left in their memory
   # 2) AIO_STEPS restarts
   gen restart restart --restart-file "${CK:-none}" --restart-path "$AIO_DATADIR" \
     --restart-cycle "$CYC" --restart-steps "${AIO_SW4_RESTART_STEPS:-10}"

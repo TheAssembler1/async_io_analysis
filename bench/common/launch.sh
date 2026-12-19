@@ -188,7 +188,7 @@ aio_dm_env() {
   esac
 }
 
-aio_pdc_start() {
+aio_pdc_start() {  # [restart]: load the metadata checkpoint that close_server left in $PDC_TMPDIR
   [ -z "${AIO_PDC_PID:-}" ] || return 0
   local S=$AIO_PDC_SERVERS_PER_NODE nodes=$AIO_NODES rel=0
   if [ "$AIO_PLACEMENT" = server-node ]; then
@@ -198,10 +198,11 @@ aio_pdc_start() {
   fi
   local n=$(( nodes * S ))
   rm -f "$PDC_TMPDIR/server.cfg"
-  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server"
+  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server" ${1:+"$1"}
   _aio_log "starting $n pdc_server: ${AIO_CMD[*]}"
   if [ "${AIO_DRYRUN:-0}" = 1 ]; then AIO_PDC_PID=dryrun; return 0; fi
-  (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") > "$AIO_DATADIR/pdc_server.log" 2>&1 &
+  [ "${1:-}" = restart ] || : > "$AIO_DATADIR/pdc_server.log"
+  (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 &
   AIO_PDC_PID=$!
   local t=0 tmax=${AIO_PDC_TIMEOUT:-300}
   while :; do
@@ -384,6 +385,14 @@ aio_env_snapshot() {  # [exe]
   timeout 120 python3 "$AIO_COMMON/envsnap.py" snapshot --out "$AIO_OUTDIR/$AIO_CONFIG_ID.env.json" \
     ${1:+--exe "$1"} --modules "$mods" 2>/dev/null || _aio_log "envsnap failed"
   rm -f "$mods"
+}
+
+# Close the PDC servers and start new ones on the same data, so that what an earlier launch wrote is
+# read from storage and not from the servers' memory. Follow with aio_drop_cache "$AIO_DATADIR".
+aio_pdc_restart() {
+  [ "$AIO_DM" = pdc ] || return 0
+  aio_pdc_stop
+  aio_pdc_start restart
 }
 
 aio_setup() {

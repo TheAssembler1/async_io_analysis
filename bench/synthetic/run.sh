@@ -231,7 +231,7 @@ args=(--io "$AIO_DM" --mode "$AIO_MODE" --kernel "$kernel" --dir "$AIO_DATADIR" 
       "${sizing[@]}" --config "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
 if reads_input; then
   staged_input; args+=(--stage-dir "$STAGE_DIR")
-  if [ "$AIO_DM" = pdc ]; then aio_drop_cache "$AIO_DATADIR"; else aio_drop_cache "$STAGE_DIR"; fi
+  if [ "$AIO_DM" = pdc ]; then aio_pdc_restart; aio_drop_cache "$AIO_DATADIR"; else aio_drop_cache "$STAGE_DIR"; fi
 fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
 rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv" "$AIO_OUTDIR/$cfg.ranks.csv"
