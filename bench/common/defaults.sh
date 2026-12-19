@@ -56,6 +56,10 @@ if [ "${AIO_DM:-}" = pdc ]; then
   read -r _clt _cls <<< "$_cl"; read -r _svt _svs <<< "$_sv"
   export PDC_CLIENT_PROGRESS_TIMEOUT_MS=$_clt PDC_CLIENT_PROGRESS_SLEEP_US=$_cls
   export PDC_SERVER_PROGRESS_TIMEOUT_MS=${_svt:-} PDC_SERVER_PROGRESS_SLEEP_US=${_svs:-}
+  # A flush-all (end of every run, src/io_pdc.c) also fsyncs each server's data files, so the run ends
+  # with the data on the file system, as HDF5 (H5Fflush) and ADIOS2 (fdatasync) end each step
+  # (bench/deps/pdc-server-flush-fsync.patch). The idle flushes during the run do not fsync.
+  export PDC_SERVER_FLUSH_FSYNC=${AIO_PDC_FLUSH_FSYNC:-1}
   unset _cl _sv _clt _cls _svt _svs
 fi
 export AIO_RANK_CORES=${AIO_RANK_CORES:-1}          # physical cores in each rank's compute mask

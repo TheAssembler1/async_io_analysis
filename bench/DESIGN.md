@@ -43,6 +43,12 @@ I/O inflation, (GPU) data movement + data movement inflation.
   results/smoke/perlmutter/server_knobs/), a loop on its own core gets the highest-throughput setting
   (server: PDC's busy loop). Client thread has its own core only in reserved; servers in reserved and
   server-node. Override per run with AIO_PDC_CLIENT_PROGRESS / AIO_PDC_SERVER_PROGRESS, never PDC_*.
+- Durability (Dec 19): HDF5 (H5Fflush) and ADIOS2 (fdatasync) end every step with the data on the file
+  system. PDC returns once the data is in server memory (its design; the servers write it out after 3 s
+  idle, without fsync). At the end of every PDC run, the close waits for each server to write its cache
+  and fsync its files (flush-all twice, src/io_pdc.c; PDC_SERVER_FLUSH_FSYNC=1 from defaults.sh,
+  bench/deps/pdc-server-flush-fsync.patch). That time is in the last step's I/O wait, like the other
+  DMs' final wait.
 - Nothing here submits jobs; scripts generate job files and run locally in `local` mode for smoke tests.
 
 ## Root-cause data
