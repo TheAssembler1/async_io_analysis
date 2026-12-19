@@ -74,9 +74,13 @@ def overhead(outdir, out):
     (<id>.steps.csv) vs off (<id>-noprof.steps.csv), skipping step 0 (warm-up). A difference is
     flagged when it exceeds 2 standard errors of the profiling-off steps (step-to-step spread)."""
     import statistics as st
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from figdata import visible_io
 
     def series(path):
-        rows = read_csv(path)[1:]
+        rows = read_csv(path)
+        io = [x or 0.0 for x in visible_io(rows)[1:]]
+        rows = rows[1:]
         def col(*names):
             for n in names:
                 v = [float(r[n]) for r in rows if r.get(n) not in (None, "")]
@@ -84,7 +88,6 @@ def overhead(outdir, out):
                     return v
             return []
         comp = col("rank_max_compute_s")
-        io = [a + b for a, b in zip(col("io_issue_s"), col("io_wait_s"))]
         return {"compute_s": comp, "io_s": io, "step_s": [a + b for a, b in zip(comp, io)]}
 
     rows = []

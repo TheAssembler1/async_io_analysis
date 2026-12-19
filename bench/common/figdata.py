@@ -11,7 +11,13 @@ the time-breakdown segments used by the figures:
 
   base_compute_s        compute per step measured alone (no I/O) in the same run
   compute_inflation_s   compute per step with I/O minus base_compute_s
-  io_visible_s          I/O time per step on the critical path (issue + wait)
+  io_visible_s          I/O time per step on the critical path: wall time of the step minus the slowest
+                        rank's compute (and data copies). Not issue + wait: those are maxima over
+                        ranks, and a rank that finishes computing early waits for the slow ones in
+                        the I/O-phase barrier, so compute imbalance (large for STREAM) would be
+                        counted as compute and again as I/O. Runs without timestamps in their steps
+                        file (SW4, WarpX, Nyx, DLIO) fall back to issue + wait.
+  io_rank_max_s         issue + wait, max over ranks (includes that imbalance)
   base_io_s             I/O per step of the SYNC twin (same machine, nodes, workload, DM; same
                         placement if run, else the default one): the full cost of the I/O
                         when nothing overlaps it
@@ -27,7 +33,7 @@ the time-breakdown segments used by the figures:
                         run of the same machine/nodes/app/DM, which has no output overlap)
   compute_slowdown      (base_compute_s + compute_inflation_s) / base_compute_s
   compute_slowdown_vs_ref  same, against ref_compute_alone_s
-  step_s                compute + io_visible + datamove per step
+  step_s                compute + io_visible + datamove per step (= wall time, with timestamps)
 
 Identity columns (machine, nodes, workload, dm, mode, placement, result, error) come from the
 index CSV (smoke.csv) when given, else from the config ID S-<workload>-<...>-<dm>-<mode>-<placement>-N<n>.
@@ -52,12 +58,30 @@ def fnum(v):
         return None
 
 
+def visible_io(rows):
+    """Per step: wall time (end of the previous step to the end of this one, over all ranks) minus the
+    slowest rank's compute and data copies; issue + wait where the steps file has no timestamps."""
+    out, prev = [], None
+    for r in rows:
+        start, end = fnum(r.get("t_step_start")), fnum(r.get("t_step_end"))
+        comp, dm = fnum(r.get("rank_max_compute_s")), fnum(r.get("datamove_s")) or 0.0
+        iss, wait = fnum(r.get("io_issue_s")), fnum(r.get("io_wait_s"))
+        if end is not None and start is not None and comp is not None:
+            out.append(max(0.0, end - (start if prev is None else prev) - comp - dm))
+        else:
+            out.append(None if iss is None and wait is None else (iss or 0) + (wait or 0))
+        prev = end
+    return out
+
+
 def mean_cols(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
+    vis = visible_io(rows)
     if len(rows) >= 3:
-        rows = rows[1:]
-    out = {"n_steps": len(rows)}
+        rows, vis = rows[1:], vis[1:]
+    vis = [x for x in vis if x is not None]
+    out = {"n_steps": len(rows), "io_visible_s": st.mean(vis) if vis else None}
     for c in STEP_COLS + EXTRA_COLS:
         v = [x for x in (fnum(r.get(c)) for r in rows) if x is not None]
         out[c] = st.mean(v) if v else None
@@ -182,7 +206,8 @@ def main():
                 r["base_source"] = "sync_twin"
     for r in rows:
         c, ca = r.get("rank_max_compute_s"), r.get("compute_alone_s")
-        io = None if r.get("io_issue_s") is None and r.get("io_wait_s") is None else \
+        io = r.get("io_visible_s")
+        r["io_rank_max_s"] = None if r.get("io_issue_s") is None and r.get("io_wait_s") is None else \
             (r.get("io_issue_s") or 0) + (r.get("io_wait_s") or 0)
         r["base_compute_s"] = ca
         r["compute_inflation_s"] = None if c is None or ca is None else c - ca
@@ -190,12 +215,8 @@ def main():
         rc = ref.get((r.get("machine"), r.get("nodes"), r.get("workload")))
         r["ref_compute_alone_s"] = rc
         r["compute_slowdown_vs_ref"] = None if not rc or c is None else c / rc
-        r["io_visible_s"] = io
         twin = sync_twin(r)
-        bio = None
-        if twin is not None:
-            bio = (twin.get("io_issue_s") or 0) + (twin.get("io_wait_s") or 0) \
-                if twin.get("io_issue_s") is not None or twin.get("io_wait_s") is not None else None
+        bio = twin.get("io_visible_s") if twin is not None else None
         r["base_io_s"] = bio
         if r.get("mode") == "async" and bio is not None and io is not None:
             r["io_hidden_s"] = max(0.0, bio - io)
@@ -213,7 +234,7 @@ def main():
             "compute_slowdown_vs_ref", "baseline_contaminated", "base_source", "io_visible_s", "base_io_s", "io_hidden_s",
             "io_inflation_s", "datamove_s", "datamove_alone_s", "datamove_inflation_s", "step_s",
             "rank_max_compute_s", "rank_max_compute_s_sd", "compute_alone_s", "io_issue_s", "io_issue_s_sd",
-            "io_wait_s", "io_wait_s_sd"] + EXTRA_COLS
+            "io_wait_s", "io_wait_s_sd", "io_rank_max_s"] + EXTRA_COLS
     with open(a.output, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()

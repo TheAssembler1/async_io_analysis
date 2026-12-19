@@ -11,7 +11,7 @@ Which build produced which rows:
   defaults of bench/common/defaults.sh (servers: 0 ms, 1000 us idle sleep, instead of PDC's busy loop). The
   settings of the other 50 (reserved, server-node) are what defaults.sh sets now, so they were not rerun.
   `pdc_server_setting_repeats.csv`: 3 alternating repeats of both server settings. Busy loop to new setting:
-  compute 3.8-4.3 to 2.8-3.0 s per step, I/O about 3.4 to 1.9 s without stalls, server CPU about 70% to 6% of a core
+  compute 3.8-4.3 to 2.8-3.0 s per step, server CPU about 70% to 6% of a core
   (shared, 1 node, first repeat).
 - `dm=hdf5`, `mode=async` (36 configs): vol-async with two use-after-free fixes (bd1a2a0, d75fabd).
   S-sw4-restart-hdf5-async-shared-N2 hung with that library (4 of 5 runs). Its row comes from a run with a
@@ -30,3 +30,7 @@ Known problems in single rows:
   returned before the data was written).
 - Rows with reads (BD-CATS-IO, restart read, CosmoFlow, GPU kernel + DLIO, SW4 restart): run before the page cache was
   dropped ahead of timed reads (7dd8e6f, a4f0623), so reads may have come from memory.
+- STREAM I/O times (2026-12-19): `io_issue_s` + `io_wait_s` include the time fast ranks wait for slow ranks to finish
+  computing, about 1.5-2.2 s per step for STREAM here and little for the other kernels. `figdata.csv` now takes `io_visible_s`
+  from the step timestamps; the old sum is in `io_rank_max_s`. `io_s` in `pdc_server_setting_repeats.csv` and
+  `pdc_untuned_figdata.csv` still have the old definition.
