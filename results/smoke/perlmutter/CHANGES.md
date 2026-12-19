@@ -109,3 +109,10 @@ Seconds per step (mean; first step left out when there are 3 or more), one sampl
 | shared N2 | 8.453 | 2.805 | 2.815 | 7.573 | 0.501 | 0.548 |
 | smt N1 | 7.776 | 2.563 | 2.564 | 7.266 | 0.430 | 0.422 |
 | smt N2 | 10.477 | 2.794 | 2.796 | 11.208 | 0.510 | 0.469 |
+
+## Known gaps in all smoke rows (found Dec 19, fixed for the P1 runs)
+
+- All `dm=pdc` rows: run before f4766df, so the PDC servers' final write to storage is not in any time. PDC's
+  flush-all reply came before the data was written; PDC writes and reads return once the data is in server memory.
+- Rows with reads (BD-CATS-IO, restart read, CosmoFlow, GPU kernel + DLIO, SW4 restart): run before the page cache
+  was dropped ahead of timed reads (51fdc63, a4f0623), so reads may have come from memory.
