@@ -74,14 +74,30 @@ def visible_io(rows):
     return out
 
 
+def step_walls(rows):
+    """Per step: wall time from the end of the previous step (or this step's start) to its end."""
+    out, prev = [], None
+    for r in rows:
+        start, end = fnum(r.get("t_step_start")), fnum(r.get("t_step_end"))
+        out.append(None if end is None or start is None else end - (start if prev is None else prev))
+        prev = end
+    return out
+
+
 def mean_cols(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     vis = visible_io(rows)
+    raw_rows = rows
     if len(rows) >= 3:
         rows, vis = rows[1:], vis[1:]
     vis = [x for x in vis if x is not None]
     out = {"n_steps": len(rows), "io_visible_s": st.mean(vis) if vis else None}
+    walls = step_walls(raw_rows)
+    if len(raw_rows) >= 3:
+        walls = walls[1:]
+    walls = [x for x in walls if x is not None]
+    out["wall_s"] = st.mean(walls) if walls else None
     for c in STEP_COLS + EXTRA_COLS:
         v = [x for x in (fnum(r.get(c)) for r in rows) if x is not None]
         out[c] = st.mean(v) if v else None
@@ -207,6 +223,12 @@ def main():
     for r in rows:
         c, ca = r.get("rank_max_compute_s"), r.get("compute_alone_s")
         io = r.get("io_visible_s")
+        # Sync: nothing overlaps compute, so the I/O is the step's wall time minus compute alone. Wall
+        # minus the slowest rank's compute would hand I/O imbalance to compute (sync restart read:
+        # ranks that finish reading early wait inside the halo exchange).
+        if r.get("mode") == "sync" and r.get("wall_s") is not None and ca is not None:
+            io = max(0.0, r["wall_s"] - ca - (r.get("datamove_s") or 0))
+            r["io_visible_s"] = io
         r["io_rank_max_s"] = None if r.get("io_issue_s") is None and r.get("io_wait_s") is None else \
             (r.get("io_issue_s") or 0) + (r.get("io_wait_s") or 0)
         r["base_compute_s"] = ca
@@ -224,6 +246,8 @@ def main():
         dm, dma = r.get("datamove_s"), r.get("datamove_alone_s")
         r["datamove_inflation_s"] = None if dm is None or dma is None else dm - dma
         r["step_s"] = None if c is None else c + (io or 0) + (dm or 0)
+        if r.get("wall_s") is not None:
+            r["step_s"] = r["wall_s"]  # measured wall time per step (no double count of imbalance)
         # PDC servers on the ranks' cores slow the "alone" compute too, unless their loop sleeps when
         # idle (defaults.sh since Dec 18; before that they spun a whole core each)
         r["baseline_contaminated"] = int(r.get("dm") == "pdc" and r.get("placement") in ("shared", "smt")
