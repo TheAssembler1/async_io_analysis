@@ -150,7 +150,7 @@ args=(--io "$AIO_DM" --mode "$AIO_MODE" --dir "$AIO_DATADIR" "${common[@]}" "${s
 if [ "$AIO_DM" = hdf5 ]; then staged_input; aio_drop_cache "$STAGE_DIR"; args+=(--reuse --data-dir "$STAGE_DIR"); fi
 if [ "$AIO_DM" = pdc ]; then   # written by its own launch; new servers and a dropped page cache before it is read
   aio_launch "$exe" --io pdc --mode sync --gen-only --dir "$AIO_DATADIR" "${shape[@]}" --steps "$AIO_STEPS"
-  aio_pdc_restart; aio_drop_cache "$AIO_DATADIR"
+  AIO_PDC_CLOSE_TAG=staging aio_pdc_restart; aio_drop_cache "$AIO_DATADIR"
   args+=(--reuse)
 fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
