@@ -1,0 +1,211 @@
+/* PDC backend for gpu_dlio (native PDC API; servers started by aio_launch).
+ *
+ * Dataset: container "gpu_dlio", object <name> of nsamples*sample_bytes/4
+ * floats (1-D, PDC_REGION_STATIC).  A batch read is a PDC_READ region
+ * transfer of batch consecutive samples; asynchronous mode starts it and
+ * waits before the batch is used, blocking mode waits immediately.
+ * Checkpoints: one object "<name>_ckptNNN" of nranks*ckpt_bytes/4 floats per
+ * checkpoint, PDC_WRITE region transfer per rank (the src/io_pdc.c
+ * convention), flushed to storage at close.
+ *
+ * Note: data generated in the same run is likely still cached in the PDC
+ * servers' memory, so reads may not reach storage.  For storage reads,
+ * generate with --gen-only in one job step, restart the servers (restart
+ * mode), and run with --reuse.  Compiled only with -DHAVE_PDC. */
+#include "gpu_dlio.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+#ifdef HAVE_PDC
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-variable" /* pdc_logger.h statics */
+#include <pdc.h>
+#pragma GCC diagnostic pop
+
+/* PDC renamed the collective calls (*_col / *_mpi -> *_coll with a comm
+ * argument); build.sh defines PDC_HAVE_COLL when pdc_mpi.h has the new names
+ * (the commit pinned in bench/deps/versions.sh does). */
+#ifdef PDC_HAVE_COLL
+#define CONT_CREATE(n, p, comm) PDCcont_create_coll(n, p, comm)
+#define CONT_OPEN(n, pdc, comm) PDCcont_open_coll(n, pdc, comm)
+#define OBJ_CREATE(cont, n, p, r, comm) PDCobj_create_coll(cont, n, p, r, comm)
+#define OBJ_OPEN(n, pdc, comm) PDCobj_open_coll(n, pdc, comm)
+#else
+#define CONT_CREATE(n, p, comm) PDCcont_create_col(n, p)
+#define CONT_OPEN(n, pdc, comm) PDCcont_open_col(n, pdc)
+#define OBJ_CREATE(cont, n, p, r, comm) PDCobj_create_mpi(cont, n, p, r, comm)
+#define OBJ_OPEN(n, pdc, comm) PDCobj_open_col(n, pdc)
+#endif
+
+typedef struct {
+    pdcid_t pdc, cont_prop, cont, rec_prop, rec, ckpt_prop;
+    pdcid_t rxfer[2], rloc[2], rrem[2];
+    int rpending[2];
+    pdcid_t cobj, cxfer, cloc, crem;
+    int cpending;
+} pdc_state;
+
+static pdc_state *state(dl_ctx *c)
+{
+    if (!c->priv) {
+        pdc_state *s = calloc(1, sizeof *s);
+        s->pdc = PDCinit("pdc");
+        s->cont_prop = PDCprop_create(PDC_CONT_CREATE, s->pdc);
+        c->priv = s;
+    }
+    return c->priv;
+}
+
+static pdcid_t rec_prop(dl_ctx *c, pdc_state *s)
+{
+    uint64_t dims = c->nsamples * (c->sample_bytes / sizeof(float));
+    pdcid_t p = PDCprop_create(PDC_OBJ_CREATE, s->pdc);
+    PDCprop_set_obj_type(p, PDC_FLOAT);
+    PDCprop_set_obj_dims(p, 1, &dims);
+    PDCprop_set_obj_transfer_region_type(p, PDC_REGION_STATIC);
+    return p;
+}
+
+static void xfer_blocking(pdcid_t obj, pdc_access_t acc, void *buf, uint64_t off, uint64_t n)
+{
+    uint64_t zero = 0;
+    pdcid_t l = PDCregion_create(1, &zero, &n), r = PDCregion_create(1, &off, &n);
+    pdcid_t x = PDCregion_transfer_create(buf, acc, obj, l, r);
+    PDCregion_transfer_start(x);
+    PDCregion_transfer_wait(x);
+    PDCregion_transfer_close(x);
+    PDCregion_close(l);
+    PDCregion_close(r);
+}
+
+static int pdc_generate(dl_ctx *c, int nbatches, const uint64_t *row0, void *buf,
+                        void (*fill)(const dl_ctx *, void *, uint64_t))
+{
+    pdc_state *s = state(c);
+    uint64_t spf = c->sample_bytes / sizeof(float), n = (uint64_t)c->batch * spf;
+    s->cont = CONT_CREATE("gpu_dlio", s->cont_prop, c->comm);
+    s->rec_prop = rec_prop(c, s);
+    s->rec = OBJ_CREATE(s->cont, c->name, s->rec_prop, 0, c->comm);
+    if (!s->cont || !s->rec) return -1;
+    for (int i = 0; i < nbatches; i++) {
+        fill(c, buf, row0[i]);
+        xfer_blocking(s->rec, PDC_WRITE, buf, row0[i] * spf, n);
+    }
+    MPI_Barrier(c->comm);
+    if (c->rank == 0) PDCobj_flush_start(s->rec);
+    MPI_Barrier(c->comm);
+    return 0;
+}
+
+static int pdc_exists(dl_ctx *c) { (void)c; return 1; /* trust --reuse */ }
+
+static int pdc_open(dl_ctx *c)
+{
+    pdc_state *s = state(c);
+    if (!s->rec) { /* --reuse: dataset from an earlier job step */
+        s->cont = CONT_OPEN("gpu_dlio", s->pdc, c->comm);
+        s->rec = OBJ_OPEN(c->name, s->pdc, c->comm);
+        if (!s->cont || !s->rec) return -1;
+    }
+    uint64_t dims = (uint64_t)(c->ckpt_bytes / sizeof(float)) * c->nranks;
+    s->ckpt_prop = PDCprop_create(PDC_OBJ_CREATE, s->pdc);
+    PDCprop_set_obj_type(s->ckpt_prop, PDC_FLOAT);
+    PDCprop_set_obj_dims(s->ckpt_prop, 1, &dims);
+    PDCprop_set_obj_transfer_region_type(s->ckpt_prop, PDC_REGION_STATIC);
+    return 0;
+}
+
+static void pdc_read_wait(dl_ctx *c, int slot)
+{
+    pdc_state *s = state(c);
+    if (!s->rpending[slot]) return;
+    PDCregion_transfer_wait(s->rxfer[slot]);
+    PDCregion_transfer_close(s->rxfer[slot]);
+    PDCregion_close(s->rloc[slot]);
+    PDCregion_close(s->rrem[slot]);
+    s->rpending[slot] = 0;
+}
+
+static void pdc_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
+{
+    pdc_state *s = state(c);
+    uint64_t spf = c->sample_bytes / sizeof(float), n = (uint64_t)c->batch * spf, off = row0 * spf, zero = 0;
+    pdc_read_wait(c, slot);
+    s->rloc[slot] = PDCregion_create(1, &zero, &n);
+    s->rrem[slot] = PDCregion_create(1, &off, &n);
+    s->rxfer[slot] = PDCregion_transfer_create(buf, PDC_READ, s->rec, s->rloc[slot], s->rrem[slot]);
+    PDCregion_transfer_start(s->rxfer[slot]);
+    s->rpending[slot] = 1;
+    if (!c->async) pdc_read_wait(c, slot);
+}
+
+static void pdc_ckpt_wait(dl_ctx *c)
+{
+    pdc_state *s = state(c);
+    if (!s->cpending) return;
+    PDCregion_transfer_wait(s->cxfer);
+    PDCregion_transfer_close(s->cxfer);
+    PDCregion_close(s->cloc);
+    PDCregion_close(s->crem);
+    PDCobj_close(s->cobj);
+    s->cpending = 0;
+}
+
+static void pdc_ckpt_issue(dl_ctx *c, int idx, const void *buf)
+{
+    pdc_state *s = state(c);
+    char name[300];
+    uint64_t n = c->ckpt_bytes / sizeof(float), zero = 0, off = n * c->rank;
+    pdc_ckpt_wait(c);
+    snprintf(name, sizeof name, "%s_ckpt%03d", c->name, idx);
+    s->cobj = OBJ_CREATE(s->cont, name, s->ckpt_prop, 0, c->comm);
+    s->cloc = PDCregion_create(1, &zero, &n);
+    s->crem = PDCregion_create(1, &off, &n);
+    s->cxfer = PDCregion_transfer_create((void *)buf, PDC_WRITE, s->cobj, s->cloc, s->crem);
+    PDCregion_transfer_start(s->cxfer);
+    s->cpending = 1;
+    if (!c->async) pdc_ckpt_wait(c);
+}
+
+static void pdc_close(dl_ctx *c)
+{
+    pdc_state *s = state(c);
+    pdc_read_wait(c, 0);
+    pdc_read_wait(c, 1);
+    pdc_ckpt_wait(c);
+    /* No final flush here: as in src/io_pdc.c, the servers write their cache to storage (and fsync it,
+     * PDC_SERVER_FLUSH_FSYNC=1) when close_server shuts them down, and close_server's logged
+     * "total close time" is PDC's final write time (close_server is the final flush (Noah, Dec 19)). */
+    MPI_Barrier(c->comm);
+    PDCobj_close(s->rec);
+    if (s->rec_prop) PDCprop_close(s->rec_prop);
+    if (s->ckpt_prop) PDCprop_close(s->ckpt_prop);
+    PDCcont_close(s->cont);
+    PDCprop_close(s->cont_prop);
+    PDCclose(s->pdc);
+    free(s);
+    c->priv = NULL;
+}
+#else
+static int pdc_generate(dl_ctx *c, int nbatches, const uint64_t *row0, void *buf,
+                        void (*fill)(const dl_ctx *, void *, uint64_t))
+{
+    (void)nbatches; (void)row0; (void)buf; (void)fill;
+    if (c->rank == 0) fprintf(stderr, "[gpu_dlio pdc] built without PDC (-DHAVE_PDC)\n");
+    return -1;
+}
+static int pdc_exists(dl_ctx *c) { (void)c; return 0; }
+static int pdc_open(dl_ctx *c)
+{
+    if (c->rank == 0) fprintf(stderr, "[gpu_dlio pdc] built without PDC (-DHAVE_PDC)\n");
+    return -1;
+}
+static void pdc_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf) { (void)c; (void)slot; (void)row0; (void)buf; }
+static void pdc_read_wait(dl_ctx *c, int slot) { (void)c; (void)slot; }
+static void pdc_ckpt_issue(dl_ctx *c, int idx, const void *buf) { (void)c; (void)idx; (void)buf; }
+static void pdc_ckpt_wait(dl_ctx *c) { (void)c; }
+static void pdc_close(dl_ctx *c) { (void)c; }
+#endif
+
+const dl_io dl_io_pdc = {"pdc", pdc_generate, pdc_exists, pdc_open, pdc_read_issue, pdc_read_wait,
+                         pdc_ckpt_issue, pdc_ckpt_wait, pdc_close};

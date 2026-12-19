@@ -1,0 +1,121 @@
+diff --git a/Src/Extern/HDF5/AMReX_PlotFileUtilHDF5.cpp b/Src/Extern/HDF5/AMReX_PlotFileUtilHDF5.cpp
+index 4e283ea..4cdb04f 100644
+--- a/Src/Extern/HDF5/AMReX_PlotFileUtilHDF5.cpp
++++ b/Src/Extern/HDF5/AMReX_PlotFileUtilHDF5.cpp
+@@ -20,6 +20,8 @@
+ #endif
+ 
+ #include <fstream>
++#include <cstdlib>
++#include <cstdio>
+ #include <iomanip>
+ 
+ namespace amrex {
+@@ -28,6 +30,18 @@ namespace amrex {
+ hid_t es_id_g = 0;
+ #endif
+ 
++// aio_bench instrumentation (bench/apps/nyx/patches): per-plotfile timing of the async-VOL
++// wait, GPU->host staging and the remaining (issue) time. Enabled with AMREX_HDF5_AIO_TIMING=1.
++static bool aio_timing_enabled ()
++{
++    static int enabled = -1;
++    if (enabled < 0) {
++        const char* e = std::getenv("AMREX_HDF5_AIO_TIMING");
++        enabled = (e != nullptr && std::atoi(e) > 0) ? 1 : 0;
++    }
++    return enabled == 1;
++}
++
+ static int CreateWriteHDF5AttrDouble(hid_t loc, const char *name, hsize_t n, const double *data)
+ {
+     herr_t ret;
+@@ -322,7 +336,13 @@ void async_vol_es_wait_close()
+     size_t num_in_progress;
+     hbool_t op_failed;
+     if (es_id_g != 0) {
++        double aio_t0 = ParallelDescriptor::second();
+         H5ESwait(es_id_g, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
++        if (aio_timing_enabled()) {
++            // called from amrex::Finalize (ExecOnFinalize): no collectives here, every rank prints
++            std::fprintf(stderr, "AIO_HDF5_FINAL_WAIT rank=%d wait_s=%.6f\n",
++                         ParallelDescriptor::MyProc(), ParallelDescriptor::second() - aio_t0);
++        }
+         if (num_in_progress != 0)
+             std::cout << "After H5ESwait, still has async operations in progress!" << std::endl;
+         H5ESclose(es_id_g);
+@@ -359,6 +379,8 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+                                             const Vector<std::string>& extra_dirs)
+ {
+     BL_PROFILE("WriteMultiLevelPlotfileHDF5SingleDset");
++    const double aio_t_begin = ParallelDescriptor::second();
++    double aio_wait = 0., aio_d2h = 0., aio_pack = 0.;
+ 
+     BL_ASSERT(nlevels <= mf.size());
+     BL_ASSERT(nlevels <= geom.size());
+@@ -372,7 +394,11 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+ #ifdef AMREX_USE_HDF5_ASYNC
+     // For HDF5 async VOL, block and wait previous tasks have all completed
+     if (es_id_g != 0) {
++        BL_PROFILE_VAR("WriteMultiLevelPlotfileHDF5SingleDset::AsyncWait", h5aiowait);
++        const double aio_tw = ParallelDescriptor::second();
+         async_vol_es_wait();
++        aio_wait += ParallelDescriptor::second() - aio_tw;
++        BL_PROFILE_VAR_STOP(h5aiowait);
+     }
+     else {
+         ExecOnFinalize(async_vol_es_wait_close);
+@@ -705,6 +731,7 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+             data = mf[level];
+         }
+ 
++        BL_PROFILE_VAR("WriteMultiLevelPlotfileHDF5SingleDset::Stage", h5aiostage);
+         Long writeDataItems(0), writeDataSize(0);
+         for(MFIter mfi(*data); mfi.isValid(); ++mfi) {
+             const FArrayBox &fab = (*data)[mfi];
+@@ -713,14 +740,17 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+ #ifdef AMREX_USE_GPU
+             std::unique_ptr<FArrayBox> hostfab;
+             if (fab.arena()->isManaged() || fab.arena()->isDevice()) {
++                const double aio_td = ParallelDescriptor::second();
+                 hostfab = std::make_unique<FArrayBox>(fab.box(), fab.nComp(),
+                                                       The_Pinned_Arena());
+                 Gpu::dtoh_memcpy_async(hostfab->dataPtr(), fab.dataPtr(),
+                                        fab.size()*sizeof(Real));
+                 Gpu::streamSynchronize();
+                 fabdata = hostfab->dataPtr();
++                aio_d2h += ParallelDescriptor::second() - aio_td;
+             }
+ #endif
++            const double aio_tp = ParallelDescriptor::second();
+             if(doConvert) {
+                 RealDescriptor::convertFromNativeFormat(static_cast<void *> (a_buffer.dataPtr()+writeDataSize),
+                                                         writeDataItems, fabdata, *whichRD);
+@@ -729,7 +759,9 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+                        fabdata, writeDataItems * whichRDBytes);
+             }
+             writeDataSize += writeDataItems;
++            aio_pack += ParallelDescriptor::second() - aio_tp;
+         }
++        BL_PROFILE_VAR_STOP(h5aiostage);
+ 
+         BL_PROFILE_VAR("H5DwriteData", h5dwg);
+ 
+@@ -816,6 +848,17 @@ void WriteMultiLevelPlotfileHDF5SingleDset (const std::string& plotfilename,
+ #else
+     H5Fclose(fid);
+ #endif
++
++    if (aio_timing_enabled()) {
++        // max over ranks of each component (collective, like the rest of this function)
++        Real aio_t[4] = {Real(aio_wait), Real(aio_d2h), Real(aio_pack),
++                         Real(ParallelDescriptor::second() - aio_t_begin)};
++        ParallelDescriptor::ReduceRealMax(aio_t, 4, ParallelDescriptor::IOProcessorNumber());
++        amrex::Print() << std::setprecision(6)
++                       << "AIO_HDF5_PLOTFILE file=" << filename << " step=" << level_steps[0]
++                       << " wait_s=" << aio_t[0] << " d2h_s=" << aio_t[1]
++                       << " pack_s=" << aio_t[2] << " total_s=" << aio_t[3] << "\n";
++    }
+ } // WriteMultiLevelPlotfileHDF5SingleDset
+ 
+ void WriteMultiLevelPlotfileHDF5MultiDset (const std::string& plotfilename,

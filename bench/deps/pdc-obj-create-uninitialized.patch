@@ -1,0 +1,25 @@
+--- a/src/api/pdc_obj/pdc_obj.c	2026-12-18 11:50:22.000000000 -0800
++++ b/src/api/pdc_obj/pdc_obj.c	2026-12-18 11:50:26.000000000 -0800
+@@ -124,8 +124,8 @@
+     struct _pdc_id_info *  id_info   = NULL;
+     struct _pdc_cont_info *cont_info = NULL;
+     struct _pdc_obj_prop * obj_prop;
+-    uint64_t               meta_id;
+-    uint32_t               data_server_id, metadata_server_id;
++    uint64_t               meta_id        = 0;
++    uint32_t               data_server_id = 0, metadata_server_id = 0;
+     size_t                 i;
+     perr_t                 ret = SUCCEED;
+ 
+--- a/src/server/pdc_server_metadata.c	2026-12-18 11:50:23.000000000 -0800
++++ b/src/server/pdc_server_metadata.c	2026-12-18 11:50:26.000000000 -0800
+@@ -1227,8 +1227,7 @@
+             if (found_identical != NULL) {
+                 out->obj_id = 0;
+                 metadata    = (pdc_metadata_t *)PDC_free(metadata);
+-                PGOTO_ERROR(FAIL, "Found identical metadata with name %s", pdc_server_rank_g,
+-                            metadata->obj_name);
++                PGOTO_ERROR(FAIL, "Found identical metadata with name %s", in->data.obj_name);
+             }
+             else {
+                 PDC_Server_hash_table_list_insert(lookup_value, metadata);

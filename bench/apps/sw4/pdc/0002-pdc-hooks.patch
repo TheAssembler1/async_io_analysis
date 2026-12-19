@@ -1,0 +1,224 @@
+diff --git a/Makefile b/Makefile
+index 87851edb..022315bf 100644
+--- a/Makefile
++++ b/Makefile
+@@ -199,6 +199,12 @@ ifeq ($(hdf5),yes)
+    linklibs += -L$(HDF5_HOME)/lib -Wl,-rpath=$(HDF5_HOME)/lib -lhdf5
+ endif
+ 
++# AIO benchmark: PDC native-API checkpoint/restart (src/CheckPointPDC.C)
++ifeq ($(pdc),yes)
++   CXXFLAGS  += -I$(PDC_HOME)/include -DUSE_PDC
++   linklibs += -L$(PDC_HOME)/lib -Wl,-rpath=$(PDC_HOME)/lib -lpdc -lpdc_commons
++endif
++
+ ifeq ($(zfp),yes)
+    CXXFLAGS  += -I$(H5ZROOT)/include -I$(ZFPROOT)/include -DUSE_ZFP
+    linklibs += -L$(H5ZROOT)/lib -L$(ZFPROOT)/lib -lh5zzfp -lzfp 
+@@ -241,7 +247,7 @@ OBJ  = EW.o Sarray.o version.o parseInputFile.o ForcingTwilight.o \
+        AnisotropicMaterialBlock.o checkanisomtrl.o computedtaniso.o sacutils.o ilanisocurv.o \
+        anisomtrltocurvilinear.o bcfreesurfcurvani.o tw_ani_stiff.o tw_aniso_force.o tw_aniso_force_tt.o \
+        updatememvar.o addmemvarforcing2.o addsg4wind.o consintp.o scalar_prod.o oddIoddJinterp.o evenIoddJinterp.o \
+-       oddIevenJinterp.o evenIevenJinterp.o CheckPoint.o Mspace.o RandomizedMaterial.o AllDims.o Patch.o ESSI3D.o \
++       oddIevenJinterp.o evenIevenJinterp.o CheckPoint.o CheckPointPDC.o Mspace.o RandomizedMaterial.o AllDims.o Patch.o ESSI3D.o \
+ 	MaterialSfile.o MaterialInvtest.o geodyn.o ESSI3DHDF5.o sachdf5.o readhdf5.o CurvilinearInterface2.o \
+ 	TestEcons.o TestTwilight.o  TestPointSource.o curvilinear4sgwind.o GridGeneratorGeneral.o GridGeneratorGaussianHill.o \
+ 	GridGenerator.o RHS43DEV.o curvilinear4sgcX1.o curvilinear4sgcSF.o SfileOutput.o 
+diff --git a/Makefile.hipcc b/Makefile.hipcc
+index 03d28141..58e757b4 100644
+--- a/Makefile.hipcc
++++ b/Makefile.hipcc
+@@ -200,7 +200,7 @@ OBJ  = EW.o Sarray.o version.o parseInputFile.o ForcingTwilight.o \
+        AnisotropicMaterialBlock.o checkanisomtrl.o computedtaniso.o sacutils.o ilanisocurv.o \
+        anisomtrltocurvilinear.o bcfreesurfcurvani.o tw_ani_stiff.o tw_aniso_force.o tw_aniso_force_tt.o \
+        updatememvar.o addmemvarforcing2.o addsg4wind.o consintp.o scalar_prod.o oddIoddJinterp.o evenIoddJinterp.o \
+-       oddIevenJinterp.o evenIevenJinterp.o CheckPoint.o Mspace.o RandomizedMaterial.o AllDims.o Patch.o ESSI3D.o \
++       oddIevenJinterp.o evenIevenJinterp.o CheckPoint.o CheckPointPDC.o Mspace.o RandomizedMaterial.o AllDims.o Patch.o ESSI3D.o \
+ 	MaterialSfile.o MaterialInvtest.o geodyn.o ESSI3DHDF5.o sachdf5.o readhdf5.o CurvilinearInterface2.o \
+ 	TestEcons.o TestTwilight.o  TestPointSource.o curvilinear4sgwind.o GridGeneratorGeneral.o GridGeneratorGaussianHill.o \
+ 	GridGenerator.o RHS43DEV.o curvilinear4sgcX1.o curvilinear4sgcSF.o SfileOutput.o
+diff --git a/src/CheckPoint.C b/src/CheckPoint.C
+--- a/src/CheckPoint.C
++++ b/src/CheckPoint.C
+@@ -617,6 +617,9 @@
+ 
+ //-----------------------------------------------------------------------
+ float_sw4 CheckPoint::getDt() {
++#ifdef USE_PDC
++  if (mUsePDC) return getDt_pdc();
++#endif
+ #ifndef SW4_USE_SCR
+   float_sw4 dt;
+   if (mEW->getRank() == 0) {
+diff --git a/src/CheckPoint.h b/src/CheckPoint.h
+index 7229be1c..bc5464ec 100644
+--- a/src/CheckPoint.h
++++ b/src/CheckPoint.h
+@@ -14,6 +14,9 @@
+ #ifdef USE_HDF5
+ #include "hdf5.h"
+ #endif
++#ifdef USE_PDC
++#include "pdc_cxx.h"
++#endif
+ 
+ class EW;
+ 
+@@ -81,6 +84,26 @@ void write_checkpoint_scr(float_sw4 a_time, int a_cycle,
+   void set_restart_path(string restartPath);
+   std::string get_restart_path();
+   bool useHDF5() { return mUseHDF5; };
++  // PDC native-API checkpoint/restart (bench/apps/sw4/pdc/CheckPointPDC.C)
++  void set_use_pdc(bool use, bool async) {
++    mUsePDC = use;
++    m_async_pdc = async;
++  }
++  bool usePDC() { return mUsePDC; }
++#ifdef USE_PDC
++  void write_checkpoint_pdc(float_sw4 a_time, int a_cycle,
++                            std::vector<Sarray>& a_Um, std::vector<Sarray>& a_U,
++                            std::vector<Sarray*>& a_AlphaVEm,
++                            std::vector<Sarray*>& a_AlphaVE);
++  void prefetch_restart_pdc(bool overlapped = true);
++  float_sw4 getDt_pdc();
++  void read_checkpoint_pdc(float_sw4& a_time, int& a_cycle,
++                           std::vector<Sarray>& a_Um, std::vector<Sarray>& a_U,
++                           std::vector<Sarray*>& a_AlphaVEm,
++                           std::vector<Sarray*>& a_AlphaVE);
++  void finalize_pdc();
++  void close_pdc();
++#endif
+   //std::queue<std::string> old_checkpoints;
+  protected:
+   void define_pio();
+@@ -133,6 +156,15 @@ void write_checkpoint_scr(float_sw4 a_time, int a_cycle,
+   bool mRestartPathSet;
+   string mRestartPath;
+   bool mUseHDF5;
++  bool mUsePDC = false;
++  bool m_async_pdc = true;
++#ifdef USE_PDC
++  void init_pdc();
++  pdcid_t m_pdc_id = 0, m_pdc_cont = 0;
++  std::vector<pdcid_t> m_pdc_objs, m_pdc_regs, m_pdc_xfer;
++  std::vector<float_sw4*> m_pdc_bufs;
++  std::vector<std::string> m_pdc_ckpts;  // names of the retained checkpoints
++#endif
+   int mCompMode;
+   double mCompPar;
+ 
+diff --git a/src/parseInputFile.C b/src/parseInputFile.C
+index 9ec78de9..79b07c26 100644
+--- a/src/parseInputFile.C
++++ b/src/parseInputFile.C
+@@ -3694,6 +3694,7 @@ void EW::processCheckPoint(char* buffer) {
+ 
+   string restartFileName, restartPath;
+   bool restartLatestGiven = false, restartFileGiven = false, restartPathGiven = false, useHDF5 = false;
++  bool usePDC = false, pdcAsync = true;
+   int compressionMode = 0;
+   double compressionPar;
+ 
+@@ -3732,6 +3733,14 @@ void EW::processCheckPoint(char* buffer) {
+       token += 5;  // skip hdf5=
+       useHDF5 = strcmp("yes", token) == 0 || strcmp("true", token) == 0 ||
+                 strcmp("1", token) == 0 || strcmp("on", token) == 0;
++    } else if (startswith("pdc=", token)) {
++      // AIO benchmark: checkpoint/restart through the PDC native API.
++      // pdc=async (default for 1/yes) overlaps transfers with compute,
++      // pdc=sync waits for the transfers inside each checkpoint.
++      token += 4;
++      usePDC = strcmp("0", token) != 0 && strcmp("no", token) != 0 &&
++               strcmp("off", token) != 0;
++      pdcAsync = strcmp("sync", token) != 0;
+     } else if (startswith("zfp-rate=", token)) {
+       token += 9;
+       compressionMode = SW4_ZFP_MODE_RATE;
+@@ -3819,6 +3828,10 @@ void EW::processCheckPoint(char* buffer) {
+   if (restartPathGiven) {
+     m_check_point->set_restart_path(restartPath);
+   }
++  m_check_point->set_use_pdc(usePDC, pdcAsync);
++#ifndef USE_PDC
++  CHECK_INPUT(!usePDC, "checkpoint pdc=1 needs SW4 built with pdc=yes");
++#endif
+ }
+ 
+ //-----------------------------------------------------------------------
+diff --git a/src/setupRun.C b/src/setupRun.C
+index b317133e..2757478c 100644
+--- a/src/setupRun.C
++++ b/src/setupRun.C
+@@ -172,6 +172,10 @@ void EW::setupRun(vector<vector<Source *> > &a_GlobalUniqueSources) {
+   // it overlaps the mesh/material setup below; read_checkpoint_hdf5() in
+   // solve() waits for it.
+   if (m_check_point != CheckPoint::nil) m_check_point->prefetch_restart_hdf5();
++#endif
++#ifdef USE_PDC
++  if (m_check_point != CheckPoint::nil && m_check_point->usePDC())
++    m_check_point->prefetch_restart_pdc();
+ #endif
+   initializePaddingCells();
+ 
+diff --git a/src/solve.C b/src/solve.C
+index 240991e4..4b3f2ec7 100644
+--- a/src/solve.C
++++ b/src/solve.C
+@@ -348,6 +348,12 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+   float_sw4 t;
+   if (m_check_point->do_restart()) {
+     double timeRestartBegin = MPI_Wtime();
++#ifdef USE_PDC
++    if (m_check_point->usePDC())
++      m_check_point->read_checkpoint_pdc(t, beginCycle, Um, U, AlphaVEm,
++                                         AlphaVE);
++    else
++#endif
+ #ifndef SW4_USE_SCR
+     if (!m_check_point->useHDF5())
+       m_check_point->read_checkpoint(t, beginCycle, Um, U, AlphaVEm, AlphaVE);
+@@ -370,7 +376,8 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+ #ifdef USE_HDF5
+     {
+       aio::StepLog& L = aio::StepLog::get();
+-      if (L.enabled() && m_check_point->useHDF5()) {
++      if (L.enabled() &&
++          (m_check_point->useHDF5() || m_check_point->usePDC())) {
+         CheckPoint* ck = m_check_point;
+         double setup = L.setup_start() > 0 ? timeRestartBegin - L.setup_start()
+                                            : 0.0;
+@@ -1558,6 +1565,12 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+       }
+ 
+       double time_chkpt = MPI_Wtime();
++#ifdef USE_PDC
++      if (m_check_point->usePDC())
++        m_check_point->write_checkpoint_pdc(t, currentTimeStep, U, Up, AlphaVE,
++                                            AlphaVEp);
++      else
++#endif
+ #ifndef SW4_USE_SCR
+       if (!m_check_point->useHDF5())
+         m_check_point->write_checkpoint(t, currentTimeStep, U, Up, AlphaVE,
+@@ -1593,7 +1606,7 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+       if (aio_ck) {
+         double blk = MPI_Wtime() - aio_t_ck0;
+ #ifdef USE_HDF5
+-        if (m_check_point->useHDF5())
++        if (m_check_point->useHDF5() || m_check_point->usePDC())
+           L.add_io(blk, m_check_point->aio_t_datamove,
+                    m_check_point->aio_t_wait, m_check_point->aio_bytes);
+         else
+@@ -1787,6 +1800,12 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+ 
+   m_check_point->finalize_hdf5();
+   aio::StepLog::get().final_wait(m_check_point->aio_t_wait);
++#endif
++#ifdef USE_PDC
++  if (m_check_point->usePDC()) {
++    m_check_point->close_pdc();  // waits for the last checkpoint
++    aio::StepLog::get().final_wait(m_check_point->aio_t_wait);
++  }
+ #endif
+   aio::StepLog::get().write(MPI_COMM_WORLD);
+ 

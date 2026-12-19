@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+S-warpx-adios2-sync-shared-N1,warpx,perlmutter,adios2,sync,1,4,4,3,5,253.125000,1061683200,1.263828,1.263828,4.634790,0.002870,0.139210,0.002870,,6.135474,0.620973,ok
