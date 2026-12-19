@@ -137,9 +137,57 @@ units_file=${AIO_UNITS_FILE:-$calib/$key.units.csv}
 is_baseline=0
 [ "$AIO_DM" = hdf5 ] && [ "$AIO_MODE" = sync ] && is_baseline=1
 sizing=()
+
+# Calibration lock: two jobs that share a calibration key (e.g. the server-node job and the
+# compute-only job of the same workload at the same node count) must not size the compute twice,
+# or the DMs of one key would run different compute. mkdir is atomic on Lustre. The holder
+# releases on exit (its EXIT trap, also on scancel/time limit); a lock whose Slurm job is gone,
+# or older than AIO_CALIB_LOCK_STALE seconds, is taken over. After AIO_CALIB_LOCK_WAIT seconds
+# of waiting the config calibrates by itself and says so.
+calib_lock=
+calib_unlock() {
+  [ -n "$calib_lock" ] || return 0
+  rm -rf "$calib_lock"; calib_lock=
+}
+calib_lock_stale() {
+  local d=$1 owner age
+  owner=$(cat "$d/owner" 2>/dev/null) || owner=
+  # Configs of one job run one after another, so a lock left by this same job is a dead holder's.
+  [ -z "$owner" ] || [ "${owner%% *}" = - ] || [ "${owner%% *}" != "${SLURM_JOB_ID:-${FLUX_JOB_ID:-}}" ] || return 0
+  if [ -n "$owner" ] && [ "${owner%% *}" != - ] && command -v squeue >/dev/null 2>&1; then
+    [ -n "$(squeue -h -j "${owner%% *}" -o %T 2>/dev/null)" ] || return 0
+  fi
+  age=$(( $(date +%s) - $(stat -c %Y "$d" 2>/dev/null || date +%s) ))
+  [ "$age" -gt "${AIO_CALIB_LOCK_STALE:-7200}" ]
+}
+calib_lock_acquire() {
+  local d=$calib/$key.lock waited=0
+  until mkdir "$d" 2>/dev/null; do
+    if calib_lock_stale "$d"; then
+      echo "run.sh: taking over stale calibration lock $d ($(cat "$d/owner" 2>/dev/null))" >&2
+      rm -rf "$d"; continue
+    fi
+    if [ "$waited" -ge "${AIO_CALIB_LOCK_WAIT:-5400}" ]; then
+      echo "run.sh: WARNING calibration lock $d still held after ${waited}s; calibrating without it" >&2
+      return 0
+    fi
+    [ "$waited" -gt 0 ] || echo "run.sh: waiting for another job to calibrate $key ($(cat "$d/owner" 2>/dev/null))" >&2
+    sleep 20; waited=$((waited + 20))
+  done
+  echo "${SLURM_JOB_ID:-${FLUX_JOB_ID:--}} $(hostname) $$ $cfg" > "$d/owner"
+  calib_lock=$d
+  local prev; prev=$(trap -p EXIT | sed -e "s/^trap -- '//" -e "s/' EXIT\$//")
+  # shellcheck disable=SC2064
+  trap "calib_unlock; ${prev:-:}" EXIT
+}
+
 if [ "$kernel" != none ]; then
   mkdir -p "$calib"
+  if [ ! -s "$units_file" ] && [ -z "${AIO_UNITS_FILE:-}" ]; then
+    calib_lock_acquire
+  fi
   if [ -s "$units_file" ]; then
+    calib_unlock   # another job finished the calibration while this one waited
     sizing=(--units-from "$units_file")
   else
     # Pass 1 (and pass 2 unless this is the baseline config) as sync HDF5 launches in a
@@ -169,8 +217,10 @@ if [ "$kernel" != none ]; then
       )
     fi
     if [ "$is_baseline" = 1 ]; then
+      # Keeps the lock until its timed run has written the units file (below).
       sizing=(--ratio "$AIO_RATIO" --io-from "$calib/$key.io.csv")
     else
+      calib_unlock
       sizing=(--units-from "$units_file")
     fi
   fi
@@ -188,5 +238,6 @@ rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv" "$AIO_OUTDIR/$cfg.rank
 aio_launch "$exe" "${args[@]}"
 # The sync HDF5 run sized its compute itself: it is pass 2 for every other DM / mode.
 if [ "$is_baseline" = 1 ] && [ "$kernel" != none ] && [ ! -s "$units_file" ]; then
-  cp "$AIO_OUTDIR/$cfg.csv" "$units_file"
+  cp "$AIO_OUTDIR/$cfg.csv" "$units_file.tmp" && mv "$units_file.tmp" "$units_file"
 fi
+calib_unlock

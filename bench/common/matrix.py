@@ -408,6 +408,10 @@ def main():
     ap.add_argument("--workload", help="workload names, comma list (exact, or substring with ~ prefix)")
     ap.add_argument("--config", help="config IDs, comma list")
     ap.add_argument("--nodes", help="compute node counts, comma list (e.g. 1,2,4,8)")
+    ap.add_argument("--steps", type=int, default=0,
+                    help="override Timesteps per run of every selected row (Noah, Dec 18: every run uses 3 "
+                         "steps, all node counts, both machines); runtime and node-hour estimates scale "
+                         "as 20%% fixed + 80%% per step")
     ap.add_argument("--per-config", action="store_true", help="one script per config instead of per batch job")
     ap.add_argument("--account", default=os.environ.get("AIO_ACCOUNT", ""))
     ap.add_argument("--aio-root", default="$HOME/async_io_analysis",
@@ -457,6 +461,14 @@ def main():
         return True
 
     sel = [d for d in rows if keep(d)]
+    if a.steps:
+        for d in sel:
+            old_steps = _int(d["Timesteps per run"], a.steps) or a.steps
+            f = 0.2 + 0.8 * a.steps / old_steps
+            d["Timesteps per run"] = a.steps
+            for c in ("Est. runtime per run (min)", "Est. node-hours (all reps)"):
+                if isinstance(d.get(c), (int, float)):
+                    d[c] = d[c] * f
     unmapped = sorted({str(d["Workload"]) for d in sel if not any(re.search(p, str(d["Workload"])) for p, _ in WORKLOAD_RUNSH)})
     if unmapped:
         sys.exit(f"unmapped workloads: {unmapped}")
