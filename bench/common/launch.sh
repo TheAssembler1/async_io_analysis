@@ -422,11 +422,17 @@ aio_finalize() {
 }
 
 # Drop the page cache of the files below the given directories on every node of the job, so that a
-# timed read does not come from memory. AIO_DROP_CACHE=0 turns it off (default on under Slurm).
+# timed read does not come from memory. AIO_DROP_CACHE=0 turns it off.
 aio_drop_cache() {  # <dir>...
-  [ "${AIO_DROP_CACHE:-1}" = 1 ] && [ "$AIO_LAUNCHER" = srun ] && [ "${AIO_DRYRUN:-0}" != 1 ] || return 0
-  srun --overlap -N "$SLURM_JOB_NUM_NODES" --ntasks-per-node=1 -c 16 --network=no_vni --cpu-bind=none \
-    python3 "$AIO_COMMON/drop_cache.py" "$@" >&2 || _aio_log "drop_cache failed; reads may come from the page cache"
+  [ "${AIO_DROP_CACHE:-1}" = 1 ] && [ "${AIO_DRYRUN:-0}" != 1 ] || return 0
+  local run
+  case $AIO_LAUNCHER in
+    srun) run=(srun --overlap -N "$SLURM_JOB_NUM_NODES" --ntasks-per-node=1 -c 16 --network=no_vni --cpu-bind=none) ;;
+    # flux exec starts one process per node of this instance and needs no free cores (PDC servers hold some)
+    flux) run=(flux exec -r all) ;;
+    *) return 0 ;;
+  esac
+  "${run[@]}" python3 "$AIO_COMMON/drop_cache.py" "$@" >&2 || _aio_log "drop_cache failed; reads may come from the page cache"
 }
 
 # Run AIO_CMD. Slurm returns a step's NIC resources some seconds after the step ends, longer if it
