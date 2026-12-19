@@ -104,7 +104,11 @@ stage_into() {  # <dm> <dir>
     rm -rf "$d"
     "$AIO_COMMON/stripe.sh" "$d" "$(_aio_stripe_count)" "$AIO_STRIPE_SIZE"
   fi
+  aio_setup
+  local ap=${AIO_ADIOS2_PARAMS:-}   # ADIOS2: write with the writers' parameters, not the reader's
+  [ "$1" != adios2 ] || export AIO_ADIOS2_PARAMS=$(_aio_adios2_write_params false)
   aio_launch "$exe" --io "$1" --mode sync --stage --stage-dir "$d" --dir "$d" "${common[@]}"
+  [ "$1" != adios2 ] || export AIO_ADIOS2_PARAMS=$ap
   [ "$1" = pdc ] || touch "$d/.staged"
 }
 

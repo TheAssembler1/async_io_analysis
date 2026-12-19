@@ -1,2 +1,2 @@
 config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
-T3-0003,sw4,perlmutter,pdc,sync,1,4,4,3,200,1024.0,4285926912,21.645975,21.645975,2.767931,1.75168,1.963241,1.348429,,36.177,2.65,ok
+T3-0003,sw4,perlmutter,pdc,sync,1,4,4,3,200,1024.0,4285926912,22.643973,22.643973,2.723485,0.403681,1.974817,0.000000,,36.18,3.829,ok
