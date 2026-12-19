@@ -163,10 +163,11 @@ aio_dm_env() {
   local su=$(( 16 * 1024 * 1024 ))
   case $AIO_DM in
     hdf5)
-      # MPI-IO hints (Cray MPICH on both machines): collective buffering, cb_nodes = stripe count (fewer with 1 rank per node)
-      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:cb_nodes=$cb:striping_factor=$sc:striping_unit=$su${AIO_MPIIO_HINTS_EXTRA:+:$AIO_MPIIO_HINTS_EXTRA}"
+      # MPI-IO hints (Cray MPICH on both machines): collective buffering, cb_nodes = stripe count (fewer
+      # with 1 rank per node). Reads: every rank reads its own data (Noah, Dec 19)
+      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:romio_cb_read=disable:cb_nodes=$cb:striping_factor=$sc:striping_unit=$su${AIO_MPIIO_HINTS_EXTRA:+:$AIO_MPIIO_HINTS_EXTRA}"
       export MPICH_MPIIO_HINTS_DISPLAY=${MPICH_MPIIO_HINTS_DISPLAY:-1}
-      printf 'romio_cb_write enable\ncb_nodes %s\nstriping_factor %s\nstriping_unit %s\n' "$cb" "$sc" "$su" \
+      printf 'romio_cb_write enable\nromio_cb_read disable\ncb_nodes %s\nstriping_factor %s\nstriping_unit %s\n' "$cb" "$sc" "$su" \
         > "$AIO_DATADIR/.romio_hints" && export ROMIO_HINTS=$AIO_DATADIR/.romio_hints  # non-Cray MPICH
       if [ "$AIO_MODE" = async ]; then
         export HDF5_VOL_CONNECTOR="async under_vol=0;under_info={}"
