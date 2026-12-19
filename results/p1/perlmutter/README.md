@@ -1,11 +1,14 @@
 # P1 evaluation runs, Perlmutter
 
-Partial: 152 of 313 configs up to 8 nodes (2026-12-19). 16-node strong scaling is queued.
+Partial: 229 of 313 configs up to 8 nodes (2026-12-19). The sensitivity, traced and 16-node runs are on hold.
 
-**Superseded PDC rows, do not use:** PDC rows with a `pdc_final_flush_s` value, and T5-0144, are from the old PDC setup
-(36 rows): a final flush inside the run and the same servers for writing and reading. GPU kernel + DLIO read its data
-from memory there (1.4 s of I/O per step at 2 nodes in sync mode, 3.7 s from storage). All 36 are queued for a rerun.
-T2-0181, T2-0182, T2-0189, T3-0003, T3-0004, T3-0011 and T3-0012 also ran on 80 GB A100 nodes (the rest: 40 GB).
+**HDF5 and ADIOS2 write results are provisional.** They used one writer per node (HDF5: also one stripe per node), which
+limited the write speed. Raw sync write of 64 GiB per step at 8 nodes, with 8 / 16 / 32 writers: HDF5 10.7 / 6.6 / 7.1 s,
+ADIOS2 10.2 / 5.6 / 3.2 s (PDC, 32 servers: 3.7-3.8 s). Steps in `writer-count-test/` (`h5`/`ad` = HDF5/ADIOS2,
+then the writer count; `r2`/`r01` = compute:I/O 2:1 / 0.1:1).
+
+**Superseded PDC rows, do not use:** the 10 rows with a `pdc_final_flush_s` value are from the old PDC setup: a final
+flush inside the run and the same servers for writing and reading. Their reruns are queued.
 
 - 3 steps per run. The first step is warm-up, so per-step means rest on 2 steps and one run; treat small
   differences as noise.
