@@ -60,6 +60,9 @@ I/O inflation, (GPU) data movement + data movement inflation.
   matters there; Tuolumne's Lustre has 28 OSTs, the limit on its stripe count. Only 8 nodes were tested. Read inputs are staged with the
   same settings. Compute is sized from the HDF5 time with these settings: use a new calibration folder,
   never one made with the old rule. Overrides for tests: AIO_STRIPE_COUNT, AIO_ADIOS2_PARAMS.
+- HDF5 reads (Noah, Dec 19): romio_cb_read=disable, every rank reads its own data, as ADIOS2 and PDC do.
+  With the MPI-IO default the data goes through the 2 aggregators per node: 4.95 instead of 3.2 s per step
+  (Halo + BD-CATS-IO, sync, 64 GiB per step on 8 Perlmutter nodes). Read calibrations made before are void.
 - Fresh application for reads (Noah, Dec 19): a read config never reads data from the memory of the
   processes that wrote it. HDF5/ADIOS2 stage in a separate launch; PDC also restarts its servers from
   their metadata checkpoint after staging (synthetic) and before every SW4 restart, so reads come
