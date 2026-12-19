@@ -63,9 +63,25 @@ def pdc_shutdown(outdir, cid):
         if t:
             row = {"pdc_final_flush_s": t, "pdc_final_flush_from": src}
             break
-    t = last(os.path.join(outdir, cid + ".pdc_server.log"), r"total close time = ([0-9.]+)")
-    if t:
-        row["pdc_close_server_s"] = t
+    # close_server is PDC's final flush (Noah, Dec 19): the servers write (and fsync) their cache
+    # before they answer it. One close_server rank per server, so take the slowest rank of each call.
+    # Calls are separated by "aio: close_server call [tag]" (launch.sh); a read config's staging
+    # call (tag "staging") wrote its input, the last call ends the run.
+    try:
+        with open(os.path.join(outdir, cid + ".pdc_server.log"), errors="replace") as f:
+            log = f.read()
+    except OSError:
+        log = ""
+    calls = []
+    for part in re.split(r"^aio: close_server call", log, flags=re.M):
+        ts = [float(x) for x in re.findall(r"total close time = ([0-9.]+)", part)]
+        if ts:
+            calls.append((part.split("\n", 1)[0].strip(), max(ts)))
+    if calls:
+        row["pdc_close_server_s"] = "%.3f" % calls[-1][1]
+        st = [t for tag, t in calls if tag == "staging"]
+        if st:
+            row["pdc_close_server_staging_s"] = "%.3f" % st[-1]
     return row
 
 

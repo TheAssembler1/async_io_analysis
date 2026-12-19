@@ -125,31 +125,15 @@ static void pdc_read_issue(io_ctx *c, int step, void *const *bufs)
     batch_start(c, &s->r, step, bufs, PDC_READ);
 }
 
-/* PDC's flush_obj_all RPC handler replies first and only then writes the server's region cache to
- * storage, inside the handler (PDC 1e42fbf, pdc_client_server_common.c), so PDCobj_flush_all_start()
- * returns before any cached data is written. A server runs one RPC handler at a time (PDC is built
- * without ENABLE_MULTITHREAD), so it answers a second flush-all only after the first flush has
- * finished: the pair returns once every server has handed its cached data to the file system, as
- * HDF5 and ADIOS2 have when their close returns. Rank 0 logs the time. */
-static void pdc_flush_all_wait(void)
-{
-    double t0 = MPI_Wtime();
-    PDCobj_flush_all_start();
-    PDCobj_flush_all_start();
-    fprintf(stderr, "aio: pdc final flush to storage %.3f s\n", MPI_Wtime() - t0);
-}
-
 static void pdc_close(io_ctx *c)
 {
     pdc_state *s = c->priv;
-    int wrote = s->w.obj[0] != 0;
     pdc_write_wait(c);
     pdc_read_wait(c);
-    /* The PDC server caches regions in memory and flushes them later; flush
-     * and wait so that, as for the other backends, all written data has been
-     * handed to the storage layer when the run completes. */
-    MPI_Barrier(c->comm);
-    if (wrote && c->rank == 0) pdc_flush_all_wait();
+    /* No final flush here (close_server is the final flush (Noah, Dec 19)): the servers keep written regions in
+     * memory and write them to storage, then fsync (PDC_SERVER_FLUSH_FSYNC=1), when close_server
+     * shuts them down, before they answer it (pdc_server.c: PDC_region_server_cache_finalize, then
+     * HG_Respond). close_server's logged "total close time" is PDC's final write time. */
     MPI_Barrier(c->comm);
     PDCregion_close(s->local);
     PDCregion_close(s->remote);

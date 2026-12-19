@@ -105,7 +105,7 @@ void CheckPoint::finalize_pdc() {
     for (auto x : m_pdc_xfer) PDCregion_transfer_close(x);
     // With PDC_SERVER_CACHE=ON the wait returns when the data is in server
     // memory; the servers write it out when idle (3 s) and at the end of the
-    // run (close_pdc waits for that). AIO_SW4_PDC_FLUSH=1 also waits for the
+    // run (close_server, after the timed run). AIO_SW4_PDC_FLUSH=1 waits for the
     // write to storage at every checkpoint.
     if (getenv("AIO_SW4_PDC_FLUSH") && atoi(getenv("AIO_SW4_PDC_FLUSH")))
       pdc_flush_all_wait();
@@ -321,9 +321,10 @@ void CheckPoint::read_checkpoint_pdc(float_sw4& a_time, int& a_cycle,
 //-----------------------------------------------------------------------
 void CheckPoint::close_pdc() {
   finalize_pdc();
-  // As for the synthetic runs: the run ends once the servers have written the
-  // checkpoints to storage; that time is part of the final wait.
-  if (!m_pdc_ckpts.empty()) aio_t_wait += pdc_flush_all_wait();
+  // No final flush here, as in src/io_pdc.c: the servers write the checkpoints
+  // to storage (and fsync) when close_server shuts them down, and
+  // close_server's "total close time" is PDC's final write time
+  // (close_server is the final flush (Noah, Dec 19)).
   if (m_pdc_cont > 0) PDCcont_close(m_pdc_cont);
   if (m_pdc_id > 0) PDCclose(m_pdc_id);
   m_pdc_cont = m_pdc_id = 0;

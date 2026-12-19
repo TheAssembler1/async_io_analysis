@@ -173,16 +173,9 @@ static void pdc_close(dl_ctx *c)
     pdc_read_wait(c, 0);
     pdc_read_wait(c, 1);
     pdc_ckpt_wait(c);
-    /* As in src/io_pdc.c: hand everything to storage before the run ends. A server answers the
-     * second flush-all only after the first flush has finished (its handler replies first, then
-     * writes, and one handler runs at a time), so the pair waits for the data to be written. */
-    MPI_Barrier(c->comm);
-    if (c->durable && c->rank == 0) {
-        double t0 = MPI_Wtime();
-        PDCobj_flush_all_start();
-        PDCobj_flush_all_start();
-        fprintf(stderr, "aio: pdc final flush to storage %.3f s\n", MPI_Wtime() - t0);
-    }
+    /* No final flush here: as in src/io_pdc.c, the servers write their cache to storage (and fsync it,
+     * PDC_SERVER_FLUSH_FSYNC=1) when close_server shuts them down, and close_server's logged
+     * "total close time" is PDC's final write time (close_server is the final flush (Noah, Dec 19)). */
     MPI_Barrier(c->comm);
     PDCobj_close(s->rec);
     if (s->rec_prop) PDCprop_close(s->rec_prop);
