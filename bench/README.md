@@ -45,7 +45,7 @@ source "$AIO_ROOT/bench/common/launch.sh"
 aio_launch "$exe" --steps "$AIO_STEPS" ...       # srun / flux run / mpiexec + binding + DM env
 ```
 
-`aio_launch` creates and stripes `$AIO_DATADIR` (HDF5: min(nodes,32) x 16M; ADIOS2/PDC: 1 x 16M,
+`aio_launch` creates and stripes `$AIO_DATADIR` (HDF5: 2 x nodes stripes of 16M; ADIOS2/PDC: 1 x 16M,
 skipped when the directory is not on Lustre). It exports the DM environment:
 - HDF5: `HDF5_VOL_CONNECTOR`, `HDF5_PLUGIN_PATH`, `HDF5_ASYNC_EXE_DCLOSE`, `MPICH_MPIIO_HINTS`.
 - ADIOS2: `AIO_ADIOS2_PARAMS`, a `k=v;...` list of BP5 parameters the workload passes to `IO::SetParameters`.

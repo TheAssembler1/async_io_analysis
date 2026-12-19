@@ -4,7 +4,7 @@
 #   aio_launch -n <ranks> <exe> [args]    # override total ranks (e.g. 1 for a staging tool)
 # On the first aio_launch (or an explicit aio_setup) it:
 #   - creates $AIO_DATADIR and $AIO_OUTDIR, applies the fixed Lustre striping (stripe.sh):
-#       HDF5 shared file: min(nodes,32) x 16M; ADIOS2 / PDC: 1 x 16M (skipped off Lustre)
+#       HDF5 shared file: 2 x nodes stripes of 16M; ADIOS2 / PDC: 1 x 16M (skipped off Lustre)
 #   - exports the DM environment (async VOL, MPI-IO hints, ADIOS2 params, PDC dirs/transport)
 #   - for AIO_DM=pdc starts AIO_PDC_SERVERS_PER_NODE pdc_server per node in this allocation
 #     (co-located per placement, or on the AIO_PDC_SERVER_NODES extra nodes for server-node)
@@ -146,20 +146,27 @@ _aio_hosts() {  # <first node index> <count>: those nodes of the allocation, com
   else flux hostlist --expand --delimiter=' ' instance | tr ' ' '\n'; fi | sed -n "$(( $1 + 1 )),$(( $1 + $2 ))p" | paste -sd, -
 }
 
+# Writers (Noah, Dec 19): HDF5 2 stripes and 2 MPI-IO aggregators per node, ADIOS2 4 aggregators per
+# node (never more than ranks). One per node, the rule before, limited the write speed of both.
+_aio_per_node() { echo $(( AIO_NODES * ($1 < AIO_PPN ? $1 : AIO_PPN) )); }  # <max writers per node>
 _aio_stripe_count() {  # AIO_STRIPE_COUNT overrides the fixed layout (writer/stripe tests only)
   if [ -n "${AIO_STRIPE_COUNT:-}" ]; then echo "$AIO_STRIPE_COUNT"
-  elif [ "$AIO_DM" = hdf5 ]; then echo $(( AIO_NODES < 32 ? AIO_NODES : 32 )); else echo 1; fi
+  elif [ "$AIO_DM" = hdf5 ]; then echo $(( 2 * AIO_NODES )); else echo 1; fi
+}
+
+_aio_adios2_write_params() {  # <AsyncWrite value>
+  echo "AsyncWrite=$1;NumAggregators=$(_aio_per_node 4);BufferChunkSize=128Mb;AggregationType=TwoLevelShm"
 }
 
 aio_dm_env() {
-  local sc; sc=$(_aio_stripe_count)
+  local sc cb; sc=$(_aio_stripe_count); cb=${AIO_STRIPE_COUNT:-$(_aio_per_node 2)}
   local su=$(( 16 * 1024 * 1024 ))
   case $AIO_DM in
     hdf5)
-      # MPI-IO hints (Cray MPICH on both machines): collective buffering, cb_nodes = stripe count
-      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:cb_nodes=$sc:striping_factor=$sc:striping_unit=$su${AIO_MPIIO_HINTS_EXTRA:+:$AIO_MPIIO_HINTS_EXTRA}"
+      # MPI-IO hints (Cray MPICH on both machines): collective buffering, cb_nodes = stripe count (fewer with 1 rank per node)
+      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:cb_nodes=$cb:striping_factor=$sc:striping_unit=$su${AIO_MPIIO_HINTS_EXTRA:+:$AIO_MPIIO_HINTS_EXTRA}"
       export MPICH_MPIIO_HINTS_DISPLAY=${MPICH_MPIIO_HINTS_DISPLAY:-1}
-      printf 'romio_cb_write enable\ncb_nodes %s\nstriping_factor %s\nstriping_unit %s\n' "$sc" "$sc" "$su" \
+      printf 'romio_cb_write enable\ncb_nodes %s\nstriping_factor %s\nstriping_unit %s\n' "$cb" "$sc" "$su" \
         > "$AIO_DATADIR/.romio_hints" && export ROMIO_HINTS=$AIO_DATADIR/.romio_hints  # non-Cray MPICH
       if [ "$AIO_MODE" = async ]; then
         export HDF5_VOL_CONNECTOR="async under_vol=0;under_info={}"
@@ -176,7 +183,7 @@ aio_dm_env() {
           else AIO_ADIOS2_PARAMS="Threads=1"; fi
         else
           local aw=false; [ "$AIO_MODE" = async ] && aw=Guided
-          AIO_ADIOS2_PARAMS="AsyncWrite=$aw;NumAggregators=$AIO_NODES;BufferChunkSize=128Mb;AggregationType=TwoLevelShm"
+          AIO_ADIOS2_PARAMS=$(_aio_adios2_write_params "$aw")
         fi
       fi
       export AIO_ADIOS2_PARAMS
