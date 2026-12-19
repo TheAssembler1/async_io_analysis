@@ -46,7 +46,9 @@ def main():
     ncomp = len(PLOT_VARS) + len(DERIVE_VARS)
     ranks = a.nodes * a.ppn
     px, py, pz = factor3(ranks)
-    nx, ny, nz = block_for_bytes(a.mib_per_rank * 2**20, ncomp)
+    # 2 boxes per rank and direction (extents multiples of 16, so a half box keeps blocking_factor 8):
+    # the hydro scratch scales with the box, and one 248 x 248 x 272 box does not fit a 40 GB A100
+    nx, ny, nz = block_for_bytes(a.mib_per_rank * 2**20, ncomp, mult=16)
     n_cell = (px * nx, py * ny, pz * nz)
     cells_rank = nx * ny * nz
     bytes_rank = cells_rank * ncomp * 8
@@ -95,9 +97,9 @@ def main():
     w(f"geometry.prob_hi = {n_cell[0] * DX_MPC:.17g} {n_cell[1] * DX_MPC:.17g} "
       f"{n_cell[2] * DX_MPC:.17g}")
     w(f"amr.n_cell = {n_cell[0]} {n_cell[1]} {n_cell[2]}")
-    w(f"amr.max_grid_size_x = {nx}")
-    w(f"amr.max_grid_size_y = {ny}")
-    w(f"amr.max_grid_size_z = {nz}")
+    w(f"amr.max_grid_size_x = {nx // 2}")
+    w(f"amr.max_grid_size_y = {ny // 2}")
+    w(f"amr.max_grid_size_z = {nz // 2}")
     w("amr.blocking_factor = 8")
     w("amr.max_level = 0")
     w("amr.refine_grid_layout = 0")      # keep exactly one box per rank

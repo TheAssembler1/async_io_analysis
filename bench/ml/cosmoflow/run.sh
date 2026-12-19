@@ -5,6 +5,11 @@
 # Per-rank read per step = 1 x ~2.7 MiB (fixed by the workload; AIO_MIB_PER_RANK is ignored,
 # set AIO_ML_RECORD_BYTES to shrink samples). Dataset: RANKS*AIO_STEPS files (one epoch).
 ML_WORKLOAD=cosmoflow
+# The matrix labels these rows "Write", but the workload only reads (before common.sh: it picks the DM settings).
+if [ "${AIO_DIRECTION:-read}" = write ]; then
+  echo "cosmoflow: running the training reads (AIO_DIRECTION=write requested, but the workload is read-only)" >&2
+fi
+export AIO_DIRECTION=read
 # shellcheck source=../common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
 WL=cosmoflow_hdf5_$AIO_ML_ACCEL; [ "$AIO_ML_ACCEL" = smoke ] && WL=cosmoflow_hdf5_a100  # samples are already small
