@@ -198,10 +198,17 @@ aio_pdc_start() {
   fi
   local n=$(( nodes * S ))
   rm -f "$PDC_TMPDIR/server.cfg"
-  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server"
+  # AIO_PDC_RESTART=1: restart from the metadata checkpoint close_server wrote (empty region cache)
+  local extra=()
+  [ "${AIO_PDC_RESTART:-0}" = 1 ] && extra=(restart)
+  _aio_build_cmd server "$nodes" "$S" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/pdc_server" "${extra[@]}"
   _aio_log "starting $n pdc_server: ${AIO_CMD[*]}"
   if [ "${AIO_DRYRUN:-0}" = 1 ]; then AIO_PDC_PID=dryrun; return 0; fi
-  (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") > "$AIO_DATADIR/pdc_server.log" 2>&1 &
+  if [ ${#extra[@]} -gt 0 ]; then
+    (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 &
+  else
+    (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") > "$AIO_DATADIR/pdc_server.log" 2>&1 &
+  fi
   AIO_PDC_PID=$!
   local t=0 tmax=${AIO_PDC_TIMEOUT:-300}
   while :; do
