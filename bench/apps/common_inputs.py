@@ -35,9 +35,11 @@ def block_for_bytes(nbytes, ncomp, bytes_per_val=8, mult=8, side=None):
 
 
 def parse_ratio(r):
-    """'2:1' -> 2.0 (compute seconds per I/O second)."""
+    """'2:1' -> 2.0 (compute seconds per I/O second); 'app' -> None (app-defined interval)."""
     if not r:
         return 1.0
+    if str(r).strip().lower() == "app":
+        return None
     if ":" in str(r):
         a, b = str(r).split(":", 1)
         return float(a) / float(b)
@@ -51,6 +53,8 @@ def steps_per_output(arg, ratio, calib, default):
     N = ceil(ratio * io_per_output / compute_per_step); otherwise `default`."""
     if arg not in (None, "", "auto"):
         return max(1, int(arg)), "fixed"
+    if ratio is None:  # the app's own output interval
+        return default, "app default"
     if calib and os.path.exists(calib):
         with open(calib) as f:
             row = next(csv.DictReader(f))
