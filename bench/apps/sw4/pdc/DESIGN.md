@@ -54,9 +54,10 @@ Hooks (`0002-pdc-hooks.patch`):
 ## Open points (CONFIRM)
 
 1. **Durability.** With `PDC_SERVER_CACHE=ON` (build_deps.sh), `transfer_wait` returns once
-   the data is in server memory. HDF5's wait returns once the data is on Lustre.
-   `AIO_SW4_PDC_FLUSH=1` calls `PDCobj_flush_start` after the wait. Decide which one the paper
-   reports, or measure both.
+   the data is in server memory; the servers write it out after 3 s idle and at the end.
+   `close_pdc()` waits for that final write (flush-all twice: PDC answers the first before
+   writing, the second only after) and adds it to the final wait, as `src/io_pdc.c` does.
+   `AIO_SW4_PDC_FLUSH=1` also waits for the write at every checkpoint.
 2. **Region partitioning.** `PDC_REGION_LOCAL` sends each rank's region to a server on its own
    node. `PDC_REGION_STATIC` spreads each region over all servers. Benchmark both, with
    `transfer_start_all` vs `_start_all_coll`.

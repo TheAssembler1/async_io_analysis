@@ -74,6 +74,28 @@ void CheckPoint::init_pdc() {
 }
 
 //-----------------------------------------------------------------------
+// Hand every PDC server's region cache to the file system and wait for it.
+// PDC's flush_obj_all handler replies first and only then writes the cache
+// (PDC 1e42fbf, pdc_client_server_common.c), and a server runs one handler at
+// a time (no ENABLE_MULTITHREAD), so the second flush-all is answered only
+// after the first flush has finished. Same as src/io_pdc.c (f4766df).
+// Collective; returns the seconds spent.
+static double pdc_flush_all_wait() {
+  MPI_Barrier(MPI_COMM_WORLD);
+  double t0 = MPI_Wtime();
+  int rank;
+  MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+  if (rank == 0) {
+    PDCobj_flush_all_start();
+    PDCobj_flush_all_start();
+  }
+  MPI_Barrier(MPI_COMM_WORLD);
+  double t = MPI_Wtime() - t0;
+  if (rank == 0) fprintf(stderr, "aio: pdc final flush to storage %.3f s\n", t);
+  return t;
+}
+
+//-----------------------------------------------------------------------
 // Wait for the previous checkpoint's transfers, release everything (sets
 // aio_t_wait). Also called at the end of the run.
 void CheckPoint::finalize_pdc() {
@@ -81,11 +103,12 @@ void CheckPoint::finalize_pdc() {
   if (!m_pdc_xfer.empty()) {
     PDCregion_transfer_wait_all(m_pdc_xfer.data(), (int)m_pdc_xfer.size());
     for (auto x : m_pdc_xfer) PDCregion_transfer_close(x);
-    // CONFIRM: durability. With PDC_SERVER_CACHE=ON the wait returns when the
-    // data is in server memory; HDF5's wait means "on Lustre". Optionally
-    // force the server flush so the comparison is like-for-like:
+    // With PDC_SERVER_CACHE=ON the wait returns when the data is in server
+    // memory; the servers write it out when idle (3 s) and at the end of the
+    // run (close_pdc waits for that). AIO_SW4_PDC_FLUSH=1 also waits for the
+    // write to storage at every checkpoint.
     if (getenv("AIO_SW4_PDC_FLUSH") && atoi(getenv("AIO_SW4_PDC_FLUSH")))
-      for (auto o : m_pdc_objs) PDCobj_flush_start(o);
+      pdc_flush_all_wait();
   }
   for (auto r : m_pdc_regs) PDCregion_close(r);
   for (auto o : m_pdc_objs) PDCobj_close(o);
@@ -298,6 +321,9 @@ void CheckPoint::read_checkpoint_pdc(float_sw4& a_time, int& a_cycle,
 //-----------------------------------------------------------------------
 void CheckPoint::close_pdc() {
   finalize_pdc();
+  // As for the synthetic runs: the run ends once the servers have written the
+  // checkpoints to storage; that time is part of the final wait.
+  if (!m_pdc_ckpts.empty()) aio_t_wait += pdc_flush_all_wait();
   if (m_pdc_cont > 0) PDCcont_close(m_pdc_cont);
   if (m_pdc_id > 0) PDCclose(m_pdc_id);
   m_pdc_cont = m_pdc_id = 0;
