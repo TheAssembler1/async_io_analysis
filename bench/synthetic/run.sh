@@ -152,12 +152,14 @@ if [ "$kernel" != none ]; then
         rd=()
         if reads_input; then staged_input; rd=(--stage-dir "$STAGE_DIR"); fi
         if [ ! -s "$calib/$key.io.csv" ]; then
+          ! reads_input || aio_drop_cache "$STAGE_DIR"
           rm -f "$calib/$key.io.csv.tmp"
           aio_launch "$exe" --io hdf5 --mode sync --kernel none --dir "$AIO_DATADIR" "${rd[@]}" \
             "${common[@]}" --config "$key-io" --csv "$calib/$key.io.csv.tmp"
           mv "$calib/$key.io.csv.tmp" "$calib/$key.io.csv"
         fi
         if [ "$is_baseline" = 0 ]; then
+          ! reads_input || aio_drop_cache "$STAGE_DIR"
           rm -f "$calib/$key.units.csv.tmp"
           aio_launch "$exe" --io hdf5 --mode sync --kernel "$kernel" --dir "$AIO_DATADIR" "${rd[@]}" \
             "${common[@]}" --ratio "$AIO_RATIO" --io-from "$calib/$key.io.csv" --config "$key-units" \
@@ -177,7 +179,10 @@ fi
 # ---------------------------------------------------------------- timed run
 args=(--io "$AIO_DM" --mode "$AIO_MODE" --kernel "$kernel" --dir "$AIO_DATADIR" "${common[@]}"
       "${sizing[@]}" --config "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
-if reads_input; then staged_input; args+=(--stage-dir "$STAGE_DIR"); fi
+if reads_input; then
+  staged_input; args+=(--stage-dir "$STAGE_DIR")
+  if [ "$AIO_DM" = pdc ]; then aio_drop_cache "$AIO_DATADIR"; else aio_drop_cache "$STAGE_DIR"; fi
+fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
 rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv" "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"

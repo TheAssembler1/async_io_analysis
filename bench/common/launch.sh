@@ -421,6 +421,14 @@ aio_finalize() {
   _AIO_SETUP_DONE=
 }
 
+# Drop the page cache of the files below the given directories on every node of the job, so that a
+# timed read does not come from memory. AIO_DROP_CACHE=0 turns it off (default on under Slurm).
+aio_drop_cache() {  # <dir>...
+  [ "${AIO_DROP_CACHE:-1}" = 1 ] && [ "$AIO_LAUNCHER" = srun ] && [ "${AIO_DRYRUN:-0}" != 1 ] || return 0
+  srun --overlap -N "$SLURM_JOB_NUM_NODES" --ntasks-per-node=1 -c 16 --network=no_vni --cpu-bind=none \
+    python3 "$AIO_COMMON/drop_cache.py" "$@" >&2 || _aio_log "drop_cache failed; reads may come from the page cache"
+}
+
 # Run AIO_CMD. Slurm returns a step's NIC resources some seconds after the step ends, longer if it
 # was killed; a step that could not be created for lack of them is tried again.
 # The last launch's stderr stays in <config>.srun.err (also copied to this shell's stderr).
