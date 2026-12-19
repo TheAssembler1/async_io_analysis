@@ -229,6 +229,7 @@ def main():
         if r.get("mode") == "sync" and r.get("wall_s") is not None and ca is not None:
             io = max(0.0, r["wall_s"] - ca - (r.get("datamove_s") or 0))
             r["io_visible_s"] = io
+            c = ca  # sync compute is compute alone; the rest of the wall time is I/O (stack = wall)
         r["io_rank_max_s"] = None if r.get("io_issue_s") is None and r.get("io_wait_s") is None else \
             (r.get("io_issue_s") or 0) + (r.get("io_wait_s") or 0)
         r["base_compute_s"] = ca
