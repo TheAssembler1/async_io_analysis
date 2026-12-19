@@ -46,11 +46,12 @@ run1() {  # <id> <run.sh> <workload> <dm> <mode> <placement|-> [VAR=value...]
   [ "$LIST" = 0 ] || { echo "$id"; return 0; }
   [ "${AIO_SMOKE_FORCE:-0}" = 1 ] || ! grep -q ",$id,pass," "$CSV" || return 0
   local e=(AIO_CONFIG_ID="$id" AIO_WORKLOAD="$wl" AIO_DM="$dm" AIO_MODE="$mode" AIO_PLACEMENT="$pl" "$@")
-  rm -f "$AIO_OUTDIR/$id.csv"
+  rm -f "$AIO_OUTDIR/$id.csv" "$AIO_OUTDIR/$id"-[WR].csv
   t0=$(date +%s)
   env "${e[@]}" timeout -k 30 "${AIO_SMOKE_TIMEOUT:-300}" bash "$AIO_ROOT/$script" > "$AIO_OUTDIR/$id.log" 2>&1
   rc=$?
-  if [ $rc = 0 ] && [ -s "$AIO_OUTDIR/$id.csv" ]; then res=pass
+  # VPIC-IO + BD-CATS-IO writes one summary per half (<id>-W, <id>-R)
+  if [ $rc = 0 ] && { [ -s "$AIO_OUTDIR/$id.csv" ] || { [ -s "$AIO_OUTDIR/$id-W.csv" ] && [ -s "$AIO_OUTDIR/$id-R.csv" ]; }; }; then res=pass
   else
     res=fail; [ $rc = 124 ] && err="timeout; "; [ $rc = 0 ] && err="no summary csv; "
     err+="rc=$rc $(cat "$AIO_OUTDIR/$id.log" "$AIO_OUTDIR/$id".*/stderr.txt "$AIO_OUTDIR/$id".*/*/sw4.log 2>/dev/null |
