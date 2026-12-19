@@ -463,6 +463,7 @@ _aio_run() (
   set +e
   if [ "$AIO_LAUNCHER" != srun ]; then exec "${AIO_CMD[@]}"; fi
   e=$AIO_OUTDIR/$AIO_CONFIG_ID.srun.err
+  : > "$e"  # tail -f below must not copy a previous run's lines
   for t in 1 2 3 4 5; do
     "${AIO_CMD[@]}" 2> "$e" &
     p=$!

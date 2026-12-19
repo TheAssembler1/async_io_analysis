@@ -63,7 +63,8 @@ def pdc_shutdown(outdir, cid, call_tag=None):
     def last(path, rx):
         try:
             with open(path, errors="replace") as f:
-                m = re.findall(rx, f.read())
+                # a rerun's log can start with the previous run's srun.err, up to tail's notice
+                m = re.findall(rx, f.read().split("srun.err: file truncated")[-1])
         except OSError:
             return ""
         return m[-1] if m else ""
