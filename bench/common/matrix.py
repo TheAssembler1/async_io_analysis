@@ -7,6 +7,7 @@ per config with --per-config. Perlmutter -> sbatch, Tuolumne -> flux batch. Noth
 
   bench/common/matrix.py --out /tmp/jobs --machine perlmutter --priority P1
   bench/common/matrix.py --out jobs --tier 1,2 --workload 'Halo + VPIC-IO' --per-config
+  bench/common/matrix.py --out jobs --max-nodes 8 --write-matrix m8.csv.gz   # <= 8 nodes, strong study at 16
 
 Each config inside a job runs `bash $AIO_ROOT/<workload run.sh>` with the DESIGN.md
 environment contract exported (AIO_CONFIG_ID, AIO_DM, AIO_MODE, ...), logs to
@@ -116,7 +117,7 @@ def matrix_rows(path):
     return header, rows
 
 
-def load(xlsx):
+def load(xlsx, with_header=False):
     header, rows = matrix_rows(xlsx)
     out, job = [], 0
     for r in rows:
@@ -127,7 +128,142 @@ def load(xlsx):
             job += 1
         d["_job"] = job
         out.append(d)
-    return out
+    return (out, header) if with_header else out
+
+
+# Columns that make two rows the same run (everything but bookkeeping, cost and pairing).
+_NOT_KEY = {"Config ID", "Tier", "Tier name", PRIORITY_COL, "Tier order", "RQs", "Status", "Is sync baseline",
+            "Paired sync baseline ID", "Varied in this tier", "Est. runtime per run (min)", "Runs (1 per config)",
+            "Starts new batch job", "Est. node-hours (all reps)", "Needs confirm", "Notes / what to confirm",
+            "Scaling", "Class", "_job", "_moved"}
+_PAIR_KEY = ("Machine", "Workload", "Data manager", "I/O direction", "Node type", "Compute nodes",
+             "Ranks per node", "Data per rank per timestep (MiB)", "Timesteps per run", "Compute:I/O ratio",
+             "Compute:I/O regime", "Runtime multiplier")
+
+
+def _int(v, default=0):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return default
+
+
+def _rescale(d, nodes):
+    """Copy of row d at `nodes` compute nodes (per-rank sizes kept, i.e. the weak-scaling point)."""
+    e = dict(d)
+    old = _int(d["Compute nodes"], 1)
+    extra = _int(d.get("Extra PDC server nodes"))
+    e["Compute nodes"] = nodes
+    e["Extra PDC server nodes"] = max(1, round(extra * nodes / old)) if extra else 0   # 1 server node per 8
+    old_total = _int(d.get("Total nodes"), old + extra) or old + extra
+    e["Total nodes"] = nodes + e["Extra PDC server nodes"]
+    e["Total ranks"] = nodes * _int(d["Ranks per node"], 1)
+    for c in ("Data moved per run (GiB)",):
+        if isinstance(d.get(c), (int, float)):
+            e[c] = d[c] * nodes / old
+    if isinstance(d.get("Est. node-hours (all reps)"), (int, float)):
+        e["Est. node-hours (all reps)"] = d["Est. node-hours (all reps)"] * e["Total nodes"] / old_total
+    e["_moved"] = True
+    return e
+
+
+def cap_nodes(rows, max_nodes, strong_nodes=16):
+    """Every experiment at <= max_nodes compute nodes, except the strong-scaling (ranks-per-node) study,
+    which stays at strong_nodes (Noah, Dec 18: "all results up to 8 nodes, and the 16 for the strong
+    scaling").
+
+    - Strong-scaling rows at strong_nodes with the Full overlap (2:1) regime stay. Tier 1 ones (the
+      heatmap base points, also the strong study's 32 ranks/node point) also get a copy at max_nodes,
+      ID "<id>-N<max_nodes>", for the heatmap and the weak sweep.
+    - Other rows above max_nodes: those at strong_nodes (single points, heatmap regimes, placement,
+      weak points) move to max_nodes, keeping their ID; larger ones are dropped.
+    - A moved or copied row that duplicates another row is merged: the lower tier's row is kept (Tier 1
+      IDs stay the heatmap's), else the one that was not moved; it gets the best priority of the two.
+    - Dedicated PDC server nodes scale with the compute nodes (1 per 8, at least 1).
+    - Paired sync baseline IDs are re-pointed to the sync row of the same node count.
+    - Jobs are regrouped: one per machine, tier, workload, node count, ranks per node and total nodes.
+    """
+    out = []
+    for d in rows:
+        n = _int(d["Compute nodes"], 1)
+        strong = "strong" in str(d.get("Scaling", "")).lower()
+        full = str(d.get("Compute:I/O regime", "")).strip().lower() in ("full overlap", "")
+        if n <= max_nodes:
+            out.append(d)
+        elif strong and n == strong_nodes and full:
+            out.append(d)
+            if str(d["Tier"]) in ("1", "1.0"):
+                c = _rescale(d, max_nodes)
+                c["Config ID"] = f"{d['Config ID']}-N{max_nodes}"
+                out.append(c)
+        elif n == strong_nodes:
+            out.append(_rescale(d, max_nodes))
+        # else: above strong_nodes, dropped
+    # merge duplicates created by moving/copying
+    def key(d):
+        return tuple((k, str(v)) for k, v in sorted(d.items()) if k not in _NOT_KEY and not k.startswith("_")
+                     and k not in ("Total ranks", "Data moved per run (GiB)"))
+    def rank(d):
+        return (_int(d["Tier"], 99), 1 if d.get("_moved") else 0, str(d["Config ID"]))
+    best, order = {}, []
+    for d in out:
+        k = key(d)
+        if k not in best:
+            best[k] = d
+            order.append(k)
+            continue
+        a, b = best[k], d
+        if not (a.get("_moved") or b.get("_moved")):      # duplicates already in the matrix: keep both
+            k2 = k + (("_id", str(b["Config ID"])),)
+            best[k2] = b
+            order.append(k2)
+            continue
+        keep, other = (a, b) if rank(a) <= rank(b) else (b, a)
+        keep = dict(keep)
+        keep[PRIORITY_COL] = min(str(a[PRIORITY_COL]), str(b[PRIORITY_COL]))
+        keep["_merged"] = str(other["Config ID"])
+        best[k] = keep
+    out = [best[k] for k in order]
+    # re-point sync baselines to the same node count
+    syncs = {}
+    for d in out:
+        if str(d.get("Mode", "")).lower() == "sync":
+            syncs.setdefault(tuple(str(d.get(c)) for c in _PAIR_KEY), []).append(d)
+    for d in out:
+        if str(d.get("Mode", "")).lower() == "sync" or not d.get("Paired sync baseline ID"):
+            continue
+        cands = syncs.get(tuple(str(d.get(c)) for c in _PAIR_KEY), [])
+        same_tier = [c for c in cands if str(c["Tier"]) == str(d["Tier"])]
+        pick = (same_tier or cands or [None])[0]
+        if pick is not None:
+            d["Paired sync baseline ID"] = pick["Config ID"]
+    # regroup jobs
+    jobs = OrderedDict()
+    for d in out:
+        # Total nodes too: a dedicated-server-node config gets its own job instead of holding the extra
+        # node idle through every other config of the group
+        jobs.setdefault((str(d["Machine"]), str(d["Tier"]), str(d["Workload"]), _int(d["Compute nodes"]),
+                         _int(d["Ranks per node"]), _int(d.get("Total nodes"))), []).append(d)
+    res = []
+    for j, grp in enumerate(jobs.values(), 1):
+        for i, d in enumerate(grp):
+            d = dict(d)
+            d["_job"] = j
+            d["Starts new batch job"] = 1 if i == 0 else 0
+            res.append(d)
+    return res
+
+
+def write_matrix(path, rows, header):
+    """The (transformed) rows as a CSV with the sheet's header, readable by --xlsx / AIO_MATRIX."""
+    import csv
+    import gzip
+    f = gzip.open(path, "wt", newline="") if path.endswith(".gz") else open(path, "w", newline="")
+    with f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for d in rows:
+            w.writerow(["" if d.get(h) is None else d.get(h) for h in header])
 
 
 def config_env(d):
@@ -271,6 +407,7 @@ def main():
     ap.add_argument("--tier", help="tier numbers, comma list (e.g. 1,5)")
     ap.add_argument("--workload", help="workload names, comma list (exact, or substring with ~ prefix)")
     ap.add_argument("--config", help="config IDs, comma list")
+    ap.add_argument("--nodes", help="compute node counts, comma list (e.g. 1,2,4,8)")
     ap.add_argument("--per-config", action="store_true", help="one script per config instead of per batch job")
     ap.add_argument("--account", default=os.environ.get("AIO_ACCOUNT", ""))
     ap.add_argument("--aio-root", default="$HOME/async_io_analysis",
@@ -283,14 +420,24 @@ def main():
     ap.add_argument("--trace", default="",
                     help="AIO_TRACE for every config (darshan,adios2,asyncvol,pdc,gpu|all). Heavy: use only "
                          "for separate root-cause runs; traced results are never used for timing figures")
+    ap.add_argument("--max-nodes", type=int, default=0,
+                    help="cap every experiment at this many compute nodes, except the strong-scaling study "
+                         "(see cap_nodes); 0 = the matrix as is")
+    ap.add_argument("--strong-nodes", type=int, default=16, help="node count of the strong-scaling study")
+    ap.add_argument("--write-matrix", default="",
+                    help="also write the selected (and capped) rows as a CSV (.csv or .csv.gz) usable as "
+                         "--xlsx / AIO_MATRIX by matrix.py and collect.py; keep it out of the repo")
     a = ap.parse_args()
 
     def csv(s):
         return [x.strip() for x in s.split(",")] if s else None
 
-    rows = load(a.xlsx)
+    rows, header = load(a.xlsx, with_header=True)
+    if a.max_nodes:
+        rows = cap_nodes(rows, a.max_nodes, a.strong_nodes)
     machines = [m.lower() for m in csv(a.machine)] if a.machine else None
     pri, tiers, wls, cfgs = csv(a.priority), csv(a.tier), csv(a.workload), csv(a.config)
+    nodes = [int(x) for x in csv(a.nodes)] if a.nodes else None
 
     def keep(d):
         if machines and str(d["Machine"]).lower() not in machines:
@@ -300,6 +447,8 @@ def main():
         if tiers and str(d["Tier"]) not in tiers:
             return False
         if cfgs and d["Config ID"] not in cfgs:
+            return False
+        if nodes and _int(d["Compute nodes"]) not in nodes:
             return False
         if wls:
             w = str(d["Workload"])
@@ -312,6 +461,8 @@ def main():
     if unmapped:
         sys.exit(f"unmapped workloads: {unmapped}")
     os.makedirs(a.out, exist_ok=True)
+    if a.write_matrix:
+        write_matrix(a.write_matrix, sel, header)
     groups = OrderedDict()
     for d in sel:
         key = d["Config ID"] if a.per_config else d["_job"]
