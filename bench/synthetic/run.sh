@@ -11,7 +11,7 @@
 #   'DGEMM + BD-CATS-IO'     dgemm  bdcats        read   hdf5 adios2 pdc
 #   'STREAM + BD-CATS-IO'    stream bdcats        read   hdf5 adios2 pdc
 #   'Halo + BD-CATS-IO'      halo   bdcats        read   hdf5 adios2 pdc
-#   'VPIC-IO + BD-CATS-IO'   none   vpic+bdcats   mixed  hdf5 pdc
+#   'VPIC-IO + BD-CATS-IO'   none   vpic, then bdcats      hdf5 pdc   (two results, see below)
 #   'Halo + restart read'    halo   restart       read   hdf5 adios2 pdc
 #
 # Environment: the bench/DESIGN.md contract (AIO_DM, AIO_MODE, AIO_NODES, AIO_PPN, AIO_STEPS,
@@ -48,6 +48,9 @@
 # staging is a separate launch: AIO_STAGE=job expects a previous job (AIO_STAGE_ONLY=1, same
 # config) to have staged into $AIO_STAGE_ROOT and fails otherwise; AIO_STAGE=step stages as a
 # separate aio_launch step of this job; auto = use an existing stage, else stage as a step.
+# 'VPIC-IO + BD-CATS-IO' (Noah, Dec 19) is two results from one config: VPIC-IO writes alone
+# (<config>-W), then BD-CATS-IO, a new application, reads what that VPIC-IO run wrote
+# (<config>-R); the page cache is dropped and PDC's servers are restarted in between.
 # PDC always stages as a step of this job: its objects live in this job's servers and
 # $AIO_DATADIR (both removed at the end of the job).
 set -euo pipefail
@@ -62,15 +65,16 @@ case $AIO_WORKLOAD in
   'DGEMM + BD-CATS-IO')    kernel=dgemm  pattern=bdcats      dir=read ;;
   'STREAM + BD-CATS-IO')   kernel=stream pattern=bdcats      dir=read ;;
   'Halo + BD-CATS-IO')     kernel=halo   pattern=bdcats      dir=read ;;
-  'VPIC-IO + BD-CATS-IO')  kernel=none   pattern=vpic+bdcats dir=mixed ;;
+  'VPIC-IO + BD-CATS-IO')  kernel=none   pattern=vpic        dir=write; then_bdcats=1 ;;
   'Halo + restart read')   kernel=halo   pattern=restart     dir=read ;;
   *) echo "run.sh: unknown AIO_WORKLOAD '$AIO_WORKLOAD'" >&2; exit 2 ;;
 esac
+then_bdcats=${then_bdcats:-0}
 export AIO_DIRECTION=$dir
 # shellcheck source=../common/launch.sh
 source "$AIO_ROOT/bench/common/launch.sh"
 
-if [ "$pattern" = vpic+bdcats ] && [ "$AIO_DM" = adios2 ]; then
+if [ "$then_bdcats" = 1 ] && [ "$AIO_DM" = adios2 ]; then
   echo "run.sh: '$AIO_WORKLOAD' is defined for hdf5 and pdc only" >&2; exit 3
 fi
 exe=${AIO_BENCH_EXE:-$AIO_ROOT/src/aio_bench}
@@ -227,6 +231,31 @@ if [ "$kernel" != none ]; then
       sizing=(--units-from "$units_file")
     fi
   fi
+fi
+
+# ---------------------------------------------------------------- VPIC-IO, then BD-CATS-IO
+if [ "$then_bdcats" = 1 ]; then
+  VDIR=$AIO_DATADIR/vpic
+  [ "$AIO_DM" = pdc ] || { rm -rf "$VDIR"; "$AIO_COMMON/stripe.sh" "$VDIR" "$(_aio_stripe_count)" "$AIO_STRIPE_SIZE"; }
+  nofs=(); [ "${AIO_NO_FSYNC:-0}" = 1 ] && nofs=(--no-fsync)
+  rk() { [ "${AIO_RANKS_CSV:-1}" = 0 ] || echo "--ranks-csv $AIO_OUTDIR/$1.ranks.csv"; }
+  for x in W R; do rm -f "$AIO_OUTDIR/$cfg-$x.csv" "$AIO_OUTDIR/$cfg-$x.steps.csv" "$AIO_OUTDIR/$cfg-$x.ranks.csv"; done
+  # 1) VPIC-IO alone (its own result)
+  # shellcheck disable=SC2046
+  aio_launch "$exe" --io "$AIO_DM" --mode "$AIO_MODE" --kernel none --dir "$VDIR" \
+    --pattern vpic --mb "$AIO_MIB_PER_RANK" --steps "$AIO_STEPS" --workload "VPIC-IO" --tag "$AIO_PLACEMENT" \
+    "${nofs[@]}" --config "$cfg-W" --csv "$AIO_OUTDIR/$cfg-W.csv" \
+    --steps-csv "$AIO_OUTDIR/$cfg-W.steps.csv" $(rk "$cfg-W")
+  # 2) BD-CATS-IO, a new application, reads what VPIC-IO wrote: new PDC servers (close_server is
+  #    VPIC-IO's final write, tag "vpic"), page cache dropped
+  if [ "$AIO_DM" = pdc ]; then AIO_PDC_CLOSE_TAG=vpic aio_pdc_restart >&2; aio_drop_cache "$AIO_DATADIR"
+  else aio_drop_cache "$VDIR"; fi
+  export AIO_DIRECTION=read
+  # shellcheck disable=SC2046
+  aio_launch "$exe" --io "$AIO_DM" --mode "$AIO_MODE" --kernel none --dir "$VDIR" --stage-dir "$VDIR" \
+    --pattern bdcats --mb "$AIO_MIB_PER_RANK" --steps "$AIO_STEPS" --workload "BD-CATS-IO" --tag "$AIO_PLACEMENT" \
+    --config "$cfg-R" --csv "$AIO_OUTDIR/$cfg-R.csv" --steps-csv "$AIO_OUTDIR/$cfg-R.steps.csv" $(rk "$cfg-R")
+  exit 0
 fi
 
 # ---------------------------------------------------------------- timed run
