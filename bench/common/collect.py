@@ -56,7 +56,8 @@ def pdc_shutdown(outdir, cid):
             return ""
         return m[-1] if m else ""
     row = {}
-    for sub, src in (("%s.log", ""), ("%s.sw4/write/sw4.log", "run"), ("%s.sw4/prep/sw4.log", "staging"),
+    # srun.err: the live copy of it into <id>.log can miss the last lines
+    for sub, src in (("%s.log", ""), ("%s.srun.err", ""), ("%s.sw4/write/sw4.log", "run"), ("%s.sw4/prep/sw4.log", "staging"),
                      ("%s.stage.log", "staging")):  # stage.log: the separate staging job (export_results.py links it)
         t = last(os.path.join(outdir, sub % cid), r"aio: pdc final flush to storage ([0-9.]+) s")
         if t:
