@@ -1,6 +1,10 @@
 # P1 evaluation runs, Perlmutter
 
-Partial: the configs finished so far (all GPU apps at 1, 2, 4 and 8 nodes; CPU configs at 1 node).
+Partial: the configs finished so far (GPU apps at 1-8 nodes, GPU kernel at 1-4; Halo writes at 1-4 nodes and reads at 1).
+
+**Not comparable yet:** T2-0181, T2-0182, T2-0189, T3-0003, T3-0004, T3-0011, T3-0012 and T3-0037 to T3-0040 ran on
+80 GB A100 nodes (GPU kernel about 18% faster there); the other GPU configs ran on 40 GB ones. Reruns on 40 GB nodes
+are queued.
 
 - 3 steps per run. The first step is warm-up, so per-step means rest on 2 steps and one run; treat small
   differences as noise.
