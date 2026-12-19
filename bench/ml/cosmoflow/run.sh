@@ -33,4 +33,5 @@ case $AIO_DIRECTION in
   read) ;;
   *) echo "cosmoflow: AIO_DIRECTION=$AIO_DIRECTION not supported (read only)" >&2; exit 2 ;;
 esac
+aio_drop_cache "$DATA"
 ml_run "$WL" "${ARGS[@]}"

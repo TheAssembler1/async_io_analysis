@@ -117,7 +117,7 @@ case $tmode in
           unset HDF5_VOL_CONNECTOR; _AIO_SETUP_DONE=; AIO_PDC_PID=
           staged_input
           if [ ! -s "$calib/$key.io.csv" ]; then   # pass 1: I/O only (no kernel)
-            rm -f "$calib/$key.io.csv.tmp"
+            rm -f "$calib/$key.io.csv.tmp"; aio_drop_cache "$STAGE_DIR"
             aio_launch "$exe" --io hdf5 --mode sync --reuse --data-dir "$STAGE_DIR" --dir "$AIO_DATADIR" \
               "${common[@]}" --tcomp 0 --config-id "$key-io" --csv "$calib/$key.io.csv.tmp" --steps-csv "$calib/$key.io.steps.csv"
             mv "$calib/$key.io.csv.tmp" "$calib/$key.io.csv"
@@ -125,7 +125,7 @@ case $tmode in
           if [ "$is_baseline" = 0 ]; then          # pass 2: calibrate units for tcomp
             t_io=$(awk -v a="$(csv_get "$calib/$key.io.csv" io_issue_s)" -v b="$(csv_get "$calib/$key.io.csv" io_wait_s)" 'BEGIN { print a + b }')
             tc=$(awk -v r="$(ratio)" -v t="$t_io" 'BEGIN { print r * t }')
-            rm -f "$calib/$key.units.csv.tmp"
+            rm -f "$calib/$key.units.csv.tmp"; aio_drop_cache "$STAGE_DIR"
             aio_launch "$exe" --io hdf5 --mode sync --reuse --data-dir "$STAGE_DIR" --dir "$AIO_DATADIR" \
               "${common[@]}" --tcomp "$tc" --config-id "$key-units" --csv "$calib/$key.units.csv.tmp" --steps-csv "$calib/$key.units.steps.csv"
             mv "$calib/$key.units.csv.tmp" "$units_file"
@@ -147,7 +147,7 @@ esac
 rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv"
 args=(--io "$AIO_DM" --mode "$AIO_MODE" --dir "$AIO_DATADIR" "${common[@]}" "${sizing[@]}"
       --config-id "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
-if [ "$AIO_DM" = hdf5 ]; then staged_input; args+=(--reuse --data-dir "$STAGE_DIR"); fi
+if [ "$AIO_DM" = hdf5 ]; then staged_input; aio_drop_cache "$STAGE_DIR"; args+=(--reuse --data-dir "$STAGE_DIR"); fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
 rm -f "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"

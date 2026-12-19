@@ -128,6 +128,7 @@ else
   if [ "$status" = ok ]; then
     for i in $(seq 1 "$AIO_STEPS"); do
       mkdir -p "$RUN/restart.$i" && cp "$RUN/restart/sw4.in" "$RUN/restart/meta.json" "$RUN/restart.$i/"
+      aio_drop_cache "$AIO_DATADIR"   # this node wrote (and read) the checkpoint
       run_sw4 "restart.$i" 0 || status=failed
       CSVS+=("$RUN/restart.$i/steps.raw.csv")
       WSUM=$(python3 -c "print($WSUM+$WALL)")
