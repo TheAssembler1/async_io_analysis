@@ -44,7 +44,19 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def pdc_shutdown(outdir, cid):
+SPLIT = {"-W": ("VPIC-IO", "write", "vpic"), "-R": ("BD-CATS-IO", "read", None)}
+
+
+def split_base(cid):
+    """'VPIC-IO + BD-CATS-IO' configs give two results (Noah, Dec 19): <id>-W (VPIC-IO writes alone)
+    and <id>-R (BD-CATS-IO, a new app, reads that output). Returns (base id, suffix) or (cid, "")."""
+    for suf in SPLIT:
+        if cid.endswith(suf):
+            return cid[:-len(suf)], suf
+    return cid, ""
+
+
+def pdc_shutdown(outdir, cid, call_tag=None):
     """PDC shutdown times from the logs: the writer's last "final flush to storage" and which launch
     it came from (run; staging = the launch that wrote a read config's input), and close_server's
     own "total close time" (after the last launch)."""
@@ -77,6 +89,8 @@ def pdc_shutdown(outdir, cid):
         ts = [float(x) for x in re.findall(r"total close time = ([0-9.]+)", part)]
         if ts:
             calls.append((part.split("\n", 1)[0].strip(), max(ts)))
+    if call_tag:  # the close_server call that ended that launch (e.g. "vpic" for <id>-W)
+        calls = [c for c in calls if c[0] == call_tag]
     if calls:
         row["pdc_close_server_s"] = "%.3f" % calls[-1][1]
         st = [t for tag, t in calls if tag == "staging"]
@@ -161,10 +175,18 @@ def main():
         stem = os.path.basename(p)[:-4]
         for r in read_csv(p):
             cid = r.get("config") or r.get("config_id") or r.get("Config ID") or stem
-            row = {c: (matrix.get(cid) or {}).get(c, "") for c in MATRIX_COLS}
+            base, suf = split_base(cid)
+            if suf and base not in matrix and cid in matrix:
+                base, suf = cid, ""
+            row = {c: (matrix.get(base) or {}).get(c, "") for c in MATRIX_COLS}
             row["Config ID"] = cid
-            row["job_rc"] = status.get(cid, {}).get("rc", "")
-            row["job_wall_s"] = status.get(cid, {}).get("wall_s", "")
+            if suf:
+                wl, d, _ = SPLIT[suf]
+                row["Workload"], row["I/O direction"] = wl, d
+                if row.get("Paired sync baseline ID"):
+                    row["Paired sync baseline ID"] += suf
+            row["job_rc"] = status.get(base, {}).get("rc", "")
+            row["job_wall_s"] = status.get(base, {}).get("wall_s", "")
             row["source_file"] = os.path.basename(p)
             for k, v in r.items():
                 if k is None:
@@ -174,8 +196,8 @@ def main():
                 if key not in res_cols:
                     res_cols.append(key)
             if "pdc" in str(row.get("Data manager") or r.get("dm") or cid).lower() or \
-                    os.path.exists(os.path.join(a.outdir, cid + ".pdc_server.log")):
-                for k, v in pdc_shutdown(a.outdir, cid).items():
+                    os.path.exists(os.path.join(a.outdir, base + ".pdc_server.log")):
+                for k, v in pdc_shutdown(a.outdir, base, SPLIT[suf][2] if suf else None).items():
                     if k == "pdc_final_flush_from" and not v:
                         v = "staging" if str(row.get("I/O direction")).lower().startswith("read") else "run"
                     row[k] = v
@@ -187,7 +209,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(out_rows)
-    missing = sorted(set(status) - {r["Config ID"] for r in out_rows})
+    missing = sorted(set(status) - {split_base(r["Config ID"])[0] for r in out_rows} - {r["Config ID"] for r in out_rows})
     print(f"{len(out_rows)} rows from {len(files)} files -> {a.output}"
           + (f"; {len(missing)} configs ran but wrote no CSV: {' '.join(missing[:10])}" if missing else ""))
 
