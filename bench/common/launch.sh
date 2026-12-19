@@ -146,8 +146,9 @@ _aio_hosts() {  # <first node index> <count>: those nodes of the allocation, com
   else flux hostlist --expand --delimiter=' ' instance | tr ' ' '\n'; fi | sed -n "$(( $1 + 1 )),$(( $1 + $2 ))p" | paste -sd, -
 }
 
-_aio_stripe_count() {
-  if [ "$AIO_DM" = hdf5 ]; then echo $(( AIO_NODES < 32 ? AIO_NODES : 32 )); else echo 1; fi
+_aio_stripe_count() {  # AIO_STRIPE_COUNT overrides the fixed layout (writer/stripe tests only)
+  if [ -n "${AIO_STRIPE_COUNT:-}" ]; then echo "$AIO_STRIPE_COUNT"
+  elif [ "$AIO_DM" = hdf5 ]; then echo $(( AIO_NODES < 32 ? AIO_NODES : 32 )); else echo 1; fi
 }
 
 aio_dm_env() {
@@ -156,7 +157,7 @@ aio_dm_env() {
   case $AIO_DM in
     hdf5)
       # MPI-IO hints (Cray MPICH on both machines): collective buffering, cb_nodes = stripe count
-      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:cb_nodes=$sc:striping_factor=$sc:striping_unit=$su"
+      export MPICH_MPIIO_HINTS="*:romio_cb_write=enable:cb_nodes=$sc:striping_factor=$sc:striping_unit=$su${AIO_MPIIO_HINTS_EXTRA:+:$AIO_MPIIO_HINTS_EXTRA}"
       export MPICH_MPIIO_HINTS_DISPLAY=${MPICH_MPIIO_HINTS_DISPLAY:-1}
       printf 'romio_cb_write enable\ncb_nodes %s\nstriping_factor %s\nstriping_unit %s\n' "$sc" "$sc" "$su" \
         > "$AIO_DATADIR/.romio_hints" && export ROMIO_HINTS=$AIO_DATADIR/.romio_hints  # non-Cray MPICH
