@@ -45,10 +45,16 @@ I/O inflation, (GPU) data movement + data movement inflation.
   server-node. Override per run with AIO_PDC_CLIENT_PROGRESS / AIO_PDC_SERVER_PROGRESS, never PDC_*.
 - Durability (Dec 19): HDF5 (H5Fflush) and ADIOS2 (fdatasync) end every step with the data on the file
   system. PDC returns once the data is in server memory (its design; the servers write it out after 3 s
-  idle, without fsync). At the end of every PDC run, the close waits for each server to write its cache
-  and fsync its files (flush-all twice, src/io_pdc.c; PDC_SERVER_FLUSH_FSYNC=1 from defaults.sh,
-  bench/deps/pdc-server-flush-fsync.patch). That time is in the last step's I/O wait, like the other
-  DMs' final wait.
+  idle, without fsync). There is no final flush inside a PDC run (Noah, Dec 19): close_server is the
+  final flush. The servers write their cache and fsync their files (PDC_SERVER_FLUSH_FSYNC=1 from
+  defaults.sh, bench/deps/pdc-server-flush-fsync.patch) in PDC_region_server_cache_finalize, before they
+  answer close_server, so close_server's logged "total close time" is PDC's final write
+  (collect.py: pdc_close_server_s, slowest rank of the last call; pdc_close_server_staging_s for the
+  call that ended a read config's staging). Report it as a separate column next to the step times.
+- Fresh application for reads (Noah, Dec 19): a read config never reads data from the memory of the
+  processes that wrote it. HDF5/ADIOS2 stage in a separate launch; PDC also restarts its servers from
+  their metadata checkpoint after staging (synthetic) and before every SW4 restart, so reads come
+  from storage. Page caches are dropped where the machine allows (aio_drop_cache).
 - Nothing here submits jobs; scripts generate job files and run locally in `local` mode for smoke tests.
 
 ## Root-cause data

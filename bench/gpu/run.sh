@@ -89,7 +89,7 @@ staged_input() {  # sets STAGE_DIR (HDF5 only); generation is a separate launch 
 }
 
 if [ "${AIO_STAGE_ONLY:-0}" = 1 ]; then
-  [ "$AIO_DM" = hdf5 ] || { echo "run.sh: PDC generates its dataset inside the run; nothing to stage" >&2; exit 0; }
+  [ "$AIO_DM" = hdf5 ] || { echo "run.sh: PDC generates its dataset inside the run job; nothing to stage" >&2; exit 0; }
   staged_input
   exit 0
 fi
@@ -148,6 +148,11 @@ rm -f "$AIO_OUTDIR/$cfg.csv" "$AIO_OUTDIR/$cfg.steps.csv"
 args=(--io "$AIO_DM" --mode "$AIO_MODE" --dir "$AIO_DATADIR" "${common[@]}" "${sizing[@]}"
       --config-id "$cfg" --csv "$AIO_OUTDIR/$cfg.csv" --steps-csv "$AIO_OUTDIR/$cfg.steps.csv")
 if [ "$AIO_DM" = hdf5 ]; then staged_input; aio_drop_cache "$STAGE_DIR"; args+=(--reuse --data-dir "$STAGE_DIR"); fi
+if [ "$AIO_DM" = pdc ]; then   # written by its own launch; new servers and a dropped page cache before it is read
+  aio_launch "$exe" --io pdc --mode sync --gen-only --dir "$AIO_DATADIR" "${shape[@]}" --steps "$AIO_STEPS"
+  aio_pdc_restart; aio_drop_cache "$AIO_DATADIR"
+  args+=(--reuse)
+fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
 rm -f "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"

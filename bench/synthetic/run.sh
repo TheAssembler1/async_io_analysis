@@ -112,8 +112,7 @@ staged_input() {
     stage_into pdc "$STAGE_DIR" >&2
     # Restart the servers (Noah, Dec 19) so the timed reads are not served from their memory:
     # close_server checkpoints the metadata, the restarted servers find the objects by name.
-    aio_pdc_stop >&2
-    AIO_PDC_RESTART=1 aio_pdc_start >&2
+    AIO_PDC_CLOSE_TAG=staging aio_pdc_restart >&2   # close_server = staging's final write
     return
   fi
   STAGE_DIR=${AIO_STAGE_ROOT:-$AIO_SCRATCH/stage}/$(stage_key "$AIO_DM")

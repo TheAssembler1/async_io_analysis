@@ -128,6 +128,11 @@ else
   if [ "$status" = ok ]; then
     for i in $(seq 1 "$AIO_STEPS"); do
       mkdir -p "$RUN/restart.$i" && cp "$RUN/restart/sw4.in" "$RUN/restart/meta.json" "$RUN/restart.$i/"
+      # PDC: restart the servers before every timed restart, so the read comes from storage and not
+      # from the region cache of the servers that took the prep checkpoint (or served the previous
+      # restart) -- like the HDF5 restart, a fresh application (Noah, Dec 19). close_server after the
+      # prep is the prep checkpoint's final write (tag "staging" for collect.py).
+      if [ "$i" = 1 ]; then AIO_PDC_CLOSE_TAG=staging aio_pdc_restart >&2; else aio_pdc_restart >&2; fi
       aio_drop_cache "$AIO_DATADIR"   # this node wrote (and read) the checkpoint
       run_sw4 "restart.$i" 0 || status=failed
       CSVS+=("$RUN/restart.$i/steps.raw.csv")

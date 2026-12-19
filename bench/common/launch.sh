@@ -207,7 +207,10 @@ aio_pdc_start() {
   if [ ${#extra[@]} -gt 0 ]; then
     (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 &
   else
-    (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") > "$AIO_DATADIR/pdc_server.log" 2>&1 &
+    # truncate, then append (O_APPEND): the close_server markers and output appended later must not be
+    # overwritten by the servers' own writes at their file offset
+    : > "$AIO_DATADIR/pdc_server.log"
+    (cd "$AIO_DATADIR" && exec "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 &
   fi
   AIO_PDC_PID=$!
   local t=0 tmax=${AIO_PDC_TIMEOUT:-300}
@@ -236,9 +239,12 @@ aio_pdc_stop() {
   _aio_build_cmd util "$nodes" "$ppn" "$rel" "" -- "${AIO_PDC_BIN:-$AIO_PREFIX/bin}/close_server"
   _aio_log "stopping pdc servers: ${AIO_CMD[*]}"
   if [ "$AIO_PDC_PID" = dryrun ]; then AIO_PDC_PID=; return 0; fi
-  (cd "$AIO_DATADIR" && timeout "${AIO_PDC_CLOSE_TIMEOUT:-120}" "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 || _aio_log "close_server failed"
+  # marker: collect.py reads each close_server call's "total close time" (= PDC's final write) per call
+  echo "aio: close_server call${AIO_PDC_CLOSE_TAG:+ $AIO_PDC_CLOSE_TAG}" >> "$AIO_DATADIR/pdc_server.log"
+  (cd "$AIO_DATADIR" && timeout "${AIO_PDC_CLOSE_TIMEOUT:-1200}" "${AIO_CMD[@]}") >> "$AIO_DATADIR/pdc_server.log" 2>&1 || _aio_log "close_server failed"
   local t=0
-  while kill -0 "$AIO_PDC_PID" 2>/dev/null && [ $t -lt 60 ]; do sleep 1; t=$((t + 1)); done
+  # close_server is PDC's final flush (+ fsync): never kill servers that may still be writing
+  while kill -0 "$AIO_PDC_PID" 2>/dev/null && [ $t -lt "${AIO_PDC_EXIT_WAIT:-900}" ]; do sleep 1; t=$((t + 1)); done
   kill -0 "$AIO_PDC_PID" 2>/dev/null && { _aio_log "killing pdc_server launcher"; kill "$AIO_PDC_PID"; sleep 2; kill -9 "$AIO_PDC_PID" 2>/dev/null
     # killing srun can leave the step running, holding NIC resources that later steps need
     if [ "$AIO_LAUNCHER" = srun ]; then
@@ -391,6 +397,13 @@ aio_env_snapshot() {  # [exe]
   timeout 120 python3 "$AIO_COMMON/envsnap.py" snapshot --out "$AIO_OUTDIR/$AIO_CONFIG_ID.env.json" \
     ${1:+--exe "$1"} --modules "$mods" 2>/dev/null || _aio_log "envsnap failed"
   rm -f "$mods"
+}
+
+# Close the PDC servers and start new ones on the same data, so that what an earlier launch wrote is
+# read from storage and not from the servers' memory. Follow with aio_drop_cache "$AIO_DATADIR".
+aio_pdc_restart() {
+  [ "$AIO_DM" = pdc ] || return 0
+  aio_pdc_stop && AIO_PDC_RESTART=1 aio_pdc_start
 }
 
 aio_setup() {

@@ -23,7 +23,7 @@ index 41f8836..07014f9 100644
  int   PDC_region_fetch(uint64_t obj_id, int obj_ndim, const uint64_t *obj_dims,
                         struct pdc_region_info *region_info, void *buf, size_t unit);
 diff --git a/src/server/pdc_server_region/pdc_server_region_cache.c b/src/server/pdc_server_region/pdc_server_region_cache.c
-index 27344d2..24573cb 100644
+index 27344d2..9de4208 100644
 --- a/src/server/pdc_server_region/pdc_server_region_cache.c
 +++ b/src/server/pdc_server_region/pdc_server_region_cache.c
 @@ -2,6 +2,9 @@
@@ -36,11 +36,20 @@ index 27344d2..24573cb 100644
  
  #ifdef PDC_SERVER_CACHE
  
-@@ -861,6 +864,55 @@ PDC_region_cache_flush(uint64_t obj_id)
+@@ -100,6 +103,7 @@ PDC_region_server_cache_finalize()
+     pthread_join(pdc_recycle_thread, NULL);
+ 
+     PDC_region_cache_flush_all();
++    PDC_region_cache_fsync_all(); /* aio: close_server's final flush is durable (PDC_SERVER_FLUSH_FSYNC=1) */
+     pthread_mutex_destroy(&pdc_obj_cache_list_mutex);
+     pthread_mutex_destroy(&pdc_cache_mutex);
+ #ifdef PDC_TIMING
+@@ -861,6 +865,56 @@ PDC_region_cache_flush(uint64_t obj_id)
      FUNC_LEAVE(0);
  }
  
-+/* aio: with PDC_SERVER_FLUSH_FSYNC=1, a flush-all request (flush_obj_all RPC) also fsyncs this server's
++/* aio: with PDC_SERVER_FLUSH_FSYNC=1, the server-shutdown flush (PDC_region_server_cache_finalize, run before
++ * the server answers close_server) and a flush-all request (flush_obj_all RPC) also fsync this server's
 + * data files after writing the cache, so "flushed" means on the file system and not in this node's page
 + * cache, as HDF5's H5Fflush and the patched ADIOS2's fdatasync. A server writes object <id> to
 + * <data path>/pdc_data/<id>/server<rank>/s<rank>.bin (PDC_Server_transfer_request_io). */
