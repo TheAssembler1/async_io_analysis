@@ -26,3 +26,7 @@ Known problems in single rows:
 - S-nyx-hdf5-async-shared-N2 crashed with the old library. With the two fixes it passed 13 of 13 runs, with the third one 10 of 10.
 - Wall times of some 2-node reruns were 2-3 times longer than in the first runs while their per-step
   times were similar. Cause not known.
+- All `dm=pdc` rows: run before f4766df, so the servers' final write to storage is not in any time (the last flush
+  returned before the data was written).
+- Rows with reads (BD-CATS-IO, restart read, CosmoFlow, GPU kernel + DLIO, SW4 restart): run before the page cache was
+  dropped ahead of timed reads (7dd8e6f, a4f0623), so reads may have come from memory.
