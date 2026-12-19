@@ -67,10 +67,17 @@ def main():
                 cid = re.split(r"\.", b)[0]
                 if rows and (cid[:-6] if cid.endswith("-calib") else cid) not in ids:
                     continue   # only the files of runs that passed
-                if os.path.isfile(f) and b != "smoke.csv":
+                # directories too: collect.py reads SW4's logs in <id>.sw4
+                if (os.path.isfile(f) or b.endswith(".sw4")) and b != "smoke.csv":
                     link = os.path.join(merged, b)
                     if os.path.lexists(link):
                         os.unlink(link)
+                    os.symlink(f, link)
+            # logs of separate staging jobs (AIO_STAGE_ONLY=1), kept next to the results directory
+            for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(o)), "stage-logs", "*.log")):
+                cid = os.path.basename(f)[:-4]
+                link = os.path.join(merged, cid + ".stage.log")
+                if "." not in cid and not os.path.lexists(link):
                     os.symlink(f, link)
         table = os.path.join(tmp, name + ".csv")
         cmd = [sys.executable, os.path.join(HERE, "collect.py"), "--outdir", merged, "--steps", "--why",

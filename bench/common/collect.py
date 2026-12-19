@@ -17,6 +17,7 @@ import argparse
 import csv
 import glob
 import os
+import re
 import sys
 
 MATRIX_COLS = ["Config ID", "Tier", "Run priority (P1 must / P2 should / P3 nice)", "Workload", "Class",
@@ -41,6 +42,31 @@ def load_matrix(xlsx):
 def read_csv(path):
     with open(path, newline="") as f:
         return list(csv.DictReader(f))
+
+
+def pdc_shutdown(outdir, cid):
+    """PDC shutdown times from the logs: the writer's last "final flush to storage" and which launch
+    it came from (run; staging = the launch that wrote a read config's input), and close_server's
+    own "total close time" (after the last launch)."""
+    def last(path, rx):
+        try:
+            with open(path, errors="replace") as f:
+                m = re.findall(rx, f.read())
+        except OSError:
+            return ""
+        return m[-1] if m else ""
+    row = {}
+    # srun.err: the live copy of it into <id>.log can miss the last lines
+    for sub, src in (("%s.log", ""), ("%s.srun.err", ""), ("%s.sw4/write/sw4.log", "run"), ("%s.sw4/prep/sw4.log", "staging"),
+                     ("%s.stage.log", "staging")):  # stage.log: the separate staging job (export_results.py links it)
+        t = last(os.path.join(outdir, sub % cid), r"aio: pdc final flush to storage ([0-9.]+) s")
+        if t:
+            row = {"pdc_final_flush_s": t, "pdc_final_flush_from": src}
+            break
+    t = last(os.path.join(outdir, cid + ".pdc_server.log"), r"total close time = ([0-9.]+)")
+    if t:
+        row["pdc_close_server_s"] = t
+    return row
 
 
 def overhead(outdir, out):
@@ -128,6 +154,14 @@ def main():
                 row[key] = v
                 if key not in res_cols:
                     res_cols.append(key)
+            if "pdc" in str(row.get("Data manager") or r.get("dm") or cid).lower() or \
+                    os.path.exists(os.path.join(a.outdir, cid + ".pdc_server.log")):
+                for k, v in pdc_shutdown(a.outdir, cid).items():
+                    if k == "pdc_final_flush_from" and not v:
+                        v = "staging" if str(row.get("I/O direction")).lower().startswith("read") else "run"
+                    row[k] = v
+                    if k not in res_cols:
+                        res_cols.append(k)
             out_rows.append(row)
     cols = MATRIX_COLS + ["job_rc", "job_wall_s", "source_file"] + [c for c in res_cols if c not in MATRIX_COLS]
     with open(a.output, "w", newline="") as f:
