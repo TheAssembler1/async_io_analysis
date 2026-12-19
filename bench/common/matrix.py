@@ -329,7 +329,7 @@ def header_lines(machine, name, nodes, minutes, ntype, account, outdir):
         h.append(f"#SBATCH -A {account}" if account else
                  "# account: submit with  sbatch -A $AIO_ACCOUNT <this file>")
         return h
-    h = ["#!/bin/bash",
+    h = ["#!/bin/bash -l",   # login shell: Flux jobs do not get the module command otherwise
          f"#flux: --job-name=aio-{name}",
          f"#flux: -N {nodes}",
          f"#flux: -t {int(math.ceil(minutes))}m",
