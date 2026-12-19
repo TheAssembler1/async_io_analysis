@@ -96,6 +96,28 @@ def ident_from_id(cid):
     return d
 
 
+# Run-matrix labels -> the run's AIO_* values (same mapping as matrix.py config_env)
+_PLACEMENT = {"Shared core": "shared", "SMT sibling": "smt", "Reserved core": "reserved", "Server node": "server-node"}
+_PDC_PLACEMENT = {"Co-located, shared core": "shared", "Co-located, SMT sibling": "smt",
+                  "Co-located, reserved core": "reserved", "Dedicated server nodes": "server-node"}
+
+
+def from_matrix_row(r):
+    """Index entry from a collect.py row (run-matrix columns): the identity columns figdata keys on, plus
+    the matrix fields the figures group by. Timing columns come from the steps file, not from here."""
+    dm = str(r.get("Data manager", "")).strip().lower()
+    pl = _PDC_PLACEMENT.get(r.get("PDC server placement", ""), "reserved") if dm == "pdc" \
+        else _PLACEMENT.get(r.get("Placement", ""), "shared")
+    return {"config": r["Config ID"], "machine": str(r.get("Machine", "")).strip().lower(),
+            "nodes": r.get("Compute nodes", ""), "workload": r.get("Workload", ""), "dm": dm,
+            "mode": str(r.get("Mode", "")).strip().lower(), "placement": pl,
+            "tier": r.get("Tier", ""), "ppn": r.get("Ranks per node", ""),
+            "direction": r.get("I/O direction", ""), "ratio": r.get("Compute:I/O ratio", ""),
+            "regime": r.get("Compute:I/O regime", ""), "scaling": r.get("Scaling", ""),
+            "node_type": r.get("Node type", ""), "baseline_id": r.get("Paired sync baseline ID", ""),
+            "job_rc": r.get("job_rc", "")}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", required=True)
@@ -108,7 +130,10 @@ def main():
     if a.index:
         with open(a.index, newline="") as f:
             for r in csv.DictReader(f):
-                index[r["config"]] = r
+                if r.get("Config ID"):  # collect.py output: run-matrix columns per config (P1 runs)
+                    r = from_matrix_row(r)
+                if r.get("config"):
+                    index[r["config"]] = r
     rows = []
     for p in sorted(glob.glob(os.path.join(a.runs, "*.steps.csv"))):
         cid = os.path.basename(p)[:-len(".steps.csv")]
@@ -120,11 +145,14 @@ def main():
         d.update(mean_cols(p))
         d["pdc_server_idle_sleep"] = pdc_server_idle_sleep(os.path.join(a.runs, cid + ".env.json"))
         rows.append(d)
-    if a.index:  # configs that failed (no steps file)
+    if a.index:  # configs that failed (no steps file): identity only, no timings
         seen = {r["config"] for r in rows}
         for cid, r in index.items():
             if cid not in seen:
-                rows.append(dict(r))
+                d = dict(r)
+                for c in STEP_COLS + EXTRA_COLS:
+                    d[c] = fnum(d.get(c))
+                rows.append(d)
 
     def key(r, mode=None):
         return (r.get("machine"), r.get("nodes"), r.get("workload"), r.get("dm"), r.get("placement"),

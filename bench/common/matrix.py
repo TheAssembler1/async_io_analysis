@@ -318,7 +318,8 @@ def header_lines(machine, name, nodes, minutes, ntype, account, outdir):
         h = ["#!/bin/bash",
              f"#SBATCH -J aio-{name}",
              f"#SBATCH -N {nodes}",
-             f"#SBATCH -C {'gpu' if ntype == 'gpu' else 'cpu'}",
+             # GPU: 40 GB A100 nodes only; mixing in the 80 GB nodes changed GPU kernel times ~18% (Dec 19)
+             f"#SBATCH -C {os.environ.get('AIO_SLURM_GPU_CONSTRAINT', 'gpu&hbm40g') if ntype == 'gpu' else 'cpu'}",
              f"#SBATCH -q {os.environ.get('AIO_SLURM_QOS', 'regular')}",
              f"#SBATCH -t {fmt_time(minutes)}",
              "#SBATCH --exclusive",
