@@ -55,7 +55,9 @@ I/O inflation, (GPU) data movement + data movement inflation.
   aggregators per node), ADIOS2 BP5 NumAggregators = 4 x nodes, never more writers than ranks; PDC has
   4 servers per node. The earlier rule (one writer per node) limited the write speed: 64 GiB per step on
   8 Perlmutter nodes, sync, 8 / 16 / 32 writers: HDF5 10.7 / 6.6 / 7.1 s, ADIOS2 10.2 / 5.6 / 3.2 s
-  (results/p1/perlmutter/writer-count-test). Only 8 nodes were tested. Read inputs are staged with the
+  (results/p1/perlmutter/writer-count-test). Same test on 8 Tuolumne nodes: HDF5 10.7 / 10.2 / 11.3 s,
+  ADIOS2 9.0 / 5.4 / 3.2 s (results/p1/tuolumne/writer-count-test), so the HDF5 writer count hardly
+  matters there; Tuolumne's Lustre has 28 OSTs, the limit on its stripe count. Only 8 nodes were tested. Read inputs are staged with the
   same settings. Compute is sized from the HDF5 time with these settings: use a new calibration folder,
   never one made with the old rule. Overrides for tests: AIO_STRIPE_COUNT, AIO_ADIOS2_PARAMS.
 - Fresh application for reads (Noah, Dec 19): a read config never reads data from the memory of the
