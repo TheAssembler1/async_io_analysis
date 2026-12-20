@@ -1,2 +1,2 @@
 config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
-T3-0041,warpx,perlmutter,adios2,sync,4,4,16,3,10,2032.109375,34093137920,5.024025,5.024025,36.787985,0.005219,1.082015,0.005219,,43.176054,2.514972,ok
+T3-0041,warpx,perlmutter,adios2,sync,4,4,16,3,10,2032.109375,34093137920,4.959581,4.959581,9.759985,0.003604,1.100015,0.003604,,15.981687,8.768280,ok
