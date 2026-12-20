@@ -7,7 +7,9 @@ treat small differences as noise.
   sync run). `raw_io_s`: sync I/O per step, mean of steps 2 and 3. `step1_s`..`step3_s`: wall time of each step; step 3
   includes `drain_s`, the final wait and close. `total_s`: the whole timed run. `speedup_*`: sync / async time of the
   same data manager. `close_server_s`: PDC's final write to storage after the run, in no other column.
-- `p1_tuolumne.steps.csv`: one row per step. `runs/`: raw per-config files. `writer-count-test/`: writers per node.
+- `p1_tuolumne.csv`: collect.py's table (matrix columns + every result column). `p1_tuolumne.steps.csv`: one row per
+  step. `runs/`: per-config summary, steps, core binding and environment. The per-thread / per-node CPU tables
+  (collect.py --why) are not included: too slow for this many runs. `writer-count-test/`: writers per node.
 - **3-step effect:** in async writes nothing overlaps the last write, so step 3 carries the drain. In async reads the last
   step issues no next read. Step 2 is the only step free of both the start and the end. Step 2 of an async write can
   still carry backlog from step 1.

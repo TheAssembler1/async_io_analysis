@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--name", help="prefix of the collected tables (default: smoke_<last part of dest>)")
     ap.add_argument("--xlsx", default=os.environ.get("AIO_MATRIX", ""))
     ap.add_argument("--max-mb", type=float, default=5)
+    ap.add_argument("--no-why", action="store_true", help="skip the per-thread/per-node CPU tables (slow for big runs)")
     a = ap.parse_args()
     name = a.name or "smoke_" + os.path.basename(os.path.normpath(a.dest))
     user = os.environ.get("USER") or "nobody"
@@ -80,7 +81,7 @@ def main():
                 if "." not in cid and not os.path.lexists(link):
                     os.symlink(f, link)
         table = os.path.join(tmp, name + ".csv")
-        cmd = [sys.executable, os.path.join(HERE, "collect.py"), "--outdir", merged, "--steps", "--why",
+        cmd = [sys.executable, os.path.join(HERE, "collect.py"), "--outdir", merged, "--steps"] + ([] if a.no_why else ["--why"]) + [
                "--overhead", "--quiet", "-o", table]
         subprocess.run(cmd + (["--xlsx", a.xlsx] if a.xlsx else []), check=True)
         out = {}
