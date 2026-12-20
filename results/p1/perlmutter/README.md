@@ -5,7 +5,9 @@ small differences as noise. VPIC-IO + BD-CATS-IO was dropped from the study.
 
 - `p1_perlmutter.summary.csv`: one row per async method next to its sync run, in seconds (made by
   `bench/common/summary_table.py`, which explains the columns). `p1_perlmutter.csv`: one row per config.
-  `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files. `writer-count-test/`: writers per node.
+  `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files.
+  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for the 419
+  configs with sampler data (`bench/common/why.py`). `writer-count-test/`: writers per node.
 
 ## Read this before using a number
 
