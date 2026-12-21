@@ -1,13 +1,20 @@
 # P1 evaluation runs, Perlmutter
 
-Final: 491 configs, up to 8 nodes plus 16-node strong scaling, run 2026-12-18 to 12-20. 3 steps, one run each; treat
-small differences as noise. VPIC-IO + BD-CATS-IO was dropped from the study.
+521 configs, up to 8 nodes plus 16-node strong and weak scaling, run 2026-12-18 to 12-20, plus two repeats of
+the 8-node heat-map configs. 3 steps each. VPIC-IO + BD-CATS-IO was dropped from the study.
 
 - `p1_perlmutter.summary.csv`: one row per async method next to its sync run, in seconds (made by
   `bench/common/summary_table.py`, which explains the columns). `p1_perlmutter.csv`: one row per config.
   `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files.
-  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for the 419
-  configs with sampler data (`bench/common/why.py`). `writer-count-test/`: writers per node.
+  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 419 of the
+  first 491 configs (`bench/common/why.py`); the 16-node weak-scaling runs are not in them yet.
+- `p1_perlmutter.repeats.csv`: mean, min and max over the 3 runs (this one and `repeats/rep1`, `repeats/rep2`) of
+  the 8-node heat-map configs (DGEMM, STREAM, Halo with VPIC-IO at 2:1, 0.5:1, 0.1:1; GPU kernel + DLIO), default
+  placement (`bench/common/repeat_table.py`). Every other config ran once. The repeats ran on 2026-12-20, one after
+  the other; repeat 1's DGEMM configs are from a rerun, because a first attempt overlapped repeat 2 on the same files.
+- 16-node weak scaling (IDs ending `-N16`): Halo + BD-CATS-IO, Halo + restart read, GPU kernel + DLIO and the apps,
+  2:1 or app ratio, default placement; the 8-node configs with 16 nodes. Halo + VPIC-IO at 16 nodes is the strong-scaling
+  run with 32 ranks per node. `writer-count-test/`: writers per node.
 
 ## Read this before using a number
 
