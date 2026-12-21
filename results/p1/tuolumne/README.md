@@ -1,6 +1,6 @@
 # P1 evaluation runs, Tuolumne
 
-409 of 411 configs, up to 8 nodes plus 16-node strong scaling, run 2026-12-19 on code 6556b53. 3 steps, one run each;
+410 of 411 configs, up to 8 nodes plus 16-node strong scaling, run 2026-12-19 on code 6556b53. 3 steps, one run each;
 treat small differences as noise.
 
 - `p1_tuolumne.table.csv`: one row per config. Seconds. `compute_alone_s`: compute per step without I/O (apps: from the
@@ -20,8 +20,10 @@ treat small differences as noise.
   (8 nodes, VPIC-IO, 2:1) has shared, SMT and reserved for all three.
 - App rows without timestamps (EQSIM, WarpX, Nyx, DLIO): step = compute + issue + wait + data copies, `total_s` = their
   sum; no separate drain. Llama 3 has 6 steps, the table shows 3.
-- Missing, not rerun: T2-0351 (Halo + VPIC-IO, HDF5 sync, 16 nodes, 64 ranks per node; failed while sizing the compute)
-  and T3-0210 (Nyx, HDF5 async, 1 node; hung until its time limit).
+- Missing: T3-0210 (Nyx, HDF5 async, 1 node). It hung until its time limit twice.
+- T2-0351 (Halo + VPIC-IO, HDF5 sync, 16 nodes, 64 ranks per node) failed in the first batch and was run again on
+  2026-12-21. Its `compute_alone_s` (26.2 s) came out higher than the compute in its own steps (22.2 s), so its `raw_io_s`
+  (6.7 s) is too low: the measured I/O time per step is 10.6 s. Step times and speedups are not affected.
 - Outlier: T2-0355 (Halo + VPIC-IO, PDC sync, 16 nodes, 64 ranks per node), step 2 stalled for 137 s.
 - PDC on separate server nodes (T1-0106, T1-0131, T1-0156): 4 servers on 1 extra node serve 8 nodes; async steps take up
   to 90 s.
