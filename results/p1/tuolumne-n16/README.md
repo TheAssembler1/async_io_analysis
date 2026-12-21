@@ -14,5 +14,7 @@ each; treat small differences as noise. Together with the 16-node rows of `../tu
 - The caveats in `../tuolumne/README.md` apply: step 3 carries the final drain, HDF5 reads used collective read buffering
   (unlike the redone Perlmutter reads), `close_server_s` is in no other column, Llama 3 has 6 steps and the table shows 3.
 - T5-0243 and T5-0244 (Halo + BD-CATS-IO, PDC) ran in a later job than their HDF5 counterparts, on the same day.
+- **GPU kernel + DLIO with PDC is superseded**: the input was stored step by step, so each step read from only a few PDC
+  servers. Fixed in 5696520; the 10-step runs use the new layout.
 - PDC on separate server nodes (T1-0094, T1-0119, T1-0144): 2 extra nodes serve 16 nodes.
 - CosmoFlow steps take 0.1 s or less, so its speedup means little.
