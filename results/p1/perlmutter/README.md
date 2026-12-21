@@ -1,13 +1,16 @@
 # P1 evaluation runs, Perlmutter
 
 521 configs, up to 8 nodes plus 16-node strong and weak scaling, run 2026-12-18 to 12-20, plus two repeats of
-the 8-node heat-map configs. 3 steps each. VPIC-IO + BD-CATS-IO was dropped from the study.
+the 8-node heat-map configs. 3 steps each; 10-step runs of all 521 configs were submitted on 2026-12-21 and will go
+into their own folder. VPIC-IO + BD-CATS-IO was dropped from the study.
 
 - `p1_perlmutter.summary.csv`: one row per async method next to its sync run, in seconds (made by
-  `bench/common/summary_table.py`, which explains the columns). `p1_perlmutter.csv`: one row per config.
+  `bench/common/summary_table.py` as of commit e64074a, which explains the columns; the script now reports steady steps,
+  first step and last step for runs of any length). `p1_perlmutter.csv`: one row per config.
   `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files.
-  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 419 of the
-  first 491 configs (`bench/common/why.py`); the 16-node weak-scaling runs are not in them yet.
+  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 430 of the
+  521 configs (`bench/common/why.py`). Not covered: the apps (their steps have no timestamps) and three sync 16-node
+  reads (T5-0069-N16, T5-0107-N16, T5-0109-N16), which ran without the sampler by mistake.
 - `p1_perlmutter.repeats.csv`: mean, min and max over the 3 runs (this one and `repeats/rep1`, `repeats/rep2`) of
   the 8-node heat-map configs (DGEMM, STREAM, Halo with VPIC-IO at 2:1, 0.5:1, 0.1:1; GPU kernel + DLIO), default
   placement (`bench/common/repeat_table.py`). Every other config ran once. The repeats ran on 2026-12-20, one after
@@ -35,6 +38,10 @@ the 8-node heat-map configs. 3 steps each. VPIC-IO + BD-CATS-IO was dropped from
   between the machines.
 - Apps use their own output interval (ratio `app`): SW4 200, WarpX 10, Nyx 2 time steps. WarpX and Nyx compute only about
   1 s per output, so there is little to overlap. Their step = compute + issue + wait + data copies (no timestamps).
+- **PDC in GPU kernel + DLIO is superseded** (all 14 configs here and their repeats). The input object was stored step by
+  step, and PDC splits an object over its servers by position, so 1 to 4 of the 8 nodes served each step's reads. Read
+  times are too high, the more so with more steps. The benchmark now stores it rank by rank (`bench/gpu/dl_io_pdc.c`):
+  a sync read-only step at 8 nodes, 2:1, takes 8.2 s instead of 10.4 s (3 steps) and 17 s (10 steps). HDF5 is not affected.
 - GPU kernel + DLIO and Llama: not every step writes a checkpoint, so compare totals, not step 2. Llama has 6 steps
   (the summary shows steps 1 to 3) and its reads come from cache.
 - CosmoFlow's 3 steps take about 0.02 s each: too short to show anything. Its rows say `Write`, but it only reads.
