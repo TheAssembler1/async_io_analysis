@@ -70,7 +70,7 @@ def main():
         # wall time minus raw compute: ranks waiting for others count as I/O here, as in the step time
         rio = max(step - s["raw"], 0)
         v = [r[k] for k in KEYS] + [r["Placement"]]
-        t = [s["raw"], rio, s["raw"] / rio if rio else 0, step, s["walls"][1], d["comp"][1], d["io"][1]] + d["walls"] + [
+        t = [s["raw"], rio, s["raw"] / rio if rio else 0, step, s["walls"][1], d["comp"][1], d["io"][1]] + d["walls"][:3] + [
              num(r.get("t_final") or r.get("final_wait_s")), sum(s["walls"]), sum(d["walls"]),
              s["walls"][1] / d["walls"][1], sum(s["walls"]) / sum(d["walls"]), 100 * max(s["raw"], rio) / d["walls"][1],
              num(rows[b].get("pdc_close_server_s")), num(r.get("pdc_close_server_s"))]
