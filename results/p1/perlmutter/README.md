@@ -6,8 +6,9 @@ the 8-node heat-map configs. 3 steps each. VPIC-IO + BD-CATS-IO was dropped from
 - `p1_perlmutter.summary.csv`: one row per async method next to its sync run, in seconds (made by
   `bench/common/summary_table.py`, which explains the columns). `p1_perlmutter.csv`: one row per config.
   `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files.
-  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 419 of the
-  first 491 configs (`bench/common/why.py`); the 16-node weak-scaling runs are not in them yet.
+  `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 430 of the
+  521 configs (`bench/common/why.py`). Not covered: the apps (their steps have no timestamps) and three sync 16-node
+  reads (T5-0069-N16, T5-0107-N16, T5-0109-N16), which ran without the sampler by mistake.
 - `p1_perlmutter.repeats.csv`: mean, min and max over the 3 runs (this one and `repeats/rep1`, `repeats/rep2`) of
   the 8-node heat-map configs (DGEMM, STREAM, Halo with VPIC-IO at 2:1, 0.5:1, 0.1:1; GPU kernel + DLIO), default
   placement (`bench/common/repeat_table.py`). Every other config ran once. The repeats ran on 2026-12-20, one after
