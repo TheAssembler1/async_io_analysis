@@ -38,6 +38,10 @@ into their own folder. VPIC-IO + BD-CATS-IO was dropped from the study.
   between the machines.
 - Apps use their own output interval (ratio `app`): SW4 200, WarpX 10, Nyx 2 time steps. WarpX and Nyx compute only about
   1 s per output, so there is little to overlap. Their step = compute + issue + wait + data copies (no timestamps).
+- **PDC in GPU kernel + DLIO is superseded** (all 14 configs here and their repeats). The input object was stored step by
+  step, and PDC splits an object over its servers by position, so 1 to 4 of the 8 nodes served each step's reads. Read
+  times are too high, the more so with more steps. The benchmark now stores it rank by rank (`bench/gpu/dl_io_pdc.c`):
+  a sync read-only step at 8 nodes, 2:1, takes 8.2 s instead of 10.4 s (3 steps) and 17 s (10 steps). HDF5 is not affected.
 - GPU kernel + DLIO and Llama: not every step writes a checkpoint, so compare totals, not step 2. Llama has 6 steps
   (the summary shows steps 1 to 3) and its reads come from cache.
 - CosmoFlow's 3 steps take about 0.02 s each: too short to show anything. Its rows say `Write`, but it only reads.

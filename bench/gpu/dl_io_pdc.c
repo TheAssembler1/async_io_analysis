@@ -1,8 +1,11 @@
 /* PDC backend for gpu_dlio (native PDC API; servers started by aio_launch).
  *
  * Dataset: container "gpu_dlio", object <name> of nsamples*sample_bytes/4
- * floats (1-D, PDC_REGION_STATIC).  A batch read is a PDC_READ region
- * transfer of batch consecutive samples; asynchronous mode starts it and
+ * floats (1-D, PDC_REGION_STATIC), stored rank by rank: all batches of rank
+ * 0, then all of rank 1, ...  (row_off).  PDC splits an object over its
+ * servers by position, so storing it step by step (as until 2026-12-21) made
+ * each step read from only 1/nbatches of the servers.  A batch read is a
+ * PDC_READ region transfer of batch consecutive samples; asynchronous mode starts it and
  * waits before the batch is used, blocking mode waits immediately.
  * Checkpoints: one object "<name>_ckptNNN" of nranks*ckpt_bytes/4 floats per
  * checkpoint, PDC_WRITE region transfer per rank (the src/io_pdc.c
@@ -66,6 +69,13 @@ static pdcid_t rec_prop(dl_ctx *c, pdc_state *s)
     return p;
 }
 
+/* Offset (floats) in the object of the batch at row0 = (step * nranks + rank) * batch. */
+static uint64_t row_off(const dl_ctx *c, uint64_t row0)
+{
+    uint64_t nb = c->nsamples / c->batch / c->nranks, b = row0 / c->batch;
+    return ((b % c->nranks) * nb + b / c->nranks) * c->batch * (c->sample_bytes / sizeof(float));
+}
+
 static void xfer_blocking(pdcid_t obj, pdc_access_t acc, void *buf, uint64_t off, uint64_t n)
 {
     uint64_t zero = 0;
@@ -89,7 +99,7 @@ static int pdc_generate(dl_ctx *c, int nbatches, const uint64_t *row0, void *buf
     if (!s->cont || !s->rec) return -1;
     for (int i = 0; i < nbatches; i++) {
         fill(c, buf, row0[i]);
-        xfer_blocking(s->rec, PDC_WRITE, buf, row0[i] * spf, n);
+        xfer_blocking(s->rec, PDC_WRITE, buf, row_off(c, row0[i]), n);
     }
     MPI_Barrier(c->comm);
     if (c->rank == 0) PDCobj_flush_start(s->rec);
@@ -129,7 +139,7 @@ static void pdc_read_wait(dl_ctx *c, int slot)
 static void pdc_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
 {
     pdc_state *s = state(c);
-    uint64_t spf = c->sample_bytes / sizeof(float), n = (uint64_t)c->batch * spf, off = row0 * spf, zero = 0;
+    uint64_t spf = c->sample_bytes / sizeof(float), n = (uint64_t)c->batch * spf, off = row_off(c, row0), zero = 0;
     pdc_read_wait(c, slot);
     s->rloc[slot] = PDCregion_create(1, &zero, &n);
     s->rrem[slot] = PDCregion_create(1, &off, &n);
