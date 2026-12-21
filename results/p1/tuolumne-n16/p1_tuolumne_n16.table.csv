@@ -40,6 +40,8 @@ GPU kernel + DLIO,Weak,16,4,2:1,PDC,Sync,None (sync),T1-0165,8.97,6.18,13.27,14.
 GPU kernel + DLIO,Weak,16,4,2:1,PDC,Async,Reserved core,T1-0166,8.98,,17.20,15.33,9.50,1.06,43.33,0.36,0.97,1.01,T1-0165
 Halo + BD-CATS-IO,Weak,16,32,2:1,HDF5,Sync,None (sync),T5-0241,12.18,5.69,18.49,17.94,17.80,0.00,54.23,,,,
 Halo + BD-CATS-IO,Weak,16,32,2:1,HDF5,Async,Shared core,T5-0242,12.06,,31.65,22.57,12.31,0.02,66.53,,0.79,0.82,T5-0241
+Halo + BD-CATS-IO,Weak,16,32,2:1,PDC,Sync,None (sync),T5-0243,11.43,6.35,16.57,17.95,17.61,0.01,52.13,0.35,,,
+Halo + BD-CATS-IO,Weak,16,32,2:1,PDC,Async,Reserved core,T5-0244,11.45,,21.64,15.86,12.14,0.02,49.63,0.36,1.13,1.05,T5-0243
 Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,ADIOS2,Sync,None (sync),T1-0159,1.13,3.73,4.94,4.89,4.84,0.01,14.66,,,,
 Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,ADIOS2,Async,Shared core,T1-0160,1.12,,1.48,6.72,10.05,3.79,18.23,,0.73,0.80,T1-0159
 Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,HDF5,Sync,None (sync),T1-0157,1.12,10.43,11.76,11.54,11.55,0.00,34.85,,,,
