@@ -1,10 +1,12 @@
 # P1 evaluation runs, Perlmutter
 
 521 configs, up to 8 nodes plus 16-node strong and weak scaling, run 2026-12-18 to 12-20, plus two repeats of
-the 8-node heat-map configs. 3 steps each. VPIC-IO + BD-CATS-IO was dropped from the study.
+the 8-node heat-map configs. 3 steps each; 10-step runs of all 521 configs were submitted on 2026-12-21 and will go
+into their own folder. VPIC-IO + BD-CATS-IO was dropped from the study.
 
 - `p1_perlmutter.summary.csv`: one row per async method next to its sync run, in seconds (made by
-  `bench/common/summary_table.py`, which explains the columns). `p1_perlmutter.csv`: one row per config.
+  `bench/common/summary_table.py` as of commit e64074a, which explains the columns; the script now reports steady steps,
+  first step and last step for runs of any length). `p1_perlmutter.csv`: one row per config.
   `p1_perlmutter.steps.csv`: one row per step. `runs/`: raw per-config files.
   `p1_perlmutter.why_threads.csv`, `.why_node.csv`: CPU, thread and network samples per step and phase for 430 of the
   521 configs (`bench/common/why.py`). Not covered: the apps (their steps have no timestamps) and three sync 16-node

@@ -3,7 +3,7 @@
 
   python3 bench/common/repeat_table.py run1.summary.csv rep1.summary.csv rep2.summary.csv -o repeats.csv
 
-A method is the same workload, nodes, ranks per node, data per rank, ratio, data manager and placement.
+A method is the same workload, nodes, ranks per node, data per rank, ratio, data manager, placement and phase.
 For each value: mean, min and max over the runs that have it, and n, the number of runs.
 """
 import argparse
@@ -11,9 +11,10 @@ import csv
 import statistics as st
 import sys
 
-KEY = ["workload", "nodes", "ranks_per_node", "mib_per_rank", "planned_ratio", "data_manager", "placement"]
-VALS = ["sync_step2_s", "async_step2_s", "speedup_step2", "sync_total_s", "async_total_s", "speedup_total",
-        "close_server_async_s"]
+KEY = ["workload", "nodes", "ranks_per_node", "mib_per_rank", "planned_ratio", "data_manager", "placement",
+       "phase"]
+VALS = ["sync_steady_mean_s", "async_first_step_s", "async_steady_mean_s", "async_last_step_s", "speedup_steady",
+        "sync_total_s", "async_total_s", "speedup_total", "close_server_async_s"]
 
 
 def main():
