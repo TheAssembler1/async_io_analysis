@@ -204,6 +204,50 @@ thread's CPU time during compute, per rank and step.
 **Cost so far:** sweep 4.6, PDC 0.9, smoke test 0.06 node-h, about 5.6 node-h in all. The follow-up job is
 63706683 (4 nodes, about 3 node-h).
 
-## Results: follow-up job
+## Results: follow-up job (63706683, 4 nodes x 58 min = 3.9 node-h; started 22:05Z, P4 was committed at 20:27Z)
 
-(added after it runs)
+**Files and setup**
+- Data: `waitmodel_follow.csv`, `.fits.csv`, `.fits_by_poll.csv`, `.png/.pdf`; raw output in `follow/`.
+- Node environment (`follow/kernel_sched.txt`): kernel 6.4.0 (Cray Shasta, CFS, not EEVDF), `sched_latency_ns`
+  24 ms, `sched_min_granularity_ns` 3 ms, `sched_wakeup_granularity_ns` 4 ms. Timer slack is 50 µs, so the 20 µs
+  polls ran at a measured d of 0.17–0.24 instead of the requested 0.3–0.7. `/sys/kernel/debug/sched` is not
+  readable.
+
+**Which prediction fits** (RMSE of L = loss / W per poll length; full table in `.fits_by_poll.csv`):
+
+| placement, kernel | t_p 20 µs | 200 µs | 2 ms | 10 ms | verdict |
+|---|---|---|---|---|---|
+| shared, DGEMM | P3 0.040 / CPU 0.043 / P2 0.094 | P2 0.019 / CPU 0.017 | P2 0.006 | P2 0.006 | **P2 (min(d, 0.5)) or the CPU share**. Short 20 µs polls cost more than d: wakeups add about 0.05–0.1·W. |
+| SMT, DGEMM | P1 0.024 / P3 0.020 | P1 0.004 / P3 0.001 | P1 0.003 | P1 0.005 | **P1 = P3**, s_a = 0.21 (P3 fit 0.20), the same for every poll length |
+| shared, STREAM | P2 0.007 | none (0.12–0.26) | none | none | short polls: L ≈ d. Polls of 2 ms or more cost only 0–0.12·W, below every model |
+| SMT, STREAM | 0 | 0 | 0 | 0 | the wait costs nothing (s_a = 0) |
+
+**P4 holds.**
+- Spin with `sched_yield` on a shared core costs **L = 0.506·W for DGEMM**, the same as a pure spin (0.508). For
+  STREAM it costs 0.085, against 0.126 for a pure spin.
+- With only two threads on the CPU, CFS keeps sharing it 50/50: the waiter's CPU share during the overlap is 0.499.
+  My expectation (near 0) was wrong.
+- This matches the HDF5 async thread taking about half a shared core while it waits inside MPI.
+- On SMT, yield costs DGEMM 0.16·W, against 0.20 for a pure spin.
+
+**The pilot's d/(1+d) for 10 ms polls does not appear here.** On a shared core 10 ms polls cost L = d up to d = 0.5:
+0.305 at d = 0.30 and 0.405 at d = 0.40, which is P2. They cap at 0.5 above that, like every other poll length.
+
+**Compute-sleep controls** (no waiter; compute minus the time slept):
+- DGEMM: sleeping 4 ms after every 5 units (3.8 ms) costs +0.28 s per 4 s step, and after every 20 units +0.09 s.
+  That is about 0.2–0.3 ms per interruption, 7% and 2%.
+- STREAM: compute gets *faster*, by 0.99 s and 0.32 s per step. When ranks sleep at different times, the others get
+  more memory bandwidth.
+- So for a bandwidth-bound kernel, being interrupted costs nothing, and it partly explains why waiters cost STREAM
+  less than their CPU time.
+
+**Overall answer: s_a is constant in d only when the waiter does not share the compute's hardware thread.**
+
+| placement, kernel | behaviour |
+|---|---|
+| SMT, DGEMM | s_a = 0.21 |
+| SMT, STREAM | s_a = 0 |
+| reserved core | s_a = 0 |
+| shared core, DGEMM (compute-bound) | the loss is the waiter's actual CPU share, ≈ min(d, 0.5), plus a wakeup cost for polls of 100 µs or less. s_a falls from about 1 at d ≤ 0.5 to 0.5 at d = 1. |
+| shared core, STREAM (bandwidth-bound) | the loss is below the CPU share and depends on the poll length, not only on d |
+
