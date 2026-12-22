@@ -120,6 +120,83 @@ Follow-up cases:
 - The job logs `uname -r`, `/proc/sys/kernel/sched_*`, the readable parts of
   `/sys/kernel/debug/sched`, and the timer slack (`PR_GET_TIMERSLACK`).
 
-## Results
+## Results: first sweep (job 63667134, 6 nodes x 46 min = 4.6 node-h) and the PDC sweep (63666969/71, 0.9 node-h)
 
-(added after the runs)
+**Files**
+- `waitmodel_sweep1.csv`: one row per (placement, kernel, wait config), as the mean over 3 repeats. Columns:
+  - requested d and d measured with the waiter alone;
+  - the waiter's CPU share during the overlap, and poll and sleep time per loop;
+  - active and wait CPU time, compute alone, compute with the waiter, and the slowdown with its sd over repeats;
+  - the wait loss L, the predictions, and the implied s_a.
+- `waitmodel_sweep1.fits.csv` and `.fits_by_poll.csv`: fitted s_a and RMSE of each model, per placement and kernel,
+  and per poll period.
+- `waitmodel_sweep1.png/.pdf`: loss / W against the measured d, with the lines of P1 and P2. Dotted lines are the
+  waiter's CPU share during the overlap.
+- `waitmodel_pdc.csv`: the PDC sweep.
+- Raw data: `sweep/` (waitloop output plus bind.csv; every rank's threads ran on the intended CPUs) and `pdc/`.
+- Scripts: `analyze.py` and `pdc_table.py`.
+
+**Is s_a constant in d? Only off the main core.**
+
+| placement | DGEMM | STREAM |
+|---|---|---|
+| reserved core | wait costs nothing: L ≤ 0.001 for every d (s_a = 0) | the same: s_a = 0 |
+| SMT sibling | linear in d, **s_a = 0.21** (P1 RMSE 0.013, P3 0.011) | wait costs nothing (s_a = 0) |
+| shared core | **not linear**: L = the waiter's CPU share (RMSE 0.017), i.e. ≈ min(d, 0.5) (P2 RMSE 0.036); P1 RMSE 0.12 | no model fits (RMSE 0.12–0.2); L is below the CPU share and not monotonic in d |
+
+**Shared core, DGEMM.**
+- The compute loses whatever CPU time the waiter actually gets: for d up to about 0.5 that is all of d·W, so s_a ≈ 1.
+- A spinning waiter (d = 1) or a d = 0.71 poll gets only half the core under CFS, so L stays at 0.47–0.50.
+- So with W in the model, s_a falls from about 1 to 0.5 as d goes from 0.5 to 1. The waiter's measured CPU share
+  during the overlap predicts the loss to within 0.02·W.
+- Loops of 100 µs cost more than 1 ms loops at the same d. With d = 0 (sleep only) they still cost 0.06·W, against
+  0.008·W for 1 ms. The cost comes from the wakeups (about 16k per 2.5 s), and the CPU share shows it too (0.035).
+- The block wait costs nothing (L = 0.000).
+
+**Shared core, STREAM.**
+- The loss is much smaller than the CPU the waiter takes: at d = 0.47 it is 0.32–0.35·W, and spinning or d = 0.71 at 1 ms
+  costs only 0.08–0.12·W.
+- 32 STREAM ranks saturate the node's memory bandwidth. A rank that keeps only half of its core still gets about
+  the same bandwidth, so steady sharing costs little. Duty-cycled sharing at d ≈ 0.5 costs more.
+- So for a memory-bound kernel the loss is not a function of d alone.
+
+**The active part A** (a memcpy of about 0.47 s CPU) also depends on the placement. As compute slowdown:
+
+| placement | DGEMM | STREAM |
+|---|---|---|
+| shared | 0.44 s | 0.68 s |
+| SMT | 0.28 s | 1.24 s |
+| reserved | 0.06 s | 0.22 s |
+
+- A memcpy on the sibling hyperthread hurts STREAM more than one on its own core.
+- On a reserved core it still costs STREAM memory bandwidth.
+
+**PDC (real waits; shared core: client progress thread and servers on the ranks' cores, 2:1).**
+`waitmodel_pdc.csv`; loss = compute with I/O in flight minus compute alone, per step. Thread CPU is the progress
+thread's CPU time during compute, per rank and step.
+
+| client loop (timeout ms, sleep µs) | DGEMM loss | progress-thread CPU | STREAM loss | progress-thread CPU |
+|---|---|---|---|---|
+| sync PDC (servers only) | 2.37 s | 0 | 0.26 s | 0 |
+| 0, 0 (spin) | 13.57 s (2.0x) | 13.50 s | 5.03 s | 11.67 s |
+| 0, 10 | 5.47 s | 2.30 s | 1.74 s | 2.49 s |
+| 0, 100 | 3.61 s | 0.92 s | 0.94 s | 1.15 s |
+| 0, 1000 (the setting of all main runs) | 2.46 s | 0.14 s | 0.30 s | 0.19 s |
+| 100, 0 | 13.59 s | 13.51 s | 5.56 s | 11.98 s |
+| 100, 1000 (upstream PDC) | 13.61 s | 13.50 s | 3.87 s | 10.94 s |
+
+- The progress thread runs for the whole compute phase, not just while a transfer is in flight. With a 100 ms
+  `HG_Progress` timeout it spins all the time (Mercury busy-polls the cxi provider). So the upstream loop doubles
+  DGEMM's compute on a shared core.
+- For DGEMM, the loss beyond sync PDC tracks the thread's CPU time: +11.2 s for 13.5 s, +3.1 s for 2.3 s,
+  +1.2 s for 0.9 s, +0.1 s for 0.14 s. The short sleeps cost more than their CPU time (many wakeups: 250k involuntary
+  context switches per rank at 10 µs).
+- STREAM again loses much less than the thread's CPU time (5 s for 11.7 s).
+- The 0 ms / 1000 µs loop of the main runs costs at most about 0.1 s over sync PDC.
+
+**Cost so far:** sweep 4.6, PDC 0.9, smoke test 0.06 node-h, about 5.6 node-h in all. The follow-up job is
+63706683 (4 nodes, about 3 node-h).
+
+## Results: follow-up job
+
+(added after it runs)
