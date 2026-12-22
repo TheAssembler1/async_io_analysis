@@ -58,3 +58,18 @@ The GPU kernel keeps the GPU 92–99% busy while it runs. Over the whole run, th
 the step that the I/O does not take:
 - PDC async hides the reads and raises GPU busy from 80% (sync) to 94% at 2:1 on 8 nodes.
 - HDF5 async barely changes it (64% → 70%), since its steps are no shorter.
+
+## How each background thread waits (from the installed sources in `$PSCRATCH/aio-deps/cpu/src`)
+
+| layer | thread | how it waits | d when idle | d inside I/O |
+|---|---|---|---|---|
+| HDF5 async VOL 1.x (`vol-async/src/h5_async_vol.c`) | 1 Argobots execution stream per rank | `ABT_sched_create_basic(ABT_SCHED_BASIC_WAIT, ...)` with an `ABT_POOL_FIFO_WAIT` pool. When the pool is empty, the ES blocks in `pthread_cond_timedwait`, waking every 0.1 s (`argobots-1.2/src/sched/basic_wait.c`, `pool/fifo_wait.c`). | ≈ 0 (block) | The ES runs the `H5Dwrite` itself. That includes the Cray MPI-IO collective, whose waits spin in `sched_yield` (`../mpi-trace/`): d ≈ 1 while a collective write waits. |
+| HDF5 async VOL, application side | main thread | `H5ESwait` / `async_waitall` polls the pool size with `usleep(sleeptime)`. Before letting a task take the HDF5 global lock, the app thread also checks every `ASYNC_ATTEMPT_CHECK_INTERVAL` with `usleep(600..4000 µs)`, which adapts. | – | short polls with long sleeps |
+| ADIOS2 2.12.1 BP5, `AsyncWrite=Guided`, `AggregationType=TwoLevelShm` (our setting) | 1 `std::async` thread per rank (`BP5Writer_TwoLevelShm_Async.cpp`) | Non-aggregators copy blocks into a shared-memory buffer. `MPIShmChain::LockProducerBuffer/LockConsumerBuffer` poll with `sleep_for(10 µs)`. Writers take turns through a token chain (`RecvToken` = blocking MPI receive, a Cray spin with `sched_yield`). The main thread waits at the next step in `m_WriteFuture.get()` (futex). | 0 (the thread exists only during a write) | short 10 µs sleeps plus spinning in the MPI token receive |
+| ADIOS2, `AggregationType=EveryoneWrites` (not used) | same | when the app is in a compute block, it sleeps 10 ms between write batches (`BP5Writer_EveryoneWrites_Async.cpp`) | – | – |
+| PDC client (`pdc_client_connect.c` + our patch) | progress thread per transfer | `HG_Trigger`, then `HG_Progress(ctx, timeout_ms)`, then `usleep(sleep_us)`, in a loop until the transfer flag is set. Main runs: 0 ms / 1000 µs. Upstream: 100 ms / 1000 µs. With the cxi provider, `HG_Progress` busy-polls for its whole timeout, so the upstream loop is a spin (see `../../perlmutter-waitmodel/`: the progress thread takes 13.5 s of a 13.5 s compute). | 0 / 1000: d ≈ 0.01 (0.14 s CPU per 13.5 s) | the same loop |
+| PDC server (our patch, `PDC_SERVER_PROGRESS_*`) | server process | the same structure. Shared and SMT placements use 0 ms / 1000 µs; reserved uses the upstream 200 ms busy loop. | | |
+
+So on a shared core the HDF5 async thread costs nothing while it is idle, since it blocks. While it runs a
+collective write it spins inside MPI (`sched_yield`). This explains why the HDF5 background thread took about
+half of a shared core in the 10-step runs.
