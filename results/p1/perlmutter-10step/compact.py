@@ -6,7 +6,7 @@ d = os.path.dirname(os.path.abspath(__file__))
 R = list(csv.DictReader(open(os.path.join(d, "p1_perlmutter_10step.summary.csv"))))
 def fig(r):
     w, n, p, m = r["workload"], int(r["nodes"]), int(r["ranks_per_node"]), r["mib_per_rank"]
-    default = (r["data_manager"] == "PDC") == (r["placement"] == "Reserved core")
+    default = r["placement"] == ("Reserved core" if r["data_manager"] == "PDC" else "Shared core")
     if m in ("64", "1024") and n == 8 and "VPIC" in w: return "sensitivity"
     if "GPU kernel" in w: return "gpu_dlio" if n != 8 else "heatmap_8n"
     if r["planned_ratio"] == "app": return "apps"
