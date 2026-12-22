@@ -110,6 +110,13 @@ What the first sweep (below) says for the follow-up:
   measures the cost of interruption alone (cache and TLB refill, wakeup), with the sleep time
   taken out. I expect it to be small: under 2% of compute.
 
+- **P4** (coordinator, added 2026-12-22 ~20:30Z while job 63706683 was still PENDING, i.e. before it started and
+  before any of its results existed): spin with `sched_yield` on a shared core costs about **half the core**
+  (L ≈ 0.5·W), not ~0. The reasoning: Cray MPICH yields on every turn (see `../perlmutter-10step/mpi-trace/`), yet the
+  HDF5 background thread still got 49.9% of a shared core in the 10-step samples. Under CFS, `sched_yield` does
+  little when only two threads share a CPU. This competes with my expectation above (near 0). If the result is near
+  0, the 49.9% needs another explanation.
+
 Follow-up cases:
 
 - Poll lengths `t_p` = 20 µs, 200 µs, 2 ms and 10 ms, with d = 0.3, 0.4, 0.5, 0.6 and 0.7.
