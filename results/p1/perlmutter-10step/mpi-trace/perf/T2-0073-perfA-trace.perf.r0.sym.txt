@@ -1,0 +1,9 @@
+    94.03%  aio_bench             [.] minighost_run                                   -      -            
+     1.75%  libpmi.so.0.6.0       [.] _pmi_mmap_tmp                                   -      -            
+     1.66%  libc.so.6             [.] __memmove_avx_unaligned_erms                    -      -            
+     0.51%  [unknown]             [k] 0xffffffff88400233                              -      -            
+     0.30%  aio_bench             [.] main                                            -      -            
+     0.10%  [unknown]             [k] 0xffffffff87788efd                              -      -            
+     0.09%  [unknown]             [k] 0xffffffff87723aef                              -      -            
+     0.08%  [unknown]             [k] 0xffffffff87723aff                              -      -            
+     0.06%  [unknown]             [k] 0xffffffff87723b1d                              -      -            

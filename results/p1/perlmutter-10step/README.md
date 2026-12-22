@@ -1,8 +1,23 @@
-# P1 evaluation runs, Perlmutter, 10 steps (partial)
+# P1 evaluation runs, Perlmutter, 10 steps (partial: 405 of 521 configs)
 
-Same settings as `../perlmutter/` (the 3-step dataset), 10 steps per run, one run per config. Submitted 2026-12-21,
-295 of 521 configs finished and collected on 2026-12-22. Still missing: 8-node reads (4 configs), 16-node DGEMM and
-STREAM strong scaling, 16-node reads, and the data-size sensitivity runs (64 and 1024 MiB per rank).
+Same settings as `../perlmutter/` (the 3-step dataset): 10 steps per run, one run per config. Submitted 2026-12-21.
+Collected 2026-12-22 20:30Z: 405 configs, all with rc 0. That is the first 295, the 9 SMT reruns (below), and the
+configs finished since: 16-node DGEMM strong scaling, part of 16-node STREAM, 8-node reads and the 64 MiB
+sensitivity runs. Still queued: the rest of the 16-node STREAM runs, 16-node reads and restart, and 1024 MiB
+sensitivity.
+
+- **SMT reruns.** The 9 SMT-sibling configs (T1-0001/3/6/26/28/31/51/53/56) were rerun after the `aio_bind.sh` fix
+  (be8a937). Before the fix, every rank warned "no SMT sibling" and the async thread shared the main CPU, so the old
+  SMT results were really shared-core results. They are in `superseded-smt-bind/` on Perlmutter and are not used
+  here. In the new runs `bind.csv` has async = main + 128 on every rank.
+- `rep2-gpu/`: second run of every GPU config (job chain 63662401-32). `gpu_repeats.csv` (`repeat_table.py`, run 1 =
+  this directory) shows the steady speedup within 0.4% between runs (median); 2 of 58 differ by more than 5%
+  (WarpX 16 nodes ADIOS2: 0.87 and 0.92; CosmoFlow 1 node HDF5: 0.61 and 0.66).
+- `reserved/rep1`, `reserved/rep2`: HDF5 and ADIOS2 on a reserved core at 0.5:1 and 0.1:1 (8 nodes), each run with
+  its own sync runs in the same job (jobs 63663112/3). Config IDs ending `-RC`.
+- `fixedcompute/rep1`, `rep2`: DGEMM + VPIC-IO 8 nodes at 64 and 128 MiB per rank, with the compute fixed at the
+  256 MiB 2:1 amount (`AIO_UNITS_FILE`, 18,152 units, ~13.9 s). Jobs 63663173/5. The 256 MiB runs of these jobs are
+  in the `.csv` files but not in their summaries, because their sync baselines carry the main run's IDs.
 
 - `p1_perlmutter_10step.compact.csv`: one row per async method, grouped by figure. Steady steps 2-9 (mean and
   sample standard deviation), step 1 and step 10 in their own columns, the final drain, totals. Made by `compact.py`

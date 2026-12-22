@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+T5-0149,sw4-restart,perlmutter,hdf5,sync,8,4,32,10,200,1024.0,34287415296,16.990044,16.990044,28.402524,0.0,0.0,,,129.826,11.243,ok
