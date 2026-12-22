@@ -8,6 +8,8 @@ STREAM strong scaling, 16-node reads, and the data-size sensitivity runs (64 and
   sample standard deviation), step 1 and step 10 in their own columns, the final drain, totals. Made by `compact.py`
   from `p1_perlmutter_10step.summary.csv` (`bench/common/summary_table.py`, which explains the columns).
 - `p1_perlmutter_10step.csv`: one row per config; `.steps.csv`: one row per step; `runs/`: raw files.
+- The compact table leaves out PDC with its servers on a separate node (Noah, 2026-12-22: too different a setup
+  to compare); the full tables keep it.
 - PDC in GPU kernel + DLIO uses the rank-by-rank input layout (commit 5696520); the 8-node PDC configs were rerun with it.
 - The 3 PDC server-node configs (T1-0007, T1-0032, T1-0057) ran in their own 9-node job after the first attempt was
   given 8 nodes and failed at once.
