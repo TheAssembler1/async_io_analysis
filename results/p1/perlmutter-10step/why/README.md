@@ -5,6 +5,8 @@ Configs: HDF5 sync T1-0008-N8, T1-0014, T1-0070 (8 nodes, 256 MiB per rank), T2-
 
 - `raw/`: per-node sampler rows (`*.node.steps5-9.csv.gz`: page cache, dirty and writeback pages, NIC counters;
   `*.cpu.steps5-9.csv.gz`: per-CPU time) cut to steps 5-9, plus each config's `steps.csv` and `bind.csv`.
+- `p1_perlmutter_10step.why_node.csv`, `.why_threads.csv`: CPU, thread and network samples per step and phase
+  for these 11 configs (`bench/common/collect.py --why --why-per-step`).
 - `stepio.py <results dir> <config>` prints, per step, the I/O window's page cache, dirty and writeback pages,
   free memory, NIC pause counts and bytes, as min-max over the nodes (run it in a directory with the full sampler files).
 
