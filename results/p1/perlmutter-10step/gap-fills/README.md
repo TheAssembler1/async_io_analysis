@@ -73,3 +73,38 @@ the step that the I/O does not take:
 So on a shared core the HDF5 async thread costs nothing while it is idle, since it blocks. While it runs a
 collective write it spins inside MPI (`sched_yield`). This explains why the HDF5 background thread took about
 half of a shared core in the 10-step runs.
+
+## Per-thread CPU of the data managers (`threads/`, from the existing 10-step runs; no new job)
+
+**Source and method**
+- `bench/common/why.py` over the sampler's per-thread schedstat rows (100 ms) for the 8-node DGEMM + VPIC-IO 2:1
+  runs (256 MiB per rank), with each rank's compute / I/O windows.
+- Thread classes:
+  - `async` = the busiest non-main thread of a rank: the Argobots ES, or the BP5 async thread;
+  - `helper` = other client threads (BP5 shm/aggregation workers, the PDC client progress thread, MPI/OFI);
+  - `pdc_server` = server processes, per client rank.
+- The numbers below are CPU seconds per rank per step (sum over the 10 steps / 10). Raw I/O O = the sync step minus
+  compute (steady).
+
+| config | DM, placement | raw compute | raw I/O O | async step (steady) | background CPU per step | of which on the rank's compute core |
+|---|---|---|---|---|---|---|
+| T1-0009-N8 | HDF5, shared | 14.13 | 6.93 | 22.79 | 6.69 (ES) | 6.69 |
+| T1-0001 | HDF5, SMT | 14.13 | 6.93 | 17.10 | 10.95 (ES) | 0 |
+| T1-0002 | HDF5, reserved | 14.13 | 6.93 | 14.57 | 7.41 (ES) | 0 |
+| T1-0011-N8 | ADIOS2, shared | 13.85 | 3.05 | 16.88 | 0.65 (BP5 threads) | 0.65 |
+| T1-0003 | ADIOS2, SMT | 13.85 | 3.05 | 14.76 | 0.60 | 0.30 |
+| T1-0004 | ADIOS2, reserved | 13.85 | 3.05 | 14.54 | 0.44 | 0.31 |
+| T1-0005 | PDC, shared | 13.86 | 1.05 | 17.89 | 0.11 client progress + 0.39 servers | 0.50 |
+| T1-0006 | PDC, SMT | 13.86 | 1.05 | 15.56 | 0.10 + 0.50 | – |
+| T1-0013-N8 | PDC, reserved (server loop upstream) | 13.86 | 1.05 | 14.90 | 0.06 + 1.86 | – |
+
+For the model:
+- **HDF5:** the async ES uses about as much CPU as the whole I/O takes (6.7 s for O = 6.9 s on a shared core). So
+  O_a/O ≈ 1: it runs the collective write and spins in MPI's `sched_yield` loop while it waits. On a shared core
+  it takes about a third of the core over the compute phase, all of it from the compute CPU.
+- **ADIOS2 (BP5 TwoLevelShm):** its threads use 0.4–0.65 s per step, O_a/O ≈ 0.15–0.2. Most of the copy cost is
+  on the main thread at `EndStep` (main CPU in the I/O phase).
+- **PDC client progress thread at 0 ms / 1000 µs:** about 0.1 s per step, i.e. d ≈ 0.01. The servers cost
+  0.4–0.5 s per rank per step when their loop also sleeps (shared, SMT), and 1.9 s with the upstream busy loop
+  (reserved placement, on idle cores).
+- `*.why_node.csv` has the node-level counters per phase.

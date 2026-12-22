@@ -1,6 +1,9 @@
 # 1024 MiB-per-rank sensitivity jobs cancelled before they started (2026-12-22 ~20:40Z) to free ~56 CPU node-h
 # for a second 10-step run of the 8-node heatmap. Nothing depended on them. To resubmit: sbatch each script below
-# from $PSCRATCH/aio_p1/s10 (the scripts are kept there in jobs/), in order 1..4.
+# with the environment the main run used (scripts kept in $PSCRATCH/aio_p1/s10/jobs/), in order 1..4, each after the last:
+#   S=$PSCRATCH/aio_p1/s10; cd $S/logs; export AIO_SCRATCH=$S AIO_RESULTS=$S/results
+#   j=$(sbatch --parsable $S/jobs/sens-1024m-1.sbatch); j=$(sbatch --parsable -d afterany:$j $S/jobs/sens-1024m-2.sbatch); ...
+# In their place: the second 10-step run of the 8-node heatmap, jobs 63708092/4/6 ($PSCRATCH/aio_p1/s10hm2).
 # job id, job name, estimated node-h, config IDs
 63625041 sens-1024m-1 13.7 T4-0011 T4-0012 T4-0023 T4-0024 T4-0035 T4-0036
 63625042 sens-1024m-2 14.4 T4-0007 T4-0008 T4-0019 T4-0020 T4-0031 T4-0032 T4-0003 T4-0004 T4-0015 T4-0016 T4-0027 T4-0028
