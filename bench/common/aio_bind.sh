@@ -65,12 +65,12 @@ fi
 # (exported only right before exec, so helper commands of this script do not carry it).
 if [ "${AIO_BIND:-on}" = off ]; then export AIO_BIND_ROLE=$role; exec "${wrap[@]}" "$@"; fi
 
-expand() {  # "0-3,8,10-11" -> "0 1 2 3 8 10 11"
-  local IFS=, part a b out=()
+expand() {  # "0-3,8,10-11" -> "0 1 2 3 8 10 11" (one line, space-separated)
+  local IFS=, part out=()
   for part in $1; do
-    if [[ $part == *-* ]]; then a=${part%-*} b=${part#*-}; out+=($(seq "$a" "$b")); else out+=("$part"); fi
+    if [[ $part == *-* ]]; then out+=("$(seq -s ' ' "${part%-*}" "${part#*-}")"); else out+=("$part"); fi
   done
-  echo "${out[@]}"
+  local IFS=' '; echo "${out[*]}"
 }
 allowed=$(expand "$(awk '/^Cpus_allowed_list/{print $2}' /proc/self/status)")
 declare -A seen=()
