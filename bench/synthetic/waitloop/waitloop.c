@@ -214,7 +214,7 @@ int main(int argc, char **argv)
     /* calibrate the active part: background thread alone (main thread blocked) */
     memset(&cur, 0, sizeof cur); cur.mode = W_NONE;
     a_passes = 4;
-    for (;;) {
+    for (; active_s > 0;) {  /* --active-s 0: no active part (compute-only profiling runs) */
         MPI_Barrier(MPI_COMM_WORLD);
         bg_start(); tstat s = bg_join(); double tm;
         MPI_Allreduce(&s.a_wall, &tm, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
