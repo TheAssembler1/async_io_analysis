@@ -5,6 +5,8 @@ Configs: HDF5 sync T1-0008-N8, T1-0014, T1-0070 (8 nodes, 256 MiB per rank), T2-
 
 - `raw/`: per-node sampler rows (`*.node.steps5-9.csv.gz`: page cache, dirty and writeback pages, NIC counters;
   `*.cpu.steps5-9.csv.gz`: per-CPU time) cut to steps 5-9, plus each config's `steps.csv` and `bind.csv`.
+- `p1_perlmutter_10step.why_node.csv`, `.why_threads.csv`: CPU, thread and network samples per step and phase
+  for these 11 configs (`bench/common/collect.py --why --why-per-step`).
 - `stepio.py <results dir> <config>` prints, per step, the I/O window's page cache, dirty and writeback pages,
   free memory, NIC pause counts and bytes, as min-max over the nodes (run it in a directory with the full sampler files).
 
@@ -26,4 +28,5 @@ What the samples show (8 nodes, HDF5 sync, 8 GiB written per node per step):
   fixed per-node limit. Likely a Lustre client limit on cached pages per file or per OST connection; the sampler
   could not read Lustre client statistics on the compute nodes (`sources.lustre: none`), so this is not confirmed.
 - NIC bytes per step are the same in every step and pause counts show no pattern: the network is not the cause.
-- HDF5 async (T1-0009-N8): the background write is 0.7-0.9 s once the cache is full, against 0.7 s before.
+- HDF5 async (T1-0009-N8): the background write alternates between 2.1 and 0.7 s in steps 1-6 and takes 0.7-0.9 s
+  after the cache stops growing; the step time is set by the compute there, so the cap barely shows.

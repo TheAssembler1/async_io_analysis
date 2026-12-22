@@ -24,6 +24,8 @@ w.writerow(["figure", "workload", "nodes", "ranks_per_node", "mib_per_rank", "ra
             "speedup_total", "close_server_async_s"])
 O = sorted(R, key=lambda r: (fig(r), r["workload"], int(r["nodes"]), int(r["ranks_per_node"]), float(r["mib_per_rank"]), r["planned_ratio"], r["data_manager"], r["placement"], r["phase"]))
 for r in O:
+    if r["placement"] == "Server node":   # Noah, Dec 22: too different a setup to compare
+        continue
     s1, a1 = f(r["sync_first_step_s"]), f(r["async_first_step_s"])
     w.writerow([fig(r), r["workload"], r["nodes"], r["ranks_per_node"], r["mib_per_rank"], r["planned_ratio"], r["data_manager"],
                 r["placement"], r["phase"], r["sync_steady_mean_s"], r["sync_steady_sd_s"], r["async_steady_mean_s"],
