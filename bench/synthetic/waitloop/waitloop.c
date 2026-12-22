@@ -173,7 +173,7 @@ int main(int argc, char **argv)
         else { if (!rank) fprintf(stderr, "waitloop: unknown option %s\n", argv[i]); MPI_Abort(MPI_COMM_WORLD, 1); }
     }
     int k = kernel_parse(kname);
-    if (k != K_DGEMM && k != K_STREAM) { if (!rank) fprintf(stderr, "waitloop: kernel must be dgemm or stream\n"); MPI_Abort(MPI_COMM_WORLD, 1); }
+    if (k != K_DGEMM && k != K_STREAM && k != K_HALO) { if (!rank) fprintf(stderr, "waitloop: kernel must be dgemm, stream or halo\n"); MPI_Abort(MPI_COMM_WORLD, 1); }
 
     const char *e;
     int main_cpu = (e = getenv("AIO_MAIN_CPU")) ? atoi(e) : -1;
