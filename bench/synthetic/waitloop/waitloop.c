@@ -26,6 +26,7 @@
 #define _GNU_SOURCE
 #include "aio_bench.h"
 #include <errno.h>
+#include <math.h>
 #include <pthread.h>
 #include <sched.h>
 #include <stdatomic.h>
@@ -33,14 +34,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <sys/prctl.h>
 #include <unistd.h>
 
 static double mono(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
 double now(void) { return mono(); }  /* used by src/kernels/minighost_bspma.c */
 static double tcpu(void) { struct timespec t; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
 
-enum { W_NONE, W_BLOCK, W_POLL };
-typedef struct { char name[48]; int base, mode; double period_us, duty; } wcfg;
+enum { W_NONE, W_BLOCK, W_POLL, W_YIELD };
+typedef struct { char name[48]; int base, mode; double period_us, duty; int csleep_n; double csleep_ms; } wcfg;
 
 /* ---- background thread ---- */
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
@@ -78,6 +80,10 @@ static void do_wait(tstat *s)
         while (mono() < dl) { s->loops++; if (pthread_cond_timedwait(&cv_wait, &mu, &abs) == ETIMEDOUT) break; }
         pthread_mutex_unlock(&mu);
         s->sleep += mono() - t0;
+    } else if (cur.mode == W_YIELD) {  /* spin, but give the CPU away on every check */
+        double t = t0;
+        while (t < dl) { s->loops++; if (atomic_load_explicit(&flag, memory_order_acquire)) break; sched_yield(); t = mono(); }
+        s->poll += t - t0;
     } else if (cur.mode == W_POLL) {
         double tp = cur.duty * cur.period_us * 1e-6, tsl = (1.0 - cur.duty) * cur.period_us * 1e-6;
         double t = t0;
@@ -148,6 +154,11 @@ static int parse_cfg(const char *s, wcfg *c)
     if (!strcmp(s, "none")) { c->mode = W_NONE; return 0; }
     if (!strcmp(s, "block")) { c->mode = W_BLOCK; return 0; }
     if (sscanf(s, "poll:%lf:%lf", &c->period_us, &c->duty) == 2) { c->mode = W_POLL; return 0; }
+    if (!strcmp(s, "yield")) { c->mode = W_YIELD; return 0; }
+    double tp, tz;  /* pl:<poll us>:<sleep us> */
+    if (sscanf(s, "pl:%lf:%lf", &tp, &tz) == 2 && tp + tz > 0) { c->mode = W_POLL; c->period_us = tp + tz; c->duty = tp / (tp + tz); return 0; }
+    /* csleep:<n units>:<ms>: no waiter; the compute itself sleeps <ms> after every <n> units */
+    if (sscanf(s, "csleep:%d:%lf", &c->csleep_n, &c->csleep_ms) == 2 && c->csleep_n > 0) { c->base = 1; return 0; }
     return -1;
 }
 
@@ -210,6 +221,7 @@ int main(int argc, char **argv)
         if (tm > 0.3) { a_passes = (long)(a_passes * active_s / tm + 0.5); if (a_passes < 1) a_passes = 1; break; }
         a_passes *= tm > 0.01 ? (long)(0.5 / tm) + 1 : 20;
     }
+    if (!rank) printf("waitloop: timer slack %d ns (PR_GET_TIMERSLACK, main thread)\n", prctl(PR_GET_TIMERSLACK, 0, 0, 0, 0));
     if (!rank) printf("waitloop: kernel %s, %d ranks, units %.0f (%.3f ms/unit, comp %.2f s), active %ld x %zu MiB memcpy (~%.2f s), wait %.2f s\n",
                       kname, np, units, tu * 1e3, comp_s, a_passes, buf_bytes >> 20, active_s, wait_s);
 
@@ -233,7 +245,22 @@ int main(int argc, char **argv)
                 MPI_Barrier(MPI_COMM_WORLD);
                 double comp = 0; tstat s = {0};
                 if (ph != 2) bg_start();
-                if (ph != 0) { double t0 = mono(); kernel_run(k, units); comp = mono() - t0; seen_main_cpu = sched_getcpu(); }
+                double cslept = 0;
+                if (ph != 0 && c.csleep_n > 0) {
+                    double t0 = mono(), left = units;
+                    while (left > 0.5) {
+                        double n = left < c.csleep_n ? left : c.csleep_n;
+                        kernel_run(k, n); left -= n;
+                        if (left > 0.5) {
+                            double z0 = mono();
+                            struct timespec r = {(time_t)(c.csleep_ms / 1e3), (long)(fmod(c.csleep_ms, 1e3) * 1e6)};
+                            clock_nanosleep(CLOCK_MONOTONIC, 0, &r, NULL);
+                            cslept += mono() - z0;
+                        }
+                    }
+                    comp = mono() - t0 - cslept; s.sleep = cslept; s.loops = (long)(units / c.csleep_n);
+                    seen_main_cpu = sched_getcpu();
+                } else if (ph != 0) { double t0 = mono(); kernel_run(k, units); comp = mono() - t0; seen_main_cpu = sched_getcpu(); }
                 if (ph != 2) s = bg_join();
                 double v[10] = {comp, s.a_wall, s.a_cpu, s.w_wall, s.w_cpu, s.poll, s.sleep, (double)s.loops,
                                 s.poll + s.sleep > 0 ? s.poll / (s.poll + s.sleep) : 0, s.w_wall > 0 ? s.w_cpu / s.w_wall : 0};
@@ -243,9 +270,10 @@ int main(int argc, char **argv)
                 if (!rank) {
                     for (int i = 0; i < 10; i++) sum[i] /= np;
                     const char *phs[] = {"thread", "combined", "alone"};
-                    const char *md = c.base ? "base" : c.mode == W_NONE ? "none" : c.mode == W_BLOCK ? "block" : "poll";
+                    const char *md = c.csleep_n ? "csleep" : c.base ? "base" : c.mode == W_NONE ? "none" : c.mode == W_BLOCK ? "block" : c.mode == W_YIELD ? "yield" : "poll";
                     fprintf(f, "%s,%s,%d,%s,%s,%g,%g,%s,%d,%.0f,%ld,%g,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.1f,%.4f,%.4f,%.6f\n",
-                            tag, kname, np, c.name, md, c.period_us, c.mode == W_POLL ? c.duty : (c.mode == W_BLOCK ? 0 : -1),
+                            tag, kname, np, c.name, md, c.csleep_n ? c.csleep_n : c.period_us,
+                            c.csleep_n ? c.csleep_ms : c.mode == W_POLL ? c.duty : c.mode == W_YIELD ? 1 : (c.mode == W_BLOCK ? 0 : -1),
                             phs[ph], st, ph ? units : 0, a_passes, c.mode == W_NONE ? 0 : wait_s, sum[0], ph ? cmax : 0,
                             sum[1], sum[2], sum[3], sum[4], sum[5], sum[6], sum[7], sum[8], sum[9], sum[2] + sum[4]);
                     fflush(f);

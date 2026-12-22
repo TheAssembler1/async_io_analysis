@@ -85,6 +85,41 @@ kernel. So the slowdown is linear in the measured `d`, and slope / intercept = W
 - Order: spin (`0 0`) > `0 10` > `0 100` > `0 1000`.
 - The spin case should cost about half the overlapped time (shared core), not all of it.
 
+## Follow-up job: predictions written before it ran (2026-12-22, after the first sweep, job 63667134)
+
+The coordinator and a pilot asked for more cases. Three competing forms for the wait loss
+`L = (slowdown - slowdown with A only) / W`, the part of W that compute loses. Here `d` is measured
+with the waiter alone; `t_p` and `t_z` are the poll and sleep time per loop.
+
+- **P1** (= H0, Eq. 2): `L = s_a * d`, one `s_a` per placement and kernel.
+- **P2** (= H1): `L = min(d, 0.5)` (CFS fair share on a shared core).
+- **P3** (the paper's current form): `L = s_a * d'`, with `d' = t_p / (t_p + (1 - s_a) * t_z)`.
+
+Each is fitted and reported per placement and poll length. The waiter's CPU share during the
+overlap (`w_cpu / W`) is reported next to them.
+
+What the first sweep (below) says for the follow-up:
+
+- On a shared core I expect P2 (and the CPU share) to win for short polls.
+- For long polls (2 and 10 ms, longer than the CFS wakeup granularity) I expect the loss to fall
+  towards `d / (1 + d)`: the pilot found this, since a long poll is preempted and shares the core.
+- On SMT I expect P1 and P3 to fit with `s_a` ≈ 0.2 for DGEMM and ≈ 0 for STREAM.
+- Spin with `sched_yield` should cost less than pure spin on a shared core, near 0. A yield
+  gives the CPU to the compute thread whenever it is runnable.
+- STREAM control with no waiter: the compute itself sleeps 4 ms after every N units. This
+  measures the cost of interruption alone (cache and TLB refill, wakeup), with the sleep time
+  taken out. I expect it to be small: under 2% of compute.
+
+Follow-up cases:
+
+- Poll lengths `t_p` = 20 µs, 200 µs, 2 ms and 10 ms, with d = 0.3, 0.4, 0.5, 0.6 and 0.7.
+- Spin with `sched_yield`, plus pure spin again.
+- Compute-sleep controls: `csleep:N:4`.
+- Kernels DGEMM and STREAM; placements shared and SMT (reserved costs ~0 in the first sweep).
+- 6 steps (steady 2..5), 3 repeats, the 2nd in reverse order.
+- The job logs `uname -r`, `/proc/sys/kernel/sched_*`, the readable parts of
+  `/sys/kernel/debug/sched`, and the timer slack (`PR_GET_TIMERSLACK`).
+
 ## Results
 
 (added after the runs)
