@@ -12,6 +12,11 @@
  *   every K steps (s+1 % K == 0):
  *           wait for the previous checkpoint (async), gpu_d2h(out) -> datamove,
  *           write checkpoint (async: issue only; sync: blocking)
+ *   extra copy (--xcopy-frac F > 0): H2D + D2H round trips of host buffers
+ *           sized so that the copy alone takes F x standalone compute; timed
+ *           with device events (xcopy_h2d_s, xcopy_d2h_s), standalone time
+ *           xcopy_alone_s.  Measures how background I/O slows copies the
+ *           application makes every step.
  *   barrier (stands in for the data-parallel gradient allreduce)
  *
  * The dataset follows DLIO's HDF5 layout (default: one file per sample with
@@ -154,11 +159,12 @@ static void usage(void)
             "  [--data-dir path (dataset; default --dir)]\n"
             "  [--csv file] [--steps-csv file] [--config-id id] [--alone-reps n=3] [--warmup s]\n"
             "  [--layout fpp|shared (HDF5: file per sample as DLIO, or one shared file)]\n"
-            "  [--no-fsync] [--reuse] [--gen-only] [--ranks-csv file]\n");
+            "  [--no-fsync] [--reuse] [--gen-only] [--ranks-csv file]\n"
+            "  [--xcopy-frac F (extra H2D+D2H per step = F x standalone compute; default 0 = none)]\n");
 }
 
 typedef struct {
-    double comp, alone, issue, wait, dm, dm_alone, h2d, d2h, kern, sync, step, bytes;
+    double comp, alone, issue, wait, dm, dm_alone, h2d, d2h, kern, sync, step, bytes, xh2d, xd2h, xalone;
 } step_rec;
 #define NREC (sizeof(step_rec) / sizeof(double))
 
@@ -174,14 +180,14 @@ int main(int argc, char **argv)
                *steps_csv = NULL, *ranks_csv = NULL, *config_id = "", *mem = "explicit", *hostwait = "spin", *layout = "fpp", *data_dir = NULL;
     long long sample_bytes = 0;
     int batch = 0, steps = 10, ckpt_every = 2, alone_reps = 3, dsb = 0, durable = 1, reuse = 0, gen_only = 0;
-    double ckpt_mib = 1024, tcomp = -1, units = -1, warmup = -1;
+    double ckpt_mib = 1024, tcomp = -1, units = -1, warmup = -1, xcopy_frac = 0;
     static struct option opts[] = {
         {"io", 1, 0, 'i'}, {"mode", 1, 0, 'm'}, {"workload", 1, 0, 'w'}, {"sample-bytes", 1, 0, 'S'},
         {"batch", 1, 0, 'B'}, {"steps", 1, 0, 's'}, {"ckpt-every", 1, 0, 'K'}, {"ckpt-mib", 1, 0, 'C'},
         {"tcomp", 1, 0, 't'}, {"units", 1, 0, 'u'}, {"mem", 1, 0, 'M'}, {"host-wait", 1, 0, 'H'},
         {"dataset-batches", 1, 0, 'D'}, {"dir", 1, 0, 'd'}, {"csv", 1, 0, 'c'}, {"steps-csv", 1, 0, 'p'},
         {"config-id", 1, 0, 'g'}, {"alone-reps", 1, 0, 'a'}, {"warmup", 1, 0, 'W'},
-        {"layout", 1, 0, 'L'}, {"data-dir", 1, 0, 'E'}, {"no-fsync", 0, 0, 'n'}, {"reuse", 0, 0, 'r'}, {"gen-only", 0, 0, 'G'}, {"ranks-csv", 1, 0, 'R'}, {0, 0, 0, 0}};
+        {"layout", 1, 0, 'L'}, {"data-dir", 1, 0, 'E'}, {"no-fsync", 0, 0, 'n'}, {"reuse", 0, 0, 'r'}, {"gen-only", 0, 0, 'G'}, {"ranks-csv", 1, 0, 'R'}, {"xcopy-frac", 1, 0, 'X'}, {0, 0, 0, 0}};
     for (int o; (o = getopt_long(argc, argv, "", opts, NULL)) != -1;) {
         switch (o) {
         case 'i': io_name = optarg; break;
@@ -209,6 +215,7 @@ int main(int argc, char **argv)
         case 'r': reuse = 1; break;
         case 'G': gen_only = 1; break;
         case 'R': ranks_csv = optarg; break;
+        case 'X': xcopy_frac = atof(optarg); break;
         default: if (!rank) usage(); MPI_Abort(MPI_COMM_WORLD, 1);
         }
     }
@@ -329,6 +336,38 @@ int main(int argc, char **argv)
         fprintf(stderr, "[gpu_dlio] units=%.0f compute_alone=%.4f kernel_alone=%.4f h2d_alone=%.4f d2h_alone=%.4f\n",
                 units, comp_alone, kern_alone, h2d_alone, d2h_alone);
 
+    /* ---- extra per-step copy (--xcopy-frac): chunks of up to batch_bytes, each an
+     * H2D of the consumed batch buffer and a D2H into its own pinned buffer ---- */
+    size_t xchunk = c.batch_bytes, xbytes = 0;
+    void *xbuf = NULL;
+    double xcopy_alone = 0;
+    if (xcopy_frac > 0 && mem_mode == GPU_MEM_EXPLICIT) {
+        xbuf = gpu_host_alloc(xchunk);
+        if (!xbuf) MPI_Abort(MPI_COMM_WORLD, 3);
+        double pair = 0;
+        for (int r = 0; r < 3; r++) {
+            MPI_Barrier(MPI_COMM_WORLD);
+            pair += max_over(gpu_h2d(hbuf[0], xchunk) + gpu_d2h(xbuf, xchunk), MPI_COMM_WORLD) / 3;
+        }
+        xbytes = pair > 0 ? (size_t)(xcopy_frac * comp_alone / pair * (double)xchunk) : 0;
+        MPI_Bcast(&xbytes, sizeof xbytes, MPI_BYTE, 0, MPI_COMM_WORLD);
+        for (int r = 0; r < alone_reps; r++) {
+            MPI_Barrier(MPI_COMM_WORLD);
+            double xs = 0;
+            for (size_t done = 0; done < xbytes; done += xchunk) {
+                size_t b = xbytes - done < xchunk ? xbytes - done : xchunk;
+                xs += gpu_h2d(hbuf[r & 1], b) + gpu_d2h(xbuf, b);
+            }
+            xcopy_alone += max_over(xs, MPI_COMM_WORLD) / (alone_reps > 0 ? alone_reps : 1);
+        }
+        if (!rank)
+            fprintf(stderr, "[gpu_dlio] xcopy: frac=%.3f bytes=%.1f MiB pair(%.0f MiB)=%.4f alone=%.4f (%.1f%% of compute)\n",
+                    xcopy_frac, xbytes / 1048576.0, xchunk / 1048576.0, pair, xcopy_alone,
+                    comp_alone > 0 ? 100 * xcopy_alone / comp_alone : 0);
+    } else if (xcopy_frac > 0 && !rank) {
+        fprintf(stderr, "[gpu_dlio] WARNING: --xcopy-frac needs --mem explicit; no extra copy\n");
+    }
+
     /* ---- timed loop ---- */
     double t_open = dl_now();
     if (io->open(&c)) {
@@ -402,6 +441,12 @@ int main(int argc, char **argv)
         cs_step = cs_c1;
         R->alone = comp_alone;
         R->dm_alone = h2d_alone;
+        R->xalone = xcopy_alone;
+        for (size_t done = 0; done < xbytes; done += xchunk) {
+            size_t b = xbytes - done < xchunk ? xbytes - done : xchunk;
+            R->xh2d += gpu_h2d(hbuf[slot], b); /* batch s was consumed by the kernel above */
+            R->xd2h += gpu_d2h(xbuf, b);
+        }
 
         if (ck) {
             t = dl_now();
@@ -475,6 +520,11 @@ int main(int argc, char **argv)
     double *byt = malloc(steps * sizeof *byt), *bsum = malloc(steps * sizeof *bsum);
     for (int s = 0; s < steps; s++) byt[s] = rec[s].bytes;
     MPI_Reduce(rec, mx, (int)(steps * NREC), MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    /* extra copy per step: max over ranks of each rank's H2D + D2H sum */
+    double *xloc = malloc(steps * sizeof *xloc), *rec_x = calloc(steps, sizeof *rec_x);
+    for (int s = 0; s < steps; s++) xloc[s] = rec[s].xh2d + rec[s].xd2h;
+    MPI_Reduce(xloc, rec_x, steps, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    free(xloc);
     MPI_Reduce(byt, bsum, steps, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
     double tf_max, total_max, open_max;
     int bad_sum = 0;
@@ -533,14 +583,15 @@ int main(int argc, char **argv)
                 fprintf(f, "step,rank_max_compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes,"
                            "datamove_alone_s,h2d_s,d2h_s,kernel_s,sync_s,step_s,ckpt");
                 for (int j = 0; j < nsv; j++) fprintf(f, ",%s", svn[j]);
-                fprintf(f, ",counters\n");
+                fprintf(f, ",xcopy_s,xcopy_h2d_s,xcopy_d2h_s,xcopy_alone_s,counters\n");
                 for (int s = 0; s < steps; s++) {
                     fprintf(f, "%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.0f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d", s, mx[s].comp,
                             mx[s].alone, mx[s].issue, mx[s].wait, mx[s].dm, bsum[s], mx[s].dm_alone, mx[s].h2d,
                             mx[s].d2h, mx[s].kern, mx[s].sync, mx[s].step,
                             ckpt_every > 0 && (s + 1) % ckpt_every == 0);
                     for (int j = 0; j < nsv; j++) { fputc(',', f); mt_put(f, svn[j], SV(s, j)); }
-                    fprintf(f, ",%s\n", ctr_status());
+                    fprintf(f, ",%.6f,%.6f,%.6f,%.6f,%s\n", rec_x[s], mx[s].xh2d, mx[s].xd2h, mx[s].xalone,
+                            ctr_status());
                 }
                 fclose(f);
             }
@@ -562,7 +613,7 @@ int main(int argc, char **argv)
                        "bad_samples,dot");
         if (new_file) {
             for (int i = 0; i < nsum; i++) fprintf(f, ",%s", sumcols[i]);
-            fprintf(f, ",counters\n");
+            fprintf(f, ",xcopy_frac,xcopy_mib,xcopy_alone_s,xcopy_s,xcopy_h2d_s,xcopy_d2h_s,counters\n");
         }
         if (f) {
             fprintf(f, "%s,%s,%s,%s,%s,%s,%s,%s,%d,%d,%d,%zu,%d,%.2f,%d,%d,%.1f,%d,%.4f,%.6g,"
@@ -583,7 +634,12 @@ int main(int argc, char **argv)
                 mt_put(f, sumcols[i], mt_mean(col, steps, 1));
             }
             free(col);
-            fprintf(f, ",%s\n", ctr_status());
+            /* extra copy: mean over steps 1.. (step 0 = warm-up), as the root-cause columns */
+            double xs = 0, xh = 0, xd = 0;
+            for (int s = 1; s < steps; s++) { xs += rec_x[s]; xh += mx[s].xh2d; xd += mx[s].xd2h; }
+            int ns = steps > 1 ? steps - 1 : 1;
+            fprintf(f, ",%.3f,%.1f,%.6f,%.6f,%.6f,%.6f,%s\n", xcopy_frac, xbytes / 1048576.0, xcopy_alone, xs / ns,
+                    xh / ns, xd / ns, ctr_status());
             if (csv) fclose(f);
         }
         fprintf(stderr,
@@ -602,6 +658,8 @@ int main(int argc, char **argv)
     gpu_host_free(hbuf[0]);
     gpu_host_free(hbuf[1]);
     gpu_host_free(cbuf);
+    if (xbuf) gpu_host_free(xbuf);
+    free(rec_x);
     gpu_bs_teardown();
     free(rec);
     free(mx);
