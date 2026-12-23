@@ -1,0 +1,8 @@
+ 625939 sched_yield
+  14063 process_vm_readv
+    630 openat
+    233 read
+    224 close
+      5 clock_nanosleep
+      3 futex
+      1 +++

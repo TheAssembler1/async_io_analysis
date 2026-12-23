@@ -1,0 +1,44 @@
+diff --git a/Source/Diagnostics/WarpXOpenPMD.cpp b/Source/Diagnostics/WarpXOpenPMD.cpp
+index cbcc8c1..3d7d0ce 100644
+--- a/Source/Diagnostics/WarpXOpenPMD.cpp
++++ b/Source/Diagnostics/WarpXOpenPMD.cpp
+@@ -571,6 +571,9 @@ WarpXOpenPMDPlot::Init (openPMD::Access access, bool isBTD)
+     // close a previously open series before creating a new one
+     // see ADIOS1 limitation: https://github.com/openPMD/openPMD-api/pull/686
+     if ( m_Encoding == openPMD::IterationEncoding::fileBased ) {
++        // aio_bench: destroying the previous Series waits for its pending
++        // asynchronous HDF5 operations (openPMD-api aio_bench patch)
++        ABLASTR_PROFILE("WarpXOpenPMDPlot::Init::CloseSeries()");
+         m_Series = nullptr;
+     } else if ( m_Series != nullptr ) {
+         return;
+@@ -1729,7 +1732,11 @@ WarpXOpenPMDPlot::WriteOpenPMDFieldsAll ( //const std::string& filename,
+            }
+         } // icomp store loop
+ #ifdef AMREX_USE_GPU
+-        amrex::Gpu::streamSynchronize();
++        {
++            // aio_bench: completion of the asynchronous device-to-host copies
++            ABLASTR_PROFILE("WarpXOpenPMDPlot::WriteOpenPMDFields::D2H_sync()");
++            amrex::Gpu::streamSynchronize();
++        }
+ #endif
+         // Flush data to disk after looping over all components
+         this->seriesFlush(isBTD);
+diff --git a/Source/WarpX.cpp b/Source/WarpX.cpp
+index d750a13..024e54a 100644
+--- a/Source/WarpX.cpp
++++ b/Source/WarpX.cpp
+@@ -328,7 +328,11 @@ WarpX::ResetInstance ()
+ void
+ WarpX::Finalize()
+ {
+-    WarpX::ResetInstance();
++    {
++        // aio_bench: destroying the diagnostics drains pending asynchronous output
++        ABLASTR_PROFILE("WarpX::Finalize()");
++        WarpX::ResetInstance();
++    }
+ 
+     // Clear all of the warning messages
+     ablastr::warn_manager::WMClear();

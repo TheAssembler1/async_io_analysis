@@ -1,0 +1,800 @@
+diff --git a/src/AioStepLog.h b/src/AioStepLog.h
+new file mode 100644
+index 00000000..c152fe7e
+--- /dev/null
++++ b/src/AioStepLog.h
+@@ -0,0 +1,131 @@
++// AioStepLog.h -- per-output-step timing log for the async I/O study
++// (bench/apps/sw4 in the async_io_analysis repo). Header-only, MPI only.
++//
++// Enabled when AIO_SW4_STEPS_CSV=<path> is set. A row is closed every
++// AIO_SW4_INTERVAL time steps (cycle % interval == 0); run.sh sets it to the
++// checkpoint cycleInterval so rows coincide with output steps (a run without
++// output, used for compute_alone_s, still produces rows).
++//
++// Columns (bench/DESIGN.md): step,rank_max_compute_s,compute_alone_s,
++//   io_issue_s,io_wait_s,datamove_s,bytes
++//   compute  = wall time of the interval minus time inside output calls
++//   io_issue = time inside output calls minus wait and data movement
++//              (checkpoint + images/ESSI + receiver flush); sync HDF5: all I/O
++//   io_wait  = H5ESwait that completed THIS row's checkpoint (measured at the
++//              next checkpoint or at the end of the run)
++//   datamove = GPU->host migration + host packing (+ host->GPU prefetch back)
++//   bytes    = checkpoint bytes, summed over ranks
++// Times are maxima over ranks (per column independently). compute_alone_s is
++// left empty here; run.sh fills it from the no-output baseline run.
++// A restart run writes one row with step=0: compute = setup work that ran
++// while the restart read was in flight, issue/wait/datamove of the read.
++#ifndef SW4_AIO_STEP_LOG_H
++#define SW4_AIO_STEP_LOG_H
++
++#include <mpi.h>
++
++#include <cstdio>
++#include <cstdlib>
++#include <string>
++#include <vector>
++
++namespace aio {
++
++struct StepRow {
++  int step;
++  double compute, issue, wait, datamove, bytes;
++};
++
++class StepLog {
++ public:
++  static StepLog& get() {
++    static StepLog L;
++    return L;
++  }
++  bool enabled() const { return m_enabled; }
++
++  void start(double now) {
++    m_t0 = now;
++    m_excl = 0;
++  }
++  // Time spent in output calls during the current interval.
++  void add_io(double total, double datamove, double wait_prev, size_t bytes) {
++    m_excl += total;
++    m_dm += datamove;
++    m_issue += total - datamove - wait_prev;
++    m_bytes += (double)bytes;
++    // the wait completes the previous row's checkpoint
++    if (!m_rows.empty())
++      m_rows.back().wait += wait_prev;
++    else
++      m_issue += wait_prev;  // nothing outstanding: count as issue
++  }
++  void maybe_close(int cycle, double now) {
++    if (!m_enabled || m_interval <= 0 || cycle % m_interval != 0) return;
++    StepRow r{cycle, now - m_t0 - m_excl, m_issue, 0.0, m_dm, m_bytes};
++    m_rows.push_back(r);
++    m_issue = m_dm = m_bytes = 0;
++    start(now);
++  }
++  // Final H5ESwait at the end of the run belongs to the last row.
++  void final_wait(double w) {
++    if (!m_rows.empty()) m_rows.back().wait += w;
++  }
++  void mark_setup_start(double now) {
++    if (m_tsetup < 0) m_tsetup = now;
++  }
++  double setup_start() const { return m_tsetup; }
++  void restart_row(double compute, double issue, double wait, double dm,
++                   double bytes) {
++    m_rows.insert(m_rows.begin(), StepRow{0, compute, issue, wait, dm, bytes});
++  }
++
++  void write(MPI_Comm comm) {
++    if (!m_enabled) return;
++    int rank;
++    MPI_Comm_rank(comm, &rank);
++    int n = (int)m_rows.size(), nmin = 0;
++    MPI_Allreduce(&n, &nmin, 1, MPI_INT, MPI_MIN, comm);
++    std::vector<double> loc(4 * nmin), mx(4 * nmin), b(nmin), bs(nmin);
++    for (int i = 0; i < nmin; i++) {
++      loc[4 * i + 0] = m_rows[i].compute;
++      loc[4 * i + 1] = m_rows[i].issue;
++      loc[4 * i + 2] = m_rows[i].wait;
++      loc[4 * i + 3] = m_rows[i].datamove;
++      b[i] = m_rows[i].bytes;
++    }
++    MPI_Reduce(loc.data(), mx.data(), 4 * nmin, MPI_DOUBLE, MPI_MAX, 0, comm);
++    MPI_Reduce(b.data(), bs.data(), nmin, MPI_DOUBLE, MPI_SUM, 0, comm);
++    if (rank != 0) return;
++    FILE* f = fopen(m_path.c_str(), "w");
++    if (!f) {
++      perror(m_path.c_str());
++      return;
++    }
++    fprintf(f,
++            "step,rank_max_compute_s,compute_alone_s,io_issue_s,io_wait_s,"
++            "datamove_s,bytes\n");
++    for (int i = 0; i < nmin; i++)
++      fprintf(f, "%d,%.6f,,%.6f,%.6f,%.6f,%.0f\n", m_rows[i].step, mx[4 * i],
++              mx[4 * i + 1], mx[4 * i + 2], mx[4 * i + 3], bs[i]);
++    fclose(f);
++  }
++
++ private:
++  StepLog() {
++    const char* p = getenv("AIO_SW4_STEPS_CSV");
++    const char* iv = getenv("AIO_SW4_INTERVAL");
++    m_enabled = p != NULL && *p;
++    if (m_enabled) m_path = p;
++    m_interval = iv ? atoi(iv) : 0;
++  }
++  bool m_enabled = false;
++  int m_interval = 0;
++  std::string m_path;
++  std::vector<StepRow> m_rows;
++  double m_t0 = 0, m_excl = 0, m_issue = 0, m_dm = 0, m_bytes = 0;
++  double m_tsetup = -1;
++};
++
++}  // namespace aio
++#endif
+diff --git a/src/CheckPoint.C b/src/CheckPoint.C
+index cf7459aa..c6754b01 100644
+--- a/src/CheckPoint.C
++++ b/src/CheckPoint.C
+@@ -131,6 +131,22 @@ bool CheckPoint::do_restart() { return mDoRestart; }
+ //-----------------------------------------------------------------------
+ void CheckPoint::setup_sizes() {
+   if (mDoRestart || mDoCheckPointing) {
++    compute_windows();
++    setSteps(mEW->getNumberOfTimeSteps());
++    // tmp
++    if (mEW->proc_zero())
++      cout << "Checkpoint::setup_sizes: Calling define_pio()..." << endl;
++
++    define_pio();
++  }  // end if doRestart || doCheckpointing
++}
++
++//-----------------------------------------------------------------------
++// Local/global index windows of the checkpointed arrays. Depends only on the
++// grid decomposition, so it can be called before material setup (restart
++// prefetch, AIO benchmark).
++void CheckPoint::compute_windows() {
++  {
+     if (!m_winallocated) {
+       mWindow.resize(mEW->mNumberOfGrids);
+       mGlobalDims.resize(mEW->mNumberOfGrids);
+@@ -194,13 +210,7 @@ void CheckPoint::setup_sizes() {
+       // The 3D array is assumed to span the entire computational domain
+       m_ihavearray[g] = true;
+     }
+-    setSteps(mEW->getNumberOfTimeSteps());
+-    // tmp
+-    if (mEW->proc_zero())
+-      cout << "Checkpoint::setup_sizes: Calling define_pio()..." << endl;
+-
+-    define_pio();
+-  }  // end if doRestart || doCheckpointing
++  }
+ 
+   //   cout << "mwind = " << mWindow[0][4] << " " << mWindow[0][5] << endl;
+   //   cout << "globaldims = " << mGlobalDims[0][4] << " " << mGlobalDims[0][5]
+@@ -1101,20 +1111,67 @@ void CheckPoint::read_header_hdf5(hid_t fid, float_sw4& a_time, int& a_cycle) {
+ }
+ 
+ void CheckPoint::finalize_hdf5() {
++  double t0 = MPI_Wtime();
+ #ifdef USE_HDF5_ASYNC
+   size_t num_in_progress;
+   hbool_t op_failed;
+   int ret;
+   if (m_es_id > 0) {
+     ret = H5ESwait(m_es_id, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
+-    if (ret < 0) fprintf(stderr, "Error with H5ESwait!\n");
++    if (ret < 0 || op_failed) fprintf(stderr, "Error with H5ESwait!\n");
+     H5ESclose(m_es_id);
+     m_es_id = 0;
+   }
+ #endif
++  // The previous checkpoint's data is now on storage: release its buffers.
++  for (auto b : m_async_bufs) delete[] b;
++  m_async_bufs.clear();
++  aio_t_wait = MPI_Wtime() - t0;
+   return;
+ }
+ 
++//-----------------------------------------------------------------------
++// AIO benchmark: explicit unified-memory migration around checkpoint packing,
++// so that GPU->host (and back) data movement is timed separately from the
++// host-side packing and from the HDF5 calls. Sarray data lives in managed
++// memory (cudaMallocManaged via Umpire UM pool) on CUDA builds. On MI300A
++// (HIP, APU) host and device share HBM, so nothing is migrated.
++// AIO_SW4_PREFETCH=0 disables the explicit prefetches (pages then migrate on
++// demand inside extract_subarray and are still counted as data movement).
++// Dedicated communicator for HDF5 file access. With the async VOL, file
++// open/close (which MPI_Comm_dup the fapl communicator) and collective I/O run
++// in a background thread; they must not share MPI_COMM_WORLD with the
++// collectives the solver issues concurrently from the main thread. First call
++// is collective (all ranks call it from write/read/prefetch).
++static MPI_Comm aio_io_comm() {
++  static MPI_Comm c = MPI_COMM_NULL;
++  if (c == MPI_COMM_NULL) MPI_Comm_dup(MPI_COMM_WORLD, &c);
++  return c;
++}
++
++static bool aio_prefetch_enabled() {
++  static int on = -1;
++  if (on < 0) {
++    const char* e = getenv("AIO_SW4_PREFETCH");
++    on = (e == NULL || atoi(e) != 0) ? 1 : 0;
++  }
++  return on == 1;
++}
++static void aio_sarray_to_host(Sarray& a) {
++#if defined(ENABLE_CUDA)
++  if (aio_prefetch_enabled()) a.forceprefetch(cudaCpuDeviceId);
++#endif
++}
++static void aio_sarray_to_device(Sarray& a) {
++#if defined(ENABLE_CUDA)
++  if (aio_prefetch_enabled()) {
++    int dev = 0;
++    cudaGetDevice(&dev);
++    a.forceprefetch(dev);
++  }
++#endif
++}
++
+ void CheckPoint::create_hdf5_dset(hid_t fid, char* dset_name, hid_t dtype,
+                                   hid_t dspace, hid_t dcpl) {
+   hid_t dset;
+@@ -1144,6 +1201,81 @@ void CheckPoint::write_hdf5_dset(hid_t fid, char* dset_name, hid_t dtype,
+ #endif
+ }
+ 
++//-----------------------------------------------------------------------
++void CheckPoint::pack_checkpoint(std::vector<Sarray>& a_Um,
++                                 std::vector<Sarray>& a_U,
++                                 std::vector<Sarray*>& a_AlphaVEm,
++                                 std::vector<Sarray*>& a_AlphaVE,
++                                 std::vector<float_sw4*>& bufs,
++                                 std::vector<std::string>& names,
++                                 std::vector<int>& bgrid) {
++  for (int g = 0; g < mEW->mNumberOfGrids; g++) {
++    size_t npts = (size_t)3 * (mWindow[g][1] - mWindow[g][0] + 1) *
++                  (mWindow[g][3] - mWindow[g][2] + 1) *
++                  (mWindow[g][5] - mWindow[g][4] + 1);
++    std::vector<Sarray*> arrs;
++    std::vector<std::string> nm;
++    arrs.push_back(&a_Um[g]);
++    nm.push_back("Um" + std::to_string(g));
++    arrs.push_back(&a_U[g]);
++    nm.push_back("U" + std::to_string(g));
++    for (int m = 0; m < mEW->getNumberOfMechanisms(); m++) {
++      arrs.push_back(&a_AlphaVEm[g][m]);
++      nm.push_back("VEM" + std::to_string(g) + "_m" + std::to_string(m));
++      arrs.push_back(&a_AlphaVE[g][m]);
++      nm.push_back("VE" + std::to_string(g) + "_m" + std::to_string(m));
++    }
++    for (auto a : arrs) aio_sarray_to_host(*a);
++    SYNC_DEVICE;
++    for (size_t i = 0; i < arrs.size(); i++) {
++      float_sw4* buf = new float_sw4[npts];
++      if (m_kji_order)
++        arrs[i]->extract_subarrayIK(mWindow[g][0], mWindow[g][1], mWindow[g][2],
++                                    mWindow[g][3], mWindow[g][4], mWindow[g][5],
++                                    buf);
++      else
++        arrs[i]->extract_subarray(mWindow[g][0], mWindow[g][1], mWindow[g][2],
++                                  mWindow[g][3], mWindow[g][4], mWindow[g][5],
++                                  buf);
++      bufs.push_back(buf);
++      names.push_back(nm[i]);
++      bgrid.push_back(g);
++    }
++    for (auto a : arrs) aio_sarray_to_device(*a);
++  }
++  SYNC_DEVICE;
++}
++
++//-----------------------------------------------------------------------
++void CheckPoint::scatter_restart(std::vector<Sarray>& a_Um,
++                                 std::vector<Sarray>& a_U,
++                                 std::vector<Sarray*>& a_AlphaVEm,
++                                 std::vector<Sarray*>& a_AlphaVE) {
++  size_t k = 0;
++  for (int g = 0; g < mEW->mNumberOfGrids; g++) {
++    std::vector<Sarray*> arrs;
++    arrs.push_back(&a_Um[g]);
++    arrs.push_back(&a_U[g]);
++    for (int m = 0; m < mEW->getNumberOfMechanisms(); m++) {
++      arrs.push_back(&a_AlphaVEm[g][m]);
++      arrs.push_back(&a_AlphaVE[g][m]);
++    }
++    for (auto a : arrs) {
++      float_sw4* buf = m_rd_bufs[k++];
++      if (m_kji_order)
++        a->insert_subarrayIK(mWindow[g][0], mWindow[g][1], mWindow[g][2],
++                             mWindow[g][3], mWindow[g][4], mWindow[g][5], buf);
++      else
++        a->insert_subarray(mWindow[g][0], mWindow[g][1], mWindow[g][2],
++                           mWindow[g][3], mWindow[g][4], mWindow[g][5], buf);
++      aio_sarray_to_device(*a);
++      delete[] buf;
++    }
++  }
++  SYNC_DEVICE;
++  m_rd_bufs.clear();
++}
++
+ //-----------------------------------------------------------------------
+ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+                                        vector<Sarray>& a_Um,
+@@ -1176,9 +1308,9 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+     std::cout << "Writing checkpoint to file " << s.str() << std::endl;
+ 
+   fapl = H5Pcreate(H5P_FILE_ACCESS);
+-#ifdef USE_HDF5_ASYNC
+-  if (m_es_id > 0) finalize_hdf5();
+-#endif
++  // Wait for (and release) the previous checkpoint; sets aio_t_wait.
++  finalize_hdf5();
++  const double t_after_wait = MPI_Wtime();
+ 
+   // Each rank writes its data to its own dataset
+   dcpl = H5Pcreate(H5P_DATASET_CREATE);
+@@ -1291,13 +1423,28 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+ 
+   H5Pset_alignment(fapl, 65536, alignment);
+   H5Pset_libver_bounds(fapl, H5F_LIBVER_LATEST, H5F_LIBVER_LATEST);
+-  H5Pset_fapl_mpio(fapl, MPI_COMM_WORLD, MPI_INFO_NULL);
++  H5Pset_fapl_mpio(fapl, aio_io_comm(), MPI_INFO_NULL);
+   H5Pset_all_coll_metadata_ops(fapl, 1);
+   H5Pset_coll_metadata_write(fapl, 1);
+ 
+   dxpl = H5Pcreate(H5P_DATASET_XFER);
+   H5Pset_dxpl_mpio(dxpl, H5FD_MPIO_COLLECTIVE);
+ 
++  // ---- data movement + packing (timed as datamove_s) ----
++  // One host buffer per dataset; buffers stay alive until the next
++  // finalize_hdf5() (H5ESwait), so the async VOL never reads freed/reused
++  // memory (the original code reused/deleted one buffer right after
++  // H5Dwrite_async).
++  double t_dm0 = MPI_Wtime();
++  std::vector<float_sw4*> bufs;
++  std::vector<std::string> names;
++  std::vector<int> bgrid;
++  pack_checkpoint(a_Um, a_U, a_AlphaVEm, a_AlphaVE, bufs, names, bgrid);
++  SYNC_DEVICE;
++  aio_t_datamove = MPI_Wtime() - t_dm0;
++
++  // ---- HDF5 issue (io_issue_s = everything after the wait except the
++  //      packing above; in sync mode this is the whole write) ----
+ #ifdef USE_HDF5_ASYNC
+   if (m_es_id == 0) m_es_id = H5EScreate();
+   fid = H5Fopen_async(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl,
+@@ -1306,68 +1453,18 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+   fid = H5Fopen(const_cast<char*>(s.str().c_str()), H5F_ACC_RDWR, fapl);
+ #endif
+ 
+-  // Start write
+-  for (int g = 0; g < mEW->mNumberOfGrids; g++) {
++  aio_bytes = 0;
++  for (size_t i = 0; i < bufs.size(); i++) {
++    int g = bgrid[i];
+     mspace = H5Screate_simple(1, &npts[g], NULL);
+     mydspace = H5Screate_simple(1, &total[g], NULL);
+     H5Sselect_hyperslab(mydspace, H5S_SELECT_SET, &myoff[g], NULL, &npts[g],
+                         NULL);
+-
+-    // allocate local buffer array
+-    float_sw4* doubleField = new float_sw4[npts[g]];
+-
+-    if (m_kji_order)
+-      a_Um[g].extract_subarrayIK(mWindow[g][0], mWindow[g][1], mWindow[g][2],
+-                                 mWindow[g][3], mWindow[g][4], mWindow[g][5],
+-                                 doubleField);
+-    else
+-      a_Um[g].extract_subarray(mWindow[g][0], mWindow[g][1], mWindow[g][2],
+-                               mWindow[g][3], mWindow[g][4], mWindow[g][5],
+-                               doubleField);
+-
+-    sprintf(dset_name, "Um%d", g);
+-    write_hdf5_dset(fid, dset_name, dtype, mspace, mydspace, dxpl, doubleField);
+-
+-    if (m_kji_order)
+-      a_U[g].extract_subarrayIK(mWindow[g][0], mWindow[g][1], mWindow[g][2],
+-                                mWindow[g][3], mWindow[g][4], mWindow[g][5],
+-                                doubleField);
+-    else
+-      a_U[g].extract_subarray(mWindow[g][0], mWindow[g][1], mWindow[g][2],
+-                              mWindow[g][3], mWindow[g][4], mWindow[g][5],
+-                              doubleField);
+-    sprintf(dset_name, "U%d", g);
+-    write_hdf5_dset(fid, dset_name, dtype, mspace, mydspace, dxpl, doubleField);
+-
+-    for (int m = 0; m < mEW->getNumberOfMechanisms(); m++) {
+-      if (m_kji_order)
+-        a_AlphaVEm[g][m].extract_subarrayIK(
+-            mWindow[g][0], mWindow[g][1], mWindow[g][2], mWindow[g][3],
+-            mWindow[g][4], mWindow[g][5], doubleField);
+-      else
+-        a_AlphaVEm[g][m].extract_subarray(
+-            mWindow[g][0], mWindow[g][1], mWindow[g][2], mWindow[g][3],
+-            mWindow[g][4], mWindow[g][5], doubleField);
+-      sprintf(dset_name, "VEM%d_m%d", g, m);
+-      write_hdf5_dset(fid, dset_name, dtype, mspace, mydspace, dxpl,
+-                      doubleField);
+-
+-      if (m_kji_order)
+-        a_AlphaVE[g][m].extract_subarrayIK(
+-            mWindow[g][0], mWindow[g][1], mWindow[g][2], mWindow[g][3],
+-            mWindow[g][4], mWindow[g][5], doubleField);
+-      else
+-        a_AlphaVE[g][m].extract_subarray(
+-            mWindow[g][0], mWindow[g][1], mWindow[g][2], mWindow[g][3],
+-            mWindow[g][4], mWindow[g][5], doubleField);
+-      sprintf(dset_name, "VE%d_m%d", g, m);
+-      write_hdf5_dset(fid, dset_name, dtype, mspace, mydspace, dxpl,
+-                      doubleField);
+-    }
++    snprintf(dset_name, sizeof(dset_name), "%s", names[i].c_str());
++    write_hdf5_dset(fid, dset_name, dtype, mspace, mydspace, dxpl, bufs[i]);
++    aio_bytes += (size_t)npts[g] * sizeof(float_sw4);
+     H5Sclose(mspace);
+     H5Sclose(mydspace);
+-
+-    delete[] doubleField;
+   }
+ 
+   delete[] npts;
+@@ -1380,10 +1477,13 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+ 
+ #ifdef USE_HDF5_ASYNC
+   H5Fclose_async(fid, m_es_id);
++  for (auto b : bufs) m_async_bufs.push_back(b);
+ #else
+   H5Fclose(fid);
++  for (auto b : bufs) delete[] b;
+ #endif
+   etime = MPI_Wtime();
++  aio_t_issue = (etime - t_after_wait) - aio_t_datamove;
+ 
+   if (myrank == 0)
+     std::cout << "Written checkpoint, " << etime - stime << " seconds"
+@@ -1391,6 +1491,94 @@ void CheckPoint::write_checkpoint_hdf5(float_sw4 a_time, int a_cycle,
+ 
+ }  // end write_checkpoint_hdf5()
+ 
++//-----------------------------------------------------------------------
++// AIO benchmark: issue all restart dataset reads (H5Dread_async) into host
++// staging buffers. Called from EW::setupRun() before material setup, so the
++// read overlaps mesh/material setup when the async VOL is active (with the
++// native VOL the _async calls run synchronously and nothing overlaps).
++// read_checkpoint_hdf5() waits on the event set and scatters the buffers.
++void CheckPoint::prefetch_restart_hdf5() {
++  if (!mDoRestart || !mUseHDF5 || m_rd_prefetched) return;
++  const char* e = getenv("AIO_SW4_RESTART_PREFETCH");
++  if (e != NULL && atoi(e) == 0) return;
++  double t0 = MPI_Wtime();
++  aio_bytes = 0;
++  int myrank, nrank;
++  MPI_Comm_rank(MPI_COMM_WORLD, &myrank);
++  MPI_Comm_size(MPI_COMM_WORLD, &nrank);
++  compute_windows();
++
++  std::stringstream s;
++  if (mRestartPathSet)
++    s << mRestartPath << "/";
++  else if (mEW->getPath() != "./")
++    s << mEW->getPath();
++  s << mRestartFile;
++  if (myrank == 0)
++    std::cout << "Prefetching checkpoint (async read) from " << s.str()
++              << std::endl;
++
++  hid_t fapl = H5Pcreate(H5P_FILE_ACCESS);
++  H5Pset_fapl_mpio(fapl, aio_io_comm(), MPI_INFO_NULL);
++  H5Pset_all_coll_metadata_ops(fapl, 1);
++  H5Pset_coll_metadata_write(fapl, 1);
++  hid_t dxpl = H5Pcreate(H5P_DATASET_XFER);
++  H5Pset_dxpl_mpio(dxpl, H5FD_MPIO_COLLECTIVE);
++  hid_t dtype = (m_double ? H5T_NATIVE_DOUBLE : H5T_NATIVE_FLOAT);
++#ifdef USE_HDF5_ASYNC
++  m_es_rd = H5EScreate();
++  hid_t fid = H5Fopen_async(s.str().c_str(), H5F_ACC_RDONLY, fapl, m_es_rd);
++#else
++  hid_t fid = H5Fopen(s.str().c_str(), H5F_ACC_RDONLY, fapl);
++#endif
++  int nmech = mEW->getNumberOfMechanisms();
++  for (int g = 0; g < mEW->mNumberOfGrids; g++) {
++    hsize_t npts = (hsize_t)(mWindow[g][1] - mWindow[g][0] + 1) *
++                   (mWindow[g][3] - mWindow[g][2] + 1) *
++                   (mWindow[g][5] - mWindow[g][4] + 1) * 3;
++    hsize_t myoff = 0, total;
++    MPI_Exscan(&npts, &myoff, 1, MPI_LONG_LONG_INT, MPI_SUM, MPI_COMM_WORLD);
++    total = npts + myoff;
++    MPI_Bcast(&total, 1, MPI_LONG_LONG_INT, nrank - 1, MPI_COMM_WORLD);
++    hid_t mspace = H5Screate_simple(1, &npts, NULL);
++    hid_t fspace = H5Screate_simple(1, &total, NULL);
++    H5Sselect_hyperslab(fspace, H5S_SELECT_SET, &myoff, NULL, &npts, NULL);
++    std::vector<std::string> nm;
++    nm.push_back("Um" + std::to_string(g));
++    nm.push_back("U" + std::to_string(g));
++    for (int m = 0; m < nmech; m++) {
++      nm.push_back("VEM" + std::to_string(g) + "_m" + std::to_string(m));
++      nm.push_back("VE" + std::to_string(g) + "_m" + std::to_string(m));
++    }
++    for (auto& n : nm) {
++      float_sw4* buf = new float_sw4[npts];
++      m_rd_bufs.push_back(buf);
++      aio_bytes += (size_t)npts * sizeof(float_sw4);
++#ifdef USE_HDF5_ASYNC
++      hid_t d = H5Dopen_async(fid, n.c_str(), H5P_DEFAULT, m_es_rd);
++      H5Dread_async(d, dtype, mspace, fspace, dxpl, buf, m_es_rd);
++      H5Dclose_async(d, m_es_rd);
++#else
++      hid_t d = H5Dopen(fid, n.c_str(), H5P_DEFAULT);
++      H5Dread(d, dtype, mspace, fspace, dxpl, buf);
++      H5Dclose(d);
++#endif
++    }
++    H5Sclose(mspace);
++    H5Sclose(fspace);
++  }
++#ifdef USE_HDF5_ASYNC
++  H5Fclose_async(fid, m_es_rd);
++#else
++  H5Fclose(fid);
++#endif
++  H5Pclose(fapl);
++  H5Pclose(dxpl);
++  m_rd_prefetched = true;
++  aio_rd_overlapped = true;
++  aio_t_rd_issue = MPI_Wtime() - t0;
++}
++
+ //-----------------------------------------------------------------------
+ void CheckPoint::read_checkpoint_hdf5(float_sw4& a_time, int& a_cycle,
+                                       vector<Sarray>& a_Um, vector<Sarray>& a_U,
+@@ -1410,10 +1598,42 @@ void CheckPoint::read_checkpoint_hdf5(float_sw4& a_time, int& a_cycle,
+   if (myrank == 0)
+     std::cout << "Reading checkpoint from file " << s.str() << std::endl;
+ 
++  if (m_rd_prefetched) {
++    double tw = MPI_Wtime();
++#ifdef USE_HDF5_ASYNC
++    size_t nip;
++    hbool_t failed = 0;
++    if (H5ESwait(m_es_rd, H5ES_WAIT_FOREVER, &nip, &failed) < 0 || failed)
++      fprintf(stderr, "CheckPoint: H5ESwait failed for restart prefetch\n");
++    H5ESclose(m_es_rd);
++    m_es_rd = 0;
++#endif
++    aio_t_rd_wait = MPI_Wtime() - tw;
++
++    // Header (time, cycle, sizes) via a small sync open, after the wait so no
++    // two threads use the I/O communicator at once.
++    hid_t hfapl = H5Pcreate(H5P_FILE_ACCESS);
++    H5Pset_fapl_mpio(hfapl, aio_io_comm(), MPI_INFO_NULL);
++    hid_t hfid = H5Fopen(s.str().c_str(), H5F_ACC_RDONLY, hfapl);
++    CHECK_INPUT(hfid > 0,
++                "CheckPoint::read_checkpoint_hdf5: Error opening: " << s.str());
++    read_header_hdf5(hfid, a_time, a_cycle);
++    H5Fclose(hfid);
++    H5Pclose(hfapl);
++
++    double td = MPI_Wtime();
++    scatter_restart(a_Um, a_U, a_AlphaVEm, a_AlphaVE);
++    m_rd_prefetched = false;
++    aio_t_rd_datamove = MPI_Wtime() - td;
++    return;
++  }
++  double t_rd0 = MPI_Wtime();
++  aio_bytes = 0;
++
+   // Open file from processor zero and read header.
+   hid_t fid, fapl, dset, dxpl, dspace, mspace, mydspace;
+   fapl = H5Pcreate(H5P_FILE_ACCESS);
+-  H5Pset_fapl_mpio(fapl, MPI_COMM_WORLD, MPI_INFO_NULL);
++  H5Pset_fapl_mpio(fapl, aio_io_comm(), MPI_INFO_NULL);
+   H5Pset_all_coll_metadata_ops(fapl, 1);
+   H5Pset_coll_metadata_write(fapl, 1);
+   H5Pset_libver_bounds(fapl, H5F_LIBVER_LATEST, H5F_LIBVER_LATEST);
+@@ -1450,6 +1670,8 @@ void CheckPoint::read_checkpoint_hdf5(float_sw4& a_time, int& a_cycle,
+ 
+     // allocate local buffer array
+     float_sw4* doubleField = new float_sw4[3 * npts];
++    aio_bytes += (size_t)npts * sizeof(float_sw4) *
++                 (2 + 2 * mEW->getNumberOfMechanisms());
+ 
+     sprintf(dset_name, "Um%d", g);
+     dset = H5Dopen(fid, dset_name, H5P_DEFAULT);
+@@ -1514,6 +1736,7 @@ void CheckPoint::read_checkpoint_hdf5(float_sw4& a_time, int& a_cycle,
+   H5Pclose(fapl);
+   H5Pclose(dxpl);
+   H5Fclose(fid);
++  aio_t_rd_issue = MPI_Wtime() - t_rd0;  // read + scatter, not overlapped
+ }
+ #endif  // End USE_HDF5
+ //-----------------------------------------------------------------------
+diff --git a/src/CheckPoint.h b/src/CheckPoint.h
+index 983f3182..7229be1c 100644
+--- a/src/CheckPoint.h
++++ b/src/CheckPoint.h
+@@ -54,7 +54,15 @@ class CheckPoint {
+   void write_hdf5_dset(hid_t fid, char* dset_name, hid_t dtype, hid_t mspace,
+                        hid_t mydspace, hid_t dxpl, void* buf);
+   void finalize_hdf5();
++  // AIO benchmark (bench/apps/sw4): issue the restart read early (before
++  // material setup) so it overlaps with setup; read_checkpoint_hdf5 waits.
++  void prefetch_restart_hdf5();
+ #endif
++  // AIO benchmark per-output timers (seconds, this rank, last checkpoint)
++  double aio_t_datamove = 0, aio_t_issue = 0, aio_t_wait = 0;
++  double aio_t_rd_issue = 0, aio_t_rd_wait = 0, aio_t_rd_datamove = 0;
++  size_t aio_bytes = 0;
++  bool aio_rd_overlapped = false;  // restart read was issued in setupRun
+ void write_checkpoint_scr(float_sw4 a_time, int a_cycle,
+ 			  std::vector<Sarray>& a_U, std::vector<Sarray>& a_Up,
+ 			  std::vector<Sarray*>& a_AlphaVE,
+@@ -85,7 +93,26 @@ void write_checkpoint_scr(float_sw4 a_time, int a_cycle,
+   void write_header_hdf5(hid_t fid, float_sw4 a_time, int a_cycle);
+   void read_header_hdf5(hid_t fid, float_sw4& a_time, int& a_cycle);
+   hid_t m_es_id;
++  // write buffers must stay valid until H5ESwait (vol-async does not copy
++  // them unless built with ENABLE_WRITE_MEMCPY); freed in finalize_hdf5()
++  std::vector<float_sw4*> m_async_bufs;
++  hid_t m_es_rd = 0;  // restart prefetch event set
+ #endif
++  // restart prefetch state (HDF5 and PDC)
++  bool m_rd_prefetched = false;
++  std::vector<float_sw4*> m_rd_bufs;  // order: g, Um, U, VEM_m, VE_m
++  void compute_windows();
++  // GPU->host migration + packing of all checkpointed fields into one new
++  // host buffer per field (caller owns the buffers); and the inverse for
++  // restart (consumes and frees m_rd_bufs). Shared by the HDF5 and PDC paths.
++  void pack_checkpoint(std::vector<Sarray>& a_Um, std::vector<Sarray>& a_U,
++                       std::vector<Sarray*>& a_AlphaVEm,
++                       std::vector<Sarray*>& a_AlphaVE,
++                       std::vector<float_sw4*>& bufs,
++                       std::vector<std::string>& names, std::vector<int>& bgrid);
++  void scatter_restart(std::vector<Sarray>& a_Um, std::vector<Sarray>& a_U,
++                       std::vector<Sarray*>& a_AlphaVEm,
++                       std::vector<Sarray*>& a_AlphaVE);
+ 
+   std::string mCheckPointFile;
+   std::string mRestartFile;
+diff --git a/src/setupRun.C b/src/setupRun.C
+index 92d307eb..b317133e 100644
+--- a/src/setupRun.C
++++ b/src/setupRun.C
+@@ -33,6 +33,7 @@
+ #include <cstring>
+ 
+ #include "CurvilinearInterface2.h"
++#include "AioStepLog.h"
+ #include "EW.h"
+ #include "GridGenerator.h"
+ #include "caliper.h"
+@@ -117,6 +118,8 @@ void EW::setupRun(vector<vector<Source *> > &a_GlobalUniqueSources) {
+   double time_measure[12];
+   time_measure[0] = time_start;
+ 
++  aio::StepLog::get().mark_setup_start(time_start);
++
+   // m_testing == true is one of the pointers to testing modes is assigned
+   // add other pointers to the list of testing modes as they get implemented
+   m_testing = (m_twilight_forcing || m_point_source_test || m_lamb_test ||
+@@ -162,6 +165,14 @@ void EW::setupRun(vector<vector<Source *> > &a_GlobalUniqueSources) {
+   // assign m_bcType and m_onesided based on the global boundary conditions and
+   // parallel overlap boundaries.
+   assign_local_bcs();
++
++#ifdef USE_HDF5
++  // AIO benchmark: start the HDF5 restart read as soon as the checkpoint
++  // windows are known (they need the local BC types assigned just above), so
++  // it overlaps the mesh/material setup below; read_checkpoint_hdf5() in
++  // solve() waits for it.
++  if (m_check_point != CheckPoint::nil) m_check_point->prefetch_restart_hdf5();
++#endif
+   initializePaddingCells();
+ 
+   // Check that f.d. operators fit inside the domains.
+diff --git a/src/solve.C b/src/solve.C
+index 75f1e093..240991e4 100644
+--- a/src/solve.C
++++ b/src/solve.C
+@@ -36,6 +36,7 @@ __constant__ double cmem_acof_no_gp[384];
+ #endif
+ #include <map>
+ #include <sstream>
++#include "AioStepLog.h"
+ #include "EW.h"
+ #include "Mspace.h"
+ #include "caliper.h"
+@@ -366,6 +367,19 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+ 
+ #endif
+ 
++#ifdef USE_HDF5
++    {
++      aio::StepLog& L = aio::StepLog::get();
++      if (L.enabled() && m_check_point->useHDF5()) {
++        CheckPoint* ck = m_check_point;
++        double setup = L.setup_start() > 0 ? timeRestartBegin - L.setup_start()
++                                           : 0.0;
++        if (ck->aio_rd_overlapped) setup -= ck->aio_t_rd_issue;
++        L.restart_row(setup, ck->aio_t_rd_issue, ck->aio_t_rd_wait,
++                      ck->aio_t_rd_datamove, (double)ck->aio_bytes);
++      }
++    }
++#endif
+     // tmp
+     if (proc_zero())
+       printf("After reading checkpoint data: beginCycle=%d, t=%e\n", beginCycle,
+@@ -974,6 +988,7 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+     printf("Start time stepping at %s\n", ctime(&now));
+   }
+   bool end_clean_time_reg = false;
++  aio::StepLog::get().start(MPI_Wtime());
+   for (int currentTimeStep = beginCycle;
+        currentTimeStep <= mNumberOfTimeSteps[event]; currentTimeStep++) {
+     time_measure[0] = MPI_Wtime();
+@@ -1461,6 +1476,7 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+     // AP: Note to self: Any quantity related to velocities will be lagged by
+     // one time step
+     //
++    double aio_t_img0 = MPI_Wtime();
+     SYNC_STREAM;  // This probably needs to be somewhere inside update_images so
+                   // that it is called only before an image write
+     // No strictly required due to the sync in
+@@ -1480,6 +1496,7 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+       mESSI3DFiles[i3]->update_image(currentTimeStep, t, mDt, Up, mPath[event],
+                                      mZ[gg]);
+     double time_essi = MPI_Wtime() - time_essi_tmp;
++    aio::StepLog::get().add_io(MPI_Wtime() - aio_t_img0, 0.0, 0.0, 0);
+ 
+     // save the current solution on receiver records (time-derivative require Up
+     // and Um for a 2nd order approximation, so do this before cycling the
+@@ -1509,7 +1526,9 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+ 
+     // Write check point, if requested (timeToWrite returns false if
+     // checkpointing is not used)
+-    if (m_check_point->timeToWrite(t, currentTimeStep, mDt)) {
++    double aio_t_ck0 = MPI_Wtime();
++    bool aio_ck = m_check_point->timeToWrite(t, currentTimeStep, mDt);
++    if (aio_ck) {
+       // Output through this cycle must be durable before the checkpoint can
+       // advertise a restart point, including a partial SSI buffer.
+       for (int i3 = 0; i3 < mESSI3DFiles.size(); i3++)
+@@ -1569,6 +1588,21 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+       }
+     }
+ 
++    {
++      aio::StepLog& L = aio::StepLog::get();
++      if (aio_ck) {
++        double blk = MPI_Wtime() - aio_t_ck0;
++#ifdef USE_HDF5
++        if (m_check_point->useHDF5())
++          L.add_io(blk, m_check_point->aio_t_datamove,
++                   m_check_point->aio_t_wait, m_check_point->aio_bytes);
++        else
++#endif
++          L.add_io(blk, 0.0, 0.0, 0);
++      }
++      L.maybe_close(currentTimeStep, MPI_Wtime());
++    }
++
+     // Energy evaluation, requires all three time levels present, do before
+     // cycle arrays.
+     if (m_output_detailed_timing) time_measure[18] = MPI_Wtime();
+@@ -1752,7 +1786,9 @@ void EW::solve(vector<Source*>& a_Sources, vector<TimeSeries*>& a_TimeSeries,
+                                    mPath[event], mZ);
+ 
+   m_check_point->finalize_hdf5();
++  aio::StepLog::get().final_wait(m_check_point->aio_t_wait);
+ #endif
++  aio::StepLog::get().write(MPI_COMM_WORLD);
+ 
+   print_execution_time(time_start_solve, time_end_solve, "solver phase");
+ 

@@ -1,0 +1,32 @@
+# CosmoFlow (MLPerf Storage v2.0 training workload), HDF5 instead of TFRecord.
+# Source: mlcommons/storage tag v2.0 configs/dlio/workload/cosmoflow_a100.yaml / cosmoflow_h100.yaml
+# Compute: H100 (MI300A assumed ~= H100, same assumption as unet3d_hdf5_mi300a) emulation time.
+# Deviations from MLPerf CLOSED: format hdf5 (tfrecord), pytorch loader with the aio_ml async
+# reader instead of tensorflow read_threads=4 (async VOL does the overlap), dataset size/steps
+# from AIO_* (not 524,288 files / 5 epochs), not submitted. Read-only: checkpoints are the Llama 3 rows.
+model:
+  name: cosmoflow
+framework: pytorch
+workflow:
+  generate_data: False
+  train: True
+  checkpoint: False
+dataset:
+  data_folder: data/cosmoflow/        # run.sh overrides with an absolute path
+  format: hdf5
+  num_files_train: 524288             # run.sh overrides (ranks * batch * steps)
+  num_samples_per_file: 1
+  record_length_bytes: 2828486        # ~2.7 MiB per sample/file
+  record_length_bytes_stdev: 71311
+reader:
+  data_loader: pytorch
+  reader_classname: aio_ml.hdf5_async_reader.HDF5AsyncReader
+  batch_size: 1
+  read_threads: 0
+  file_shuffle: seed
+  sample_shuffle: seed
+train:
+  epochs: 1
+  computation_time: 0.00350
+metric:
+  au: 0.70

@@ -1,0 +1,1697 @@
+=== 1797970452.793955194
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970454.558131170
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c5a4 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970455.953480115
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970457.344863513
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970458.728879388
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970460.122654742
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970461.539822636
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e30b918ce in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#1  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970462.922145157
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970464.310641568
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970465.671475653
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970467.054288876
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970468.436504741
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970469.858348159
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970471.265904399
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c39a in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970472.646016175
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970474.029543303
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970475.430789851
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970476.808662557
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970478.199033752
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970479.592590382
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970481.001628686
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970482.390690038
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970483.774376127
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970485.165277678
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970486.546308657
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970487.914396806
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970489.282401442
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970490.677040632
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970492.116761681
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970493.476244431
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970494.851283510
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970496.231903672
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970497.626556779
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30d10f6d in MPIDIG_send_target_msg_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30c3fdf4 in MPIDI_POSIX_progress_recv () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30c463b1 in MPIDI_POSIX_progress () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30c4ebd3 in MPIDI_progress_test () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30c54184 in MPIR_Waitany_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30c549d8 in MPIR_Waitany () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e3089693c in internal_Waitany () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x000000000040ba04 in minighost_run ()
+#11 0x00000000004076d5 in timed_max.constprop ()
+#12 0x0000000000403b13 in main ()
+=== 1797970499.008232469
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e30b918ce in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#1  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970500.400567079
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970501.798821853
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970503.188478512
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970504.576437218
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c386 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970505.977757962
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970507.384592897
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970508.784556570
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970510.177894656
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970511.564383563
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970512.935742515
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970514.314672345
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970515.695831268
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970517.071248909
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970518.449923996
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970519.829284000
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3b3 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970521.203080729
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970522.601288978
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970523.989023900
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970525.366898145
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970526.764502182
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970528.251835302
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004076d5 in timed_max.constprop ()
+#6  0x0000000000403b13 in main ()
+=== 1797970529.662648370
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c264 in minighost_run ()
+#1  0x00000000004076d5 in timed_max.constprop ()
+#2  0x0000000000403b13 in main ()
+=== 1797970531.061938988
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970532.450376332
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970533.819536771
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004076d5 in timed_max.constprop ()
+#7  0x0000000000403b13 in main ()
+=== 1797970535.193170654
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970536.593097315
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970537.998772371
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970539.385173357
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970540.771425325
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970542.162023699
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970543.580800468
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c264 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970544.992852067
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970546.403311018
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970547.827295013
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c264 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970549.257412089
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970550.652064013
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970552.044752149
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970553.455855921
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970554.837349562
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c04c in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970556.249529340
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970557.674093410
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c264 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970559.089382316
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970560.495229415
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970561.910703731
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970563.304439118
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c39a in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970564.687923649
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970566.151036830
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970567.646475751
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970569.098679165
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970570.526705614
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b92241 in MPIDI_Cray_shared_mem_coll_barrier_gather () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba526f in MPIR_CRAY_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3069ee71 in PMPI_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e80841 in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970571.905205279
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970573.371498050
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970574.759935472
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970576.122764925
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970577.507726337
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970578.901126441
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970580.409908302
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c386 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970581.812415633
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c5b1 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970583.208326957
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30d10f6d in MPIDIG_send_target_msg_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30c3fdf4 in MPIDI_POSIX_progress_recv () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30c463b1 in MPIDI_POSIX_progress () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30c4ebd3 in MPIDI_progress_test () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30c54184 in MPIR_Waitany_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30c549d8 in MPIR_Waitany () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e3089693c in internal_Waitany () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x000000000040ba04 in minighost_run ()
+#11 0x00000000004064a2 in main ()
+=== 1797970584.634405860
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970586.061924013
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970587.488958248
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970588.889573321
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970590.290402628
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c4c6 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970591.707258840
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970593.112040782
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970594.493884109
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970595.919501266
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970597.329795856
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970598.751032161
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970600.161661930
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970601.551641201
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970602.952041127
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970604.383420276
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970605.788237416
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c3ae in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970607.188390433
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e30df49fb in MPIDI_POSIX_eager_recv_begin () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#1  0x00007f7e30b81b3d in MPIDI_POSIX_progress_recv () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30b87a6f in MPIDI_POSIX_progress () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30b902b3 in MPIDI_progress_test () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30b9193d in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x000000000040c600 in minighost_run ()
+#9  0x00000000004064a2 in main ()
+=== 1797970608.606511487
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970610.005825587
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970611.392387222
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970612.782234427
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970614.198329463
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970615.677882544
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970617.149134481
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970618.618082600
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970620.057182740
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b92241 in MPIDI_Cray_shared_mem_coll_barrier_gather () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba526f in MPIR_CRAY_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3069ee71 in PMPI_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e80841 in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970621.461422199
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970622.914600965
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970624.380846515
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970625.785645800
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba4f9d in MPIR_CRAY_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3069ee71 in PMPI_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30ec36a0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x0000000000409701 in hdf5_write_issue ()
+#17 0x0000000000405d2f in main ()
+=== 1797970627.143963204
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970628.580901792
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970629.961075662
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970631.331643541
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970632.666473426
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970634.006223410
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970635.354548070
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970636.723347237
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970638.106209882
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b93fa5 in MPIDI_Cray_shared_mem_coll_barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba318e in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970639.499504362
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970640.853682330
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970642.229239580
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x000000000040c273 in minighost_run ()
+#1  0x00000000004064a2 in main ()
+=== 1797970643.660189420
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970645.085565011
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970646.490561090
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970647.896493103
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970649.314583129
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970650.700428667
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970652.098154880
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e30b918d2 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#1  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x000000000040c600 in minighost_run ()
+#5  0x00000000004064a2 in main ()
+=== 1797970653.510900814
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970654.928866218
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b9135c in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970656.355189948
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970657.763482498
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970659.168096786
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970660.571120049
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970661.976411189
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b91d55 in MPIDI_Cray_shared_mem_coll_tree_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba1ba3 in MPIDI_Cray_shared_mem_coll_reduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ba4009 in MPIR_CRAY_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e3068c311 in PMPI_Allreduce () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x000000000040c600 in minighost_run ()
+#6  0x00000000004064a2 in main ()
+=== 1797970663.382375495
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd16c3a in process_vm_readv () from /lib64/libc.so.6
+#1  0x00007f7e30dfb83e in MPIDI_CRAY_Common_lmt_unpack () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30dfcfbb in MPIDI_CRAY_Common_lmt_ctrl_send_rts_cb () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30795173 in MPIDIG_recv_type_init () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30798fc8 in MPID_Irecv.constprop.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e3079a3b0 in PMPI_Irecv_c () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec72fd in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#11 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#20 0x0000000000409701 in hdf5_write_issue ()
+#21 0x0000000000405d2f in main ()
+=== 1797970664.871326201
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970666.342295683
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970667.773922074
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30c4083b in MPID_Progress_wait.part.0 () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30c52e75 in MPIR_Waitall_state () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30c53880 in MPIR_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30895746 in internal_Waitall () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec773f in ADIOI_CRAY_W_Exchange_data () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30ec4f41 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#9  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#10 0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#18 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#19 0x0000000000409701 in hdf5_write_issue ()
+#20 0x0000000000405d2f in main ()
+=== 1797970669.184848872
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcfca57 in sched_yield () from /lib64/libc.so.6
+#1  0x00007f7e30b92241 in MPIDI_Cray_shared_mem_coll_barrier_gather () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ba526f in MPIR_CRAY_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e3069ee71 in PMPI_Barrier () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e80841 in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970670.550710623
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dd12747 in munmap () from /lib64/libc.so.6
+#1  0x00007f7e2dca05da in free () from /lib64/libc.so.6
+#2  0x00007f7e30f0a054 in MPL_cray_free () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30f0a2bf in ADIOI_Free_fn () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30ec61cd in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#7  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#8  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#16 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#17 0x0000000000409701 in hdf5_write_issue ()
+#18 0x0000000000405d2f in main ()
+=== 1797970671.983503597
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970673.421086607
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970674.809643331
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970676.249108801
+Thread 1 (Thread 0x7f7e2bc1d0c0 (LWP 291286) "aio_bench"):
+#0  0x00007f7e2dcec623 in pwrite64 () from /lib64/libc.so.6
+#1  0x00007f7e30ec0ee4 in ADIOI_CRAY_WriteContig () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#2  0x00007f7e30ec58d0 in ADIOI_CRAY_Exch_and_write () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#3  0x00007f7e30ec35c0 in ADIOI_CRAY_WriteStridedColl () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#4  0x00007f7e30e806fe in MPIOI_File_write_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#5  0x00007f7e30e82c00 in PMPI_File_write_at_all () from /opt/cray/pe/lib64/libmpi_gnu.so.12
+#6  0x00007f7e32fb20b5 in H5FD__mpio_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#7  0x00007f7e32fa9109 in H5FD_write_selection () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#8  0x00007f7e32f8960f in H5F_shared_select_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#9  0x00007f7e32f283ce in H5D__contig_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#10 0x00007f7e32f3f334 in H5D__write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#11 0x00007f7e331dee8c in H5VL__native_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#12 0x00007f7e331cb0b1 in H5VL_dataset_write () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#13 0x00007f7e32f08eb8 in H5D__write_api_common.constprop.0 () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#14 0x00007f7e32f0c3c7 in H5Dwrite_async () from $PSCRATCH/aio-deps/cpu/lib/libhdf5.so.310
+#15 0x0000000000409701 in hdf5_write_issue ()
+#16 0x0000000000405d2f in main ()
+=== 1797970677.727282752

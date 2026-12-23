@@ -1,0 +1,32 @@
+# SW4 (raja branch) Make config for Perlmutter GPU nodes (A100, sm_80), installed as
+# <sw4>/configs/make.inc by bench/apps/sw4/build.sh. Adapted from the upstream
+# configs/make.raja.perlmutter.gcc (PrgEnv-gnu + cudatoolkit + cray-mpich), with RAJA/Umpire/HDF5
+# from build.sh / $AIO_PREFIX instead of /global/cfs/cdirs/m3354 paths.
+# Variables from the environment (build.sh): RAJA_HOME UMPIRE_HOME HDF5_HOME PDC_HOME SW4_PDC
+FC = ftn
+CXX = nvcc
+# CONFIRM: upstream links with `cc` + -lstdc++; CC (C++ wrapper) also pulls in cray-libsci LAPACK
+LINKER = CC
+raja_cuda = yes
+openmp = no
+proj = no
+hdf5 = yes
+pdc = $(SW4_PDC)
+MPI_HOME = $(CRAY_MPICH_DIR)
+GIT_VERSION := "$(shell git describe --abbrev=4 --dirty --always --tags)"
+NVLINK_UMPIRE = $(UMPIRE_HOME)/lib/libumpire.a $(RAJA_HOME)/lib/libcamp.a
+DLINKFLAGS = -arch=sm_80
+LINKFLAGS =
+# Upstream perlmutter flags + -DUSE_HDF5_ASYNC=1 (H5*_async + event sets; the same binary is
+# synchronous unless HDF5_VOL_CONNECTOR selects the async VOL) + Umpire + C++20 for RAJA 2026.
+# CONFIRM: -std=c++20 (RAJA/Umpire 2026.07 require it per the unified-backends CMake).
+EXTRA_CXX_FLAGS = -O3 -lineinfo -use_fast_math -DDISABLE_PREFETCH=1 -ccbin g++ -std=c++20 \
+  --expt-extended-lambda -restrict -arch=sm_80 -I$(CUDA_HOME)/include -I$(RAJA_HOME)/include \
+  -I$(UMPIRE_HOME)/include -I$(MPI_HOME)/include --x cu -DUSE_NVTX -DRAJA_USE_CUDA \
+  -DSW4_CROUTINES -DRAJA_USE_RESTRICT_PTR -DCUDA_CODE -DENABLE_CUDA -dc -DSW4_A100=1 \
+  -DSW4_USE_UMPIRE=1 -DENABLE_MPI_TIMING_BARRIER=1 \
+  -DSW4_STAGED_MPI_BUFFERS=1 -DUSE_DIRECT_INVERSE=1 -DSW4_GIT_VERSION=\"$(GIT_VERSION)\" \
+  -DSW4_USE_CMEM=1 -DSW4_GHCOF_NO_GP_IS_ZERO=1 -DUSE_HDF5_ASYNC=1
+EXTRA_LINK_FLAGS = -L$(CUDA_HOME)/lib64 -lcudart -lcuda -lcudadevrt -lnvidia-ml \
+  -L$(RAJA_HOME)/lib -lRAJA -L$(UMPIRE_HOME)/lib -lumpire -lfmt -lcamp \
+  -L$(MPI_HOME)/lib -Wl,-rpath=$(MPI_HOME)/lib -lmpich -lhdf5_hl -lstdc++ -lm -ldl

@@ -1,0 +1,34 @@
+--- a/src/server/pdc_server.c
++++ b/src/server/pdc_server.c
+@@ -2153,6 +2153,20 @@
+     clock_t last_checkpoint_time = 0, cur_time;
+ #endif
+ 
++    /* aio: progress-loop knobs, like the client's (pdc-client-progress-timeout.patch). Defaults are
++     * upstream's: HG_Progress timeout 200 ms, no sleep. In busy mode (NA_NO_BLOCK) the timeout is
++     * time spent spinning on the server's core. PDC_SERVER_PROGRESS_SLEEP_US sleeps only after an
++     * HG_Progress call that found nothing to do (HG_TIMEOUT), so a busy server is not slowed. */
++    unsigned int aio_progress_timeout_ms = 200, aio_progress_sleep_us = 0;
++    const char * aio_env;
++    if ((aio_env = getenv("PDC_SERVER_PROGRESS_TIMEOUT_MS")) != NULL && *aio_env)
++        aio_progress_timeout_ms = (unsigned int)strtoul(aio_env, NULL, 10);
++    if ((aio_env = getenv("PDC_SERVER_PROGRESS_SLEEP_US")) != NULL && *aio_env)
++        aio_progress_sleep_us = (unsigned int)strtoul(aio_env, NULL, 10);
++    if (pdc_server_rank_g == 0)
++        LOG_INFO("aio: server progress loop: timeout %u ms, idle sleep %u us\n", aio_progress_timeout_ms,
++                 aio_progress_sleep_us);
++
+     /* Poke progress engine and check for events */
+     do {
+ #ifdef PDC_ENABLE_CHECKPOINT
+@@ -2178,7 +2192,9 @@
+         /* Do not try to make progress anymore if we're done */
+         if (hg_atomic_cas32(&close_server_g, 1, 1))
+             break;
+-        hg_ret = HG_Progress(hg_context, 200);
++        hg_ret = HG_Progress(hg_context, aio_progress_timeout_ms);
++        if (hg_ret == HG_TIMEOUT && aio_progress_sleep_us)
++            usleep(aio_progress_sleep_us);
+ 
+     } while (hg_ret == HG_SUCCESS || hg_ret == HG_TIMEOUT);
+ 

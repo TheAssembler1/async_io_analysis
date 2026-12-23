@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+T3-0047,warpx,perlmutter,hdf5,sync,8,4,32,3,10,2032.109375,68186275840,5.785557,5.785557,47.332335,0.001918,1.467017,0.001270,,54.816054,3.903797,ok
