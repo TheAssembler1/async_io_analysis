@@ -145,37 +145,39 @@ static double parse_ratio(const char *s)
 
 /* Root-cause counters of the standalone runs (summed over the alone reps
  * while alone_on is set): CTR_N counters, then halo MPI seconds, halo run
- * seconds, kernel seconds of this rank. */
-enum { A_HMPI = CTR_N, A_HRUN, A_KERN, A_N };
+ * seconds, kernel seconds of this rank, halo Allreduce seconds. */
+enum { A_HMPI = CTR_N, A_HRUN, A_KERN, A_HALLR, A_N };
 static int alone_on;
 static double alone_acc[A_N];
 
 /* x < 0 -> 0, NaN stays NaN */
 static double clamp0(double x) { return x < 0 ? 0 : x; }
 
-static void halo_times(kernel_t k, double *mpi, double *run)
+/* h[0] = MPI s (incl. Allreduce), h[1] = run s, h[2] = Allreduce s */
+static void halo_times(kernel_t k, double *h)
 {
-    if (k == K_HALO) minighost_times(mpi, run);
-    else *mpi = *run = NAN;
+    if (k == K_HALO) minighost_times(&h[0], &h[1], &h[2]);
+    else h[0] = h[1] = h[2] = NAN;
 }
 
 /* Standalone (no I/O) kernel time, max over ranks; *dm gets the output
  * (data movement) part. */
 static double timed_max(kernel_t k, double units, MPI_Comm comm, void *buf, size_t bytes, double *dm)
 {
-    double t[2], tmax[2], h0[2], h1[2];
+    double t[2], tmax[2], h0[3], h1[3];
     ctr_snap c0, c1;
     MPI_Barrier(comm);
-    if (alone_on) { ctr_read(&c0); halo_times(k, &h0[0], &h0[1]); }
+    if (alone_on) { ctr_read(&c0); halo_times(k, h0); }
     double t0 = now();
     kernel_run(k, units);
     double t1 = now();
     if (alone_on) {
         ctr_read(&c1);
-        halo_times(k, &h1[0], &h1[1]);
+        halo_times(k, h1);
         ctr_accum(alone_acc, &c0, &c1);
         alone_acc[A_HMPI] += h1[0] - h0[0];
         alone_acc[A_HRUN] += h1[1] - h0[1];
+        alone_acc[A_HALLR] += h1[2] - h0[2];
         alone_acc[A_KERN] += t1 - t0;
     }
     kernel_output(k, buf, bytes);
@@ -399,7 +401,7 @@ int main(int argc, char **argv)
         if (units < 0) units = calibrate(k, tcomp, MPI_COMM_WORLD, mem[0], sb);
         MPI_Bcast(&units, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
         ctr_nan(alone_acc);
-        alone_acc[A_HMPI] = alone_acc[A_HRUN] = alone_acc[A_KERN] = 0;
+        alone_acc[A_HMPI] = alone_acc[A_HRUN] = alone_acc[A_KERN] = alone_acc[A_HALLR] = 0;
         alone_on = 1;
         for (int r = 0; r < alone_reps; r++) {
             double dm;
@@ -448,17 +450,17 @@ int main(int argc, char **argv)
      * hooks); io = the rest of the step (issue, wait, barrier, reads of
      * vpic+bdcats). */
     enum { R_TSS, R_TCS, R_TCE, R_TIE, R_TSE, R_COMP, R_ISSUE, R_WAIT, R_CC, R_CI = R_CC + CTR_N,
-           R_IPC = R_CI + CTR_N, R_LLCK, R_KBW, R_HMPI, R_HSTEN, R_ST, R_N = R_ST + (int)IO_STATS_N };
+           R_IPC = R_CI + CTR_N, R_LLCK, R_KBW, R_HMPI, R_HSTEN, R_ST, R_HALLR = R_ST + (int)IO_STATS_N, R_N };
     double *rt = malloc((size_t)steps * R_N * sizeof *rt);
 #define RT(s, x) rt[(size_t)(s) * R_N + (x)]
     for (size_t i = 0; i < (size_t)steps * R_N; i++) rt[i] = NAN;
     double kbpu = kernel_bytes_per_unit(k);
-    double a, b, h0[2], h1[2];
+    double a, b, h0[3], h1[3];
     ctr_snap cs_step, cs_c0, cs_c1, cs_end;
 #define COMPUTE(s, outbuf)                                                   \
     do {                                                                     \
         ctr_read(&cs_c0);                                                    \
-        halo_times(k, &h0[0], &h0[1]);                                       \
+        halo_times(k, h0);                                                   \
         RT(s, R_TCS) = rt_now();                                             \
         a = now();                                                           \
         if (be && be->compute_begin) be->compute_begin(&ctx);                \
@@ -469,11 +471,12 @@ int main(int argc, char **argv)
         T(s, TD) += now() - b;                                               \
         T(s, TC) += b - a;                                                   \
         RT(s, R_TCE) = rt_now();                                             \
-        halo_times(k, &h1[0], &h1[1]);                                       \
+        halo_times(k, h1);                                                   \
         ctr_read(&cs_c1);                                                    \
         ctr_accum(&RT(s, R_CC), &cs_c0, &cs_c1);                             \
         RT(s, R_HMPI) = h1[0] - h0[0];                                       \
         RT(s, R_HSTEN) = (h1[1] - h0[1]) - (h1[0] - h0[0]);                  \
+        RT(s, R_HALLR) = h1[2] - h0[2];                                      \
         RT(s, R_KBW) = kbpu > 0 && b > a ? kbpu * units / (b - a) / 1e9 : NAN; \
         ctr_accum(&RT(s, R_CI), &cs_step, &cs_c0);                           \
         cs_step = cs_c1;                                                     \
@@ -605,6 +608,7 @@ int main(int argc, char **argv)
         rcol[R_HSTEN] = (mcol){"halo_stencil_s", AGG_MAX};
         for (int i = 0; i < (int)IO_STATS_N; i++) rcol[R_ST + i] = (mcol){stn[i], AGG_MAX};
         rcol[R_ST + (int)IO_STATS_N - 1].agg = AGG_SUM; /* io_memcpy_bytes: summed like `bytes` */
+        rcol[R_HALLR] = (mcol){"halo_allreduce_s", AGG_MAX}; /* part of halo_mpi_s */
     }
     char *hosts = NULL;
     int *pids = NULL;
@@ -691,12 +695,13 @@ int main(int argc, char **argv)
             "ivcsw_compute", "vcsw_io", "ivcsw_io", "task_clock_s_compute", "ctx_switches_compute",
             "cpu_migrations_compute", "ipc_compute", "llc_miss_per_kinst_compute", "kernel_bw_node_gbs",
             "halo_mpi_s", "halo_stencil_s", "dm_pending_at_issue", "dm_queued_ops", "adios_begin_step_s",
-            "adios_puts_s", "adios_end_step_s", "io_memcpy_bytes"};
+            "adios_puts_s", "adios_end_step_s", "io_memcpy_bytes", "halo_allreduce_s"};
         const int nsum = (int)(sizeof sumcols / sizeof *sumcols);
         if (new_file) {
             for (int i = 0; i < nsum; i++) fprintf(f, ",%s", sumcols[i]);
             fprintf(f, ",ipc_alone,llc_miss_per_kinst_alone,main_cpu_s_alone,bg_cpu_s_alone,"
-                       "kernel_bw_alone_node_gbs,halo_mpi_alone_s,halo_stencil_alone_s,nnodes,counters\n");
+                       "kernel_bw_alone_node_gbs,halo_mpi_alone_s,halo_stencil_alone_s,halo_allreduce_alone_s,"
+                       "nnodes,counters\n");
         }
         fprintf(f, "%s,%s,%s,%s,%s,%s,%s,%d,%d,%.3f,%d,%.4g,%.4f,%.6g,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,"
                    "%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f",
@@ -717,7 +722,7 @@ int main(int argc, char **argv)
             free(col);
             double av[] = {asum[CTR_INSTR] / asum[CTR_CYCLES], 1e3 * asum[CTR_LLC] / asum[CTR_INSTR],
                            amax[CTR_MAIN_CPU], amax[CTR_BG_CPU],
-                           kbw_alone, amax[A_HMPI], amax[A_HRUN]};
+                           kbw_alone, amax[A_HMPI], amax[A_HRUN], amax[A_HALLR]};
             for (size_t i = 0; i < sizeof av / sizeof *av; i++) { fputc(',', f); mt_put(f, "", av[i]); }
             fprintf(f, ",%d,%s\n", nnodes, ctr_status());
         }

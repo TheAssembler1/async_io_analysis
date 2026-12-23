@@ -65,13 +65,16 @@ static int COUNT_SEND[MAX_NUM_NEIGHBORS];
 static MPI_Request MSG_REQS[2 * MAX_NUM_NEIGHBORS]; /* recvs, then sends */
 static volatile MG_REAL GSUM;
 /* aio_bench: cumulative seconds in MPI (Irecv/Isend posting, Waitany,
- * Allreduce) and in minighost_run, for the halo_mpi_s / halo_stencil_s split. */
-static double MG_MPI_S, MG_RUN_S;
+ * Allreduce) and in minighost_run, for the halo_mpi_s / halo_stencil_s split.
+ * MG_ALLRED_S: the grid-sum Allreduce part of MG_MPI_S alone (halo_allreduce_s;
+ * it stays included in MG_MPI_S, so halo_mpi_s keeps its meaning). */
+static double MG_MPI_S, MG_RUN_S, MG_ALLRED_S;
 
-void minighost_times(double *mpi_s, double *run_s)
+void minighost_times(double *mpi_s, double *run_s, double *allred_s)
 {
     *mpi_s = MG_MPI_S;
     *run_s = MG_RUN_S;
+    *allred_s = MG_ALLRED_S;
 }
 
 /* Fortran column-major GRID(I,J,K) of one variable. */
@@ -284,7 +287,9 @@ static MG_REAL MG_SUM_GRID(const MG_REAL *grid)
             for (int I = 1; I <= NX; I++) LSUM += G(grid, I, J, K);
     double t0 = now();
     MPI_Allreduce(&LSUM, &gsum, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_MG);
-    MG_MPI_S += now() - t0;
+    double dt = now() - t0;
+    MG_MPI_S += dt;
+    MG_ALLRED_S += dt;
     return gsum;
 }
 
