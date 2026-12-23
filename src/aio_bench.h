@@ -131,7 +131,7 @@ void minighost_setup(MPI_Comm comm, int n, int nvars);
 void minighost_run(long tsteps);
 /* Cumulative seconds spent in MPI (halo posting + Waitany + Allreduce) and in
  * minighost_run in total (stencil/pack/unpack/sum = run - mpi). */
-void minighost_times(double *mpi_s, double *run_s);
+void minighost_times(double *mpi_s, double *run_s, double *allred_s);
 double stream_bytes_per_sweep(void);
 /* Memory bytes one work unit moves by the kernel's own accounting (STREAM:
  * 24 B/element); 0 if not modelled. */

@@ -71,6 +71,7 @@ opened (no PMU in a VM, paranoid 3, seccomp) its columns stay empty; rank 0 logs
 | `llc_miss_per_kinst_compute` | 1000 sum(LLC misses)/sum(instructions) | Cache pollution by the DM's copies / threads (vs `llc_miss_per_kinst_alone`) |
 | `kernel_bw_node_gbs`, `kernel_bw_alone_node_gbs` | sum over ranks of per-rank bytes/kernel time, / nodes (alone: same, standalone runs) | STREAM only (STREAM accounting: 24 B per element per Triad sweep, no write-allocate). Achieved memory bandwidth per node with I/O vs alone: a drop explains STREAM's inflation as memory-bandwidth contention with the I/O copies (`io_memcpy_bytes`) and the DM's threads |
 | `halo_mpi_s`, `halo_stencil_s` | max | miniGhost split: time in MPI (Irecv/Isend posting, Waitany, Allreduce) vs everything else (pack, unpack, stencil, grid sum). MPI growth => network / progress interference (NIC shared with Lustre/Mercury traffic, delayed peers); stencil growth => core/memory interference. Summary: `halo_mpi_alone_s`, `halo_stencil_alone_s` |
+| `halo_allreduce_s` | max | The grid-sum MPI_Allreduce part of `halo_mpi_s` alone (it stays included in `halo_mpi_s`, so face exchange = `halo_mpi_s` - `halo_allreduce_s`). A delayed rank holds up every rank at the next Allreduce, so growth here with flat face-exchange time points at a straggler rather than the network. Summary: `halo_allreduce_alone_s`. Added 2026-12-23; earlier runs do not have it |
 | `dm_pending_at_issue` | max | HDF5: `H5ESget_count` of the event set before issuing the step = operations not yet retired by a wait. With wait-before-issue (VPIC-IO async) it is 0 by construction; non-zero shows ops queued behind earlier ones |
 | `dm_queued_ops` | max | HDF5: `H5ESget_count` after issuing (operations handed to the Argobots thread this step: group/dataset create, writes, closes); PDC: region transfer requests started |
 | `adios_begin_step_s`, `adios_puts_s`, `adios_end_step_s` | max | ADIOS2 time per call. Async: BeginStep blocks while the previous step's background write runs (=> I/O slower than compute); `adios_puts_s` includes an explicit PerformPuts = copy of the deferred blocks into the BP5 buffer (the copy EndStep would make anyway with AsyncWrite); EndStep = metadata aggregation + hand-off. Sync: no PerformPuts (it would force a copy; large deferred blocks are written from the user buffer), EndStep = the whole write. Reads: BeginStep, EndStep (= the deferred Gets) |
@@ -86,7 +87,7 @@ gpu_dlio only (steps CSV; per rank `h2d_gbs`, `d2h_gbs` in the ranks CSV):
 
 Summary-only: `ipc_alone`, `llc_miss_per_kinst_alone`, `main_cpu_s_alone`, `bg_cpu_s_alone`
 (background CPU with no I/O = MPI/runtime noise floor), `kernel_bw_alone_node_gbs`,
-`halo_mpi_alone_s`, `halo_stencil_alone_s` (standalone reps, mean per rep), `nnodes`.
+`halo_mpi_alone_s`, `halo_stencil_alone_s`, `halo_allreduce_alone_s` (standalone reps, mean per rep), `nnodes`.
 
 Overhead: one snapshot costs ~1.0 us (perf-sw: one group read + 2 clock_gettime + getrusage;
 CLOCK_REALTIME stamp 0.03 us), 4 snapshots per step per rank; the miniGhost split adds ~2
