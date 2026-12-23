@@ -13,6 +13,8 @@ sensitivity runs. Still queued: 16-node reads and restart. The 1024 MiB sensitiv
   (be8a937). Before the fix, every rank warned "no SMT sibling" and the async thread shared the main CPU, so the old
   SMT results were really shared-core results. They are in `superseded-smt-bind/` on Perlmutter and are not used
   here. In the new runs `bind.csv` has async = main + 128 on every rank.
+- `rep2-heatmap/`: second run of the 8-node heatmap (54 configs, jobs 63708092/4/6). Steady speedup spread between
+  runs: median 0.8%, 3 of 27 above 5% (all HDF5 shared core). See its README.
 - `rep2-gpu/`: second run of every GPU config (job chain 63662401-32). `gpu_repeats.csv` (`repeat_table.py`, run 1 =
   this directory) shows the steady speedup within 0.4% between runs (median); 2 of 58 differ by more than 5%
   (WarpX 16 nodes ADIOS2: 0.87 and 0.92; CosmoFlow 1 node HDF5: 0.61 and 0.66).
