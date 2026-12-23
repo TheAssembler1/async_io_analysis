@@ -1,11 +1,14 @@
-# P1 evaluation runs, Perlmutter, 10 steps (partial: 405 of 521 configs)
+# P1 evaluation runs, Perlmutter, 10 steps (partial: 419 of 521 configs)
 
 Same settings as `../perlmutter/` (the 3-step dataset): 10 steps per run, one run per config. Submitted 2026-12-21.
-Collected 2026-12-22 20:30Z: 405 configs, all with rc 0. That is the first 295, the 9 SMT reruns (below), and the
-configs finished since: 16-node DGEMM strong scaling, part of 16-node STREAM, 8-node reads and the 64 MiB
-sensitivity runs. Still queued: the rest of the 16-node STREAM runs, 16-node reads and restart, and 1024 MiB
-sensitivity.
+Collected 2026-12-23 01:00Z: 419 configs, all with rc 0. That is the first 295, the 9 SMT reruns (below), and the
+configs finished since: 16-node DGEMM and STREAM strong scaling (all 42 each), 8-node reads and the 64 MiB
+sensitivity runs. Still queued: 16-node reads and restart. The 1024 MiB sensitivity jobs were cancelled
+(`cancelled_1024m.txt`).
 
+- **Compact table fix (2026-12-23).** The `p1_perlmutter_10step.compact.csv` committed before this date had not been
+  regenerated after the SMT reruns, so its SMT-sibling rows showed the superseded runs. It is regenerated now; the
+  summary CSV was already correct.
 - **SMT reruns.** The 9 SMT-sibling configs (T1-0001/3/6/26/28/31/51/53/56) were rerun after the `aio_bind.sh` fix
   (be8a937). Before the fix, every rank warned "no SMT sibling" and the async thread shared the main CPU, so the old
   SMT results were really shared-core results. They are in `superseded-smt-bind/` on Perlmutter and are not used
