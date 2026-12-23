@@ -1,9 +1,9 @@
-# P1 evaluation runs, Perlmutter, 10 steps (partial: 438 of 521 configs)
+# P1 evaluation runs, Perlmutter, 10 steps (partial: 445 of 521 configs)
 
 Same settings as `../perlmutter/` (the 3-step dataset): 10 steps per run, one run per config. Submitted 2026-12-21.
-Collected 2026-12-23 16:30Z: 438 configs, all with rc 0. That is the first 295, the 9 SMT reruns (below), and the
-configs finished since: 16-node DGEMM and STREAM strong scaling (all 42 each), 8-node reads, the 16-node Halo restart read, 16-node reads at 32 ranks per node and the 64 MiB
-sensitivity runs. Still queued: the other 16-node reads (ranks per node 1, 2, 4, 8, 16, 64). The 1024 MiB sensitivity jobs were cancelled
+Collected 2026-12-23 17:45Z: 445 configs, all with rc 0. That is the first 295, the 9 SMT reruns (below), and the
+configs finished since: 16-node DGEMM and STREAM strong scaling (all 42 each), 8-node reads, the 16-node Halo restart read, 16-node reads at 1 and 32 ranks per node and the 64 MiB
+sensitivity runs. Still queued: the other 16-node reads (ranks per node 2, 4, 8, 16, 64). The 1024 MiB sensitivity jobs were cancelled
 (`cancelled_1024m.txt`).
 
 - **Compact table fix (2026-12-23).** The `p1_perlmutter_10step.compact.csv` committed before this date had not been
