@@ -27,4 +27,6 @@ treat small differences as noise.
 - Outlier: T2-0355 (Halo + VPIC-IO, PDC sync, 16 nodes, 64 ranks per node), step 2 stalled for 137 s.
 - PDC on separate server nodes (T1-0106, T1-0131, T1-0156): 4 servers on 1 extra node serve 8 nodes; async steps take up
   to 90 s.
+- **GPU kernel + DLIO with PDC is superseded**: the input was stored step by step, so each step read from only a few PDC
+  servers. Fixed in 5696520; the 10-step runs use the new layout.
 - VPIC-IO + BD-CATS-IO was dropped from the study.
