@@ -1,0 +1,6 @@
+config,dm,mode,nodes,compute_s,io_issue_s,io_wait_s,datamove_s,step_s,final_wait_s,total_s,sync_step_s,steady_speedup,sync_ref
+WX-ad-reserved-n1,adios2,async,1,0.724,0.674,1.690,0.351,3.438,2.415,35.133,4.168,1.212,T3-0033 (original)
+WX-h5-reserved-n1,hdf5,async,1,0.813,0.699,7.417,0.096,9.026,7.205,92.103,8.200,0.908,WX-sync-n1 (this job)
+WX-h5-reserved-n2,hdf5,async,2,1.544,0.929,15.162,0.143,17.778,16.800,183.610,16.797,0.945,T3-0039 (original)
+WX-h5-shared-n1,hdf5,async,1,1.560,0.771,10.350,0.132,12.813,10.900,129.265,8.200,0.640,WX-sync-n1 (this job)
+WX-sync-n1,hdf5,sync,1,0.682,7.423,0.000,0.095,8.200,0.001,83.165,8.200,1.000,WX-sync-n1 (this job)
