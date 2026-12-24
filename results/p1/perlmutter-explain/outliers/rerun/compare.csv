@@ -1,0 +1,3 @@
+workload,nodes,ranks_per_node,mib_per_rank,planned_ratio,data_manager,placement,phase,sync_steady_mean_s_orig,sync_steady_mean_s_rerun,sync_steady_sd_s_orig,sync_steady_sd_s_rerun,async_steady_mean_s_orig,async_steady_mean_s_rerun,async_steady_sd_s_orig,async_steady_sd_s_rerun,speedup_steady_orig,speedup_steady_rerun,speedup_total_orig,speedup_total_rerun
+MLPerf Llama 3 8B checkpoint (DLIO),1,4,13440,app,HDF5,Shared core,write,64.715,65.024,1.770,0.989,72.943,62.987,19.238,14.400,0.887,1.032,0.890,1.016
+MLPerf Llama 3 8B checkpoint (DLIO),1,4,13440,app,HDF5,Shared core,read,75.891,83.023,8.446,4.921,95.690,98.928,6.188,6.304,0.793,0.839,0.805,0.857
