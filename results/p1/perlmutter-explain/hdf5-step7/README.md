@@ -65,3 +65,37 @@ and once that node's memory fills with cached output (after about 5 writes of 8 
 about 17% more for reclaim. The async runs write the same bytes from the same ranks. The sync steady mean (steps 2-9)
 spans the transition, so it mixes pre-jump and post-jump steps. Reporting it separately, or as a caveat, is more
 accurate than treating the slow steps as noise.
+
+## Follow-up: aggregators on two NUMA nodes (jobs 63806634 and 63807323, Dec 24)
+
+MPICH rank reorder (`MPICH_RANK_REORDER_METHOD=3`, order files in `jobs/`) moves MPI rank 1, the second aggregator,
+from CPU 4 (NUMA 0) to another NUMA node. Binding follows the Slurm local ID, so the reorder changes which CPU rank 1
+runs on. The MPICH display confirms that the custom order was used (aggregators are still ranks 0 and 1). The meminfo
+samples confirm where rank 1 ran: the page cache now splits evenly between NUMA 0 and the target node. The small
+`rankcpu` check failed to start (it was linked against a CUDA library), so placement is confirmed only through the
+cache split. Same T2-0073 setup, 14 steps, plus a fresh default control in the same job (g).
+
+| variant | 2nd aggregator on | I/O s, steps 2-9 | I/O s, steps 11-13 | jump at | compute | page cache when full |
+|---|---|---|---|---|---|---|
+| a default (first job) | NUMA 0 (CPU 4) | 7.13 | 7.65 | write 6 | 13.69 | 39 GiB on NUMA 0 |
+| g default (control) | NUMA 0 (CPU 4) | 7.18 | 7.67 | write 6 | 13.6 | 40 GiB on NUMA 0 |
+| h reorder, same socket | NUMA 1 (CPU 16) | 7.06 | 7.96 | write 12 | 13.7 | 46 + 44 GiB on NUMA 0 and 1 |
+| f reorder, other socket | NUMA 4 (CPU 64) | 8.52 | 10.21 | write 12 | 13.7 | 48 + 46 GiB on NUMA 0 and 4 |
+
+Per step: g 6.6 6.8 6.4 6.4 6.6 | 7.4 7.7 ... 7.7; h 7.4 7.4 7.1 7.1 7.0 7.1 7.0 7.0 7.1 7.1 7.1 | 7.6 8.1 8.2;
+f 8.5 8.8 8.5 ... 8.6 | 9.5 10.4 10.7.
+
+- **MEASURED: the jump follows page-cache capacity.** With the cache split over two NUMA nodes, there is twice the
+  room, and the jump comes after about 11 writes instead of 5. It again starts when both nodes' free memory reaches
+  about 1.5 GiB. Compute is unchanged (13.7 s).
+- **MEASURED: spreading the aggregators is not a fix.** Every write before the jump is slower than the default's
+  pre-jump writes: 7.0-7.4 s on the same socket (vs 6.3-6.8 s), and 8.4-8.8 s on the other socket. Over the paper's
+  steady window (steps 2-9), the same-socket spread (7.06 s) equals the default (7.13-7.18 s). The cross-socket spread
+  is 19% worse. The jump, when it comes, is as large or larger (+0.9 and +1.7 s).
+- INFERRED: the aggregators placed apart pay more for collective-buffering traffic, especially across sockets (the
+  other socket's memory and possibly the NIC path). Not measured further.
+
+**Conclusion for item 1:** the sync HDF5 slowdown partway through a run is the writer NUMA node's page cache filling
+(MEASURED in four ways: default, interleave, eviction, split across two nodes). The obvious placement changes trade it
+for slower writes or slower compute. So the paper should describe the effect and split or caveat the sync steady mean,
+rather than change the setup.

@@ -3,7 +3,7 @@
 the step's I/O (from the 1 s meminfo sampler). Run from this folder: python3 analyze.py > steps_numa.csv"""
 import pandas as pd, sys
 rows = []
-for v in ["a-default", "b-stride16", "c-interleave", "d-evict"]:
+for v in ["a-default", "b-stride16", "c-interleave", "d-evict", "f-reorder", "g-default2", "h-reorder-numa1"]:
     s = pd.read_csv(f"runs/NU-{v}.steps.csv"); n = pd.read_csv(f"runs/NU-{v}.numa.csv")
     for r in s.itertuples():
         w = n[(n.t > r.t_io_end - 1.5) & (n.t <= r.t_io_end + 0.5)].groupby("node").last()
