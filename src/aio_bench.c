@@ -485,6 +485,7 @@ int main(int argc, char **argv)
 #define TIMED(s, x, stmt) do { a = now(); stmt; T(s, x) += now() - a; RT(s, R_TIE) = rt_now(); } while (0)
 #define BARRIER(s) TIMED(s, TW, MPI_Barrier(MPI_COMM_WORLD))
 
+    const int issue_barrier = getenv("AIO_ISSUE_BARRIER") && atoi(getenv("AIO_ISSUE_BARRIER"));
     MPI_Barrier(MPI_COMM_WORLD);
     double t0 = now();
     for (int s = 0; s < steps; s++) {
@@ -519,6 +520,10 @@ int main(int argc, char **argv)
         case P_RESTART:
             if (be) TIMED(s, TI, be->read_issue(&ctx, s, cur));
             if (be && !ctx.async) TIMED(s, TW, be->read_wait(&ctx));
+            /* AIO_ISSUE_BARRIER=1 (diagnostic, off by default): every rank finishes
+             * issuing before any starts computing, so compute no longer absorbs
+             * issue skew (time charged to issue). */
+            if (be && issue_barrier) TIMED(s, TI, MPI_Barrier(MPI_COMM_WORLD));
             COMPUTE(s, bufs[2][0]); /* cur is still being read into */
             if (be && ctx.async) TIMED(s, TW, be->read_wait(&ctx));
             BARRIER(s);
