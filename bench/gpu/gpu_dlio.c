@@ -17,6 +17,13 @@
  *           with device events (xcopy_h2d_s, xcopy_d2h_s), standalone time
  *           xcopy_alone_s.  Measures how background I/O slows copies the
  *           application makes every step.
+ *           With --sub-steps N > 1 the step's kernel is split into N parts and
+ *           the extra copy into N equal copies, one before each part, so the
+ *           copies are spread over the window the background read runs in;
+ *           --copies-csv gets one row per copy and rank (wall start/end from the
+ *           start of the timed loop, event times, and whether the next read /
+ *           the checkpoint was still in flight before and after the copy:
+ *           dl_io.busy, polled outside the copy).
  *   barrier (stands in for the data-parallel gradient allreduce)
  *
  * The dataset follows DLIO's HDF5 layout (default: one file per sample with
@@ -160,7 +167,8 @@ static void usage(void)
             "  [--csv file] [--steps-csv file] [--config-id id] [--alone-reps n=3] [--warmup s]\n"
             "  [--layout fpp|shared (HDF5: file per sample as DLIO, or one shared file)]\n"
             "  [--no-fsync] [--reuse] [--gen-only] [--ranks-csv file]\n"
-            "  [--xcopy-frac F (extra H2D+D2H per step = F x standalone compute; default 0 = none)]\n");
+            "  [--xcopy-frac F (extra H2D+D2H per step = F x standalone compute; default 0 = none)]\n"
+            "  [--sub-steps N (split kernel and extra copy into N parts per step)] [--copies-csv file]\n");
 }
 
 typedef struct {
@@ -181,13 +189,15 @@ int main(int argc, char **argv)
     long long sample_bytes = 0;
     int batch = 0, steps = 10, ckpt_every = 2, alone_reps = 3, dsb = 0, durable = 1, reuse = 0, gen_only = 0;
     double ckpt_mib = 1024, tcomp = -1, units = -1, warmup = -1, xcopy_frac = 0;
+    int nsub = 1;
+    const char *copies_csv = NULL;
     static struct option opts[] = {
         {"io", 1, 0, 'i'}, {"mode", 1, 0, 'm'}, {"workload", 1, 0, 'w'}, {"sample-bytes", 1, 0, 'S'},
         {"batch", 1, 0, 'B'}, {"steps", 1, 0, 's'}, {"ckpt-every", 1, 0, 'K'}, {"ckpt-mib", 1, 0, 'C'},
         {"tcomp", 1, 0, 't'}, {"units", 1, 0, 'u'}, {"mem", 1, 0, 'M'}, {"host-wait", 1, 0, 'H'},
         {"dataset-batches", 1, 0, 'D'}, {"dir", 1, 0, 'd'}, {"csv", 1, 0, 'c'}, {"steps-csv", 1, 0, 'p'},
         {"config-id", 1, 0, 'g'}, {"alone-reps", 1, 0, 'a'}, {"warmup", 1, 0, 'W'},
-        {"layout", 1, 0, 'L'}, {"data-dir", 1, 0, 'E'}, {"no-fsync", 0, 0, 'n'}, {"reuse", 0, 0, 'r'}, {"gen-only", 0, 0, 'G'}, {"ranks-csv", 1, 0, 'R'}, {"xcopy-frac", 1, 0, 'X'}, {0, 0, 0, 0}};
+        {"layout", 1, 0, 'L'}, {"data-dir", 1, 0, 'E'}, {"no-fsync", 0, 0, 'n'}, {"reuse", 0, 0, 'r'}, {"gen-only", 0, 0, 'G'}, {"ranks-csv", 1, 0, 'R'}, {"xcopy-frac", 1, 0, 'X'}, {"sub-steps", 1, 0, 'N'}, {"copies-csv", 1, 0, 'Y'}, {0, 0, 0, 0}};
     for (int o; (o = getopt_long(argc, argv, "", opts, NULL)) != -1;) {
         switch (o) {
         case 'i': io_name = optarg; break;
@@ -216,6 +226,8 @@ int main(int argc, char **argv)
         case 'G': gen_only = 1; break;
         case 'R': ranks_csv = optarg; break;
         case 'X': xcopy_frac = atof(optarg); break;
+        case 'N': nsub = atoi(optarg) > 0 ? atoi(optarg) : 1; break;
+        case 'Y': copies_csv = optarg; break;
         default: if (!rank) usage(); MPI_Abort(MPI_COMM_WORLD, 1);
         }
     }
@@ -354,9 +366,12 @@ int main(int argc, char **argv)
         for (int r = 0; r < alone_reps; r++) {
             MPI_Barrier(MPI_COMM_WORLD);
             double xs = 0;
-            for (size_t done = 0; done < xbytes; done += xchunk) {
-                size_t b = xbytes - done < xchunk ? xbytes - done : xchunk;
-                xs += gpu_h2d(hbuf[r & 1], b) + gpu_d2h(xbuf, b);
+            for (int k = 0; k < nsub; k++) {
+                size_t lo = xbytes * k / nsub, hi = xbytes * (k + 1) / nsub;
+                for (size_t done = lo; done < hi; done += xchunk) {
+                    size_t b = hi - done < xchunk ? hi - done : xchunk;
+                    xs += gpu_h2d(hbuf[r & 1], b) + gpu_d2h(xbuf, b);
+                }
             }
             xcopy_alone += max_over(xs, MPI_COMM_WORLD) / (alone_reps > 0 ? alone_reps : 1);
         }
@@ -364,6 +379,9 @@ int main(int argc, char **argv)
             fprintf(stderr, "[gpu_dlio] xcopy: frac=%.3f bytes=%.1f MiB pair(%.0f MiB)=%.4f alone=%.4f (%.1f%% of compute)\n",
                     xcopy_frac, xbytes / 1048576.0, xchunk / 1048576.0, pair, xcopy_alone,
                     comp_alone > 0 ? 100 * xcopy_alone / comp_alone : 0);
+        if (!rank && nsub > 1)
+            fprintf(stderr, "[gpu_dlio] sub-steps=%d: copy %.1f MiB before each kernel part, alone %.4f s\n", nsub,
+                    xbytes / nsub / 1048576.0, xcopy_alone / nsub);
     } else if (xcopy_frac > 0 && !rank) {
         fprintf(stderr, "[gpu_dlio] WARNING: --xcopy-frac needs --mem explicit; no extra copy\n");
     }
@@ -378,6 +396,11 @@ int main(int argc, char **argv)
 
     int nnodes = (nranks + ppn - 1) / ppn;
     step_rec *rec = calloc(steps, sizeof *rec);
+    /* per copy (--sub-steps): step, part, t_start, t_end, h2d, d2h, busy before, busy after, poll s */
+    enum { CP_STEP, CP_SUB, CP_T0, CP_T1, CP_H2D, CP_D2H, CP_BB, CP_BA, CP_POLL, CP_N };
+    int use_sub = nsub > 1 && xbytes > 0;
+    double *cp = use_sub ? calloc((size_t)steps * nsub * CP_N, sizeof *cp) : NULL;
+    if (use_sub) setenv("AIO_GPU_READ_WAITER", "1", 1); /* PDC: helper thread per async read (dl_io_pdc.c) */
     /* Root-cause table, per step and rank (src/aio_metrics.h). */
     enum { R_TSS, R_TCS, R_TCE, R_TIE, R_TSE, R_COMP, R_H2D, R_D2H, R_ISSUE, R_WAIT, R_CC,
            R_CI = R_CC + CTR_N, R_IPC = R_CI + CTR_N, R_LLCK, R_H2DBW, R_D2HBW, R_MEMCPY, R_N };
@@ -431,9 +454,41 @@ int main(int argc, char **argv)
 
         ctr_read(&cs_c0);
         RT(s, R_TCS) = rt_now();
-        t = dl_now();
-        R->kern = gpu_bs_run(units);
-        R->comp = dl_now() - t;
+        if (use_sub) {
+            /* busy bits: 1 = next batch's read in flight, 2 = checkpoint in flight */
+#define BUSY() ((c.async && s + 1 < steps && io->busy && io->busy(&c, slot ^ 1) > 0 ? 1 : 0) | \
+                (c.async && io->busy && io->busy(&c, 2) > 0 ? 2 : 0))
+            long ntot = (long)(units + 0.5);
+            for (int k = 0; k < nsub; k++) {
+                double *P = &cp[((size_t)s * nsub + k) * CP_N];
+                double tp = dl_now();
+                int bb = BUSY();
+                P[CP_POLL] = dl_now() - tp;
+                P[CP_STEP] = s; P[CP_SUB] = k; P[CP_BB] = bb;
+                P[CP_T0] = dl_now() - t0;
+                size_t lo = xbytes * k / nsub, hi = xbytes * (k + 1) / nsub;
+                for (size_t done = lo; done < hi; done += xchunk) {
+                    size_t b = hi - done < xchunk ? hi - done : xchunk;
+                    P[CP_H2D] += gpu_h2d(hbuf[slot], b); /* same content as batch s: the kernel input is unchanged */
+                    P[CP_D2H] += gpu_d2h(xbuf, b);
+                }
+                P[CP_T1] = dl_now() - t0;
+                tp = dl_now();
+                P[CP_BA] = BUSY();
+                P[CP_POLL] += dl_now() - tp;
+                R->xh2d += P[CP_H2D];
+                R->xd2h += P[CP_D2H];
+                long u = ntot * (k + 1) / nsub - ntot * k / nsub;
+                t = dl_now();
+                R->kern += gpu_bs_run((double)u);
+                R->comp += dl_now() - t;
+            }
+#undef BUSY
+        } else {
+            t = dl_now();
+            R->kern = gpu_bs_run(units);
+            R->comp = dl_now() - t;
+        }
         RT(s, R_TCE) = rt_now();
         ctr_read(&cs_c1);
         ctr_accum(&RT(s, R_CC), &cs_c0, &cs_c1);
@@ -442,12 +497,18 @@ int main(int argc, char **argv)
         R->alone = comp_alone;
         R->dm_alone = h2d_alone;
         R->xalone = xcopy_alone;
-        for (size_t done = 0; done < xbytes; done += xchunk) {
+        for (size_t done = 0; !use_sub && done < xbytes; done += xchunk) {
             size_t b = xbytes - done < xchunk ? xbytes - done : xchunk;
             R->xh2d += gpu_h2d(hbuf[slot], b); /* batch s was consumed by the kernel above */
             R->xd2h += gpu_d2h(xbuf, b);
         }
 
+        if (ck && use_sub && c.async && is_pdc && s + 1 < steps) {
+            /* the PDC read waiter thread must finish before the main thread makes a PDC call */
+            t = dl_now();
+            io->read_wait(&c, slot ^ 1);
+            R->wait += dl_now() - t;
+        }
         if (ck) {
             t = dl_now();
             io->ckpt_wait(&c);
@@ -525,6 +586,25 @@ int main(int argc, char **argv)
     for (int s = 0; s < steps; s++) xloc[s] = rec[s].xh2d + rec[s].xd2h;
     MPI_Reduce(xloc, rec_x, steps, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     free(xloc);
+    if (use_sub) {
+        size_t ncp = (size_t)steps * nsub * CP_N;
+        double *cpall = rank ? NULL : malloc(ncp * nranks * sizeof *cpall);
+        MPI_Gather(cp, (int)ncp, MPI_DOUBLE, cpall, (int)ncp, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+        FILE *f = !rank && copies_csv ? fopen(copies_csv, "w") : NULL;
+        if (f) {
+            fprintf(f, "rank,step,sub,t_start_s,t_end_s,h2d_s,d2h_s,copy_s,copy_alone_s,busy_before,busy_after,poll_s\n");
+            for (int r = 0; r < nranks; r++)
+                for (size_t i = 0; i < (size_t)steps * nsub; i++) {
+                    const double *P = &cpall[((size_t)r * steps * nsub + i) * CP_N];
+                    fprintf(f, "%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%d,%.6f\n", r, (int)P[CP_STEP], (int)P[CP_SUB],
+                            P[CP_T0], P[CP_T1], P[CP_H2D], P[CP_D2H], P[CP_H2D] + P[CP_D2H], xcopy_alone / nsub,
+                            (int)P[CP_BB], (int)P[CP_BA], P[CP_POLL]);
+                }
+            fclose(f);
+        }
+        free(cpall);
+        free(cp);
+    }
     MPI_Reduce(byt, bsum, steps, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
     double tf_max, total_max, open_max;
     int bad_sum = 0;
