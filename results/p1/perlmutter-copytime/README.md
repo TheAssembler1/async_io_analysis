@@ -33,3 +33,17 @@ dir (`$PSCRATCH/aio_p1/build-xcopy`); job scripts in `jobs/` (gen.py on Perlmutt
 - Compute is unchanged in every case (3.824 s, x1.000).
 - HDF5 async does 2.6 of its 3.8 s read inside the issue call (before compute and the copy), so less of its read
   overlaps the copy than PDC's, whose reads run in the servers.
+
+## How long background I/O overlapped the compute + copy phase (estimate, added Dec 24)
+
+Not measured directly (no per-step timestamp for when the background I/O finishes). Estimate from steady steps 2..9, mean of 3 repeats:
+hidden I/O = sync I/O time (issue + wait) - async exposed I/O (issue + wait); window = compute + extra copy.
+
+| Case | Sync I/O s | Async issue s | Async wait s | Hidden I/O s | Compute+copy s | Share of window with I/O active |
+|---|---|---|---|---|---|---|
+| HDF5 10% | 3.38 | 2.60 | 0.05 | 0.74 | 4.21 | ~18% |
+| HDF5 25% | 3.29 | 2.60 | 0.04 | 0.65 | 4.78 | ~14% |
+| PDC 10% | 2.03 | 0.36 | 0.25 | 1.43 | 4.21 | ~34% |
+| PDC 25% | 1.91 | 0.36 | 0.26 | 1.29 | 4.79 | ~27% |
+
+So the background I/O ran during only about 14-34% of the compute + copy phase, not the whole timestep. Steady-step sync I/O (1.9-3.4 s) is below the 3.82 s calibration (which included step 1 and checkpoint steps), and PDC's sync I/O is shorter than HDF5's, so the 1:1 ratio is closer to 2:1 for PDC. The background I/O may or may not have coincided with the copy itself (the copy is ~0.4/1.0 s after the kernel). The <=0.9% copy slowdown is therefore an upper bound on what this setup can show, not proof that full-overlap I/O leaves copies untouched. A stronger test would size compute to PDC's steady I/O and place the copy at the start of compute.
