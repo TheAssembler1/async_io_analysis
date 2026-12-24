@@ -12,6 +12,7 @@ Ceiling = sync step / max(compute, sync read), the speedup with perfect overlap 
 | 8 | 7.8 / 7.6 | 3.36 / 3.36 | 0.43 / 0.44 | 1.43 / 1.44 | **0.93 / 0.77** | 0.91 / 0.93 | 1.16 / 1.18 | **81 / 82** |
 | 16 | 7.7 / 7.7 | 3.19 / 3.21 | 0.41 / 0.42 | 1.41 / 1.42 | 0.22 / 0.38 | 0.79 / 0.75 | 1.25 / 1.24 | 88 / 87 |
 | 32 | 6.3 / 6.4 | 3.23 / 3.21 | 0.51 / 0.50 | 1.51 / 1.50 | 0.17 / 0.61 | 0.78 / 0.79 | 1.31 / 1.23 | 87 / 82 |
+| 64 (added Dec 24) | 6.3 / 6.2 | 3.39 / 3.40 | 0.54 / 0.55 | 1.54 / 1.55 | 0.49 / 0.58 | 0.71 / 0.74 | 1.29 / 1.28 | 84 / 83 |
 
 ## Why
 
@@ -40,3 +41,6 @@ Suggested wording: "PDC's read speedup tracks its overlap ceiling, which depends
 the compute. Compute is sized from HDF5's read, which shrinks with more ranks per node while PDC's server-bound read
 does not. So the ceiling, and the speedup, rise again at 16-32 ranks per node. Async PDC achieves 81-88% of its
 ceiling at every point from 4 ranks per node up."
+
+The 64 ranks-per-node point (job 63625025, added after the first version of this note) fits: compute stays at
+6.3 s, PDC's read 3.4 s, ceiling 1.54, speedup 1.29 / 1.28, 83-84% of the ceiling (MEASURED).
