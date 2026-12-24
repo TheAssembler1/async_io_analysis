@@ -30,6 +30,8 @@
 #   AIO_NO_FSYNC=1          non-durable checkpoints
 #   AIO_GPU_XCOPY_FRAC      extra H2D+D2H per step sized to this fraction of standalone compute
 #                           (timed run only; columns xcopy_*; gpu_dlio --xcopy-frac)
+#   AIO_GPU_SUB_STEPS       split kernel and extra copy into N parts per step; per-copy rows in
+#                           $AIO_OUTDIR/$AIO_CONFIG_ID.copies.csv (gpu_dlio --sub-steps, --copies-csv)
 # Output: $AIO_OUTDIR/$AIO_CONFIG_ID.csv (summary) and .steps.csv (DESIGN.md columns +
 # datamove_alone_s, h2d_s, d2h_s, kernel_s, sync_s, step_s, ckpt, then the root-cause columns of
 # bench/synthetic/README.md) and .ranks.csv (step x rank; AIO_RANKS_CSV=0: none).
@@ -157,6 +159,7 @@ if [ "$AIO_DM" = pdc ]; then   # written by its own launch; new servers and a dr
 fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
 [ -n "${AIO_GPU_XCOPY_FRAC:-}" ] && args+=(--xcopy-frac "$AIO_GPU_XCOPY_FRAC")
+[ -n "${AIO_GPU_SUB_STEPS:-}" ] && args+=(--sub-steps "$AIO_GPU_SUB_STEPS" --copies-csv "$AIO_OUTDIR/$cfg.copies.csv")
 rm -f "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"
 if [ "$is_baseline" = 1 ] && [ "$tmode" = ratio ] && [ ! -s "$units_file" ]; then

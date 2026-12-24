@@ -55,6 +55,10 @@ typedef struct dl_io {
     void (*ckpt_issue)(dl_ctx *c, int idx, const void *buf);
     void (*ckpt_wait)(dl_ctx *c);
     void (*close)(dl_ctx *c);
+    /* Non-blocking: 1 if the read of `slot` (0/1) or, with slot 2, the
+     * checkpoint is still in flight, 0 if done or nothing pending
+     * (diagnostic for --sub-steps; may be NULL). */
+    int  (*busy)(dl_ctx *c, int slot);
 } dl_io;
 
 extern const dl_io dl_io_hdf5, dl_io_pdc;

@@ -23,6 +23,7 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-variable" /* pdc_logger.h statics */
 #include <pdc.h>
+#include <pthread.h>
 #pragma GCC diagnostic pop
 
 /* PDC renamed the collective calls (*_col / *_mpi -> *_coll with a comm
@@ -44,6 +45,13 @@ typedef struct {
     pdcid_t pdc, cont_prop, cont, rec_prop, rec, ckpt_prop;
     pdcid_t rxfer[2], rloc[2], rrem[2];
     int rpending[2];
+    /* AIO_GPU_READ_WAITER=1 (set by gpu_dlio --sub-steps): a helper thread waits for each async read and
+     * sets rdone, so busy() is a flag read. PDCregion_transfer_status cannot be used for this: it blocked
+     * until the server had served the read (1.0-1.3 s in the check run). The main thread makes no PDC call
+     * while a waiter runs: read_wait joins it, and gpu_dlio calls read_wait before any checkpoint call. */
+    pthread_t rthr[2];
+    int rwaiter[2];
+    volatile int rdone[2];
     pdcid_t cobj, cxfer, cloc, crem;
     int cpending;
 } pdc_state;
@@ -125,11 +133,22 @@ static int pdc_open(dl_ctx *c)
     return 0;
 }
 
+typedef struct { pdc_state *s; int slot; } waiter_arg;
+static void *read_waiter(void *p)
+{
+    waiter_arg *a = p;
+    PDCregion_transfer_wait(a->s->rxfer[a->slot]);
+    __atomic_store_n(&a->s->rdone[a->slot], 1, __ATOMIC_RELEASE);
+    free(a);
+    return NULL;
+}
+
 static void pdc_read_wait(dl_ctx *c, int slot)
 {
     pdc_state *s = state(c);
     if (!s->rpending[slot]) return;
-    PDCregion_transfer_wait(s->rxfer[slot]);
+    if (s->rwaiter[slot]) { pthread_join(s->rthr[slot], NULL); s->rwaiter[slot] = 0; }
+    else PDCregion_transfer_wait(s->rxfer[slot]);
     PDCregion_transfer_close(s->rxfer[slot]);
     PDCregion_close(s->rloc[slot]);
     PDCregion_close(s->rrem[slot]);
@@ -146,6 +165,13 @@ static void pdc_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
     s->rxfer[slot] = PDCregion_transfer_create(buf, PDC_READ, s->rec, s->rloc[slot], s->rrem[slot]);
     PDCregion_transfer_start(s->rxfer[slot]);
     s->rpending[slot] = 1;
+    s->rdone[slot] = 0;
+    if (c->async && getenv("AIO_GPU_READ_WAITER") && atoi(getenv("AIO_GPU_READ_WAITER")) == 1) {
+        waiter_arg *a = malloc(sizeof *a);
+        a->s = s; a->slot = slot;
+        s->rwaiter[slot] = pthread_create(&s->rthr[slot], NULL, read_waiter, a) == 0;
+        if (!s->rwaiter[slot]) free(a);
+    }
     if (!c->async) pdc_read_wait(c, slot);
 }
 
@@ -175,6 +201,15 @@ static void pdc_ckpt_issue(dl_ctx *c, int idx, const void *buf)
     PDCregion_transfer_start(s->cxfer);
     s->cpending = 1;
     if (!c->async) pdc_ckpt_wait(c);
+}
+
+static int pdc_busy(dl_ctx *c, int slot)
+{
+    pdc_state *s = state(c);
+    if (slot == 2) return s->cpending ? -1 : 0; /* unknown: no non-blocking status (see rwaiter) */
+    if (!s->rpending[slot]) return 0;
+    if (!s->rwaiter[slot]) return -1;
+    return !__atomic_load_n(&s->rdone[slot], __ATOMIC_ACQUIRE);
 }
 
 static void pdc_close(dl_ctx *c)
@@ -215,7 +250,8 @@ static void pdc_read_wait(dl_ctx *c, int slot) { (void)c; (void)slot; }
 static void pdc_ckpt_issue(dl_ctx *c, int idx, const void *buf) { (void)c; (void)idx; (void)buf; }
 static void pdc_ckpt_wait(dl_ctx *c) { (void)c; }
 static void pdc_close(dl_ctx *c) { (void)c; }
+static int pdc_busy(dl_ctx *c, int slot) { (void)c; (void)slot; return 0; }
 #endif
 
 const dl_io dl_io_pdc = {"pdc", pdc_generate, pdc_exists, pdc_open, pdc_read_issue, pdc_read_wait,
-                         pdc_ckpt_issue, pdc_ckpt_wait, pdc_close};
+                         pdc_ckpt_issue, pdc_ckpt_wait, pdc_close, pdc_busy};

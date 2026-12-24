@@ -294,6 +294,16 @@ static void h5_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
 
 static void h5_ckpt_wait(dl_ctx *c) { es_wait(c, state(c)->es_ckpt, "checkpoint"); }
 
+static int h5_busy(dl_ctx *c, int slot)
+{
+    h5_state *s = state(c);
+    size_t ninprog = 0;
+    hbool_t failed = 0;
+    if (!c->async) return 0;
+    if (H5ESwait(slot < 2 ? s->es_read[slot] : s->es_ckpt, 0, &ninprog, &failed) < 0) return -1;
+    return ninprog > 0;
+}
+
 static void h5_ckpt_issue(dl_ctx *c, int idx, const void *buf)
 {
     h5_state *s = state(c);
@@ -341,4 +351,4 @@ static void h5_close(dl_ctx *c)
 }
 
 const dl_io dl_io_hdf5 = {"hdf5", h5_generate, h5_exists, h5_open, h5_read_issue, h5_read_wait,
-                          h5_ckpt_issue, h5_ckpt_wait, h5_close};
+                          h5_ckpt_issue, h5_ckpt_wait, h5_close, h5_busy};
