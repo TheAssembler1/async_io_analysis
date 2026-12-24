@@ -28,6 +28,8 @@
 #   AIO_STAGE_ROOT          persistent staging root (default $AIO_SCRATCH/stage)
 #   AIO_GPU_EXE             default bench/gpu/build/$AIO_MACHINE/gpu_dlio (bench/gpu/build.sh)
 #   AIO_NO_FSYNC=1          non-durable checkpoints
+#   AIO_GPU_XCOPY_FRAC      extra H2D+D2H per step sized to this fraction of standalone compute
+#                           (timed run only; columns xcopy_*; gpu_dlio --xcopy-frac)
 # Output: $AIO_OUTDIR/$AIO_CONFIG_ID.csv (summary) and .steps.csv (DESIGN.md columns +
 # datamove_alone_s, h2d_s, d2h_s, kernel_s, sync_s, step_s, ckpt, then the root-cause columns of
 # bench/synthetic/README.md) and .ranks.csv (step x rank; AIO_RANKS_CSV=0: none).
@@ -154,6 +156,7 @@ if [ "$AIO_DM" = pdc ]; then   # written by its own launch; new servers and a dr
   args+=(--reuse)
 fi
 [ "${AIO_RANKS_CSV:-1}" = 0 ] || args+=(--ranks-csv "$AIO_OUTDIR/$cfg.ranks.csv")
+[ -n "${AIO_GPU_XCOPY_FRAC:-}" ] && args+=(--xcopy-frac "$AIO_GPU_XCOPY_FRAC")
 rm -f "$AIO_OUTDIR/$cfg.ranks.csv"
 aio_launch "$exe" "${args[@]}"
 if [ "$is_baseline" = 1 ] && [ "$tmode" = ratio ] && [ ! -s "$units_file" ]; then
