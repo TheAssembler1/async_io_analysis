@@ -10,7 +10,7 @@ the main table.
 |---|---|---|
 | 63796114 (GPU, 1 node) | T3-0081 / T3-0082, Llama 3 8B, HDF5 | done, Dec 24 |
 | 63796112 (16 nodes) | T2-0025 / 0026, T2-0129 / 0130 | done, Dec 24 |
-| 63796113 (8 nodes) | T1-0045 / 0046, T1-0070 / 0071, T1-0008-N8, T1-0001 | queued |
+| 63796113 (8 nodes) | T1-0045 / 0046, T1-0070 / 0071, T1-0008-N8, T1-0001 | done, Dec 24 |
 
 ## Llama 3 8B, 1 node (row 5)
 
@@ -59,3 +59,44 @@ Sync I/O per step (s), original: 10.6 10.2 10.1 10.6 10.3 10.3 **27.2** 11.4 11.
 - MEASURED: the original async run's one-step MPI stall does not recur (sd 3.32 → 0.13), and the rerun's speedup
   (0.900) is close to the value expected without that step (0.911). The original was a one-off stall. Both values
   should be reported; the mean of the two runs is 0.886.
+
+## Heatmap, 8 nodes, HDF5 at 0.1:1 (row 2: a third run)
+
+| point | run 1 (orig) | run 2 (rep2-heatmap) | run 3 (this rerun) | median |
+|---|---|---|---|---|
+| STREAM (T1-0045 / 0046) | 0.815 | 0.943 | 0.940 | **0.940** |
+| Halo (T1-0070 / 0071) | 0.794 | 0.896 | 0.779 | **0.794** |
+
+Step times (s), sync / async, run 3: STREAM sync 7.3 7.4 8.3 9.3 9.4 11.7 16.1 14.9 9.2 9.3; Halo sync 7.3 7.3 7.2 7.2
+7.1 7.2 8.7 9.4 9.3 9.5; Halo async 2.4 8.3 9.5 11.2 10.4 9.0 8.8 11.9 12.3 24.4.
+
+- MEASURED: at 0.1:1, a step is almost all I/O (compute about 0.7 s against 7-10 s of write), so the speedup follows
+  run-to-run differences in the HDF5 writes. The sync runs show the NUMA-fill transition (`../../hdf5-step7/`) in
+  different forms: a single 10-16 s write at step 7 (run 2 STREAM, runs 1-2 Halo), a gradual rise over steps 3-8
+  (run 3 STREAM), or a plain +2 s from step 7 on (run 3 Halo). The async step times vary by 2-4 s from step to step.
+- Three runs span 0.13 (STREAM) and 0.12 (Halo). The median of three is the most defensible value for the
+  heatmap; the range is a fair error bar for HDF5 at 0.1:1.
+
+## Placement, 8 nodes, DGEMM HDF5 on the SMT sibling (row 3: T1-0008-N8 / T1-0001)
+
+| | orig | rerun |
+|---|---|---|
+| sync steady s | 21.07 | 21.01 |
+| async steady s (sd) | 17.10 (**3.34**) | 16.00 (0.73) |
+| speedup steady | 1.232 | **1.313** |
+
+- MEASURED: the original async run's +9.5 s step 8 does not recur (step 8: 25.3 s → 17.5 s), and the rerun's
+  speedup (1.313) matches the value expected without that step (1.311). The sync baseline reproduces (21.07 vs
+  21.01 s). The original step-8 stall was a one-off (or a rarer form of the 7th-write effect, which shows up one step
+  later in async runs). Both values should be reported; their mean is 1.27.
+
+## Summary of all reruns
+
+| row | point | original | rerun(s) | verdict |
+|---|---|---|---|---|
+| 1 | HDF5 DGEMM 16 n, ppn 16 | 0.942 | 0.939 | reproducible; the 7th-write stall repeats (caveat) |
+| 2 | Heatmap STREAM HDF5 0.1:1 | 0.815 | 0.943, 0.940 | run 1 low; median 0.940 |
+| 2 | Heatmap Halo HDF5 0.1:1 | 0.794 | 0.896, 0.779 | noisy; median 0.794 |
+| 3 | DGEMM HDF5 SMT sibling, 8 n | 1.232 | 1.313 | one-off stall in run 1; mean 1.27 |
+| 4 | Halo ADIOS2 16 n, ppn 4 | 0.871 | 0.900 | one-off stall in run 1; mean 0.886 |
+| 5 | Llama HDF5 write, 1 node | 0.887 | 1.032 | noisy async write; mean 0.96 |
