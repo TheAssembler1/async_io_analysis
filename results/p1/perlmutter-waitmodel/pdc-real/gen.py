@@ -87,7 +87,7 @@ def main():
     jobs = {}
     if len(sys.argv) > 3 and sys.argv[2] == 'full':
         rep = int(sys.argv[3])
-        for sysname, lines, t in (('pdc', pdc_lines(f'r{rep}-'), '05:00:00'), ('hdf5', hdf5_lines(f'r{rep}-'), '03:00:00')):
+        for sysname, lines, t in (('pdc', pdc_lines(f'r{rep}-'), '06:30:00'), ('hdf5', hdf5_lines(f'r{rep}-'), '03:00:00')):
             random.Random(1000 * rep + len(sysname)).shuffle(lines)
             n = f'wm2f-{sysname}-r{rep}'
             jobs[n] = job(n, 'regular', t, f'full sweep repeat {rep}, {sysname}, 10 steps, shuffled order (seed {rep})',

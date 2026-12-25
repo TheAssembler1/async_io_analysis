@@ -27,7 +27,8 @@ Per config (steady steps 1..N-2 of steps.csv, first node of the sampler data):
               over it: free of the ranks' issue skew (issue_skew_s), which the first-issue-based numbers include
   handoff_from_start_s, tput_handoff_from_start_gbs  first rank's start_all returned -> last rank's transfer done
   ys_*        HDF5 shim log: yields seen on background threads and sleeps per rank per step
-Measured inflation (compute_s - compute_alone_s) is added unless --predict-only.
+Measured inflation (compute_s - compute_alone_s) is added unless --predict-only, and infl_clean_s = compute_s -
+alone_ref_s, against a compute-alone reference that no busy PDC server could slow (see main()).
 """
 import collections, csv, glob, gzip, os, statistics as st, sys
 
@@ -183,6 +184,21 @@ def main():
     out = a[a.index('--out') + 1] if '--out' in a else None
     cfgs = sorted(os.path.basename(p)[:-len('.steps.csv')] for p in glob.glob(f'{R}/{pre}*.steps.csv'))
     res = [analyse(R, c, po) for c in cfgs]
+    # Clean compute-alone reference. aio_bench measures compute alone in the same launch, but with PDC the servers
+    # are already running then: in shared placement a busy server loop slows that measurement too (pilot: 143 s
+    # instead of 13.4 s with spinning servers). The reference is the mean compute alone of the DGEMM runs whose
+    # servers have their own cores (reserved) or that have no servers (HDF5), from the same repeat (ID prefix).
+    if not po:
+        grp = lambda c: c.split('-')[0] if c[:1] == 'r' and c[1:2].isdigit() else ''
+        ref = collections.defaultdict(list)
+        for r in res:
+            if r['kernel'] == 'dgemm' and (r['dm'] == 'hdf5' or r['placement'] == 'reserved'):
+                ref[grp(r['config'])].append(r['compute_alone_s'])
+        for r in res:
+            g = ref.get(grp(r['config']))
+            if g and r['kernel'] == 'dgemm':
+                r['alone_ref_s'] = round(st.mean(g), 3)
+                r['infl_clean_s'] = round(r['compute_s'] - st.mean(g), 3)
     keys = []
     for r in res:
         keys += [k for k in r if k not in keys]
