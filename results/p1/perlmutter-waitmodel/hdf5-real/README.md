@@ -90,3 +90,37 @@ First reading (one run each):
 - **P-H5 holds for spin.** Beside DGEMM the spinning thread gets only part of a core, and throughput halves (0.68 vs 1.50 GB/s). At 10 ms the two are the same (0.30 / 0.27).
 - **P-H4.** For the same d with 10× longer sleeps, the inflation is similar (5.76 vs 5.62 s, and 5.62 vs 5.88 s). The `-sleep` throughput is similar too (1.47 vs 1.49, and 1.40 vs 1.43), not lower as predicted. Repeats needed.
 - **Surprise:** beside DGEMM, short sleeps write *faster* than spin: 0.76–0.79 vs 0.68 GB/s, with a slightly shorter step. INFERRED: a sleeping waiter gives the core back, and when it wakes it preempts the compute promptly. A spinning waiter has to share the core 50/50.
+
+## Results (full sweep: 3 shuffled repeats × 10 steps, steady steps 2-9; `../full/`)
+
+Jobs `wm2f-hdf5-r1..3` (63875357, 63875364, 63875368), all 48 runs rc 0. Values are the MEAN of the 3 runs, with the
+min-max range in brackets (`../full/final_agg.csv`; every run in `../full/final_all.csv`). Inflation is the rank-max
+compute minus compute alone (s per step); throughput is the background write (GB/s, issue to done).
+
+| loop | inflation, measured (range) | predicted | share of core, bg thread | write throughput beside DGEMM, GB/s | write throughput beside sleep, GB/s | step beside sleep, s |
+|---|---|---|---|---|---|---|
+| sync | -0.01 (-0.025-0.005) | 0.00 | 0.000 | 1.15 | 1.22 (1.198-1.246) | 20.5 |
+| spin | 6.49 (6.39-6.6) | 6.52 | 0.324 | 0.65 | 1.29 (1.287-1.297) | 13.7 |
+| y10us | 5.38 (5.273-5.452) | 5.34 | 0.114 | 0.73 | 1.23 (1.205-1.248) | 14.1 |
+| y100us | 5.37 (5.26-5.444) | 5.46 | 0.068 | 0.70 | 1.16 (1.118-1.214) | 14.7 |
+| y100us-k10 | 5.71 (5.536-5.816) | 5.49 | 0.144 | 0.74 | 1.24 (1.206-1.262) | 14.2 |
+| y1ms | 5.21 (4.623-5.939) | 5.07 | 0.027 | 0.61 | 0.91 (0.892-0.927) | 14.3 |
+| y1ms-k10 | 5.71 (5.612-5.767) | 5.48 | 0.043 | 0.70 | 1.15 (1.144-1.159) | 14.5 |
+| y10ms | 2.00 (1.976-2.026) | 2.10 | 0.010 | 0.26 | 0.27 (0.269-0.274) | 32.7 |
+
+- **P-H1 HELD.** In all 21 DGEMM runs, the measured inflation is within max(0.3 s, 15%) of the CPU taken on the slowest
+  rank's core. The predicted exception did not appear: with 10 µs and 100 µs sleeps, measured − predicted is +0.04 and
+  −0.09 s, so no extra wakeup cost shows in HDF5.
+- **P-H2 HELD IN PART.** Spin gives the largest inflation (6.49 s) and 10 ms sleeps the smallest (2.00 s, share 0.010,
+  under 0.05 as predicted). In between it is flat, not monotonic: y10us 5.38, y100us 5.37, y1ms 5.21 s, with ranges
+  that overlap. INFERRED (pilot section): the slowest rank is an aggregator whose vol-async thread does the pwrite
+  itself, and that CPU does not shrink with the sleep. The mean share does fall monotonically (0.324, 0.114, 0.068,
+  0.027, 0.010). Spin took 0.32 of the core, not the predicted 0.5.
+- **P-H3 HELD.** Beside a sleep, throughput falls with the sleep length: spin 1.29, y10us 1.23, y100us 1.16, y1ms
+  0.91, y10ms 0.27 GB/s (sync 1.22). With 10 ms sleeps the write (31.5 s) outlasts the 13.4 s compute, so the step
+  grows to 32.7 s.
+- **P-H4 FAILED for throughput, HELD for inflation.** Same duty cycle, 10× longer sleep: inflation within 6% (5.71 vs
+  5.38 s; 5.71 vs 5.37 s). But throughput is the same, not lower: 1.24 vs 1.23 and 1.15 vs 1.16 GB/s. So the fraction
+  of yields that sleep sets throughput, not the length of one sleep: `y1ms-k10` reaches 1.15 GB/s, `y1ms` only 0.91.
+- **P-H5 HELD.** Spin beside DGEMM writes at about half the speed it gets beside a sleep (0.65 vs 1.29 GB/s). At 10 ms
+  the two converge (0.26 vs 0.27 GB/s).
