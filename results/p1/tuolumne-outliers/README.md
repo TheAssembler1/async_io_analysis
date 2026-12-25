@@ -129,7 +129,7 @@ system's speed during the run or Halo's MPI time at low rank counts, not the asy
 
 **Rerun queued.** Halo 16 nodes, HDF5 0.1:1, interleaved S A A S.
 
-## Reruns queued (all at lower priority than the scaling jobs; about 31 node-hours)
+## Reruns (finished Dec 23, 40 configs, 0 failures)
 | Job | Nodes | Configs | Purpose |
 |---|---|---|---|
 | gpu_hdf5 | 8 | 12 | GPU + DLIO HDF5 0.1:1 and 0.5:1, S A A S S A |
@@ -137,3 +137,32 @@ system's speed during the run or Halo's MPI time at low rank counts, not the asy
 | halo4_adios2 | 16 | 4 | Halo 4 ranks per node ADIOS2, order A S S A |
 | reads_dgemm, reads_stream | 16 | 8 | one repeat of the 32-ranks-per-node read pairs |
 | halo01_n16 | 16 | 4 | Halo 16 nodes HDF5 0.1:1, S A A S |
+
+### Results, old and new
+
+Steady-step speedup. The originals are kept; tables of the reruns are in `reruns/` (IDs `<base ID>-X<n>`).
+The reruns use `code-scale`, which adds the separate Allreduce timer to the 10-step code.
+
+| Point | Runs 1, 2, 3 | Rerun pairs |
+|---|---|---|
+| GPU + DLIO, 8 nodes, HDF5 0.1:1 | 0.87, 1.48, 0.85 | 0.87, 0.91, 0.88 |
+| GPU + DLIO, 8 nodes, HDF5 0.5:1 | 1.01, 0.96, 0.95 | 0.97, 0.96, 0.94 |
+| GPU + DLIO, 8 nodes, PDC 0.1:1 | 1.42, 1.49, 1.49 | 1.41, 1.44, 1.44 |
+| GPU + DLIO, 8 nodes, PDC 0.5:1 | 1.65, 1.03, 1.44 | 1.41, 1.47, 1.74 |
+| Halo, 16 nodes, HDF5 0.1:1 | 1.13, 1.02, 0.78 | 0.82, 0.82 |
+| Halo, 16 nodes, 4 ranks per node, ADIOS2 2:1 | 0.83, 0.84, 0.84 | 1.03, 1.00 |
+| DGEMM + BD-CATS-IO, 16 nodes, HDF5 | 1.12 | 1.13 |
+| DGEMM + BD-CATS-IO, 16 nodes, PDC | 1.40 | 1.35 |
+| STREAM + BD-CATS-IO, 16 nodes, HDF5 | 1.27 | 1.33 |
+| STREAM + BD-CATS-IO, 16 nodes, PDC | 1.56 | 1.47 |
+
+- **GPU + DLIO, measured.** Five of the six HDF5 0.1:1 pairs give 0.85 to 0.91, so the 1.48 in run 2 comes from its slow
+  sync run. PDC at 0.5:1 still varies: the third rerun pair has a slow sync run (6.27 s against 5.12 and 5.26 s), while the
+  async step is 3.58 to 3.63 s in all three.
+- **Halo HDF5 0.1:1, measured.** Both pairs give a slowdown, near run 3.
+- **Halo 4 ranks per node, ADIOS2, measured.** The slowdown did not repeat. In the order async, sync, sync, async, the
+  compute-alone times are 36.7, 36.0, 36.6 and 35.3 s. The original runs had about 32 to 33 s for sync and 38 to 39 s for
+  async. The gap follows neither the async mode nor the position in this job.
+  **Unknown:** why the three original jobs all showed it. The rerun differs from them in job order, allocation and the
+  added timer, and this test does not separate those.
+- **Async reads, measured.** All four speedups repeat within 0.09.
