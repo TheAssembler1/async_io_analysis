@@ -23,6 +23,8 @@ Per config (steady steps 1..N-2 of steps.csv, first node of the sampler data):
               idle-flush wait before the servers start writing); step bytes / span
   handoff_s   PDC only: first rank's issue -> last rank's transfer_wait done (AIO_PDC_XFER_LOG)
   tput_handoff_gbs  step bytes / handoff_s
+  handoff_rank_max_s, tput_handoff_rank_gbs  max over ranks of (start_all returned -> transfer done), and step bytes
+              over it: free of the ranks' issue skew (issue_skew_s), which the first-issue-based numbers include
   handoff_from_start_s, tput_handoff_from_start_gbs  first rank's start_all returned -> last rank's transfer done
   ys_*        HDF5 shim log: yields seen on background threads and sleeps per rank per step
 Measured inflation (compute_s - compute_alone_s) is added unless --predict-only.
@@ -108,7 +110,7 @@ def analyse(R, cfg, predict_only):
         if stolen:
             rec['stolen_mean_s'] = round(st.mean(stolen.values()), 3)
             rec['stolen_max_s'] = round(max(stolen.values()), 3)
-        rec['pred_infl_s'] = rec.get('stolen_max_s', 0.0)
+        rec['pred_infl_s'] = rec.get('stolen_max_s', 0.0) if rec['kernel'] != 'sleep' else ''  # sleep: nothing to slow
         cls = 'srv' if rec['dm'] == 'pdc' else ('bg' if rec['mode'] == 'async' else 'main')
         iss = [float(s['t_compute_end']) for s in S]
         done, span = [], []
@@ -150,6 +152,13 @@ def analyse(R, cfg, predict_only):
         rec['handoff_from_start_s'] = round(st.mean(h2), 3)
         rec['tput_handoff_from_start_gbs'] = round(nbytes / 1e9 / st.mean(h2), 2)
         rec['handoff_after_start_mean_s'] = round(st.mean(sa), 3)
+        # per rank: start_all returned -> transfer done; the max over ranks is free of the ranks' issue skew
+        # (ranks sharing a core with a server finish compute, and so issue, later)
+        sm = [max(float(r['done_t']) - float(r['started_t']) for r in by[s]) for s in sorted(by) if 1 <= s <= n - 2]
+        rec['handoff_rank_max_s'] = round(st.mean(sm), 3)
+        rec['tput_handoff_rank_gbs'] = round(nbytes / 1e9 / st.mean(sm), 2)
+        rec['issue_skew_s'] = round(st.mean(max(float(r['issue_t']) for r in by[s]) - min(float(r['issue_t']) for r in by[s])
+                                            for s in sorted(by) if 1 <= s <= n - 2), 3)
         rec['tput_handoff_gbs'] = round(nbytes / 1e9 / st.mean(h), 2)
     yp = f'{R}/{cfg}.ys.csv'
     if os.path.exists(yp):
