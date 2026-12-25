@@ -51,4 +51,4 @@ The ratio labels follow the matrix's `planned_ratio`.
 - So the higher rep3 speedups for HDF5 (shared 0.989 vs 0.924; reserved 1.523 vs 1.445) come from a slower sync baseline, not a faster async run.
 - INFERRED: this is the page-cache / NUMA fill at the 6th–7th write (`../../perlmutter-explain/hdf5-step7/`), which happens in some runs and not others.
 
-**Suggestion for the figures:** use the means with the range, and say that the HDF5 sync baseline sometimes contains the 7th-write stall. With the s10 and rep2 values, which have no stall, the HDF5 2:1 speedups are 0.92–0.93 (DGEMM shared), 0.99–1.01 (STREAM shared) and 0.83–0.84 (Halo shared).
+**Suggestion for the figures:** use the means with the range, and say that the HDF5 sync baseline sometimes contains the 7th-write stall. In the runs without a stall mark, the HDF5 2:1 shared speedups are 0.924 and 0.925 (DGEMM, s10 and rep2), 1.009 and 0.990 (STREAM, s10 and rep2), and 0.829 (Halo, rep2 only).
