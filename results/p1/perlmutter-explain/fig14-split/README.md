@@ -36,3 +36,46 @@ Columns (all seconds per step):
 So, per point: rank-to-rank cost = `halo_mpi_alone_s` (in `compute_alone_s`); I/O-phase interference on compute =
 `interference_s` (about 0 for HDF5 and ADIOS2, about 1 s for PDC from its servers); what async adds =
 `async_added_s` (mostly extra halo MPI / Allreduce wait).
+
+## When the background write actually finished (existing data, Noah Dec 25)
+
+`bgspan.py` (run on Perlmutter over the sampler files; output `bg_s10.csv`, `bg_s32.csv`) uses the sampler's per-thread
+`wchar` (bytes passed to `write()` by each thread, sampled every 100 ms) on the first node of each run. For each
+write step, the window runs from the issue (end of compute; VPIC pattern) to the next issue. It records the time after
+issue by which 99% of the window's bytes had been written (`t99`), by thread class: rank main thread (sync writes),
+rank background threads (vol-async Argobots thread, ADIOS2 async threads) and PDC server threads. `bg_write_span.csv`
+has the steady-step means (steps 2-8) per Fig 14 point, with the config IDs.
+
+What "done" means here: the node's ranks (or servers) have handed all bytes to `write()`, i.e. into the Lustre
+client (page cache / RPCs in flight). It does not mean the data is on the OSTs (no fsync). Resolution: 100 ms; first
+node only (all ranks on that node). Check: for sync runs `t99` matches the measured sync I/O phase (for example weak
+1 node HDF5 6.96 vs 7.09 s, ADIOS2 2.95 vs 3.01 s).
+
+Steady means, seconds after issue (MEASURED):
+
+| series | HDF5 sync I/O | HDF5 async bg done | ADIOS2 sync I/O | ADIOS2 async bg done | PDC client sync I/O | PDC server writes done (sync / async) |
+|---|---|---|---|---|---|---|
+| weak 1 n | 7.1 | 11.8 | 3.0 | 5.6 | 0.9 | 11.3 / 11.5 |
+| weak 2 n | 7.4 | 13.8 | 3.1 | 5.5 | 0.9 | 11.3 / 11.4 |
+| weak 4 n | 7.4 | 14.1 | 3.1 | 5.7 | 0.9 | 10.9 / 11.0 |
+| weak 8 n | 8.5 | 16.0 | 3.3 | 5.5 | 1.0 | 11.1 / 11.2 |
+| weak 16 n | 8.2 | 15.4 | 3.6 | 5.7 | 1.0 | 11.1 / 11.1 |
+| weak 32 n | 9.6 | 17.4 | 3.2 | 5.6 | 1.0 | 10.9 / 11.0 |
+| strong 1 ppn | 18.4 | 29.7 | 14.0 | 23.8 | 42.2 | 49.8 / 50.1 |
+| strong 2 ppn | 19.0 | 17.2 | 6.6 | 11.6 | 7.6 | 19.7 / 18.1 |
+| strong 4 ppn | 9.7 | 16.3 | 3.7 | 6.1 | 3.0 | 10.9 / 11.0 |
+| strong 8 ppn | 9.7 | 15.2 | 3.7 | 6.5 | 2.0 | 10.1 / 10.2 |
+| strong 16 ppn | 10.7 | 16.7 | 3.6 | 6.1 | 1.4 | 9.9 / 10.0 |
+| strong 64 ppn | 8.9 | 16.4 | 3.2 | 5.3 | 1.2 | 12.7 / 12.7 |
+
+- **HDF5 and ADIOS2: the background write takes 1.6-1.9× as long as the same write in sync**, and finishes well inside
+  the next compute phase (async compute 14-47 s), so it is fully hidden but slower. Consistent with the writer thread
+  getting only part of a shared core (`../warpx/`).
+- **PDC: the client's sync I/O (0.9-1.0 s weak) is only the transfer to the servers.** The servers write the data to
+  Lustre afterwards, from about 5 s to 11 s after issue, in both sync and async runs (the idle-flush). So the actual
+  storage write of PDC is about 10 s after issue at every weak-scaling point, during the next compute phase, in both
+  modes. INFERRED: this is the hidden server work that raises PDC's sync compute by about 1 s (above).
+- The PDC client-to-server transfer itself does not go through `write()` (Mercury/RDMA), so its completion time is
+  not visible here; in sync it is the I/O phase (about 1 s), in async it is not timestamped.
+- Strong 2 ppn HDF5: the sync I/O phase (19.0 s) is longer than its `t99` (10.4 s); the rest of that phase is not
+  `write()` time (metadata or collective waiting), so the async `t99` (17.2 s) is not directly comparable there.
