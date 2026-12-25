@@ -74,3 +74,35 @@ The old sweep recorded steps, server and client thread CPU and server wchar, so 
 **P-P5, sharing vs polling (`-sleep` vs `-dgemm`).**
 - Shared placement: the hand-off is faster with no compute beside it, by the most for the spin loops, which there get a whole core.
 - Reserved: about the same in both.
+
+## Pilot (jobs 63857303–05, 6 steps, 1 run per setting; not the final result)
+
+`pilot_pdc.csv` (`wm2.py`). Every run rc 0, except that job 63857304 hit its 1 h limit during the last setting (server upstream, shared), so that setting has no pilot point. The full sweep has 3 shuffled repeats of 10 steps each, with all PDC settings in one job per repeat (`wm2f-pdc-r1..3`, 6.5 h limit).
+
+**Compute-alone fix.** With busy server loops on the ranks' cores, the compute-alone measurement at the start of each launch is slowed too, because the servers are already running: 143 s instead of 13.4 s with spinning servers, 16.1 s with 10 µs, 14.9 s with 100 µs. `wm2.py` therefore also gives `infl_clean_s`, against the mean compute alone of the same repeat's reserved-placement DGEMM runs (13.43 s here), whose servers are on other cores.
+
+**Inflation vs the CPU taken on the slowest rank's core** (clean reference, DGEMM):
+
+| loop swept | spin | 10 µs | 100 µs | 1 ms | 10 ms | upstream | sync |
+|---|---|---|---|---|---|---|---|
+| client (shared): predicted / measured, s | 16.28 / 16.53 | 5.02 / 6.67 | 3.70 / 4.47 | 2.93 / 3.06 | 2.76 / 2.76 | 16.23 / 16.31 | 2.80 / 2.79 |
+| server (shared) | 82.62 / 82.68 | 3.12 / 3.31 | 3.00 / 3.19 | (= client 1 ms) | 2.87 / 2.93 | not run | |
+| server (reserved) | 0 / 0.18 | 0 / −0.02 | 0 / 0.01 | 0 / 0.16 | 0 / 0.02 | 0 / −0.01 | 0 / 0.07 |
+
+**Hand-off** (the slowest rank, start_all → transfer done): 0.53–0.64 s in every setting, in both placements, beside DGEMM or beside a sleep.
+
+- This contradicts P-P2 (I predicted that 10 ms client sleeps would add more than 0.5 s) and P-P4 (spin fastest).
+- INFERRED: the logging thread's `PDCregion_transfer_wait_all` drives Mercury progress itself, so the progress thread's sleep does not delay it. The servers answer quickly in every loop setting.
+
+**Hand-off measured from the first rank's issue (about 4 s beside DGEMM) is mostly issue skew.** The 4 ranks that share a core with a server finish compute about 3 s later. `handoff_rank_max_s` leaves that out.
+
+**Server write throughput** (first byte → 99%):
+
+| server loop | write throughput, GB/s | completion after issue |
+|---|---|---|
+| 1 ms or 10 ms | 2.5–3.5 | 7–7.8 s |
+| spin, shared | 1.3 | 11.5–11.7 s |
+| spin or upstream, reserved | 1.76 | about 9.5 s |
+| 10 µs, shared | 2.3–2.7 | |
+
+So a busy server loop lowers the servers' own write throughput, even on their own cores. The client loop does not change it (2.3–3.4 GB/s).

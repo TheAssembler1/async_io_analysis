@@ -66,3 +66,27 @@ Formula, from `../README.md` for a shared core with a compute-bound kernel:
 **P-H5, sharing vs polling.**
 - `spin`: the `-dgemm` throughput is lower than the `-sleep` throughput, because the thread gets half a core instead of a whole one.
 - Long sleeps: the two converge, because sleep latency limits the write, not CPU.
+
+## Pilot (job 63857306, 6 steps, 1 run per setting; not the final result)
+
+`pilot_hdf5.csv` (`wm2.py`). All 16 runs rc 0. These are first numbers only: one run per setting, 4 steady steps. The full sweep has 3 shuffled repeats of 10 steps each (jobs `wm2f-hdf5-r1..3`).
+
+| setting | predicted inflation | measured | vol-async CPU per rank (share) | completion after issue, DGEMM / sleep | write throughput GB/s, DGEMM / sleep | step s |
+|---|---|---|---|---|---|---|
+| sync | 0 | −0.15 | 0 | 6.4 / 6.5 s | 1.34 / 1.33 | 19.95 |
+| spin | 6.59 | 6.66 | 6.54 s (0.33) | 13.0 / 6.1 s | 0.68 / 1.50 | 20.43 |
+| y10us | 5.39 | 5.62 | 2.16 s (0.11) | 11.4 / 6.4 s | 0.78 / 1.49 | 19.11 |
+| y100us | 5.56 | 5.88 | 1.33 s (0.07) | 11.8 / 6.7 s | 0.76 / 1.43 | 19.40 |
+| y1ms | 5.28 | 5.32 | 0.52 s (0.03) | 13.9 / 9.4 s | 0.64 / 0.98 | 20.18 |
+| y10ms | 2.07 | 2.03 | 0.15 s (0.01) | 31.4 / 32.0 s | 0.30 / 0.27 | 32.80 |
+| y100us-k10 | 5.57 | 5.76 | 2.62 s (0.14) | 11.3 / 6.2 s | 0.79 / 1.47 | 19.64 |
+| y1ms-k10 | 5.35 | 5.62 | 0.78 s (0.04) | 11.8 / 6.8 s | 0.77 / 1.40 | 19.65 |
+
+First reading (one run each):
+
+- **P-H1 holds in every setting.** The measured inflation is within 6% of the CPU taken on the slowest rank's core, including the 10 and 100 µs sleeps.
+- **P-H2 holds only in part.** The predicted inflation is set by the slowest rank. That is a writer (aggregator), whose vol-async thread does the pwrite itself, so its CPU does not fall much with sleeps: inflation stays at 5.3–5.9 s from y10us to y1ms. It drops only with 10 ms sleeps (2.0 s). The mean rank's share does fall, monotonically: from 0.33 at spin to 0.01 at 10 ms.
+- **P-H3 holds.** With no compute beside it (`-sleep`), throughput falls with the sleep length: 1.50, 1.49, 1.43, 0.98, 0.27 GB/s. With 10 ms sleeps the write takes 32 s, longer than the 13.4 s compute phase, so the step grows to 32.8 s.
+- **P-H5 holds for spin.** Beside DGEMM the spinning thread gets only part of a core, and throughput halves (0.68 vs 1.50 GB/s). At 10 ms the two are the same (0.30 / 0.27).
+- **P-H4.** For the same d with 10× longer sleeps, the inflation is similar (5.76 vs 5.62 s, and 5.62 vs 5.88 s). The `-sleep` throughput is similar too (1.47 vs 1.49, and 1.40 vs 1.43), not lower as predicted. Repeats needed.
+- **Surprise:** beside DGEMM, short sleeps write *faster* than spin: 0.76–0.79 vs 0.68 GB/s, with a slightly shorter step. INFERRED: a sleeping waiter gives the core back, and when it wakes it preempts the compute promptly. A spinning waiter has to share the core 50/50.
