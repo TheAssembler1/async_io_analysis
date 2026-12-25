@@ -69,6 +69,9 @@ case $AIO_WORKLOAD in
   'Halo + restart read')   kernel=halo   pattern=restart     dir=read ;;
   *) echo "run.sh: unknown AIO_WORKLOAD '$AIO_WORKLOAD'" >&2; exit 2 ;;
 esac
+# AIO_KERNEL_FORCE=sleep (control runs, off by default): replace the workload's kernel, e.g. to run the
+# I/O beside a sleep of the same length (no compute on the core); give the units with AIO_UNITS_FILE.
+[ -n "${AIO_KERNEL_FORCE:-}" ] && kernel=$AIO_KERNEL_FORCE
 then_bdcats=${then_bdcats:-0}
 export AIO_DIRECTION=$dir
 # shellcheck source=../common/launch.sh
