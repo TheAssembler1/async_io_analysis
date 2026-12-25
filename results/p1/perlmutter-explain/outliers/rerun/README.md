@@ -62,10 +62,10 @@ Sync I/O per step (s), original: 10.6 10.2 10.1 10.6 10.3 10.3 **27.2** 11.4 11.
 
 ## Heatmap, 8 nodes, HDF5 at 0.1:1 (row 2: a third run)
 
-| point | run 1 (orig) | run 2 (rep2-heatmap) | run 3 (this rerun) | median |
+| point | run 1 (orig) | run 2 (rep2-heatmap) | run 3 (this rerun) | mean (min-max) |
 |---|---|---|---|---|
-| STREAM (T1-0045 / 0046) | 0.815 | 0.943 | 0.940 | **0.940** |
-| Halo (T1-0070 / 0071) | 0.794 | 0.896 | 0.779 | **0.794** |
+| STREAM (T1-0045 / 0046) | 0.815 | 0.943 | 0.940 | **0.899** (0.815-0.943) |
+| Halo (T1-0070 / 0071) | 0.794 | 0.896 | 0.779 | **0.823** (0.779-0.896) |
 
 Step times (s), sync / async, run 3: STREAM sync 7.3 7.4 8.3 9.3 9.4 11.7 16.1 14.9 9.2 9.3; Halo sync 7.3 7.3 7.2 7.2
 7.1 7.2 8.7 9.4 9.3 9.5; Halo async 2.4 8.3 9.5 11.2 10.4 9.0 8.8 11.9 12.3 24.4.
@@ -74,8 +74,8 @@ Step times (s), sync / async, run 3: STREAM sync 7.3 7.4 8.3 9.3 9.4 11.7 16.1 1
   run-to-run differences in the HDF5 writes. The sync runs show the NUMA-fill transition (`../../hdf5-step7/`) in
   different forms: a single 10-16 s write at step 7 (run 2 STREAM, runs 1-2 Halo), a gradual rise over steps 3-8
   (run 3 STREAM), or a plain +2 s from step 7 on (run 3 Halo). The async step times vary by 2-4 s from step to step.
-- Three runs span 0.13 (STREAM) and 0.12 (Halo). The median of three is the most defensible value for the
-  heatmap; the range is a fair error bar for HDF5 at 0.1:1.
+- Three runs span 0.13 (STREAM) and 0.12 (Halo). The paper reports repeated points as the mean of all runs (0.899
+  and 0.823) with the min-max range as the spread; the range is a fair error bar for HDF5 at 0.1:1.
 
 ## Placement, 8 nodes, DGEMM HDF5 on the SMT sibling (row 3: T1-0008-N8 / T1-0001)
 
@@ -95,8 +95,8 @@ Step times (s), sync / async, run 3: STREAM sync 7.3 7.4 8.3 9.3 9.4 11.7 16.1 1
 | row | point | original | rerun(s) | verdict |
 |---|---|---|---|---|
 | 1 | HDF5 DGEMM 16 n, ppn 16 | 0.942 | 0.939 | reproducible; the 7th-write stall repeats (caveat) |
-| 2 | Heatmap STREAM HDF5 0.1:1 | 0.815 | 0.943, 0.940 | run 1 low; median 0.940 |
-| 2 | Heatmap Halo HDF5 0.1:1 | 0.794 | 0.896, 0.779 | noisy; median 0.794 |
+| 2 | Heatmap STREAM HDF5 0.1:1 | 0.815 | 0.943, 0.940 | mean 0.899 (0.815-0.943) |
+| 2 | Heatmap Halo HDF5 0.1:1 | 0.794 | 0.896, 0.779 | mean 0.823 (0.779-0.896) |
 | 3 | DGEMM HDF5 SMT sibling, 8 n | 1.232 | 1.313 | one-off stall in run 1; mean 1.27 |
 | 4 | Halo ADIOS2 16 n, ppn 4 | 0.871 | 0.900 | one-off stall in run 1; mean 0.886 |
 | 5 | Llama HDF5 write, 1 node | 0.887 | 1.032 | noisy async write; mean 0.96 |
