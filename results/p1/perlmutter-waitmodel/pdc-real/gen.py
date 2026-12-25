@@ -7,9 +7,11 @@ beside a sleep of the same length (AIO_KERNEL_FORCE=sleep: the I/O and its waiti
 themselves, with the same timeline). PDC runs log the client hand-off (AIO_PDC_XFER_LOG). HDF5 async runs
 preload the sched_yield shim (bench/common/yield_sleep.c) through the ys_exe.sh wrapper.
 
-  gen.py <outdir> [smoke]
+  gen.py <outdir> [smoke]          pilot (6 steps, PDC split over 3 jobs) or smoke test
+  gen.py <outdir> full <rep>       repeat <rep> of the full sweep: 10 steps, one job per system (all settings of
+                                   that system on one node), run order shuffled with seed <rep>; IDs r<rep>-...
 """
-import os, sys
+import os, random, sys
 
 W = '$PSCRATCH/aio_p1/wm2'
 HEAD = """#!/bin/bash -l
@@ -17,13 +19,13 @@ HEAD = """#!/bin/bash -l
 # {desc}
 set -uo pipefail
 export AIO_STAGE=job AIO_MACHINE=perlmutter AIO_NODE_TYPE=cpu AIO_ROOT=$PSCRATCH/aio_p1/root-wm
-export AIO_SCRATCH=$PSCRATCH/aio_p1/wm2/scratch AIO_RESULTS=$PSCRATCH/aio_p1/wm2/results
+export AIO_SCRATCH=$PSCRATCH/aio_p1/wm2/scratch AIO_RESULTS=$PSCRATCH/aio_p1/wm2/{resdir}
 source "$AIO_ROOT/bench/machines/$AIO_MACHINE.sh" && export AIO_MACHINE_LOADED=$AIO_MACHINE
 export AIO_OUTDIR=$AIO_RESULTS; mkdir -p "$AIO_OUTDIR" "$AIO_SCRATCH"
 export AIO_BENCH_EXE=$PSCRATCH/aio_p1/wm2/ys_exe.sh YS_REAL=$PSCRATCH/aio_p1/build-xferlog/src/aio_bench
 export YS_LIB=$AIO_ROOT/bench/common/libyieldsleep.so
 STATUS=$AIO_OUTDIR/{name}.status
-C=$AIO_OUTDIR/calib
+C=$PSCRATCH/aio_p1/wm2/results/calib
 run() {{  # <id> <dm> <mode> <placement> <kernel: dgemm|sleep> [VAR=value ...]
   ( id=$1 dm=$2 mode=$3 pl=$4 k=$5; shift 5
     export AIO_CONFIG_ID=$id AIO_TIER=WM2 AIO_WORKLOAD="DGEMM + VPIC-IO" AIO_KERNEL=dgemm AIO_PATTERN=vpic AIO_DM=$dm AIO_MODE=$mode AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=$pl AIO_NODE_TYPE=cpu AIO_NODES=1 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=32 AIO_MIB_PER_RANK=256 AIO_STEPS={steps} AIO_RATIO=2:1 AIO_REGIME="Full overlap" AIO_SCALING=Weak AIO_BASELINE_ID= AIO_IS_BASELINE=0 AIO_PRIORITY=P1 AIO_SAMPLE=1 AIO_COUNTERS=1
@@ -46,8 +48,31 @@ SHIM = [('spin', None, None), ('y10us', 10000, 1), ('y100us', 100000, 1), ('y1ms
         ('y10ms', 10000000, 1), ('y100us-k10', 100000, 10), ('y1ms-k10', 1000000, 10)]
 
 
-def job(name, q, t, desc, lines, steps=6):
-    return HEAD.format(name=name, q=q, t=t, desc=desc, steps=steps) + '\n'.join(lines) + '\n'
+def job(name, q, t, desc, lines, steps=6, resdir='results'):
+    return HEAD.format(name=name, q=q, t=t, desc=desc, steps=steps, resdir=resdir) + '\n'.join(lines) + '\n'
+
+
+def pdc_lines(p):
+    L = both(f'{p}P-sync-sh', 'pdc', 'sync', 'shared') + both(f'{p}P-sync-rs', 'pdc', 'sync', 'reserved')
+    for lab, v in LOOPS:
+        L += both(f'{p}P-cl-{lab}-sh', 'pdc', 'async', 'shared', f'AIO_PDC_CLIENT_PROGRESS={v}')
+    for lab, v in LOOPS:
+        if lab != 's1ms':  # = P-cl-s1ms-sh (both loops at the shared default)
+            L += both(f'{p}P-sv-{lab}-sh', 'pdc', 'async', 'shared', f'AIO_PDC_SERVER_PROGRESS={v}')
+    for lab, v in LOOPS:
+        L += both(f'{p}P-sv-{lab}-rs', 'pdc', 'async', 'reserved', f'AIO_PDC_SERVER_PROGRESS={v}')
+    return L
+
+
+def hdf5_lines(p):
+    L = both(f'{p}H-sync-sh', 'hdf5', 'sync', 'shared', 'AIO_YS_ON=1', 'AIO_YS_SLEEP_NS=0')
+    for lab, ns, k in SHIM:
+        if ns is None:
+            L += both(f'{p}H-{lab}-sh', 'hdf5', 'async', 'shared', 'AIO_YS_ON=1', 'AIO_YS_SLEEP_NS=0')
+        else:
+            L += both(f'{p}H-{lab}-sh', 'hdf5', 'async', 'shared', 'AIO_YS_ON=1', f'AIO_YS_SLEEP_NS={ns}',
+                      f'AIO_YS_EVERY={k}')
+    return L
 
 
 def both(prefix, dm, mode, pl, *kv):
@@ -60,7 +85,14 @@ def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     jobs = {}
-    if len(sys.argv) > 2 and sys.argv[2] == 'smoke':
+    if len(sys.argv) > 3 and sys.argv[2] == 'full':
+        rep = int(sys.argv[3])
+        for sysname, lines, t in (('pdc', pdc_lines(f'r{rep}-'), '05:00:00'), ('hdf5', hdf5_lines(f'r{rep}-'), '03:00:00')):
+            random.Random(1000 * rep + len(sysname)).shuffle(lines)
+            n = f'wm2f-{sysname}-r{rep}'
+            jobs[n] = job(n, 'regular', t, f'full sweep repeat {rep}, {sysname}, 10 steps, shuffled order (seed {rep})',
+                          lines, steps=10, resdir='full')
+    elif len(sys.argv) > 2 and sys.argv[2] == 'smoke':
         L = []
         L += [f'run S-h5-sync-dgemm hdf5 sync shared dgemm "AIO_YS_ON=1" "AIO_YS_SLEEP_NS=0"']
         L += [f'run S-h5-y100us-dgemm hdf5 async shared dgemm "AIO_YS_ON=1" "AIO_YS_SLEEP_NS=100000"']
