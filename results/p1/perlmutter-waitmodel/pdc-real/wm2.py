@@ -18,9 +18,12 @@ Per config (steady steps 1..N-2 of steps.csv, first node of the sampler data):
               stolen_* counts only threads that share a rank's CPU)
   done_s      write completion after issue: time by which 99% of the step's bytes went through write(), for
               HDF5 sync the main threads, HDF5 async the background threads, PDC the servers
-  tput_gbs    step bytes / done_s
+  tput_gbs    step bytes / done_s (issue -> completion)
+  write_span_s, tput_write_gbs  first 100 ms bucket with > 1 MB written by that class -> the 99% bucket (leaves out an
+              idle-flush wait before the servers start writing); step bytes / span
   handoff_s   PDC only: first rank's issue -> last rank's transfer_wait done (AIO_PDC_XFER_LOG)
   tput_handoff_gbs  step bytes / handoff_s
+  handoff_from_start_s, tput_handoff_from_start_gbs  first rank's start_all returned -> last rank's transfer done
   ys_*        HDF5 shim log: yields seen on background threads and sleeps per rank per step
 Measured inflation (compute_s - compute_alone_s) is added unless --predict-only.
 """
@@ -108,17 +111,20 @@ def analyse(R, cfg, predict_only):
         rec['pred_infl_s'] = rec.get('stolen_max_s', 0.0)
         cls = 'srv' if rec['dm'] == 'pdc' else ('bg' if rec['mode'] == 'async' else 'main')
         iss = [float(s['t_compute_end']) for s in S]
-        done = []
+        done, span = [], []
         for s in steady:
             i = int(s['step'])
             lo, hi = iss[i], iss[i + 1]
             B = sorted((b, x) for (kk, b), x in wb.items() if kk == cls and lo <= b < hi + 0.05)
             tot = sum(x for _, x in B)
+            act = [b for b, x in B if x > 1e6]
             acc = 0
             for b, x in B:
                 acc += x
                 if acc >= 0.99 * tot:
                     done.append(b - lo)
+                    if act:  # first 100 ms bucket with > 1 MB written -> the 99% bucket (+ one bucket)
+                        span.append(b - min(act) + 0.1)
                     break
             if tot < 0.5 * nbytes / (int(env.get('AIO_NODES', 1)) or 1):
                 rec['done_note'] = f'step {i}: only {tot/2**30:.2f} GiB in window'
@@ -126,6 +132,9 @@ def analyse(R, cfg, predict_only):
             rec['done_s'] = round(st.mean(done), 2)
             rec['done_range'] = f'{min(done):.1f}-{max(done):.1f}'
             rec['tput_gbs'] = round(nbytes / 1e9 / st.mean(done), 3)
+        if span:
+            rec['write_span_s'] = round(st.mean(span), 2)
+            rec['tput_write_gbs'] = round(nbytes / 1e9 / st.mean(span), 3)
     xp = f'{R}/{cfg}.xfer.csv'
     if os.path.exists(xp):
         X = rows(xp)
@@ -135,7 +144,11 @@ def analyse(R, cfg, predict_only):
         h = [max(float(r['done_t']) for r in by[s]) - min(float(r['issue_t']) for r in by[s])
              for s in sorted(by) if 1 <= s <= n - 2]
         sa = [st.mean(float(r['done_t']) - float(r['started_t']) for r in by[s]) for s in sorted(by) if 1 <= s <= n - 2]
+        h2 = [max(float(r['done_t']) for r in by[s]) - min(float(r['started_t']) for r in by[s])
+              for s in sorted(by) if 1 <= s <= n - 2]
         rec['handoff_s'] = round(st.mean(h), 3)
+        rec['handoff_from_start_s'] = round(st.mean(h2), 3)
+        rec['tput_handoff_from_start_gbs'] = round(nbytes / 1e9 / st.mean(h2), 2)
         rec['handoff_after_start_mean_s'] = round(st.mean(sa), 3)
         rec['tput_handoff_gbs'] = round(nbytes / 1e9 / st.mean(h), 2)
     yp = f'{R}/{cfg}.ys.csv'
