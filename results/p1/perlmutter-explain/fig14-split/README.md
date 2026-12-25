@@ -79,3 +79,8 @@ Steady means, seconds after issue (MEASURED):
   not visible here; in sync it is the I/O phase (about 1 s), in async it is not timestamped.
 - Strong 2 ppn HDF5: the sync I/O phase (19.0 s) is longer than its `t99` (10.4 s); the rest of that phase is not
   `write()` time (metadata or collective waiting), so the async `t99` (17.2 s) is not directly comparable there.
+
+**PDC hand-off completion (Dec 25).** The PDC weak rows of `bg_write_span.csv` now also give
+`async_pdc_handoff_done_s`: when the last rank's transfer to the servers completed, after the first issue
+(0.94-0.97 s at 1-32 nodes), from the hand-off log runs in `../pdc-xferlog/weak/`. The server storage writes
+(`async_srv_t99_s`) finish about 10 s later.
