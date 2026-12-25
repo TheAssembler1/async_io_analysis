@@ -65,7 +65,7 @@ ifeq ($(PDC),1)
   # -isystem: pdc_logger.h defines static variables it does not use (-Wunused-variable)
   CFLAGS += -DHAVE_PDC $(foreach d,$(sort $(PDC_DIR) $(MERCURY_DIR)),-isystem $(d)/include)
   LDFLAGS += $(foreach d,$(filter-out $(DEPS),$(sort $(PDC_DIR) $(MERCURY_DIR))),-L$(d)/lib -Wl$(comma)-rpath$(comma)$(d)/lib)
-  LIBS   += -lpdc -lpdc_commons -lmercury
+  LIBS   += -lpdc -lpdc_commons -lmercury -lpthread
 endif
 
 # ---- GPU kernels (sources owned by the GPU workload; see gpu_api.h) ----

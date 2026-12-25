@@ -59,6 +59,8 @@ opened (no PMU in a VM, paranoid 3, seccomp) its columns stay empty; rank 0 logs
 
 `AIO_ISSUE_BARRIER=1` (diagnostic, off by default; restart pattern only) adds an `MPI_Barrier` after the read issue and before compute, charged to issue, so the compute interval no longer absorbs issue skew between ranks. Added 2026-12-24 for `results/p1/perlmutter-explain/pdc-restart-read/`.
 
+`AIO_PDC_XFER_LOG=<file>` (diagnostic, off by default; PDC writes) logs when each write step's transfer to the PDC servers completed (rank,step,mode,issue_t,started_t,done_t,joined_t, CLOCK_REALTIME). In async mode a waiter thread calls `PDCregion_transfer_wait_all`; the main thread joins it before any other PDC call. No measurable cost at 1 node. Added 2026-12-25 for `results/p1/perlmutter-explain/pdc-xferlog/`.
+
 | column(s) | steps-CSV aggregate | the "why" question it answers |
 |---|---|---|
 | `t_step_start`, `t_compute_start`, `t_compute_end`, `t_io_end`, `t_step_end` | min for starts, max for ends (per rank in ranks CSV) | CLOCK_REALTIME seconds: join key with the per-node sampler (bench/common) -- what did the node (Lustre, NIC, GPU, other threads) do *during* this rank's compute vs I/O phase? `t_io_end` = return of the step's last I/O call or I/O barrier |
