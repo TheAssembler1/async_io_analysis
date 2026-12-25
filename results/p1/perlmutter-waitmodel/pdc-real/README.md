@@ -106,3 +106,51 @@ The old sweep recorded steps, server and client thread CPU and server wchar, so 
 | 10 µs, shared | 2.3–2.7 | |
 
 So a busy server loop lowers the servers' own write throughput, even on their own cores. The client loop does not change it (2.3–3.4 GB/s).
+
+## Results (full sweep: 3 shuffled repeats × 10 steps, steady steps 2-9; `../full/`)
+
+Jobs `wm2f-pdc-r1..3` (63875354, 63875360, 63875366), all 114 runs rc 0. DGEMM settings; values are the MEAN of the 3
+runs with the min-max range (`../full/final_agg.csv`; every run in `../full/final_all.csv`). Inflation uses the clean
+compute-alone reference. `cl-` sweeps the client progress loop, `sv-` the server loop; `sh` shared cores, `rs` servers
+on reserved cores. Hand-off: the slowest rank, start_all → transfer done.
+
+| setting | inflation, measured clean (range) | predicted | hand-off, slowest rank, s (range) | server write throughput, GB/s | server done after issue, s |
+|---|---|---|---|---|---|
+| cl-s100us-sh | 4.32 (4.264-4.353) | 3.66 | 0.59 (0.543-0.629) | 2.73 | 7.59 |
+| cl-s10ms-sh | 2.79 (2.767-2.825) | 2.74 | 0.58 (0.56-0.601) | 2.64 | 7.71 |
+| cl-s10us-sh | 6.64 (6.63-6.643) | 4.98 | 0.60 (0.577-0.643) | 2.60 | 7.69 |
+| cl-s1ms-sh | 2.98 (2.91-3.025) | 2.88 | 0.58 (0.548-0.625) | 2.66 | 7.68 |
+| cl-spin-sh | 16.30 (16.261-16.331) | 16.16 | 0.58 (0.545-0.599) | 2.78 | 7.59 |
+| cl-upstream-sh | 16.31 (16.233-16.395) | 16.19 | 0.59 (0.557-0.606) | 2.78 | 7.58 |
+| sv-s100us-rs | 0.11 (-0.004-0.255) | 0.00 | 0.61 (0.604-0.607) | 3.26 | 7.03 |
+| sv-s100us-sh | 3.11 (3.07-3.169) | 2.99 | 0.58 (0.571-0.603) | 2.48 | 7.93 |
+| sv-s10ms-rs | 0.12 (-0.033-0.225) | 0.00 | 0.60 (0.6-0.608) | 3.38 | 6.99 |
+| sv-s10ms-sh | 2.97 (2.925-3.017) | 2.87 | 0.60 (0.569-0.646) | 2.62 | 7.76 |
+| sv-s10us-rs | 0.03 (-0.01-0.076) | 0.00 | 0.61 (0.601-0.611) | 3.13 | 7.15 |
+| sv-s10us-sh | 3.23 (3.189-3.28) | 3.07 | 0.61 (0.593-0.617) | 2.59 | 7.81 |
+| sv-s1ms-rs | -0.02 (-0.041-0.001) | 0.00 | 0.61 (0.598-0.615) | 3.44 | 6.95 |
+| sv-spin-rs | -0.02 (-0.021--0.006) | 0.00 | 0.60 (0.6-0.608) | 1.74 | 9.50 |
+| sv-spin-sh | 70.37 (45.427-85.303) | 70.30 | 0.53 (0.526-0.534) | 1.34 | 11.68 |
+| sv-upstream-rs | 0.03 (-0.026-0.065) | 0.00 | 0.61 (0.606-0.608) | 1.75 | 9.50 |
+| sv-upstream-sh | 79.78 (74.221-84.54) | 79.66 | 0.53 (0.525-0.533) | 1.36 | 11.39 |
+| sync-rs | 0.09 (-0.02-0.237) | 0.00 | 0.61 (0.603-0.613) | 1.75 | 9.53 |
+| sync-sh | 2.83 (2.812-2.836) | 2.79 | 0.58 (0.575-0.593) | 2.71 | 7.60 |
+
+- **P-P1 HELD.** 75 of 81 DGEMM runs (HDF5 and PDC) are within max(0.3 s, 15%) of the CPU taken on the slowest rank's
+  core, including spin, upstream and server loops that take most of a core (70.4 vs 70.3 s; 79.8 vs 79.7 s). The 6
+  misses are exactly the predicted ones: client loops with 10 µs (+1.6 to +1.7 s, every repeat) and 100 µs sleeps
+  (+0.6 to +0.7 s). Server loops with the same sleeps miss by less (+0.12 to +0.17 s).
+- **P-P2 HELD for inflation, FAILED for the hand-off.** Order: spin 16.30 ≈ upstream 16.31 > s10us 6.64 > s100us 4.32
+  > s1ms 2.98 ≈ s10ms 2.79 ≈ sync 2.83 s; spin is 13.5 s beyond sync, as predicted. The hand-off is 0.58-0.60 s for
+  every client loop; 10 ms sleeps add nothing (predicted > 0.5 s). Server throughput is within 7% across client loops
+  (2.60-2.78 GB/s), as predicted.
+- **P-P3 FAILED on size.** A spinning server on shared cores does not take half a core: inflation is 70.4 s (range
+  45.4-85.3), not +6-7 s. The CPU-taken prediction still matches it run by run (70.3 s). With 10 ms server sleeps the
+  hand-off is no longer (0.60 vs spin 0.53 s) and the servers finish no later (7.76 vs 11.68 s after issue).
+- **P-P4 HELD for inflation, FAILED for the hand-off.** With servers on their own cores, inflation is −0.02 to 0.12 s
+  for every server loop. The hand-off is 0.60-0.61 s for every loop; spin is not faster.
+- **P-P5 FAILED for shared, HELD for reserved.** With no compute beside it, the hand-off is no faster (server spin 0.53
+  vs 0.53 s; client spin 0.60 vs 0.58 s). Reserved: the same in both.
+- MEASURED, not predicted: busy server loops lower the servers' own write throughput: spin or upstream 1.74-1.75 GB/s
+  on reserved cores and 1.34-1.36 GB/s on shared ones, vs 3.1-3.4 GB/s with 10 µs-10 ms sleeps on reserved cores. The
+  servers then finish 9.5 s (reserved) or 11.4-11.7 s (shared) after issue, vs 7.0 s.
