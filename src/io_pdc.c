@@ -13,10 +13,24 @@
  * run are found by name only while the same servers (or servers restarted
  * from their metadata checkpoint) are running.
  * Compiled only with -DHAVE_PDC; otherwise the backend reports itself
- * unavailable. */
+ * unavailable.
+ *
+ * AIO_PDC_XFER_LOG=<file> (off when unset): log when each write batch's
+ * transfer to the servers completed.  In async mode a waiter thread calls
+ * PDCregion_transfer_wait_all right after start_all and records
+ * CLOCK_REALTIME when it returns; write_wait then only joins it.  The main
+ * thread makes no PDC call while the waiter runs: every PDC call in this
+ * file first joins it (xfer_join).  In sync mode the main thread's own wait
+ * is timed.  Per-rank rows are gathered to rank 0 at close and written as
+ * CSV: rank,step,mode,issue_t,started_t,done_t,joined_t (epoch seconds;
+ * issue = before object create, started = start_all returned, done =
+ * wait_all returned, joined = write_wait joined the waiter). */
 #include "aio_bench.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <pthread.h>
 
 #ifdef HAVE_PDC
 #include <pdc.h>
@@ -24,12 +38,84 @@
 typedef struct {
     pdcid_t obj[IO_MAXVARS], xfer[IO_MAXVARS];
     int pending;
+    int waited;           /* the write waiter already completed wait_all */
 } pdc_batch;
+
+#define XLOG_MAX 4096
+typedef struct { double step, issue, started, done, joined; } xlog_row;
 
 typedef struct {
     pdcid_t pdc, cont_prop, cont, obj_prop[3], local, remote;
     pdc_batch w, r;
+    /* AIO_PDC_XFER_LOG */
+    const char *xlog_path;
+    xlog_row *xlog;
+    int nxlog;
+    pthread_t wthr;
+    int waiter;           /* a waiter thread is running on s->w */
+    int wfail;
 } pdc_state;
+
+static double rt_now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    return t.tv_sec + 1e-9 * t.tv_nsec;
+}
+
+typedef struct { pdc_state *s; int nvars; } waiter_arg;
+static void *write_waiter(void *p)
+{
+    waiter_arg *a = p;
+    pdc_state *s = a->s;
+    if (PDCregion_transfer_wait_all(s->w.xfer, a->nvars) != SUCCEED) s->wfail = 1;
+    s->xlog[s->nxlog - 1].done = rt_now();
+    free(a);
+    return NULL;
+}
+
+/* Join the write waiter, if any; afterwards the main thread may call PDC. */
+static void xfer_join(io_ctx *c, pdc_state *s)
+{
+    if (!s->waiter) return;
+    pthread_join(s->wthr, NULL);
+    s->waiter = 0;
+    s->xlog[s->nxlog - 1].joined = rt_now();
+    if (s->wfail) {
+        fprintf(stderr, "[pdc] PDCregion_transfer_wait_all failed (waiter)\n");
+        MPI_Abort(c->comm, 7);
+    }
+}
+
+static void xlog_dump(io_ctx *c, pdc_state *s)
+{
+    int n = s->nxlog, *cnt = NULL, *dis = NULL, tot = 0;
+    double *all = NULL;
+    if (c->rank == 0) { cnt = calloc(c->nranks, sizeof *cnt); dis = calloc(c->nranks, sizeof *dis); }
+    int nd = n * 5;
+    MPI_Gather(&nd, 1, MPI_INT, cnt, 1, MPI_INT, 0, c->comm);
+    if (c->rank == 0) {
+        for (int r = 0; r < c->nranks; r++) { dis[r] = tot; tot += cnt[r]; }
+        all = malloc((tot ? tot : 1) * sizeof *all);
+    }
+    MPI_Gatherv(s->xlog, nd, MPI_DOUBLE, all, cnt, dis, MPI_DOUBLE, 0, c->comm);
+    if (c->rank == 0) {
+        FILE *f = fopen(s->xlog_path, "w");
+        if (!f) fprintf(stderr, "[pdc] cannot write %s\n", s->xlog_path);
+        else {
+            fprintf(f, "rank,step,mode,issue_t,started_t,done_t,joined_t\n");
+            for (int r = 0; r < c->nranks; r++)
+                for (int i = 0; i < cnt[r]; i += 5) {
+                    double *x = all + dis[r] + i;
+                    fprintf(f, "%d,%d,%s,%.6f,%.6f,%.6f,%.6f\n", r, (int)x[0], c->async ? "async" : "sync",
+                            x[1], x[2], x[3], x[4]);
+                }
+            fclose(f);
+            fprintf(stderr, "[pdc] transfer log: %s\n", s->xlog_path);
+        }
+        free(all); free(cnt); free(dis);
+    }
+}
 
 static pdc_var_type_t pdctype(vtype_t t)
 {
@@ -58,6 +144,9 @@ static int pdc_open(io_ctx *c, int how)
         PDCprop_set_obj_app_name(s->obj_prop[t], "aio_bench");
         PDCprop_set_obj_transfer_region_type(s->obj_prop[t], PDC_REGION_STATIC);
     }
+    s->xlog_path = getenv("AIO_PDC_XFER_LOG");
+    if (s->xlog_path && !*s->xlog_path) s->xlog_path = NULL;
+    if (s->xlog_path) s->xlog = calloc(XLOG_MAX, sizeof *s->xlog);
     s->local = PDCregion_create(1, &zero, &n);
     s->remote = PDCregion_create(1, &off, &n);
     c->priv = s;
@@ -69,11 +158,18 @@ static int pdc_open(io_ctx *c, int how)
 
 static void batch_wait(io_ctx *c, pdc_batch *b)
 {
+    pdc_state *s = c->priv;
+    xfer_join(c, s);
     if (!b->pending) return;
+    int timed = s->xlog && b == &s->w && !c->async;  /* async: the waiter already waited */
+    if (b->waited) goto done;
     if (PDCregion_transfer_wait_all(b->xfer, c->nvars) != SUCCEED) {
         fprintf(stderr, "[pdc] PDCregion_transfer_wait_all failed\n");
         MPI_Abort(c->comm, 7);
     }
+    if (timed) s->xlog[s->nxlog - 1].done = s->xlog[s->nxlog - 1].joined = rt_now();
+done:
+    b->waited = 0;
     for (int v = 0; v < c->nvars; v++) {
         PDCregion_transfer_close(b->xfer[v]);
         PDCobj_close(b->obj[v]);
@@ -85,6 +181,9 @@ static void batch_start(io_ctx *c, pdc_batch *b, int step, void *const *bufs, pd
 {
     pdc_state *s = c->priv;
     char name[128];
+    xfer_join(c, s);
+    int logit = s->xlog && b == &s->w && s->nxlog < XLOG_MAX;
+    if (logit) { s->xlog[s->nxlog].step = step; s->xlog[s->nxlog].issue = rt_now(); }
     for (int v = 0; v < c->nvars; v++) {
         snprintf(name, sizeof name, "%s-%s-%d", c->fname, c->vars[v].name, step);
         if (acc == PDC_WRITE)
@@ -105,6 +204,21 @@ static void batch_start(io_ctx *c, pdc_batch *b, int step, void *const *bufs, pd
         MPI_Abort(c->comm, 7);
     }
     b->pending = 1;
+    if (logit) {
+        s->xlog[s->nxlog++].started = rt_now();
+        if (c->async) {
+            waiter_arg *a = malloc(sizeof *a);
+            a->s = s; a->nvars = c->nvars;
+            s->wfail = 0;
+            s->waiter = pthread_create(&s->wthr, NULL, write_waiter, a) == 0;
+            b->waited = s->waiter;
+            if (!s->waiter) {
+                free(a);
+                fprintf(stderr, "[pdc] waiter thread not started\n");
+                MPI_Abort(c->comm, 7);
+            }
+        }
+    }
     if (!c->async) batch_wait(c, b);
 }
 
@@ -130,6 +244,7 @@ static void pdc_close(io_ctx *c)
     pdc_state *s = c->priv;
     pdc_write_wait(c);
     pdc_read_wait(c);
+    if (s->xlog) { xlog_dump(c, s); free(s->xlog); }
     /* No final flush here (close_server is the final flush (Noah, Dec 19)): the servers keep written regions in
      * memory and write them to storage, then fsync (PDC_SERVER_FLUSH_FSYNC=1), when close_server
      * shuts them down, before they answer it (pdc_server.c: PDC_region_server_cache_finalize, then
