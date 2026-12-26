@@ -115,3 +115,54 @@ ruled out directly. Against it: the three A repeats ran in three separate alloca
 so no drift during the day; and ADIOS2 sync in the same A jobs was normal. xferlog is PDC and not comparable. A test
 that would settle the binding question: rerun A's HDF5 sync with `--distribution=block:block`, or aio_bind with the
 two aggregators on different NUMA nodes (not run; would need approval).
+
+## B and X results: same total work, against the 128-rank sync
+
+Jobs: csB-r1 63898772 (80 min, 10.7 node-h), csB-r2 63898773 (81 min, 10.8 node-h), csX 63898774 (56 min, 7.4
+node-h); all 40 runs rc 0, all ranks sampled (1024, 512, 960 per run). `csBX_runs.csv` has every run (cs.py output,
+first and last step included); `tab_cs.py` makes the table. Core-sharing total so far: A 13.1 + B 21.5 + X 7.4 +
+checks 0.8 = 42.8 node-h.
+
+Same total work in every row: B-sh 128 ranks/node x 64 MiB, B-rs 64 x 128 MiB with DGEMM units x2 per rank, X 120 x
+68 MiB with DGEMM units x128/120. Reference = B-sh sync. Steady steps 2-9, each repeat's value, mean, range. The B and
+X HDF5 sync runs slow down from step 7 (write 8.6 -> 11 s in B-sh, 7.8 -> 10 s in B-rs), so HDF5 also gets steps 2-6.
+
+**Halo B-rs r1 is left out: it did half the work.** miniGhost's grid is fixed at 100^3 per rank (`AIO_MG_N`), so
+keeping Halo's units while halving the ranks halved the work. r2 used units x2 (calib/brs-ha.units.csv; the r1 file
+is kept as brs-ha.units.csv.r1-halfwork). Halo B-rs therefore has 1 repeat. X was DGEMM only.
+
+| workload | DM | layout | async step s, mean (runs; range) | vs B-sh sync | HDF5 steps 2-6 s | vs B-sh sync 2-6 | inflation s | bg CPU slowest s | exposed I/O s |
+|---|---|---|---|---|---|---|---|---|---|
+| DGEMM | HDF5 | B-sh sync (reference) | 24.09 (23.97 / 24.21; 23.97-24.21) | 1.000 | 23.19 (23.14 / 23.24; 23.14-23.24) | | | | 9.53 |
+| DGEMM | HDF5 | B-sh async | 29.27 (30.44 / 28.10; 28.10-30.44) | 0.823 | 27.41 (27.40 / 27.43; 27.40-27.43) | 0.846 | 9.73 | 7.57 | 8.33 |
+| DGEMM | HDF5 | B-rs async | 25.85 (25.76 / 25.94; 25.76-25.94) | 0.932 | 26.36 (26.23 / 26.50; 26.23-26.50) | 0.880 | 1.18 | 10.23 | 3.62 |
+| DGEMM | HDF5 | X async | 67.75 (67.17 / 68.34; 67.17-68.34) | 0.356 | 66.42 (66.22 / 66.61; 66.22-66.61) | 0.349 | 0.35 | 3.96 | 55.82 |
+| DGEMM | ADIOS2 | B-sh sync (reference) | 19.02 (19.00 / 19.03; 19.00-19.03) | 1.000 |  | | | | 4.48 |
+| DGEMM | ADIOS2 | B-sh async | 18.14 (18.14 / 18.14; 18.14-18.14) | 1.048 |  |  | 1.52 | 0.81 | 3.60 |
+| DGEMM | ADIOS2 | B-rs async | 24.01 (24.19 / 23.83; 23.83-24.19) | 0.792 |  |  | 0.06 | 0.19 | 1.61 |
+| DGEMM | ADIOS2 | X async | 15.71 (15.72 / 15.70; 15.70-15.72) | 1.210 |  |  | 0.14 | 3.67 | 0.74 |
+| Halo | HDF5 | B-sh sync (reference) | 23.14 (22.85 / 23.43; 22.85-23.43) | 1.000 | 22.11 (21.86 / 22.35; 21.86-22.35) | | | | 7.74 |
+| Halo | HDF5 | B-sh async | 27.72 (27.34 / 28.09; 27.34-28.09) | 0.835 | 26.07 (25.71 / 26.43; 25.71-26.43) | 0.848 | 8.47 | 7.00 | 7.20 |
+| Halo | HDF5 | B-rs async | 15.42 (15.42; 15.42-15.42) | 1.500 | 14.81 (14.81; 14.81-14.81) | 1.492 | 3.35 | 10.17 | 1.54 |
+| Halo | ADIOS2 | B-sh sync (reference) | 17.69 (17.69 / 17.69; 17.69-17.69) | 1.000 |  | | | | 2.90 |
+| Halo | ADIOS2 | B-sh async | 17.74 (17.37 / 18.11; 17.37-18.11) | 0.997 |  |  | 2.71 | 0.42 | 0.25 |
+| Halo | ADIOS2 | B-rs async | 12.10 (12.10; 12.10-12.10) | 1.462 |  |  | 0.64 | 0.68 | 0.22 |
+
+Layout A (32 ranks/node, launcher binding) writes the same data but is NOT the same compute work: its DGEMM is
+calibrated at 32 ranks/node (18152 units x 256 ranks, against 14462 x 1024 in B-sh). A is therefore compared only with
+its own sync and the original runs (sections above), not in this table.
+
+- MEASURED, DGEMM HDF5: no async layout beats the 128-rank sync. B-sh async loses (0.82x: the vol-async thread on
+  the rank's core inflates compute by 9.7 s). B-rs async removes most of the inflation (1.18 s) but loses the compute
+  of half the cores (compute 24.5 vs 16.4 s): 0.93x. X async is a failure: 15 vol-async threads share each spare
+  core, the background writes never keep up (exposed I/O 1 s in step 1, then 37-119 s per step), 0.36x.
+- MEASURED, DGEMM ADIOS2: X async is the best layout, 1.21x the 128-rank sync (15.71 s; compute inflation 0.14 s,
+  exposed I/O 0.74 s, background threads need only 3.7 s of CPU per step on the slowest rank). B-sh async 1.05x,
+  B-rs async 0.79x.
+- MEASURED, Halo (B-rs 1 repeat): B-rs async beats the 128-rank sync: HDF5 1.50x (15.42 vs 23.14 s), ADIOS2 1.46x.
+  Not because of the reserved core alone: Halo at 64 ranks/node does the same work faster than at 128 (compute 11.25
+  vs 15.2-15.6 s; B-rs sync 18.61 and 14.46 s also beat B-sh sync), so 128 ranks/node is the wrong layout for Halo
+  on this machine. B-sh async: HDF5 0.84x, ADIOS2 1.00x.
+- So giving up cores pays when the background work is small (ADIOS2: 8 spare cores carry 120 ranks' threads) or the
+  kernel does not scale to all cores (Halo); it does not pay for HDF5 + DGEMM, whose vol-async thread needs about
+  10 s of CPU per rank per step.
