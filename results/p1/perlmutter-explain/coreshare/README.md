@@ -50,3 +50,68 @@ step, compute inflation against the same repeat's sync, background CPU during co
   Allreduce waiting for ranks whose group's core is busy).
 - Caveat: A ran from the unmodified checkout, i.e. with the old sampler: 148-256 of 256 ranks sampled per run, so
   `bg_on_main_core` covers only those ranks. The background CPU per rank comes from `ranks.csv` (every rank).
+
+## A: async step against both sync baselines
+
+Steady steps 2-9, mean of 3 repeats. Original sync = the paper's aio_bind runs (s10, rep3, s10hm2): steady mean, and
+"pre-slowdown" = steps 2-6, before the step-7 page-cache cliff (HDF5 only; ADIOS2 has no cliff, both are the same).
+
+| workload | DM | A async step s | A sync s | speedup | orig sync steady s | speedup | orig sync pre-slowdown s (runs) | speedup |
+|---|---|---|---|---|---|---|---|---|
+| DGEMM | HDF5 | 14.51 | 22.86 | 1.576 | 21.49 | 1.481 | 20.34 (20.34 / 20.34 / 20.34) | 1.402 |
+| DGEMM | ADIOS2 | 14.54 | 17.05 | 1.172 | 16.89 | 1.162 | 16.90 (16.91 / 16.89 / 16.90) | 1.162 |
+| Halo | HDF5 | 17.13 | 22.73 | 1.327 | 21.77 | 1.271 | 20.28 (20.25 / 20.40 / 20.20) | 1.184 |
+| Halo | ADIOS2 | 15.59 | 17.08 | 1.096 | 16.98 | 1.089 | 16.99 (16.99 / 17.12 / 16.85) | 1.090 |
+
+The fairest single number for HDF5 is against the original pre-slowdown sync (1.40 DGEMM, 1.18 Halo): A's own sync
+is slowed by the binding (next section), which inflates A's own speedup.
+
+## Why A's sync HDF5 writes are slower (existing data only, no new runs)
+
+Sync write time per step (io_issue + io_wait, s), steps 1-10:
+
+| run | when (UTC) | steps 1-10 |
+|---|---|---|
+| CSA-dg-h5-sync-r1 | 12-25 22:17 | 9.41 9.92 9.42 9.39 9.96 9.49 9.85 9.43 9.43 10.49 |
+| CSA-dg-h5-sync-r2 | 12-25 23:02 | 9.13 9.18 9.18 9.18 9.14 9.17 9.16 9.14 9.21 9.22 |
+| CSA-dg-h5-sync-r3 | 12-25 23:52 | 9.19 9.25 9.25 9.15 9.15 9.17 9.26 9.27 9.23 9.55 |
+| CSA-ha-h5-sync-r1..r3 | 22:26-23:43 | 8.66-8.90, flat |
+| s10 T1-0008-N8 | 12-21 21:09 | 7.76 6.95 6.85 6.77 6.76 6.69 8.64 8.75 8.83 8.94 |
+| rep3 T1-0008-N8 | 12-25 03:05 | 7.75 6.78 6.86 6.83 6.80 6.78 20.13 8.24 8.34 8.35 |
+| rep3 T1-0058-N8 | 12-25 09:07 | 6.68 6.67 6.59 6.54 6.53 6.52 19.25 8.48 8.68 8.68 |
+| rep3 T1-0014/0020/0039/0064 (8 nodes, HDF5 sync) | 12-25 12:35-12:50 | steps 1-6 6.4-6.9, steps 8-10 8.5-9.1 |
+
+(b) A is slow from step 1 and flat; it does not rise like the originals. Page cache (sampler meminfo, mean of 8 nodes,
+`Cached` at the end of each step): in both layouts it starts at 1 GiB and grows 8 GiB per step; in the originals it
+stops at about 50 GiB at step 6-7 (where the cliff and the slower steps 8-10 begin), in A it keeps growing to 81 GiB at
+step 10 with no cliff. Dirty + Writeback stay at 0 (the writes are synchronous to Lustre). The sampler has no per-NUMA
+meminfo or numastat.
+
+(a) Rank and aggregator placement (threads.csv affinities; aggregators = the 2 ranks per node with the most written
+bytes, local ranks 0 and 1 on every node, matching cb_nodes=16 with Cray's default placement):
+- Originals (aio_bind shared): local rank r pinned to CPU 4r, so both aggregators sit on NUMA node 0 (CPUs 0 and 4),
+  each on one CPU.
+- A (`srun -c 8 --cpu-bind=cores`, default block:cyclic distribution): ranks go round-robin over the 8 NUMA domains
+  (rank 0 -> 0-3,128-131, rank 1 -> 16-19,144-147, rank 2 -> 32-35, ..., rank 8 -> 4-7). The two aggregators sit on
+  NUMA nodes 0 and 1, and each floats over its 4 cores / 8 hardware threads (seen on 3-8 different CPUs during the
+  write phases, against 1 in the originals). So the hypothesis "packed more tightly on NUMA 0" is the opposite of what
+  happened: A spreads them.
+- This explains (b): if page-cache pages are allocated on the writer's NUMA node, the originals fill one 64 GiB domain
+  (about 50 GiB usable) by step 6-7 and must reclaim from then on; A has two domains and 10 steps fit. INFERRED (no
+  per-NUMA memory data).
+- It does not explain the slower step 1. MEASURED: the aggregators are on-CPU for the whole write phase in both
+  layouts (run time 8.7 s of 8.9 s in A, 6.4 of 6.55 s in the originals, runqueue wait under 0.2 s), almost all in
+  kernel time, and their kernel time for the same bytes is 41% higher in A (15.7 vs 11.1, sampler units, DGEMM and
+  Halo alike). The extra time is CPU time in the write path itself, not waiting. Candidates, not tested: cross-NUMA
+  copies or lost cache locality as the aggregator thread migrates between cores, or Lustre client threads tied to
+  other CPU partitions.
+- ADIOS2 sync is not affected (A 17.05 / 17.08 s vs original 16.89 / 16.98 s), so the effect is specific to the MPI-IO
+  collective write path.
+
+(c) Job order and Lustre load: no 8-node aio_bind HDF5 sync ran in A's window (12-25 22:00-00:00 UTC), so load cannot be
+ruled out directly. Against it: the three A repeats ran in three separate allocations over 1.6 h and agree within
+9.13-9.96 s (DGEMM) and 8.66-8.90 s (Halo); same-day aio_bind runs gave 6.4-6.9 s (8 nodes, 12:35-12:50) and 6.3-7.0 s
+(1 node, wm2, 11:20-15:11); the 2-node HDF5 sync T2-0127 gave the same 9.7-9.9 s at 14:54 (ppn4-a) and 17:21 (ppn4-b),
+so no drift during the day; and ADIOS2 sync in the same A jobs was normal. xferlog is PDC and not comparable. A test
+that would settle the binding question: rerun A's HDF5 sync with `--distribution=block:block`, or aio_bind with the
+two aggregators on different NUMA nodes (not run; would need approval).
