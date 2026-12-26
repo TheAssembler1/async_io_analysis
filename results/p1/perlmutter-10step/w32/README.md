@@ -28,8 +28,8 @@ Per-step at 32 nodes (s):
   7 (the page-cache slowdown seen at 8 nodes, smaller here). Steps 2-6 mean 29.77.
 - HDF5 async: steps 41.5 38.1 38.7 34.2 37.3 36.4 36.2 36.5 36.4 53.2. Step 1: exposed I/O 23.0 s (the first write is
   waited for while it is issued); steps 2-3: compute inflated from 21 to 32.4-32.7 s plus 10-11 s exposed I/O; from step
-  4 on: compute about 33 s, exposed I/O 2.4-2.8 s. Last step 53.2 s includes the final wait. The vol-async thread's
-  CPU on the rank's core inflates compute by about 11.5 s per step (54%), more than at 8 nodes, because the write per
-  step takes longer at 32 nodes.
+  4 on: exposed I/O 2.4-2.8 s. Compute in steps 2-9 is 32.4-35.6 s (mean 33.95, against 21.01 in sync), so the
+  vol-async thread on the rank's core inflates compute by 12.9 s per step (61%), more than at 8 nodes; the write per
+  step takes longer at 32 nodes. Last step 53.2 s includes the final wait.
 - ADIOS2: async saves about 2.8 s in step 1 (no wait for the previous step), nothing in steady steps.
 - PDC: writes are flat (exposed I/O 1.9-2.7 s sync, 2.9-3.4 s async); async gives no gain at any scale.
