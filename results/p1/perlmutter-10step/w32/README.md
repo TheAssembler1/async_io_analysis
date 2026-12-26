@@ -1,10 +1,11 @@
-# w32 (63893035): DGEMM + VPIC-IO at 32 nodes, 10 steps
+# w32: DGEMM and STREAM + VPIC-IO at 32 nodes, 10 steps
+
+## w32-dgemm (63893035)
 
 Export of `$PSCRATCH/aio_p1/m1248/w32` (account m1248; 43.5 min x 32 nodes = 23.2 node-h; all 6 runs rc 0).
 Configs T1-0008..0013 at 32 nodes: 32 ranks/node, 256 MiB/rank, 2:1, aio_bind shared, HDF5 2 / ADIOS2 4 aggregators
 per node, PDC 4 servers per node (co-located, close_server is the final flush). Same settings as the 8- and 16-node
 points. 1 run per config at 32 nodes. No other m1248 job overlapped it (f7-n1 started 42 s after it ended).
-w32-stream (63893037) is still queued.
 
 Step time (s) and speedup = sync / async. Steady = mean of steps 2-9. 8 nodes: mean of the runs in s10, rep3 and
 s10hm2 (each run in brackets); 16 nodes: s10 (1 run); 32 nodes: this job (1 run).
@@ -33,3 +34,28 @@ Per-step at 32 nodes (s):
   step takes longer at 32 nodes. Last step 53.2 s includes the final wait.
 - ADIOS2: async saves about 2.8 s in step 1 (no wait for the previous step), nothing in steady steps.
 - PDC: writes are flat (exposed I/O 1.9-2.7 s sync, 2.9-3.4 s async); async gives no gain at any scale.
+
+## w32-stream (63893037)
+
+43 min x 32 nodes = 22.5 node-h; all 6 runs rc 0. Configs T1-0033..0038 at 32 nodes, same settings as above. No other
+m1248 job overlapped it (f7-n4 had ended 38 min before; f7-n8 was still queued). 8 nodes: s10, rep3, s10hm2 runs;
+16 nodes: s10 (1 run); 32 nodes: this job (1 run).
+
+| DM | nodes | sync steady | async steady | speedup steady | sync step 1 | async step 1 | speedup step 1 |
+|---|---|---|---|---|---|---|---|
+| HDF5 | 8 | 21.48 (22.06 / 21.48 / 20.89) | 21.17 (21.13 / 21.29 / 21.10) | 1.014 | 20.69 (20.86 / 20.99 / 20.21) | 15.67 (15.64 / 15.70 / 15.67) | 1.320 |
+| HDF5 | 16 | 23.03 | 24.39 | 0.944 | 22.32 | 17.27 | 1.292 |
+| HDF5 | 32 | 32.46 | 34.84 | 0.932 | 31.63 | 25.78 | 1.227 |
+| ADIOS2 | 8 | 16.77 (16.72 / 16.86 / 16.74) | 14.52 (14.50 / 14.53) | 1.156 | 16.74 (16.76 / 16.74 / 16.72) | 13.92 (13.91 / 13.92) | 1.203 |
+| ADIOS2 | 16 | 18.13 | 16.01 | 1.132 | 18.24 | 15.37 | 1.187 |
+| ADIOS2 | 32 | 26.39 | 24.10 | 1.095 | 26.39 | 23.53 | 1.122 |
+| PDC | 8 | 15.22 (15.18 / 15.26 / 15.21) | 15.16 (15.19 / 15.13) | 1.004 | 14.54 (14.53 / 14.54 / 14.54) | 14.51 (14.52 / 14.49) | 1.002 |
+| PDC | 16 | 16.62 | 16.60 | 1.001 | 15.94 | 15.91 | 1.002 |
+| PDC | 32 | 24.71 | 24.70 | 1.000 | 24.06 | 24.01 | 1.002 |
+
+(ADIOS2 and PDC async at 8 nodes: 2 runs; rep3 has no T1-0036-N8 / T1-0038-N8.)
+
+- STREAM keeps the pattern of the 8- and 16-node points: ADIOS2 async helps in every step and the gain shrinks with
+  scale (steady 1.156 -> 1.132 -> 1.095); HDF5 async helps only in step 1 (1.32 -> 1.29 -> 1.23) and loses in steady
+  steps from 16 nodes on; PDC shows no gain.
+- Unlike DGEMM, HDF5 async at 32 nodes does not collapse in step 1 (25.78 s vs 31.63 s sync).
