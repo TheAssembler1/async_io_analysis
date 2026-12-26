@@ -1,0 +1,35 @@
+# w32 (63893035): DGEMM + VPIC-IO at 32 nodes, 10 steps
+
+Export of `$PSCRATCH/aio_p1/m1248/w32` (account m1248; 43.5 min x 32 nodes = 23.2 node-h; all 6 runs rc 0).
+Configs T1-0008..0013 at 32 nodes: 32 ranks/node, 256 MiB/rank, 2:1, aio_bind shared, HDF5 2 / ADIOS2 4 aggregators
+per node, PDC 4 servers per node (co-located, close_server is the final flush). Same settings as the 8- and 16-node
+points. 1 run per config at 32 nodes. No other m1248 job overlapped it (f7-n1 started 42 s after it ended).
+w32-stream (63893037) is still queued.
+
+Step time (s) and speedup = sync / async. Steady = mean of steps 2-9. 8 nodes: mean of the runs in s10, rep3 and
+s10hm2 (each run in brackets); 16 nodes: s10 (1 run); 32 nodes: this job (1 run).
+
+| DM | nodes | sync steady | async steady | speedup steady | sync step 1 | async step 1 | speedup step 1 |
+|---|---|---|---|---|---|---|---|
+| HDF5 | 8 | 21.49 (22.36 / 21.07 / 21.04) | 22.72 (22.62 / 22.79 / 22.74) | 0.946 | 20.98 (21.28 / 21.30 / 20.35) | 15.93 (15.90 / 15.99 / 15.89) | 1.317 |
+| HDF5 | 16 | 22.88 | 26.08 | 0.877 | 22.15 | 17.24 | 1.285 |
+| HDF5 | 32 | 30.31 | 36.72 | 0.825 | 29.45 | 41.52 | 0.709 |
+| ADIOS2 | 8 | 16.89 (16.88 / 16.90 / 16.90) | 16.86 (16.89 / 16.83) | 1.002 | 16.87 (16.87 / 16.93 / 16.82) | 14.11 (14.14 / 14.07) | 1.196 |
+| ADIOS2 | 16 | 18.04 | 18.18 | 0.992 | 17.97 | 15.23 | 1.180 |
+| ADIOS2 | 32 | 24.00 | 23.90 | 1.004 | 24.22 | 21.47 | 1.128 |
+| PDC | 8 | 14.94 (14.95 / 14.90 / 14.98) | 14.88 (14.92 / 14.84) | 1.004 | 14.78 (14.71 / 14.75 / 14.89) | 14.63 (14.65 / 14.61) | 1.010 |
+| PDC | 16 | 16.14 | 16.09 | 1.003 | 15.90 | 15.95 | 0.997 |
+| PDC | 32 | 22.24 | 22.31 | 0.997 | 21.85 | 22.34 | 0.978 |
+
+(ADIOS2 and PDC async at 8 nodes have 2 runs: rep3 has no T1-0011-N8 / T1-0013-N8.)
+
+Per-step at 32 nodes (s):
+- HDF5 sync: steps 29.5 30.1 29.7 29.7 29.8 29.6 30.9 31.3 31.5 31.3; write 9.1-9.7 s, rising to 10.5-11.1 s from step
+  7 (the page-cache slowdown seen at 8 nodes, smaller here). Steps 2-6 mean 29.77.
+- HDF5 async: steps 41.5 38.1 38.7 34.2 37.3 36.4 36.2 36.5 36.4 53.2. Step 1: exposed I/O 23.0 s (the first write is
+  waited for while it is issued); steps 2-3: compute inflated from 21 to 32.4-32.7 s plus 10-11 s exposed I/O; from step
+  4 on: compute about 33 s, exposed I/O 2.4-2.8 s. Last step 53.2 s includes the final wait. The vol-async thread's
+  CPU on the rank's core inflates compute by about 11.5 s per step (54%), more than at 8 nodes, because the write per
+  step takes longer at 32 nodes.
+- ADIOS2: async saves about 2.8 s in step 1 (no wait for the previous step), nothing in steady steps.
+- PDC: writes are flat (exposed I/O 1.9-2.7 s sync, 2.9-3.4 s async); async gives no gain at any scale.
