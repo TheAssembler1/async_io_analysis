@@ -70,7 +70,7 @@ one line per close_server rank). `pdc_close.csv` has it for every fig7r2 PDC run
 ## 16 nodes: f7-n16-b (63893045)
 
 1 h 40 min x 16 nodes = 26.6 node-h; all 18 runs rc 0. Strong ppn sweep T2-0133..0150 (8, 16, 64 ppn); run files in
-. Run 1 = s10. This completes Fig 7 run 2.
+`runs-n16/`. Run 1 = s10. This completes Fig 7 run 2.
 
 | point | DM (sync/async) | sync steady r1 / r2 | async steady r1 / r2 | speedup steady r1 / r2 | sync step 1 r1 / r2 | async step 1 r1 / r2 | speedup step 1 r1 / r2 |
 |---|---|---|---|---|---|---|---|
