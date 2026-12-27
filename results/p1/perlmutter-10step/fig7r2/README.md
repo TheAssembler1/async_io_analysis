@@ -53,3 +53,16 @@ are the ppn4-a/b reruns, `../rep3-ppn4-a`). f7-n16-b (rest of the strong sweep) 
   sync step: 61.21 vs 63.92 s) and HDF5 at 1 ppn (0.906 vs 0.856, from the sync step: 47.59 vs 45.53 s). Both rest
   on the sync run's variance; the async steps agree within 0.7 s.
 - HDF5 async step 1 at 2 ppn is 1 s slower in run 2 (25.95 vs 24.98 s): step-1 speedup 1.276 vs 1.324.
+
+## PDC server close time (both runs)
+
+`pdc_close_server_s` was not missing from run 2, only not exported: the run-file export above copies the summary csv,
+steps, bind and env files, and the close time lives in each run's `<config>.pdc_server.log` ("total close time = ...",
+one line per close_server rank). `pdc_close.csv` has it for every fig7r2 PDC run, taken with the same rule as
+`bench/common/collect.py` (`pdc_shutdown`: slowest rank of the last close_server call), next to run 1's value from
+`../p1_perlmutter_10step.csv` and the mean of the two. close_server is PDC's final flush.
+
+- 32 ppn, 1-16 nodes: 2.6-3.2 s in both runs (mean 2.74-3.04 s), no trend with node count.
+- 16 nodes, strong sweep: 1 ppn 22.5 s (sync) / 21.6 s (async) mean; 2 ppn 12.0 / 10.3 s; 4 ppn 3.15 / 3.18 s.
+  Run 2 is 1.6-2.4 s shorter at 1-2 ppn (e.g. T2-0125 13.24 -> 10.80 s).
+- f7-n16-b (T2-0133..0150) is still queued; its PDC runs will be added when it finishes.
