@@ -34,7 +34,7 @@ Step time (s), run 1 / run 2. Steady = mean of steps 2-9. Speedup = sync / async
 2 h 27 min x 16 nodes = 39.2 node-h; all 20 runs rc 0. Run files in `runs-n16/` (the 16-node T1 configs have the same
 names as the 8-node ones without the -N8 suffix, so they are kept apart). Weak point T1-0058..0063 at 16 nodes and the
 strong ppn sweep T2-0115..0126, T2-0131/0132 (1, 2, 4 ppn; 4-ppn HDF5/ADIOS2 T2-0127..0130 are not in run 2 here: they
-are the ppn4-a/b reruns, `../rep3-ppn4-a`). f7-n16-b (rest of the strong sweep) is still queued. Run 1 = s10.
+are the ppn4-a/b reruns, `../rep3-ppn4-a`). Run 1 = s10. The rest of the sweep (f7-n16-b) follows below.
 
 | point | DM (sync/async) | sync steady r1 / r2 | async steady r1 / r2 | speedup steady r1 / r2 | sync step 1 r1 / r2 | async step 1 r1 / r2 | speedup step 1 r1 / r2 |
 |---|---|---|---|---|---|---|---|
@@ -65,4 +65,24 @@ one line per close_server rank). `pdc_close.csv` has it for every fig7r2 PDC run
 - 32 ppn, 1-16 nodes: 2.6-3.2 s in both runs (mean 2.74-3.04 s), no trend with node count.
 - 16 nodes, strong sweep: 1 ppn 22.5 s (sync) / 21.6 s (async) mean; 2 ppn 12.0 / 10.3 s; 4 ppn 3.15 / 3.18 s.
   Run 2 is 0.8-2.4 s shorter at 1-2 ppn (e.g. T2-0125 13.24 -> 10.80 s).
-- f7-n16-b (T2-0133..0150) is still queued; its PDC runs will be added when it finishes.
+- 16 nodes, 8 / 16 / 64 ppn (f7-n16-b): 3.15-3.21 s at 8 and 16 ppn, 2.08-2.37 s at 64 ppn (means).
+
+## 16 nodes: f7-n16-b (63893045)
+
+1 h 40 min x 16 nodes = 26.6 node-h; all 18 runs rc 0. Strong ppn sweep T2-0133..0150 (8, 16, 64 ppn); run files in
+`runs-n16/`. Run 1 = s10. This completes Fig 7 run 2.
+
+| point | DM (sync/async) | sync steady r1 / r2 | async steady r1 / r2 | speedup steady r1 / r2 | sync step 1 r1 / r2 | async step 1 r1 / r2 | speedup step 1 r1 / r2 |
+|---|---|---|---|---|---|---|---|
+| 16 nodes, 8 ppn, 1024 MiB | HDF5 (T2-0133/0134) | 28.37 / 28.35 | 32.68 / 33.27 | 0.868 / 0.852 | 28.58 / 28.49 | 21.02 / 21.06 | 1.360 / 1.353 |
+| 16 nodes, 8 ppn, 1024 MiB | ADIOS2 (T2-0135/0136) | 22.35 / 22.42 | 24.91 / 24.98 | 0.897 / 0.898 | 22.48 / 22.52 | 19.57 / 19.62 | 1.149 / 1.148 |
+| 16 nodes, 8 ppn, 1024 MiB | PDC (T2-0137/0138) | 21.78 / 21.69 | 22.14 / 22.17 | 0.984 / 0.978 | 20.38 / 20.42 | 20.27 / 20.23 | 1.005 / 1.009 |
+| 16 nodes, 16 ppn, 512 MiB | HDF5 (T2-0139/0140) | 30.42 / 31.63 | 34.62 / 34.55 | 0.879 / 0.915 | 29.06 / 29.54 | 22.10 / 22.12 | 1.315 / 1.335 |
+| 16 nodes, 16 ppn, 512 MiB | ADIOS2 (T2-0141/0142) | 23.25 / 23.31 | 25.29 / 25.22 | 0.919 / 0.924 | 23.38 / 23.59 | 20.29 / 20.41 | 1.152 / 1.156 |
+| 16 nodes, 16 ppn, 512 MiB | PDC (T2-0143/0144) | 22.72 / 22.85 | 22.21 / 22.24 | 1.023 / 1.027 | 21.88 / 22.04 | 21.55 / 21.74 | 1.015 / 1.014 |
+| 16 nodes, 64 ppn, 128 MiB | HDF5 (T2-0145/0146) | 23.71 / 23.07 | 28.61 / 28.44 | 0.829 / 0.811 | 22.21 / 22.31 | 16.87 / 16.92 | 1.317 / 1.319 |
+| 16 nodes, 64 ppn, 128 MiB | ADIOS2 (T2-0147/0148) | 18.26 / 18.09 | 18.91 / 19.05 | 0.966 / 0.950 | 19.01 / 18.10 | 15.30 / 15.29 | 1.242 / 1.184 |
+| 16 nodes, 64 ppn, 128 MiB | PDC (T2-0149/0150) | 17.33 / 17.30 | 17.31 / 17.28 | 1.001 / 1.001 | 16.02 / 15.95 | 15.92 / 15.96 | 1.006 / 0.999 |
+
+- Run 2 agrees with run 1 within 0.02 except HDF5 at 16 ppn (0.879 vs 0.915, from the sync step: 30.42 vs 31.63 s) and
+  ADIOS2 step 1 at 64 ppn (1.242 vs 1.184, from run 1's slower sync step 1: 19.01 vs 18.10 s).
