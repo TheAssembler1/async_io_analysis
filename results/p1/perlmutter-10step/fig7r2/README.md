@@ -64,5 +64,5 @@ one line per close_server rank). `pdc_close.csv` has it for every fig7r2 PDC run
 
 - 32 ppn, 1-16 nodes: 2.6-3.2 s in both runs (mean 2.74-3.04 s), no trend with node count.
 - 16 nodes, strong sweep: 1 ppn 22.5 s (sync) / 21.6 s (async) mean; 2 ppn 12.0 / 10.3 s; 4 ppn 3.15 / 3.18 s.
-  Run 2 is 1.6-2.4 s shorter at 1-2 ppn (e.g. T2-0125 13.24 -> 10.80 s).
+  Run 2 is 0.8-2.4 s shorter at 1-2 ppn (e.g. T2-0125 13.24 -> 10.80 s).
 - f7-n16-b (T2-0133..0150) is still queued; its PDC runs will be added when it finishes.
