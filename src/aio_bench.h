@@ -100,6 +100,7 @@ typedef enum {
     K_HALO,      /* miniGhost BSPMA 3D7PT: unit = one miniGhost time step */
     K_GPU_SPIN,  /* GPU kernel, host spin-waits */
     K_GPU_BLOCK, /* GPU kernel, host blocks in the driver */
+    K_GPU_DGEMM, /* cuBLAS/hipBLAS DGEMM on the GPU, unit = one N x N multiply; host blocks */
     K_NKERNELS
 } kernel_t;
 
@@ -143,5 +144,12 @@ void gpu_setup(int blocking_sync, size_t bytes);
 void gpu_run(double units);
 void gpu_output(void *out, size_t bytes);
 void gpu_teardown(void);
+/* GPU DGEMM (gpu_kernels.cu: cublasDgemm / hipblasDgemm).  Order N from AIO_GPU_DGEMM_N
+ * (default 4096); output = D2H copy of the first `bytes` of a device buffer that starts
+ * with C.  gpu_dgemm_setup returns 0 on success. */
+int  gpu_dgemm_setup(size_t bytes);
+void gpu_dgemm_run(double units);
+void gpu_dgemm_output(void *out, size_t bytes);
+void gpu_dgemm_teardown(void);
 
 #endif

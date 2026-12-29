@@ -14,6 +14,10 @@ void gpu_setup(int blocking_sync, size_t bytes) { (void)blocking_sync; (void)byt
 void gpu_run(double units) { (void)units; }
 void gpu_output(void *out, size_t bytes) { (void)out; (void)bytes; }
 void gpu_teardown(void) {}
+int  gpu_dgemm_setup(size_t bytes) { (void)bytes; return -1; }
+void gpu_dgemm_run(double units) { (void)units; }
+void gpu_dgemm_output(void *out, size_t bytes) { (void)out; (void)bytes; }
+void gpu_dgemm_teardown(void) {}
 
 static struct {
     int mode;
