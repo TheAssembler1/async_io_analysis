@@ -213,7 +213,7 @@ static double calibrate(kernel_t k, double tcomp, MPI_Comm comm, void *buf, size
     }
     u = u * target / t * (tcomp / target);
     /* Integer-unit kernels (dgemm, stream, halo) run round(units). */
-    if (k == K_DGEMM || k == K_STREAM || k == K_HALO) u = u < 1 ? 1 : (double)(long)(u + 0.5);
+    if (k == K_DGEMM || k == K_STREAM || k == K_HALO || k == K_EP) u = u < 1 ? 1 : (double)(long)(u + 0.5);
     return u;
 }
 
@@ -222,7 +222,7 @@ static void usage(void)
     fprintf(stderr,
             "usage: aio_bench --io {hdf5|adios2|pdc|none} --mode {sync|async}\n"
             "         --pattern {vpic|bdcats|restart|vpic+bdcats}\n"
-            "         --kernel {none|sleep|spin|dgemm|stream|halo|gpu-spin|gpu-block|gpu-dgemm}\n"
+            "         --kernel {none|sleep|spin|dgemm|stream|halo|gpu-spin|gpu-block|gpu-dgemm|ep}\n"
             "         [--tcomp s=2 | --ratio C:I --io-from {summary.csv|seconds}]\n"
             "         [--units u | --units-from summary.csv]\n"
             "         [--mb MiB/rank=64] [--steps n=5] [--dir path=.] [--stage-dir path=dir]\n"

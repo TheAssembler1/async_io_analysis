@@ -1,0 +1,72 @@
+# slp: sleep baseline and GPU DGEMM (cuBLAS) at 8 nodes (Perlmutter, Dec 29)
+
+Export of `$PSCRATCH/aio_p1/slp` (code: commits 01142ae2, 62326a37, e384cbde; build `$PSCRATCH/aio_p1/build-slp`).
+Jobs, all configs rc 0, 1 run per point, 10 steps:
+- slp-hm-n8 64153832 (m1248, 45 min): sleep twins of the 8-node heatmap, SLP-T1-0008-N8..0025-N8 = T1-0008-N8..T1-0025.
+- slp-stage-n8 64154351 -> slp-pl-n8 64154354 (m1248, 34 min): placement twins SLP-T1-0001..0006-N8 (baselines
+  SLP-T1-0008/0010/0012-N8 from slp-hm-n8) and read twins SLP-T5-0021..0024-N8.
+- gd-stage-n8 64154358 -> gd-n8 64154361 (m1248_g, gpu&hbm40g, 40 min): GPU DGEMM + VPIC-IO GD-T1-0001..0018-N8
+  (2:1, 0.5:1, 0.1:1 x HDF5/ADIOS2 shared, PDC reserved; sync then async) and GPU DGEMM + BD-CATS-IO GD-T5-0001..0004-N8
+  (2:1, HDF5 and PDC). 4 ranks per node (one per A100), 1024 MiB per rank, cublasDgemm N = 4096, D2H copy of the
+  output before every write; calibrated like every other kernel (calib/perlmutter-gpu-dgemm-*).
+
+## Sleep sizing rule (calib/perlmutter-sleep-*.units.csv, made by bench/common/sleep_units.py, never calibrated)
+- 8, 16 and 32 nodes: sleep per step = DGEMM standalone compute time t_alone at the same nodes, ranks per node, MiB
+  per rank and ratio (from the DGEMM calibration files of s10 / w32).
+- 1, 2 and 4 nodes (no DGEMM run exists): sleep = ratio x the sync HDF5 I/O time per step at that scale (the I/O
+  calibration, kernel none), which is DGEMM's target compute time; at 8 nodes DGEMM t_alone was within 0.01% of its
+  target (13.8198 vs 13.8212 s at 2:1). Files made this way carry a `sizing` column saying so.
+- Sleep is a nanosleep: the rank's core is idle during "compute", so the async background work has the core to itself.
+  It is the no-contention reference for every kernel at that point.
+
+## Results (`python3 sumslp.py pairs.csv > summary.md`; speedup = sync / async of the same system and placement)
+Run = sum of all 10 step times; steady = mean of steps 2-9; step 1 and the last step are separate columns. The DGEMM
+twin column is the matching DGEMM run pair from `../runs` (s10, 1 run).
+
+| label | cfg | sync run s | async run s | speedup run | steady sync s | steady async s | speedup steady | step1 async | last async | compute alone s | sync exposed I/O s (steady) | DGEMM twin speedup run / steady |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sleep 2:1 HDF5 shared | SLP-T1-0009-N8 | 223.4 | 157.3 | 1.42 | 22.49 | 14.49 | 1.55 | 15.92 | 25.47 | 13.82 | 8.69 | 0.91 / 0.92 |
+| sleep 2:1 ADIOS2 shared | SLP-T1-0011-N8 | 169.5 | 145.1 | 1.17 | 16.94 | 14.22 | 1.19 | 14.10 | 17.25 | 13.82 | 3.12 | 1.00 / 1.00 |
+| sleep 2:1 PDC reserved | SLP-T1-0013-N8 | 147.3 | 146.9 | 1.00 | 14.72 | 14.69 | 1.00 | 14.68 | 14.75 | 13.82 | 0.95 | 1.00 / 1.00 |
+| sleep 0.5:1 HDF5 shared | SLP-T1-0015-N8 | 108.4 | 93.8 | 1.16 | 10.77 | 8.32 | 1.29 | 5.42 | 21.85 | 3.32 | 7.45 | 0.82 / 0.85 |
+| sleep 0.5:1 ADIOS2 shared | SLP-T1-0017-N8 | 64.6 | 40.1 | 1.61 | 6.46 | 3.72 | 1.74 | 3.59 | 6.75 | 3.32 | 3.14 | 1.01 / 1.01 |
+| sleep 0.5:1 PDC reserved | SLP-T1-0019-N8 | 65.9 | 54.0 | 1.22 | 6.85 | 5.01 | 1.37 | 4.18 | 9.74 | 3.32 | 4.00 | 1.21 / 1.36 |
+| sleep 0.1:1 HDF5 shared | SLP-T1-0021-N8 | 80.3 | 100.0 | 0.80 | 7.95 | 9.28 | 0.86 | 2.73 | 22.99 | 0.66 | 7.30 | 0.74 / 0.79 |
+| sleep 0.1:1 ADIOS2 shared | SLP-T1-0023-N8 | 38.6 | 34.2 | 1.13 | 3.86 | 3.35 | 1.15 | 0.93 | 6.42 | 0.66 | 3.21 | 0.82 / 0.96 |
+| sleep 0.1:1 PDC reserved | SLP-T1-0025-N8 | 15.7 | 15.3 | 1.03 | 1.56 | 1.52 | 1.03 | 1.51 | 1.58 | 0.66 | 0.97 | 1.02 / 1.02 |
+| sleep 2:1 HDF5 smt | SLP-T1-0001-N8 | 223.4 | 156.8 | 1.42 | 22.49 | 14.89 | 1.51 | 14.00 | 23.68 | 13.82 | 8.69 | 1.20 / 1.23 |
+| sleep 2:1 HDF5 reserved | SLP-T1-0002-N8 | 223.4 | 151.1 | 1.48 | 22.49 | 14.27 | 1.58 | 13.98 | 22.98 | 13.82 | 8.69 | 1.38 / 1.45 |
+| sleep 2:1 ADIOS2 smt | SLP-T1-0003-N8 | 169.5 | 144.7 | 1.17 | 16.94 | 14.18 | 1.19 | 14.08 | 17.11 | 13.82 | 3.12 | 1.13 / 1.15 |
+| sleep 2:1 ADIOS2 reserved | SLP-T1-0004-N8 | 169.5 | 145.0 | 1.17 | 16.94 | 14.19 | 1.19 | 14.07 | 17.35 | 13.82 | 3.12 | 1.14 / 1.16 |
+| sleep 2:1 PDC shared | SLP-T1-0005-N8 | 147.3 | 148.0 | 0.99 | 14.72 | 14.79 | 1.00 | 14.77 | 14.93 | 13.82 | 0.95 | 0.85 / 0.83 |
+| sleep 2:1 PDC smt | SLP-T1-0006-N8 | 147.3 | 147.2 | 1.00 | 14.72 | 14.71 | 1.00 | 14.71 | 14.80 | 13.82 | 0.95 | 0.96 / 0.96 |
+| sleep read 2:1 HDF5 | SLP-T5-0022-N8 | 96.9 | 69.3 | 1.40 | 9.69 | 6.48 | 1.49 | 10.89 | 6.55 | 6.48 | 3.21 | 1.01 / 1.03 |
+| sleep read 2:1 PDC | SLP-T5-0024-N8 | 96.9 | 75.7 | 1.28 | 9.69 | 7.33 | 1.32 | 10.49 | 6.56 | 6.48 | 3.35 | 1.26 / 1.29 |
+| GPU DGEMM 2:1 HDF5 shared | GD-T1-0002-N8 | 120.9 | 92.9 | 1.30 | 12.09 | 8.81 | 1.37 | 8.67 | 13.78 | 8.05 | 4.54 |  |
+| GPU DGEMM 2:1 ADIOS2 shared | GD-T1-0004-N8 | 98.2 | 90.4 | 1.09 | 9.81 | 8.91 | 1.10 | 8.85 | 10.24 | 8.07 | 2.25 |  |
+| GPU DGEMM 2:1 PDC reserved | GD-T1-0006-N8 | 92.2 | 91.0 | 1.01 | 9.22 | 9.08 | 1.02 | 9.10 | 9.23 | 8.08 | 1.95 |  |
+| GPU DGEMM 0.5:1 HDF5 shared | GD-T1-0008-N8 | 60.6 | 54.6 | 1.11 | 6.06 | 5.14 | 1.18 | 3.47 | 9.97 | 2.03 | 4.16 |  |
+| GPU DGEMM 0.5:1 ADIOS2 shared | GD-T1-0010-N8 | 36.9 | 29.4 | 1.25 | 3.69 | 2.81 | 1.31 | 2.77 | 4.20 | 2.02 | 1.79 |  |
+| GPU DGEMM 0.5:1 PDC reserved | GD-T1-0012-N8 | 31.7 | 30.6 | 1.04 | 3.17 | 3.05 | 1.04 | 3.03 | 3.19 | 2.02 | 1.46 |  |
+| GPU DGEMM 0.1:1 HDF5 shared | GD-T1-0014-N8 | 44.9 | 54.5 | 0.83 | 4.50 | 5.27 | 0.85 | 1.80 | 10.48 | 0.40 | 4.11 |  |
+| GPU DGEMM 0.1:1 ADIOS2 shared | GD-T1-0016-N8 | 21.5 | 22.7 | 0.95 | 2.15 | 2.24 | 0.96 | 1.17 | 3.54 | 0.41 | 1.76 |  |
+| GPU DGEMM 0.1:1 PDC reserved | GD-T1-0018-N8 | 15.3 | 14.6 | 1.05 | 1.53 | 1.44 | 1.06 | 1.42 | 1.61 | 0.41 | 1.31 |  |
+| GPU DGEMM read 2:1 HDF5 | GD-T5-0002-N8 | 50.4 | 36.8 | 1.37 | 5.07 | 3.47 | 1.46 | 5.59 | 3.53 | 3.26 | 1.82 |  |
+| GPU DGEMM read 2:1 PDC | GD-T5-0004-N8 | 53.6 | 40.3 | 1.33 | 5.37 | 3.89 | 1.38 | 5.71 | 3.48 | 3.24 | 2.37 |  |
+
+- MEASURED: on the shared core, HDF5 async gains with sleep (2:1 1.42x run, 1.55x steady) where DGEMM loses (0.91x):
+  with no compute on the core the same async I/O wins, so the DGEMM loss is the CPU sharing.
+- MEASURED: the reserved core gives DGEMM most of the no-contention gain: HDF5 reserved 1.38x (DGEMM) vs 1.48x (sleep);
+  for sleep the placement hardly matters (HDF5 1.42-1.48x, ADIOS2 1.17x, PDC 0.99-1.00x).
+- MEASURED: PDC at 0.5:1 gains the same with sleep as with DGEMM (1.22x / 1.37x steady vs 1.21x / 1.36x), so that gain
+  does not come from the compute kernel; it comes from the slow sync PDC run at this ratio (sync steady exposed I/O
+  4.0 s vs 0.95 s at 2:1 and 0.97 s at 0.1:1).
+- MEASURED: HDF5 async at 0.1:1 loses even with sleep (0.80x run, 0.86x steady; last step 23.0 s): when compute is a
+  tenth of the I/O there is little to hide the write behind (INFERRED: each write waits for the previous one, and
+  the last is drained at the end); the loss is not contention. GPU DGEMM shows the same (HDF5 0.1:1 0.83x).
+- MEASURED: reads: sleep HDF5 1.40x vs DGEMM 1.01x, PDC 1.28x vs 1.26x.
+- MEASURED: GPU DGEMM writes at 2:1: HDF5 1.30x, ADIOS2 1.09x, PDC 1.01x; reads at 2:1 HDF5 1.37x, PDC 1.33x. GPU
+  compute per step is the same sync and async (within 1% at every ratio): the host only waits on the GPU.
+  t_alone is a constant 0.08-0.10 s above t_comp at every ratio (so 22% at 0.1:1); INFERRED: the standalone timing
+  includes the 1 GiB D2H copy of the output (~0.09 s), which the in-run compute time does not.
+- Caveat: 1 run per point; the DGEMM twins are from s10 (Dec 21-22), not the same allocation.
