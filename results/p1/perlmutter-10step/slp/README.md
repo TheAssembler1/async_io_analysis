@@ -97,3 +97,36 @@ DGEMM exists only at 8, 16, 32 nodes: at 16 nodes its steady speedups are HDF5 0
 - MEASURED: with sleep the speedup hardly changes with node count: HDF5 1.35-1.40 run (1.46-1.49 steady), ADIOS2 1.16-1.18,
   PDC 1.00 at 1-16 nodes, against Halo 0.85-0.93 (HDF5) and DGEMM 0.88 steady (HDF5, 16 nodes). The losses of the compute
   kernels at every scale are the core sharing, not the scale.
+
+## PDC with close_server included (`pdc_close.csv`, `python3 pdc_close.py > pdc_close.csv`)
+close_server is PDC's final flush (the servers write their cache to storage before they answer it), so it belongs to
+the run. `pdc_close_raw.csv` has pdc_close_server_s for every PDC run here, taken on Perlmutter from each run's
+`<config>.pdc_server.log` with `bench/common/collect.py`'s rule (slowest rank of the last close_server call; reads: the
+run's own call, the staging call is in the third column). Whole-run speedup with close = (sync total + sync close) /
+(async total + async close); the twin's close comes from `../p1_perlmutter_10step.csv`. Every PDC log had the value.
+
+| point | sync total + close s | async total + close s | speedup run | speedup run + close | twin run / run + close |
+|---|---|---|---|---|---|
+| sleep 2:1 PDC reserved | 147.26 + 2.748 | 146.94 + 2.907 | 1.002 | 1.001 | T1-0013-N8 0.999 / 0.997 |
+| sleep 0.5:1 PDC reserved | 65.87 + 2.931 | 53.99 + 3.187 | 1.220 | 1.203 | T1-0019 1.215 / 1.203 |
+| sleep 0.1:1 PDC reserved | 15.65 + 28.716 | 15.26 + 28.628 | 1.026 | 1.011 | T1-0025 1.019 / 1.010 |
+| sleep 2:1 PDC shared | 147.26 + 2.748 | 148.02 + 6.007 | 0.995 | 0.974 | T1-0005 0.846 / 0.840 |
+| sleep 2:1 PDC smt | 147.26 + 2.748 | 147.21 + 4.356 | 1.000 | 0.990 | T1-0006 0.960 / 0.949 |
+| sleep read 2:1 PDC | 96.92 + 0.370 | 75.65 + 0.359 | 1.281 | 1.280 | T5-0024-N8 1.256 / 1.255 |
+| GPU DGEMM 2:1 PDC reserved | 92.22 + 0.911 | 91.00 + 0.536 | 1.013 | 1.018 |  |
+| GPU DGEMM 0.5:1 PDC reserved | 31.69 + 13.026 | 30.61 + 12.839 | 1.035 | 1.029 |  |
+| GPU DGEMM 0.1:1 PDC reserved | 15.34 + 12.944 | 14.56 + 13.181 | 1.054 | 1.020 |  |
+| GPU DGEMM read 2:1 PDC | 53.55 + 0.356 | 40.32 + 0.364 | 1.328 | 1.325 |  |
+| sleep weak N1 2:1 PDC reserved | 145.54 + 3.051 | 145.13 + 2.954 | 1.003 | 1.003 | T2-0078 1.002 / 1.002 |
+| sleep weak N2 2:1 PDC reserved | 144.93 + 3.142 | 144.61 + 3.097 | 1.002 | 1.002 | T2-0084 1.004 / 1.004 |
+| sleep weak N4 2:1 PDC reserved | 141.72 + 3.083 | 141.36 + 3.041 | 1.003 | 1.003 | T2-0090 1.005 / 1.005 |
+| sleep weak N16 2:1 PDC reserved | 159.33 + 3.034 | 159.19 + 3.191 | 1.001 | 1.000 |  |
+
+- MEASURED: adding close_server changes PDC's whole-run speedups by at most 0.03 (e.g. 0.5:1 reserved 1.220 -> 1.203,
+  2:1 shared 0.995 -> 0.974), because sync and async pay about the same close: 2.7-3.2 s at 2:1 and 0.5:1, 28.6-28.7 s
+  at 0.1:1 (CPU) and 12.8-13.2 s at 0.5:1 and 0.1:1 (GPU), where the servers never sat idle long enough to flush during
+  the run.
+- MEASURED: why PDC async gains little at 2:1 even with sleep: the async write's issue (main thread) takes as long as the
+  whole sync write (steps 2-9: async issue 0.85 s + wait 0.62 s vs sync 0.90 s + 0.05 s), so there is almost nothing
+  left to overlap; the storage write itself is done by the servers in the background in both modes. At 0.5:1 async
+  issue is 0.99 s against a 3.53 s sync write (the sync write meets the servers' idle flush), hence 1.22x.
