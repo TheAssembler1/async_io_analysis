@@ -166,6 +166,16 @@ fi
 # ---------------------------------------------------------------- compute sizing
 calib=${AIO_CALIB_DIR:-$AIO_OUTDIR/calib}
 key="$AIO_MACHINE-$kernel-${pattern/+/_}-N${AIO_NODES}xP${AIO_PPN}-${AIO_MIB_PER_RANK}m-r${AIO_RATIO/:/to}"
+# AIO_IO_BASE=<file> (off by default): size the compute from another system's sync I/O time instead of
+# HDF5's: the file is that system's I/O-only sync run summary (AIO_KERNEL_FORCE=none, its t_io_step);
+# it becomes this key's I/O calibration and pass 1 is skipped. AIO_CALIB_TAG (e.g. bpdc) keeps such keys
+# apart from the HDF5-based ones.
+key="$key${AIO_CALIB_TAG:+-$AIO_CALIB_TAG}"
+if [ -n "${AIO_IO_BASE:-}" ] && [ "$kernel" != none ]; then
+  [ -s "$AIO_IO_BASE" ] || { echo "run.sh: AIO_IO_BASE $AIO_IO_BASE is missing or empty" >&2; exit 2; }
+  [ -n "${AIO_CALIB_TAG:-}" ] || { echo "run.sh: AIO_IO_BASE needs AIO_CALIB_TAG" >&2; exit 2; }
+  mkdir -p "$calib"; [ -s "$calib/$key.io.csv" ] || cp "$AIO_IO_BASE" "$calib/$key.io.csv"
+fi
 units_file=${AIO_UNITS_FILE:-$calib/$key.units.csv}
 is_baseline=0
 [ "$AIO_DM" = hdf5 ] && [ "$AIO_MODE" = sync ] && is_baseline=1
