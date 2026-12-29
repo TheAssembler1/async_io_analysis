@@ -1,0 +1,29 @@
+cfg,base,dir,twin,twinbase,twindir,label
+SLP-T1-0009-N8,SLP-T1-0008-N8,runs,T1-0009-N8,T1-0008-N8,../runs,sleep 2:1 HDF5 shared
+SLP-T1-0011-N8,SLP-T1-0010-N8,runs,T1-0011-N8,T1-0010-N8,../runs,sleep 2:1 ADIOS2 shared
+SLP-T1-0013-N8,SLP-T1-0012-N8,runs,T1-0013-N8,T1-0012-N8,../runs,sleep 2:1 PDC reserved
+SLP-T1-0015-N8,SLP-T1-0014-N8,runs,T1-0015,T1-0014,../runs,sleep 0.5:1 HDF5 shared
+SLP-T1-0017-N8,SLP-T1-0016-N8,runs,T1-0017,T1-0016,../runs,sleep 0.5:1 ADIOS2 shared
+SLP-T1-0019-N8,SLP-T1-0018-N8,runs,T1-0019,T1-0018,../runs,sleep 0.5:1 PDC reserved
+SLP-T1-0021-N8,SLP-T1-0020-N8,runs,T1-0021,T1-0020,../runs,sleep 0.1:1 HDF5 shared
+SLP-T1-0023-N8,SLP-T1-0022-N8,runs,T1-0023,T1-0022,../runs,sleep 0.1:1 ADIOS2 shared
+SLP-T1-0025-N8,SLP-T1-0024-N8,runs,T1-0025,T1-0024,../runs,sleep 0.1:1 PDC reserved
+SLP-T1-0001-N8,SLP-T1-0008-N8,runs,T1-0001,T1-0008-N8,../runs,sleep 2:1 HDF5 smt
+SLP-T1-0002-N8,SLP-T1-0008-N8,runs,T1-0002,T1-0008-N8,../runs,sleep 2:1 HDF5 reserved
+SLP-T1-0003-N8,SLP-T1-0010-N8,runs,T1-0003,T1-0010-N8,../runs,sleep 2:1 ADIOS2 smt
+SLP-T1-0004-N8,SLP-T1-0010-N8,runs,T1-0004,T1-0010-N8,../runs,sleep 2:1 ADIOS2 reserved
+SLP-T1-0005-N8,SLP-T1-0012-N8,runs,T1-0005,T1-0012-N8,../runs,sleep 2:1 PDC shared
+SLP-T1-0006-N8,SLP-T1-0012-N8,runs,T1-0006,T1-0012-N8,../runs,sleep 2:1 PDC smt
+SLP-T5-0022-N8,SLP-T5-0021-N8,runs,T5-0022-N8,T5-0021-N8,../runs,sleep read 2:1 HDF5
+SLP-T5-0024-N8,SLP-T5-0023-N8,runs,T5-0024-N8,T5-0023-N8,../runs,sleep read 2:1 PDC
+GD-T1-0002-N8,GD-T1-0001-N8,runs,,,,GPU DGEMM 2:1 HDF5 shared
+GD-T1-0004-N8,GD-T1-0003-N8,runs,,,,GPU DGEMM 2:1 ADIOS2 shared
+GD-T1-0006-N8,GD-T1-0005-N8,runs,,,,GPU DGEMM 2:1 PDC reserved
+GD-T1-0008-N8,GD-T1-0007-N8,runs,,,,GPU DGEMM 0.5:1 HDF5 shared
+GD-T1-0010-N8,GD-T1-0009-N8,runs,,,,GPU DGEMM 0.5:1 ADIOS2 shared
+GD-T1-0012-N8,GD-T1-0011-N8,runs,,,,GPU DGEMM 0.5:1 PDC reserved
+GD-T1-0014-N8,GD-T1-0013-N8,runs,,,,GPU DGEMM 0.1:1 HDF5 shared
+GD-T1-0016-N8,GD-T1-0015-N8,runs,,,,GPU DGEMM 0.1:1 ADIOS2 shared
+GD-T1-0018-N8,GD-T1-0017-N8,runs,,,,GPU DGEMM 0.1:1 PDC reserved
+GD-T5-0002-N8,GD-T5-0001-N8,runs,,,,GPU DGEMM read 2:1 HDF5
+GD-T5-0004-N8,GD-T5-0003-N8,runs,,,,GPU DGEMM read 2:1 PDC
