@@ -107,8 +107,8 @@ DGEMM exists only at 8, 16, 32 nodes: at 16 nodes its steady speedups are HDF5 0
   is 1.23 (sync 29.76 s, async 24.18 s), over steps 4-6 alone 1.35 (29.80 vs 22.15 s). The steady 1.34 over steps 2-9 is
   lifted by one slow sync step, step 7 (41.0 s: issue 20.1 s against 8.8-10.3 s in the others). The cause of the two
   slow async steps (and of the slow sync step) is unknown; 1 run.
-- The losses of the compute
-  kernels at every scale are the core sharing, not the scale.
+- INFERRED: since sleep gains at every node count, the compute kernels' losses at every scale come from the core
+  sharing, not from the scale.
 
 ## PDC with close_server included (`pdc_close.csv`, `python3 pdc_close.py > pdc_close.csv`)
 close_server is PDC's final flush (the servers write their cache to storage before they answer it), so it belongs to
