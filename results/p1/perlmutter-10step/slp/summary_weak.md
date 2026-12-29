@@ -1,4 +1,4 @@
-| label | cfg | sync run s | async run s | speedup run | steady sync s | steady async s | speedup steady | step1 async | last async | compute alone s | sync exposed I/O s (steady) | Halo (Fig 7) twin speedup run / steady |
+| label | cfg | sync run s | async run s | speedup run | steady sync s | steady async s | speedup steady | step1 async | last async | compute alone s | sync exposed I/O s (steady) | Halo (Fig 7, N1-4) or DGEMM (N32) twin speedup run / steady |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | sleep weak N1 2:1 HDF5 shared | SLP-WK-0002-N1 | 209.1 | 150.0 | 1.39 | 20.84 | 13.95 | 1.49 | 15.59 | 22.80 | 13.66 | 7.19 | 0.93 / 0.94 |
 | sleep weak N1 2:1 ADIOS2 shared | SLP-WK-0004-N1 | 167.9 | 143.2 | 1.17 | 16.79 | 14.04 | 1.20 | 13.91 | 16.98 | 13.66 | 3.14 | 0.95 / 0.95 |
@@ -12,3 +12,6 @@
 | sleep weak N16 2:1 HDF5 shared | SLP-WK-0002-N16 | 247.6 | 183.8 | 1.35 | 25.04 | 17.01 | 1.47 | 17.32 | 30.40 | 15.02 | 10.05 |  |
 | sleep weak N16 2:1 ADIOS2 shared | SLP-WK-0004-N16 | 182.0 | 157.4 | 1.16 | 18.15 | 15.42 | 1.18 | 15.30 | 18.72 | 15.02 | 3.14 |  |
 | sleep weak N16 2:1 PDC reserved | SLP-WK-0006-N16 | 159.3 | 159.2 | 1.00 | 15.93 | 15.92 | 1.00 | 15.89 | 15.94 | 15.02 | 0.97 |  |
+| sleep weak N32 2:1 HDF5 shared | SLP-WK-0002-N32 | 313.4 | 251.0 | 1.25 | 31.47 | 23.49 | 1.34 | 23.50 | 39.63 | 20.90 | 10.59 | 0.78 / 0.83 |
+| sleep weak N32 2:1 ADIOS2 shared | SLP-WK-0004-N32 | 241.0 | 216.1 | 1.12 | 24.06 | 21.31 | 1.13 | 21.20 | 24.38 | 20.90 | 3.16 | 1.00 / 1.00 |
+| sleep weak N32 2:1 PDC reserved | SLP-WK-0006-N32 | 218.2 | 218.3 | 1.00 | 21.81 | 21.82 | 1.00 | 21.78 | 21.93 | 20.91 | 0.97 | 1.00 / 1.00 |
