@@ -15,6 +15,8 @@
 #   'DGEMM + BD-CATS-IO'     dgemm  bdcats        read   hdf5 adios2 pdc
 #   'STREAM + BD-CATS-IO'    stream bdcats        read   hdf5 adios2 pdc
 #   'Halo + BD-CATS-IO'      halo   bdcats        read   hdf5 adios2 pdc
+#   'EP + VPIC-IO'           ep     vpic          write  hdf5 adios2 pdc
+#   'EP + BD-CATS-IO'        ep     bdcats        read   hdf5 adios2 pdc
 #   'VPIC-IO + BD-CATS-IO'   none   vpic, then bdcats      hdf5 pdc   (two results, see below)
 #   'Halo + restart read'    halo   restart       read   hdf5 adios2 pdc
 #
@@ -69,6 +71,9 @@ case $AIO_WORKLOAD in
   'DGEMM + BD-CATS-IO')    kernel=dgemm  pattern=bdcats      dir=read ;;
   'STREAM + BD-CATS-IO')   kernel=stream pattern=bdcats      dir=read ;;
   'Halo + BD-CATS-IO')     kernel=halo   pattern=bdcats      dir=read ;;
+  # second compute-bound kernel (NPB EP-style, scalar FP, cache resident) to confirm the DGEMM result
+  'EP + VPIC-IO')          kernel=ep     pattern=vpic        dir=write ;;
+  'EP + BD-CATS-IO')       kernel=ep     pattern=bdcats      dir=read ;;
   'VPIC-IO + BD-CATS-IO')  kernel=none   pattern=vpic        dir=write; then_bdcats=1 ;;
   'Halo + restart read')   kernel=halo   pattern=restart     dir=read ;;
   # no-contention baseline: the I/O beside a sleep as long as DGEMM's standalone compute (t_alone) at the

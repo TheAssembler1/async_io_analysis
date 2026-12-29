@@ -35,7 +35,7 @@ endif
 CC      = $(MPICC)
 CFLAGS  = -O2 $(ARCHFLAGS) -Wall -Wextra -Wno-unused-parameter -I$(DEPS)/include
 LDFLAGS = -L$(DEPS)/lib -Wl,-rpath,$(DEPS)/lib
-LIBS    = -lhdf5
+LIBS    = -lhdf5 -lm
 
 # ---- BLAS (mt-dgemm) ----
 ifeq ($(BLAS),openblas)
@@ -55,7 +55,7 @@ CFLAGS += $(BLAS_CFLAGS)
 LIBS   += $(BLAS_LIBS)
 
 OBJS = aio_bench.o aio_metrics.o kernels.o io_hdf5.o io_adios2.o io_pdc.o \
-       kernels/mt_dgemm.o kernels/stream_triad.o kernels/minighost_bspma.o
+       kernels/mt_dgemm.o kernels/stream_triad.o kernels/minighost_bspma.o kernels/npb_ep.o
 
 ifeq ($(ADIOS2),1)
   CFLAGS += -DHAVE_ADIOS2

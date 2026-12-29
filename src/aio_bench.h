@@ -101,6 +101,7 @@ typedef enum {
     K_GPU_SPIN,  /* GPU kernel, host spin-waits */
     K_GPU_BLOCK, /* GPU kernel, host blocks in the driver */
     K_GPU_DGEMM, /* cuBLAS/hipBLAS DGEMM on the GPU, unit = one N x N multiply; host blocks */
+    K_EP,        /* NPB EP-style: LCG + Marsaglia polar Gaussian pairs, unit = 2^16 pairs */
     K_NKERNELS
 } kernel_t;
 
@@ -134,6 +135,8 @@ void minighost_run(long tsteps);
  * minighost_run in total (stencil/pack/unpack/sum = run - mpi). */
 void minighost_times(double *mpi_s, double *run_s, double *allred_s);
 double stream_bytes_per_sweep(void);
+void ep_setup(int rank);
+void ep_run(long batches);
 /* Memory bytes one work unit moves by the kernel's own accounting (STREAM:
  * 24 B/element); 0 if not modelled. */
 double kernel_bytes_per_unit(kernel_t k);
