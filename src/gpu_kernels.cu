@@ -11,7 +11,16 @@
 //    event-timed host<->device copies.
 #if defined(__HIP__) || defined(__HIPCC__) || defined(AIO_GPU_HIP)
 #include <hip/hip_runtime.h>
+#include <hipblas/hipblas.h>
 #define GPU_RT "hip"
+#define blasHandle_t hipblasHandle_t
+#define blasStatus_t hipblasStatus_t
+#define BLAS_OK HIPBLAS_STATUS_SUCCESS
+#define blasCreate hipblasCreate
+#define blasDestroy hipblasDestroy
+#define blasSetStream hipblasSetStream
+#define blasDgemm hipblasDgemm
+#define BLAS_OP_N HIPBLAS_OP_N
 #define gpuError_t hipError_t
 #define gpuSuccess hipSuccess
 #define gpuGetErrorString hipGetErrorString
@@ -50,7 +59,16 @@
 #define gpuPrefetch(p, n, dev, s) hipMemPrefetchAsync((p), (n), (dev), (s))
 #else
 #include <cuda_runtime.h>
+#include <cublas_v2.h>
 #define GPU_RT "cuda"
+#define blasHandle_t cublasHandle_t
+#define blasStatus_t cublasStatus_t
+#define BLAS_OK CUBLAS_STATUS_SUCCESS
+#define blasCreate cublasCreate
+#define blasDestroy cublasDestroy
+#define blasSetStream cublasSetStream
+#define blasDgemm cublasDgemm
+#define BLAS_OP_N CUBLAS_OP_N
 #define gpuError_t cudaError_t
 #define gpuSuccess cudaSuccess
 #define gpuGetErrorString cudaGetErrorString
@@ -160,6 +178,81 @@ extern "C" void gpu_teardown(void)
 {
     (void)gpuFree(d_field);
     (void)gpuStreamDestroy(stream);
+}
+
+/* ===================================================================== */
+/* 1b. GPU DGEMM (aio_bench --kernel gpu-dgemm, declared in aio_bench.h)  */
+/* ===================================================================== */
+/* The GPU counterpart of the CPU dgemm kernel (mt-dgemm's C = alpha*A*B + beta*C),
+ * through the vendor BLAS: cublasDgemm on CUDA, hipblasDgemm on HIP.  One unit = one
+ * N x N multiply (N = AIO_GPU_DGEMM_N, default 4096: ~1.4e11 flop, a few ms on an A100).
+ * The host blocks in the driver while the device computes (like gpu-block).  C lies at
+ * the start of a device buffer of max(N*N*8, bytes); each I/O step copies its first
+ * `bytes` to the host (D2H), as the gpu-* kernels do, so the I/O writes GPU results. */
+static struct {
+    blasHandle_t h;
+    gpuStream_t s;
+    double *A, *B, *C;
+    size_t n, cbytes;
+} gd;
+
+#define CKB(x) do { blasStatus_t e_ = (x); if (e_ != BLAS_OK) { \
+    fprintf(stderr, "%s blas %s:%d status %d\n", GPU_RT, __FILE__, __LINE__, (int)e_); abort(); } } while (0)
+
+__global__ void dgemm_init(double *x, size_t n, double v)
+{
+    for (size_t i = blockIdx.x * (size_t)blockDim.x + threadIdx.x; i < n;
+         i += (size_t)gridDim.x * blockDim.x)
+        x[i] = v * (double)(1 + i % 7);
+}
+
+extern "C" int gpu_dgemm_setup(size_t bytes)
+{
+    const char *e = getenv("AIO_GPU_DGEMM_N");
+    gd.n = e && atol(e) > 0 ? (size_t)atol(e) : 4096;
+    size_t nn = gd.n * gd.n;
+    gd.cbytes = nn * sizeof(double) > bytes ? nn * sizeof(double) : bytes;
+    CK(gpuSetDeviceFlags(gpuDeviceScheduleBlockingSync));
+    CK(gpuSetDevice(0));
+    CK(gpuStreamCreate(&gd.s));
+    CK(gpuMalloc((void **)&gd.A, nn * sizeof(double)));
+    CK(gpuMalloc((void **)&gd.B, nn * sizeof(double)));
+    CK(gpuMalloc((void **)&gd.C, gd.cbytes));
+    CK(gpuMemset(gd.C, 0, gd.cbytes));
+    dgemm_init<<<1024, 256, 0, gd.s>>>(gd.A, nn, 1e-3);
+    dgemm_init<<<1024, 256, 0, gd.s>>>(gd.B, nn, 2e-3);
+    CK(gpuGetLastError());
+    CKB(blasCreate(&gd.h));
+    CKB(blasSetStream(gd.h, gd.s));
+    CK(gpuStreamSynchronize(gd.s));
+    return 0;
+}
+
+extern "C" void gpu_dgemm_run(double units)
+{
+    long n = (long)(units + 0.5);
+    const double alpha = 1.0, beta = 0.5;  /* beta != 0 keeps C bounded and data-dependent */
+    int N = (int)gd.n;
+    for (long i = 0; i < n; i++)
+        CKB(blasDgemm(gd.h, BLAS_OP_N, BLAS_OP_N, N, N, N, &alpha, gd.A, N, gd.B, N, &beta, gd.C, N));
+    CK(gpuStreamSynchronize(gd.s));
+}
+
+extern "C" void gpu_dgemm_output(void *out, size_t bytes)
+{
+    if (bytes > gd.cbytes) bytes = gd.cbytes;
+    CK(gpuMemcpyAsync(out, gd.C, bytes, gpuMemcpyDeviceToHost, gd.s));
+    CK(gpuStreamSynchronize(gd.s));
+}
+
+extern "C" void gpu_dgemm_teardown(void)
+{
+    (void)blasDestroy(gd.h);
+    (void)gpuFree(gd.A);
+    (void)gpuFree(gd.B);
+    (void)gpuFree(gd.C);
+    (void)gpuStreamDestroy(gd.s);
+    memset(&gd, 0, sizeof gd);
 }
 
 /* ===================================================================== */

@@ -76,11 +76,11 @@ HIP_ARCH  ?= gfx942
 ifeq ($(GPU),cuda)
   OBJS += gpu_kernels.o
   CUDA_HOME ?= $(patsubst %/bin/nvcc,%,$(shell command -v $(NVCC) 2>/dev/null))
-  LIBS += $(if $(CUDA_HOME),-L$(CUDA_HOME)/lib64 -Wl$(comma)-rpath$(comma)$(CUDA_HOME)/lib64) -lcudart -lstdc++
+  LIBS += $(if $(CUDA_HOME),-L$(CUDA_HOME)/lib64 -Wl$(comma)-rpath$(comma)$(CUDA_HOME)/lib64) -lcublas -lcudart -lstdc++
 else ifeq ($(GPU),hip)
   OBJS += gpu_kernels_hip.o
   ROCM_PATH ?= /opt/rocm
-  LIBS += -L$(ROCM_PATH)/lib -Wl,-rpath,$(ROCM_PATH)/lib -lamdhip64 -lstdc++
+  LIBS += -L$(ROCM_PATH)/lib -Wl,-rpath,$(ROCM_PATH)/lib -lhipblas -lamdhip64 -lstdc++
 else
   OBJS += gpu_stub.o
 endif

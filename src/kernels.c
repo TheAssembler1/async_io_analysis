@@ -5,6 +5,7 @@
  *   dgemm  - mt-dgemm (APEX/Crossroads), unit = one N x N cblas_dgemm
  *   stream - McCalpin STREAM Triad, unit = one sweep over STREAM_ARRAY_SIZE
  *   halo   - miniGhost BSPMA 3D7PT, unit = one miniGhost time step
+ *   gpu-dgemm - cublasDgemm (CUDA) / hipblasDgemm (HIP), unit = one N x N multiply
  * sleep / spin / none are controls; gpu-* come from gpu_*.{cu,c}. */
 #define _GNU_SOURCE
 #include "aio_bench.h"
@@ -14,7 +15,7 @@
 #include <time.h>
 
 const char *kernel_names[K_NKERNELS] = {
-    "none", "sleep", "spin", "dgemm", "stream", "halo", "gpu-spin", "gpu-block"};
+    "none", "sleep", "spin", "dgemm", "stream", "halo", "gpu-spin", "gpu-block", "gpu-dgemm"};
 
 kernel_params kparams = {256, 4L << 20, 100, 5};
 
@@ -51,6 +52,12 @@ void kernel_setup(kernel_t k, MPI_Comm comm, size_t io_bytes)
         }
         gpu_setup(k == K_GPU_BLOCK, io_bytes);
         break;
+    case K_GPU_DGEMM:
+        if (!gpu_available() || gpu_dgemm_setup(io_bytes)) {
+            fprintf(stderr, "aio_bench: gpu-dgemm needs a GPU build (make GPU=cuda|hip) and a GPU\n");
+            MPI_Abort(MPI_COMM_WORLD, 2);
+        }
+        break;
     default:
         break;
     }
@@ -71,6 +78,7 @@ void kernel_run(kernel_t k, double units)
     case K_HALO:   minighost_run(n); break;
     case K_GPU_SPIN:
     case K_GPU_BLOCK: gpu_run(units); break;
+    case K_GPU_DGEMM: gpu_dgemm_run(units); break;
     default: break;
     }
 }
@@ -78,6 +86,7 @@ void kernel_run(kernel_t k, double units)
 void kernel_output(kernel_t k, void *out, size_t bytes)
 {
     if (k == K_GPU_SPIN || k == K_GPU_BLOCK) gpu_output(out, bytes);
+    else if (k == K_GPU_DGEMM) gpu_dgemm_output(out, bytes);
     else if (out && bytes) ((volatile char *)out)[0] ^= 1; /* host data is already in place */
 }
 
@@ -89,4 +98,5 @@ double kernel_bytes_per_unit(kernel_t k)
 void kernel_teardown(kernel_t k)
 {
     if (k == K_GPU_SPIN || k == K_GPU_BLOCK) gpu_teardown();
+    else if (k == K_GPU_DGEMM) gpu_dgemm_teardown();
 }

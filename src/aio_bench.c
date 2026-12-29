@@ -199,7 +199,7 @@ static double calibrate(kernel_t k, double tcomp, MPI_Comm comm, void *buf, size
     if (k == K_SLEEP) return tcomp * 1e6;
     /* GPUs idle at a low clock and boost only under sustained load: warm the
      * device up and calibrate GPU kernels at the full length. */
-    int gpu = (k == K_GPU_SPIN || k == K_GPU_BLOCK);
+    int gpu = (k == K_GPU_SPIN || k == K_GPU_BLOCK || k == K_GPU_DGEMM);
     double target = (gpu || tcomp < CAL_TARGET) ? tcomp : CAL_TARGET;
     double u = 1, t;
     timed_max(k, u, comm, buf, bytes, NULL); /* warm up */
@@ -222,7 +222,7 @@ static void usage(void)
     fprintf(stderr,
             "usage: aio_bench --io {hdf5|adios2|pdc|none} --mode {sync|async}\n"
             "         --pattern {vpic|bdcats|restart|vpic+bdcats}\n"
-            "         --kernel {none|sleep|spin|dgemm|stream|halo|gpu-spin|gpu-block}\n"
+            "         --kernel {none|sleep|spin|dgemm|stream|halo|gpu-spin|gpu-block|gpu-dgemm}\n"
             "         [--tcomp s=2 | --ratio C:I --io-from {summary.csv|seconds}]\n"
             "         [--units u | --units-from summary.csv]\n"
             "         [--mb MiB/rank=64] [--steps n=5] [--dir path=.] [--stage-dir path=dir]\n"

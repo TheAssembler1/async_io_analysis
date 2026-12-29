@@ -8,6 +8,8 @@
 #   'DGEMM + VPIC-IO'        dgemm  vpic          write  hdf5 adios2 pdc
 #   'Sleep + VPIC-IO'        sleep  vpic          write  hdf5 adios2 pdc   (AIO_UNITS_FILE required)
 #   'Sleep + BD-CATS-IO'     sleep  bdcats        read   hdf5 adios2 pdc   (AIO_UNITS_FILE required)
+#   'GPU DGEMM + VPIC-IO'    gpu-dgemm vpic       write  hdf5 adios2 pdc   (GPU build; N from AIO_GPU_DGEMM_N)
+#   'GPU DGEMM + BD-CATS-IO' gpu-dgemm bdcats     read   hdf5 adios2 pdc
 #   'STREAM + VPIC-IO'       stream vpic          write  hdf5 adios2 pdc
 #   'Halo + VPIC-IO'         halo   vpic          write  hdf5 adios2 pdc
 #   'DGEMM + BD-CATS-IO'     dgemm  bdcats        read   hdf5 adios2 pdc
@@ -73,6 +75,9 @@ case $AIO_WORKLOAD in
   # same nodes, ranks, size and ratio; units (us) from bench/common/sleep_units.py via AIO_UNITS_FILE
   'Sleep + VPIC-IO')       kernel=sleep  pattern=vpic        dir=write ;;
   'Sleep + BD-CATS-IO')    kernel=sleep  pattern=bdcats      dir=read ;;
+  # GPU nodes (AIO_NODE_TYPE=gpu, one rank per GPU): cuBLAS/hipBLAS DGEMM, D2H copy of the output each step
+  'GPU DGEMM + VPIC-IO')    kernel=gpu-dgemm pattern=vpic     dir=write ;;
+  'GPU DGEMM + BD-CATS-IO') kernel=gpu-dgemm pattern=bdcats   dir=read ;;
   *) echo "run.sh: unknown AIO_WORKLOAD '$AIO_WORKLOAD'" >&2; exit 2 ;;
 esac
 # AIO_KERNEL_FORCE=sleep (control runs, off by default): replace the workload's kernel, e.g. to run the
