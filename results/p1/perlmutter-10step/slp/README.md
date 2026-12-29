@@ -71,15 +71,15 @@ twin column is the matching DGEMM run pair from `../runs` (s10, 1 run).
   includes the 1 GiB D2H copy of the output (~0.09 s), which the in-run compute time does not.
 - Caveat: 1 run per point; the DGEMM twins are from s10 (Dec 21-22), not the same allocation.
 
-## Weak scaling, 2:1, 1-16 nodes (slp-wk-n1 64164680, n2 64164681, n4 64164682, n16 64164683; m1248; all rc 0)
+## Weak scaling, 2:1, 1-32 nodes (slp-wk-n1 64164680, n2 64164681, n4 64164682, n16 64164683, n32 64164684; m1248; all rc 0)
 SLP-WK-0001..0006-N{1,2,4,16}: HDF5 sync/async and ADIOS2 sync/async on the shared core, PDC sync/async on a reserved
 core, 32 ranks per node, 256 MiB per rank, 10 steps, 1 run. Sleep at 1, 2, 4 nodes = 2 x sync I/O (no DGEMM run there);
-at 16 nodes = DGEMM t_alone. The 8-node point is SLP-T1-0008..0013-N8 above; 32 nodes (64164684) is still queued.
-`python3 sumslp.py pairs_weak.csv > summary_weak.md`. The twin column is the Halo weak-scaling run (Fig 7, s10, 1 run);
+at 16 and 32 nodes = DGEMM t_alone. The 8-node point is SLP-T1-0008..0013-N8 above.
+`python3 sumslp.py pairs_weak.csv > summary_weak.md`. The twin column is the Halo weak-scaling run (Fig 7, s10, 1 run) at 1-4 nodes and DGEMM T1-0008..0013-N32 (../w32) at 32 nodes;
 DGEMM exists only at 8, 16, 32 nodes: at 16 nodes its steady speedups are HDF5 0.877, ADIOS2 0.992, PDC 1.003
 (../w32/README.md).
 
-| label | cfg | sync run s | async run s | speedup run | steady sync s | steady async s | speedup steady | step1 async | last async | compute alone s | sync exposed I/O s (steady) | Halo (Fig 7) twin speedup run / steady |
+| label | cfg | sync run s | async run s | speedup run | steady sync s | steady async s | speedup steady | step1 async | last async | compute alone s | sync exposed I/O s (steady) | Halo (Fig 7, N1-4) or DGEMM (N32) twin speedup run / steady |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | sleep weak N1 2:1 HDF5 shared | SLP-WK-0002-N1 | 209.1 | 150.0 | 1.39 | 20.84 | 13.95 | 1.49 | 15.59 | 22.80 | 13.66 | 7.19 | 0.93 / 0.94 |
 | sleep weak N1 2:1 ADIOS2 shared | SLP-WK-0004-N1 | 167.9 | 143.2 | 1.17 | 16.79 | 14.04 | 1.20 | 13.91 | 16.98 | 13.66 | 3.14 | 0.95 / 0.95 |
@@ -93,9 +93,15 @@ DGEMM exists only at 8, 16, 32 nodes: at 16 nodes its steady speedups are HDF5 0
 | sleep weak N16 2:1 HDF5 shared | SLP-WK-0002-N16 | 247.6 | 183.8 | 1.35 | 25.04 | 17.01 | 1.47 | 17.32 | 30.40 | 15.02 | 10.05 |  |
 | sleep weak N16 2:1 ADIOS2 shared | SLP-WK-0004-N16 | 182.0 | 157.4 | 1.16 | 18.15 | 15.42 | 1.18 | 15.30 | 18.72 | 15.02 | 3.14 |  |
 | sleep weak N16 2:1 PDC reserved | SLP-WK-0006-N16 | 159.3 | 159.2 | 1.00 | 15.93 | 15.92 | 1.00 | 15.89 | 15.94 | 15.02 | 0.97 |  |
+| sleep weak N32 2:1 HDF5 shared | SLP-WK-0002-N32 | 313.4 | 251.0 | 1.25 | 31.47 | 23.49 | 1.34 | 23.50 | 39.63 | 20.90 | 10.59 | 0.78 / 0.83 |
+| sleep weak N32 2:1 ADIOS2 shared | SLP-WK-0004-N32 | 241.0 | 216.1 | 1.12 | 24.06 | 21.31 | 1.13 | 21.20 | 24.38 | 20.90 | 3.16 | 1.00 / 1.00 |
+| sleep weak N32 2:1 PDC reserved | SLP-WK-0006-N32 | 218.2 | 218.3 | 1.00 | 21.81 | 21.82 | 1.00 | 21.78 | 21.93 | 20.91 | 0.97 | 1.00 / 1.00 |
 
-- MEASURED: with sleep the speedup hardly changes with node count: HDF5 1.35-1.40 run (1.46-1.49 steady), ADIOS2 1.16-1.18,
-  PDC 1.00 at 1-16 nodes, against Halo 0.85-0.93 (HDF5) and DGEMM 0.88 steady (HDF5, 16 nodes). The losses of the compute
+- MEASURED: with sleep the speedup hardly changes from 1 to 16 nodes: HDF5 1.35-1.40 run (1.46-1.49 steady), ADIOS2 1.16-1.18,
+  PDC 1.00, against Halo 0.85-0.93 (HDF5) and DGEMM 0.88 steady (HDF5, 16 nodes). At 32 nodes sleep still gains (HDF5 1.25,
+  steady 1.34; ADIOS2 1.12; PDC 1.00) where DGEMM loses or breaks even (HDF5 0.78, steady 0.83; ADIOS2 1.00; PDC 1.00); the
+  HDF5 sleep gain is smaller at 32 nodes because the sync write grows (10.6 s per step vs 7.1-7.2 s at 1-4 nodes) while the
+  last step's drain grows too (39.6 s). The losses of the compute
   kernels at every scale are the core sharing, not the scale.
 
 ## PDC with close_server included (`pdc_close.csv`, `python3 pdc_close.py > pdc_close.csv`)
@@ -103,7 +109,7 @@ close_server is PDC's final flush (the servers write their cache to storage befo
 the run. `pdc_close_raw.csv` has pdc_close_server_s for every PDC run here, taken on Perlmutter from each run's
 `<config>.pdc_server.log` with `bench/common/collect.py`'s rule (slowest rank of the last close_server call; reads: the
 run's own call, the staging call is in the third column). Whole-run speedup with close = (sync total + sync close) /
-(async total + async close); the twin's close comes from `../p1_perlmutter_10step.csv`. Every PDC log had the value.
+(async total + async close); the twin's close comes from `../p1_perlmutter_10step.csv` (nan for the 32-node DGEMM twins, which are not in it). Every PDC log had the value.
 
 | point | sync total + close s | async total + close s | speedup run | speedup run + close | twin run / run + close |
 |---|---|---|---|---|---|
@@ -121,6 +127,7 @@ run's own call, the staging call is in the third column). Whole-run speedup with
 | sleep weak N2 2:1 PDC reserved | 144.93 + 3.142 | 144.61 + 3.097 | 1.002 | 1.002 | T2-0084 1.004 / 1.004 |
 | sleep weak N4 2:1 PDC reserved | 141.72 + 3.083 | 141.36 + 3.041 | 1.003 | 1.003 | T2-0090 1.005 / 1.005 |
 | sleep weak N16 2:1 PDC reserved | 159.33 + 3.034 | 159.19 + 3.191 | 1.001 | 1.000 |  |
+| sleep weak N32 2:1 PDC reserved | 218.17 + 2.801 | 218.25 + 3.002 | 1.000 | 0.999 | T1-0013-N32 0.995 / nan |
 
 - MEASURED: adding close_server changes PDC's whole-run speedups by at most 0.03 (e.g. 0.5:1 reserved 1.220 -> 1.203,
   2:1 shared 0.995 -> 0.974), because sync and async pay about the same close: 2.7-3.2 s at 2:1 and 0.5:1, 28.6-28.7 s
