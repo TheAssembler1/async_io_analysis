@@ -1,0 +1,13 @@
+cfg,base,dir,twin,twinbase,twindir,label
+SLP-WK-0002-N1,SLP-WK-0001-N1,runs,T2-0074,T2-0073,../runs,sleep weak N1 2:1 HDF5 shared
+SLP-WK-0004-N1,SLP-WK-0003-N1,runs,T2-0076,T2-0075,../runs,sleep weak N1 2:1 ADIOS2 shared
+SLP-WK-0006-N1,SLP-WK-0005-N1,runs,T2-0078,T2-0077,../runs,sleep weak N1 2:1 PDC reserved
+SLP-WK-0002-N2,SLP-WK-0001-N2,runs,T2-0080,T2-0079,../runs,sleep weak N2 2:1 HDF5 shared
+SLP-WK-0004-N2,SLP-WK-0003-N2,runs,T2-0082,T2-0081,../runs,sleep weak N2 2:1 ADIOS2 shared
+SLP-WK-0006-N2,SLP-WK-0005-N2,runs,T2-0084,T2-0083,../runs,sleep weak N2 2:1 PDC reserved
+SLP-WK-0002-N4,SLP-WK-0001-N4,runs,T2-0086,T2-0085,../runs,sleep weak N4 2:1 HDF5 shared
+SLP-WK-0004-N4,SLP-WK-0003-N4,runs,T2-0088,T2-0087,../runs,sleep weak N4 2:1 ADIOS2 shared
+SLP-WK-0006-N4,SLP-WK-0005-N4,runs,T2-0090,T2-0089,../runs,sleep weak N4 2:1 PDC reserved
+SLP-WK-0002-N16,SLP-WK-0001-N16,runs,,,,sleep weak N16 2:1 HDF5 shared
+SLP-WK-0004-N16,SLP-WK-0003-N16,runs,,,,sleep weak N16 2:1 ADIOS2 shared
+SLP-WK-0006-N16,SLP-WK-0005-N16,runs,,,,sleep weak N16 2:1 PDC reserved
