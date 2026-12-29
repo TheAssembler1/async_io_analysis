@@ -109,7 +109,7 @@ close_server is PDC's final flush (the servers write their cache to storage befo
 the run. `pdc_close_raw.csv` has pdc_close_server_s for every PDC run here, taken on Perlmutter from each run's
 `<config>.pdc_server.log` with `bench/common/collect.py`'s rule (slowest rank of the last close_server call; reads: the
 run's own call, the staging call is in the third column). Whole-run speedup with close = (sync total + sync close) /
-(async total + async close); the twin's close comes from `../p1_perlmutter_10step.csv` (nan for the 32-node DGEMM twins, which are not in it). Every PDC log had the value.
+(async total + async close); the twin's close comes from `../p1_perlmutter_10step.csv` and, for the 32-node DGEMM twins, ../w32/pdc_close.csv. Every PDC log had the value.
 
 | point | sync total + close s | async total + close s | speedup run | speedup run + close | twin run / run + close |
 |---|---|---|---|---|---|
@@ -127,7 +127,7 @@ run's own call, the staging call is in the third column). Whole-run speedup with
 | sleep weak N2 2:1 PDC reserved | 144.93 + 3.142 | 144.61 + 3.097 | 1.002 | 1.002 | T2-0084 1.004 / 1.004 |
 | sleep weak N4 2:1 PDC reserved | 141.72 + 3.083 | 141.36 + 3.041 | 1.003 | 1.003 | T2-0090 1.005 / 1.005 |
 | sleep weak N16 2:1 PDC reserved | 159.33 + 3.034 | 159.19 + 3.191 | 1.001 | 1.000 |  |
-| sleep weak N32 2:1 PDC reserved | 218.17 + 2.801 | 218.25 + 3.002 | 1.000 | 0.999 | T1-0013-N32 0.995 / nan |
+| sleep weak N32 2:1 PDC reserved | 218.17 + 2.801 | 218.25 + 3.002 | 1.000 | 0.999 | T1-0013-N32 0.995 / 0.996 |
 
 - MEASURED: adding close_server changes PDC's whole-run speedups by at most 0.03 (e.g. 0.5:1 reserved 1.220 -> 1.203,
   2:1 shared 0.995 -> 0.974), because sync and async pay about the same close: 2.7-3.2 s at 2:1 and 0.5:1, 28.6-28.7 s

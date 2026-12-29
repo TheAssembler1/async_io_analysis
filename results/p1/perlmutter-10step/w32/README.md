@@ -59,3 +59,13 @@ m1248 job overlapped it (f7-n4 had ended 38 min before; f7-n8 was still queued).
   scale (steady 1.156 -> 1.132 -> 1.095); HDF5 async helps only in step 1 (1.32 -> 1.29 -> 1.23) and loses in steady
   steps from 16 nodes on; PDC shows no gain.
 - Unlike DGEMM, HDF5 async at 32 nodes does not collapse in step 1 (25.78 s vs 31.63 s sync).
+
+## PDC close_server at 32 nodes (`pdc_close.csv`)
+close_server (PDC's final flush) for the 32-node PDC runs, from each run's `<config>.pdc_server.log` with
+`bench/common/collect.py`'s rule (slowest rank of the last close_server call). Whole-run speedup with close =
+(sync total + sync close) / (async total + async close); total = sum of the 10 step times.
+
+| kernel | sync total + close s | async total + close s | speedup run | speedup run + close |
+|---|---|---|---|---|
+| DGEMM (T1-0012/0013-N32) | 222.0 + 2.625 | 223.1 + 2.477 | 0.995 | 0.996 |
+| STREAM (T1-0037/0038-N32) | 246.4 + 3.217 | 246.4 + 2.736 | 1.000 | 1.002 |

@@ -8,6 +8,7 @@ import csv, sys
 close = {r["config"]: r["pdc_close_server_s"] for r in csv.DictReader(open("pdc_close_raw.csv"))}
 for r in csv.DictReader(open("../p1_perlmutter_10step.csv")):
     if r.get("pdc_close_server_s"): close.setdefault(r["config"], r["pdc_close_server_s"])
+for r in csv.DictReader(open("../w32/pdc_close.csv")): close.setdefault(r["config"], r["close_s"])
 def total(d, c):
     S = list(csv.DictReader(open(f"{d}/{c}.steps.csv")))
     return sum(float(s["t_step_end"]) - float(s["t_step_start"]) for s in S)

@@ -28,4 +28,4 @@ sleep weak N4 2:1 PDC reserved,SLP-WK-0006-N4,async,141.36,3.041,144.41,1.003,1.
 sleep weak N16 2:1 PDC reserved,SLP-WK-0005-N16,sync,159.33,3.034,162.37,,,,,
 sleep weak N16 2:1 PDC reserved,SLP-WK-0006-N16,async,159.19,3.191,162.39,1.001,1.000,,,
 sleep weak N32 2:1 PDC reserved,SLP-WK-0005-N32,sync,218.17,2.801,220.97,,,T1-0012-N32,,
-sleep weak N32 2:1 PDC reserved,SLP-WK-0006-N32,async,218.25,3.002,221.25,1.000,0.999,T1-0013-N32,0.995,nan
+sleep weak N32 2:1 PDC reserved,SLP-WK-0006-N32,async,218.25,3.002,221.25,1.000,0.999,T1-0013-N32,0.995,0.996
