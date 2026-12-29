@@ -6,6 +6,8 @@
 #
 # Workloads (exact run-matrix names) -> aio_bench --kernel / --pattern:
 #   'DGEMM + VPIC-IO'        dgemm  vpic          write  hdf5 adios2 pdc
+#   'Sleep + VPIC-IO'        sleep  vpic          write  hdf5 adios2 pdc   (AIO_UNITS_FILE required)
+#   'Sleep + BD-CATS-IO'     sleep  bdcats        read   hdf5 adios2 pdc   (AIO_UNITS_FILE required)
 #   'STREAM + VPIC-IO'       stream vpic          write  hdf5 adios2 pdc
 #   'Halo + VPIC-IO'         halo   vpic          write  hdf5 adios2 pdc
 #   'DGEMM + BD-CATS-IO'     dgemm  bdcats        read   hdf5 adios2 pdc
@@ -67,11 +69,18 @@ case $AIO_WORKLOAD in
   'Halo + BD-CATS-IO')     kernel=halo   pattern=bdcats      dir=read ;;
   'VPIC-IO + BD-CATS-IO')  kernel=none   pattern=vpic        dir=write; then_bdcats=1 ;;
   'Halo + restart read')   kernel=halo   pattern=restart     dir=read ;;
+  # no-contention baseline: the I/O beside a sleep as long as DGEMM's standalone compute (t_alone) at the
+  # same nodes, ranks, size and ratio; units (us) from bench/common/sleep_units.py via AIO_UNITS_FILE
+  'Sleep + VPIC-IO')       kernel=sleep  pattern=vpic        dir=write ;;
+  'Sleep + BD-CATS-IO')    kernel=sleep  pattern=bdcats      dir=read ;;
   *) echo "run.sh: unknown AIO_WORKLOAD '$AIO_WORKLOAD'" >&2; exit 2 ;;
 esac
 # AIO_KERNEL_FORCE=sleep (control runs, off by default): replace the workload's kernel, e.g. to run the
 # I/O beside a sleep of the same length (no compute on the core); give the units with AIO_UNITS_FILE.
 [ -n "${AIO_KERNEL_FORCE:-}" ] && kernel=$AIO_KERNEL_FORCE
+if [ "$kernel" = sleep ] && [ ! -s "${AIO_UNITS_FILE:-}" ]; then
+  echo "run.sh: kernel sleep needs a non-empty AIO_UNITS_FILE (bench/common/sleep_units.py); it is never calibrated" >&2; exit 2
+fi
 then_bdcats=${then_bdcats:-0}
 export AIO_DIRECTION=$dir
 # shellcheck source=../common/launch.sh
