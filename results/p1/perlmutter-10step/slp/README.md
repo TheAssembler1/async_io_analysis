@@ -143,3 +143,29 @@ run's own call, the staging call is in the third column). Whole-run speedup with
   whole sync write (steps 2-9: async issue 0.85 s + wait 0.62 s vs sync 0.90 s + 0.05 s), so there is almost nothing
   left to overlap; the storage write itself is done by the servers in the background in both modes. At 0.5:1 async
   issue is 0.99 s against a 3.53 s sync write (the sync write meets the servers' idle flush), hence 1.22x.
+
+## Strong scaling at 16 nodes: sleep vs DGEMM (2:1)
+
+Runs: `runs/SLP-ST-P{1,2,4,8,16,32,64}-000{1..6}-N16` (jobs slp-st-n16-a/b, all rc 0). Pairs: `pairs_strong.csv`;
+table: `summary_strong.md` (`python3 sumslp.py pairs_strong.csv`); PDC with close: rows "sleep strong" in `pdc_close.csv`.
+Sleep units = DGEMM t_alone at the same point (N16xP{p}, 2:1). Per ppn: 0001/0002 HDF5 sync/async (shared),
+0003/0004 ADIOS2 (shared), 0005/0006 PDC (reserved). DGEMM twins: `../runs/T2-0001..0036` (ppn 1, 2, 4, 8, 16, 64).
+There is no 16-node DGEMM twin at ppn 32. One run per point.
+
+| ppn | HDF5 sleep (DGEMM) | ADIOS2 sleep (DGEMM) | PDC sleep (DGEMM) | PDC sleep with close |
+|---|---|---|---|---|
+| 1 | 1.25 (0.92) | 1.17 (0.94) | 1.19 (1.18) | 1.19 |
+| 2 | 1.24 (0.91) | 1.12 (0.95) | 1.04 (1.04) | 1.04 |
+| 4 | 1.25 (0.92) | 1.08 (0.97) | 1.01 (1.02) | 1.01 |
+| 8 | 1.35 (0.90) | 1.12 (0.97) | 1.00 (0.96) | 1.01 |
+| 16 | 1.32 (0.91) | 1.12 (1.00) | 1.00 (0.99) | 1.00 |
+| 32 | 1.27 (-) | 1.19 (-) | 1.00 (-) | 1.00 |
+| 64 | 1.09 (0.88) | 1.15 (1.00) | 1.00 (0.99) | 1.00 |
+
+Whole-run speedup (sum of 10 steps), sync/async. MEASURED: with sleep, HDF5 async gains 1.09-1.35 at every ppn, where
+DGEMM loses (0.88-0.92); ADIOS2 gains 1.08-1.19 where DGEMM is 0.94-1.00. PDC is the same with either kernel: it gains
+only at ppn 1 (1.19), where its sync exposed I/O is 42.7 s per step; from ppn 4 up its sync I/O is 1-3 s per step
+and the speedup is 1.00-1.01. The close changes PDC speedups by at most 0.004 here (close 2.0-21.7 s per run).
+INFERRED: the gap between sleep and DGEMM for HDF5 and ADIOS2 is the cost of contention between compute and the
+background I/O, as at 8 nodes. HDF5 at ppn 64 gains less (1.09): its async step 1 is 17.4 s vs 15.2 s compute, and
+the last step is 29.3 s, so the first/last steps take a larger share; cause of the smaller steady gain (1.12) unknown.
