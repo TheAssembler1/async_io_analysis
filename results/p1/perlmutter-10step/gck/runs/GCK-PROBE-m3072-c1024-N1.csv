@@ -1,0 +1,2 @@
+config,io,mode,nranks,ppn,ckpt_mib,batch_mib,units,t_comp_s,t_step_noio_s,t_ckpt_alone_s,window,tail,nckpt,copy_alone_s,copy_alone_cpu_share,window_s,total_s,max_issue_s,max_wait_s,slowdown_in_window,slowdown_tail,copy_cpu_share_in_window,copy_cpu_share_tail,durable,ckpt_params_from
+GCK-PROBE-m3072-c1024-N1,pdc,sync,4,4,3072,280,14,0.103529,0.114059,3.909392,34,10,1,0.010972,0.0031,8.9203,8.9204,3.7819,0.0000,1.00403,1.00677,0.0035,0.0048,1,measured

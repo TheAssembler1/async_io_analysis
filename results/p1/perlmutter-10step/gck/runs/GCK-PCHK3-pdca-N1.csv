@@ -1,0 +1,2 @@
+config,io,mode,nranks,ppn,ckpt_mib,batch_mib,units,t_comp_s,t_step_noio_s,t_ckpt_alone_s,window,tail,nckpt,copy_alone_s,copy_alone_cpu_share,window_s,total_s,max_issue_s,max_wait_s,slowdown_in_window,slowdown_tail,copy_cpu_share_in_window,copy_cpu_share_tail,durable,ckpt_params_from
+GCK-PCHK3-pdca-N1,pdc,async,4,4,12517,280,13,0.101274,0.107123,6.270943,59,100,2,0.010973,0.0037,27.4268,54.8536,13.9861,0.0670,1.01110,1.00795,0.0038,0.0041,1,$PSCRATCH/aio_p1/gck/results/gck-pchk3-pdc-N1.params.csv
