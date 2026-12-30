@@ -24,7 +24,19 @@
  * is timed.  Per-rank rows are gathered to rank 0 at close and written as
  * CSV: rank,step,mode,issue_t,started_t,done_t,joined_t (epoch seconds;
  * issue = before object create, started = start_all returned, done =
- * wait_all returned, joined = write_wait joined the waiter). */
+ * wait_all returned, joined = write_wait joined the waiter).
+ *
+ * AIO_PDC_STEP_FLUSH=1 (off when unset): every write step is also handed to
+ * storage, as HDF5 and ADIOS2 do with their per-step flush.  When a step's
+ * transfers are complete (sync: right after wait_all; async: when the step
+ * is waited, i.e. before the next step's transfers and at close), all ranks
+ * meet in a barrier and rank 0 sends PDCobj_flush_all_start twice: the
+ * servers' flush_obj_all handler replies before it writes the cache, and a
+ * server runs one handler at a time, so the second call returns only after
+ * every server has written its cached regions to the file system (see
+ * f4766df).  In async mode the servers' own idle flush has usually written
+ * the step during compute, so the pair then finds little to do.  Rank 0
+ * logs "aio: pdc step flush <step> <s>" per step. */
 #include "aio_bench.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -54,6 +66,8 @@ typedef struct {
     pthread_t wthr;
     int waiter;           /* a waiter thread is running on s->w */
     int wfail;
+    int stepflush;        /* AIO_PDC_STEP_FLUSH */
+    int wstep;            /* step of the pending write batch */
 } pdc_state;
 
 static double rt_now(void)
@@ -147,6 +161,8 @@ static int pdc_open(io_ctx *c, int how)
     s->xlog_path = getenv("AIO_PDC_XFER_LOG");
     if (s->xlog_path && !*s->xlog_path) s->xlog_path = NULL;
     if (s->xlog_path) s->xlog = calloc(XLOG_MAX, sizeof *s->xlog);
+    { const char *e = getenv("AIO_PDC_STEP_FLUSH"); s->stepflush = e && atoi(e) > 0; }
+    if (s->stepflush && c->rank == 0) fprintf(stderr, "[pdc] per-step flush to storage on (AIO_PDC_STEP_FLUSH)\n");
     s->local = PDCregion_create(1, &zero, &n);
     s->remote = PDCregion_create(1, &off, &n);
     c->priv = s;
@@ -175,6 +191,16 @@ done:
         PDCobj_close(b->obj[v]);
     }
     b->pending = 0;
+    if (s->stepflush && b == &s->w) {
+        double t0 = MPI_Wtime();
+        MPI_Barrier(c->comm);
+        if (c->rank == 0) {
+            PDCobj_flush_all_start();
+            PDCobj_flush_all_start();
+            fprintf(stderr, "aio: pdc step flush %d %.3f s\n", s->wstep, MPI_Wtime() - t0);
+        }
+        MPI_Barrier(c->comm);
+    }
 }
 
 static void batch_start(io_ctx *c, pdc_batch *b, int step, void *const *bufs, pdc_access_t acc)
@@ -183,6 +209,7 @@ static void batch_start(io_ctx *c, pdc_batch *b, int step, void *const *bufs, pd
     char name[128];
     xfer_join(c, s);
     int logit = s->xlog && b == &s->w && s->nxlog < XLOG_MAX;
+    if (b == &s->w) s->wstep = step;
     if (logit) { s->xlog[s->nxlog].step = step; s->xlog[s->nxlog].issue = rt_now(); }
     for (int v = 0; v < c->nvars; v++) {
         snprintf(name, sizeof name, "%s-%s-%d", c->fname, c->vars[v].name, step);
