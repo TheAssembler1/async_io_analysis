@@ -18,6 +18,7 @@
 #include "gpu_dlio.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #ifdef HAVE_PDC
 #pragma GCC diagnostic push
@@ -54,6 +55,8 @@ typedef struct {
     volatile int rdone[2];
     pdcid_t cobj, cxfer, cloc, crem;
     int cpending;
+    pthread_t cthr;       /* dl_ctx.ckpt_waiter */
+    int cwaiter;
 } pdc_state;
 
 static pdc_state *state(dl_ctx *c)
@@ -120,7 +123,10 @@ static int pdc_exists(dl_ctx *c) { (void)c; return 1; /* trust --reuse */ }
 static int pdc_open(dl_ctx *c)
 {
     pdc_state *s = state(c);
-    if (!s->rec) { /* --reuse: dataset from an earlier job step */
+    if (c->noread) { /* gpu_ckpt: no dataset, checkpoints only */
+        s->cont = CONT_CREATE("gpu_ckpt", s->cont_prop, c->comm);
+        if (!s->cont) return -1;
+    } else if (!s->rec) { /* --reuse: dataset from an earlier job step */
         s->cont = CONT_OPEN("gpu_dlio", s->pdc, c->comm);
         s->rec = OBJ_OPEN(c->name, s->pdc, c->comm);
         if (!s->cont || !s->rec) return -1;
@@ -175,11 +181,28 @@ static void pdc_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
     if (!c->async) pdc_read_wait(c, slot);
 }
 
+static double rt_now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    return t.tv_sec + 1e-9 * t.tv_nsec;
+}
+
+static void *ckpt_waiter(void *p)
+{
+    dl_ctx *c = p;
+    pdc_state *s = c->priv;
+    PDCregion_transfer_wait(s->cxfer);
+    c->ckpt_done_rt = rt_now();
+    return NULL;
+}
+
 static void pdc_ckpt_wait(dl_ctx *c)
 {
     pdc_state *s = state(c);
     if (!s->cpending) return;
-    PDCregion_transfer_wait(s->cxfer);
+    if (s->cwaiter) { pthread_join(s->cthr, NULL); s->cwaiter = 0; }
+    else { PDCregion_transfer_wait(s->cxfer); c->ckpt_done_rt = rt_now(); }
     PDCregion_transfer_close(s->cxfer);
     PDCregion_close(s->cloc);
     PDCregion_close(s->crem);
@@ -200,6 +223,11 @@ static void pdc_ckpt_issue(dl_ctx *c, int idx, const void *buf)
     s->cxfer = PDCregion_transfer_create((void *)buf, PDC_WRITE, s->cobj, s->cloc, s->crem);
     PDCregion_transfer_start(s->cxfer);
     s->cpending = 1;
+    c->ckpt_done_rt = 0;
+    if (c->async && c->ckpt_waiter) {
+        s->cwaiter = pthread_create(&s->cthr, NULL, ckpt_waiter, c) == 0;
+        if (!s->cwaiter) fprintf(stderr, "[gpu_dlio pdc] checkpoint waiter not started\n");
+    }
     if (!c->async) pdc_ckpt_wait(c);
 }
 
@@ -222,7 +250,7 @@ static void pdc_close(dl_ctx *c)
      * PDC_SERVER_FLUSH_FSYNC=1) when close_server shuts them down, and close_server's logged
      * "total close time" is PDC's final write time (close_server is the final flush (Noah, Dec 19)). */
     MPI_Barrier(c->comm);
-    PDCobj_close(s->rec);
+    if (s->rec) PDCobj_close(s->rec);
     if (s->rec_prop) PDCprop_close(s->rec_prop);
     if (s->ckpt_prop) PDCprop_close(s->ckpt_prop);
     PDCcont_close(s->cont);

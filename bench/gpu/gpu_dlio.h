@@ -28,6 +28,17 @@ typedef struct dl_ctx {
     int fpp;                /* HDF5 layout: 1 = one file per sample (DLIO num_samples_per_file=1),
                                0 = one shared file with all samples */
     void *priv;             /* backend state */
+    /* gpu_ckpt (checkpoint-only driver): */
+    int noread;             /* no dataset: open() only creates the checkpoint target */
+    int ckpt_waiter;        /* PDC async: a helper thread waits for the checkpoint transfer and
+                               stores its completion time in ckpt_done_rt (main thread makes no
+                               PDC call until ckpt_wait joins it) */
+    int ckpt_flush_at_wait; /* HDF5 async + durable: issue H5Fflush in ckpt_wait, after the queued
+                               write completed (the async VOL runs H5Fflush_async as a blocking call
+                               that waits for every queued operation, so flushing at issue makes the
+                               checkpoint synchronous; src/io_hdf5.c does the same) */
+    volatile double ckpt_done_rt; /* CLOCK_REALTIME when the last checkpoint transfer completed
+                               (PDC: transfer to the servers; HDF5: when ckpt_wait returned), 0 = unknown */
 } dl_ctx;
 
 /* Each backend implements a DLIO-style reader plus a checkpoint writer.
