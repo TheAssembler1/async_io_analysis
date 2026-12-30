@@ -261,6 +261,14 @@ int main(int argc, char **argv)
     c.ppn = ppn;
     c.async = !strcmp(mode, "async");
     c.durable = durable;
+    {   /* AIO_GPU_CKPT_FLUSH_AT_WAIT=1: HDF5 async durable checkpoints issue H5Fflush_async in ckpt_wait
+         * instead of right after the write. vol-async runs that flush as a blocking call that waits for
+         * every queued operation, so with the default (0) the checkpoint issue returns only after the
+         * write (and any queued read) is done, i.e. the checkpoint is effectively synchronous. */
+        const char *e = getenv("AIO_GPU_CKPT_FLUSH_AT_WAIT");
+        c.ckpt_flush_at_wait = e && atoi(e) == 1;
+        if (rank == 0 && c.ckpt_flush_at_wait) printf("gpu_dlio: checkpoint flush deferred to ckpt_wait\n");
+    }
     c.fpp = !strcmp(layout, "fpp");
     c.dir = data_dir ? data_dir : dir;
     c.ckpt_dir = dir;

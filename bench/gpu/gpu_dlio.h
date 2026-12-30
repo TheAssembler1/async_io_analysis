@@ -37,6 +37,8 @@ typedef struct dl_ctx {
                                write completed (the async VOL runs H5Fflush_async as a blocking call
                                that waits for every queued operation, so flushing at issue makes the
                                checkpoint synchronous; src/io_hdf5.c does the same) */
+    size_t ckpt_chunk_bytes; /* PDC: split each rank's checkpoint into transfers of at most this many
+                               bytes (0 = one transfer). A single 12 GiB transfer segfaulted the clients. */
     volatile double ckpt_done_rt; /* CLOCK_REALTIME when the last checkpoint transfer completed
                                (PDC: transfer to the servers; HDF5: when ckpt_wait returned), 0 = unknown */
 } dl_ctx;

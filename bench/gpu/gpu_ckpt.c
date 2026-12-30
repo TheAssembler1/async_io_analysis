@@ -248,6 +248,10 @@ int main(int argc, char **argv)
     c.noread = 1;
     c.ckpt_waiter = 1;
     c.ckpt_flush_at_wait = 1;
+    {   /* PDC: 1 GiB transfers (like one transfer per group of tensors); AIO_GCK_PDC_CHUNK_MIB overrides */
+        const char *e = getenv("AIO_GCK_PDC_CHUNK_MIB");
+        c.ckpt_chunk_bytes = (size_t)((e ? atof(e) : 1024.0) * 1048576.0);
+    }
     if (io->open(&c) != 0) { fprintf(stderr, "gpu_ckpt: rank %d: open failed\n", rank); MPI_Abort(comm, 3); }
 
     /* ---- calibration (no I/O) ---- */
