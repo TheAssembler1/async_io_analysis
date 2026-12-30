@@ -1,0 +1,2 @@
+config,io,mode,nranks,ppn,ckpt_mib,batch_mib,units,t_comp_s,t_step_noio_s,t_ckpt_alone_s,window,tail,nckpt,copy_alone_s,copy_alone_cpu_share,window_s,total_s,max_issue_s,max_wait_s,slowdown_in_window,slowdown_tail,copy_cpu_share_in_window,copy_cpu_share_tail,durable,ckpt_params_from
+GCK-CHK-h5a-rs-N2,hdf5,async,8,4,12517,280,14,0.108029,0.114572,50.301485,442,100,2,0.010976,0.0051,72.0510,144.1022,4.0127,5.8202,1.00631,0.99997,0.0043,0.0045,1,$PSCRATCH/aio_p1/gck/results/gck-hdf5-N2.params.csv

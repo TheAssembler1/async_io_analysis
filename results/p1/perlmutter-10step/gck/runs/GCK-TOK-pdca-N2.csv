@@ -1,0 +1,2 @@
+config,io,mode,nranks,ppn,ckpt_mib,batch_mib,units,t_comp_s,t_step_noio_s,t_ckpt_alone_s,window,tail,nckpt,copy_alone_s,copy_alone_cpu_share,window_s,total_s,max_issue_s,max_wait_s,slowdown_in_window,slowdown_tail,copy_cpu_share_in_window,copy_cpu_share_tail,durable,ckpt_params_from
+GCK-TOK-pdca-N2,pdc,async,8,4,12517,0,14,0.111565,0.104478,6.301097,60,100,2,0.000011,1.3700,27.1518,54.3038,14.0988,0.0745,1.57083,1.80217,0.8332,0.7992,1,$PSCRATCH/aio_p1/gck/results/gck-tok-pdc-N2.params.csv

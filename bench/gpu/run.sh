@@ -28,6 +28,9 @@
 #   AIO_STAGE_ROOT          persistent staging root (default $AIO_SCRATCH/stage)
 #   AIO_GPU_EXE             default bench/gpu/build/$AIO_MACHINE/gpu_dlio (bench/gpu/build.sh)
 #   AIO_NO_FSYNC=1          non-durable checkpoints
+#   AIO_GPU_CKPT_FLUSH_AT_WAIT=1  HDF5 async: flush durable checkpoints in ckpt_wait, not at issue
+#                           (default 0 = flush at issue, which vol-async runs as a blocking call, so
+#                           the checkpoint is effectively synchronous)
 #   AIO_GPU_XCOPY_FRAC      extra H2D+D2H per step sized to this fraction of standalone compute
 #                           (timed run only; columns xcopy_*; gpu_dlio --xcopy-frac)
 #   AIO_GPU_SUB_STEPS       split kernel and extra copy into N parts per step; per-copy rows in

@@ -29,6 +29,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 
 #if !H5_VERSION_GE(1, 13, 0)
 #define H5ES_NONE 0
@@ -55,6 +56,7 @@ typedef struct {
     hid_t es_read[2], es_ckpt;
     hid_t *open[2];              /* fpp: file, dataset of each sample in flight */
     int nopen[2];
+    int ckpt_dirty;              /* ckpt_flush_at_wait: a durable checkpoint awaits its flush */
 } h5_state;
 
 static void es_wait(dl_ctx *c, hid_t es, const char *what)
@@ -292,7 +294,19 @@ static void h5_read_issue(dl_ctx *c, int slot, uint64_t row0, void *buf)
     if (!c->async) es_wait(c, s->es_read[slot], "read");
 }
 
-static void h5_ckpt_wait(dl_ctx *c) { es_wait(c, state(c)->es_ckpt, "checkpoint"); }
+static void h5_ckpt_wait(dl_ctx *c)
+{
+    struct timespec t;
+    h5_state *s = state(c);
+    es_wait(c, s->es_ckpt, "checkpoint");
+    if (s->ckpt_dirty) {
+        H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
+        es_wait(c, s->es_ckpt, "checkpoint flush");
+        s->ckpt_dirty = 0;
+    }
+    clock_gettime(CLOCK_REALTIME, &t);
+    c->ckpt_done_rt = t.tv_sec + 1e-9 * t.tv_nsec;
+}
 
 static int h5_busy(dl_ctx *c, int slot)
 {
@@ -317,7 +331,8 @@ static void h5_ckpt_issue(dl_ctx *c, int idx, const void *buf)
     H5Sselect_hyperslab(fspace, H5S_SELECT_SET, &start, NULL, &n, NULL);
     H5Dwrite_async(d, H5T_NATIVE_FLOAT, mspace, fspace, s->dxpl_coll, buf, s->es_ckpt);
     H5Dclose_async(d, s->es_ckpt);
-    if (c->durable) H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
+    if (c->durable && c->async && c->ckpt_flush_at_wait) s->ckpt_dirty = 1;
+    else if (c->durable) H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
     H5Sclose(mspace);
     H5Sclose(fspace);
     if (!c->async) h5_ckpt_wait(c);

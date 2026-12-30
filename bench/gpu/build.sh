@@ -55,7 +55,7 @@ case $rt in
     "$NVCC" -O3 -std=c++17 -arch="$arch" -I"$src" -c "$src/gpu_kernels.cu" -o "$out/gpu_kernels.o"
     objs+=("$out/gpu_kernels.o")
     cuda_home=${CUDA_HOME:-${CUDATOOLKIT_HOME:-$(dirname "$(dirname "$(command -v "$NVCC")")")}}
-    LIBS+=(-L"$cuda_home/lib64" -Wl,-rpath,"$cuda_home/lib64" -lcudart -lstdc++)
+    LIBS+=(-L"$cuda_home/lib64" -Wl,-rpath,"$cuda_home/lib64" -lcublas -lcudart -lstdc++)
     ;;
   hip)
     HIPCC=${AIO_HIPCC:-hipcc}
@@ -63,7 +63,7 @@ case $rt in
     "$HIPCC" -O3 -std=c++17 --offload-arch="$arch" -I"$src" -c "$src/gpu_kernels.hip" -o "$out/gpu_kernels.o"
     objs+=("$out/gpu_kernels.o")
     rocm=${ROCM_PATH:-$(dirname "$(dirname "$(command -v "$HIPCC")")")}
-    LIBS+=(-L"$rocm/lib" -Wl,-rpath,"$rocm/lib" -lamdhip64 -lstdc++)
+    LIBS+=(-L"$rocm/lib" -Wl,-rpath,"$rocm/lib" -lhipblas -lamdhip64 -lstdc++)
     ;;
   none|"")
     rt=none
@@ -75,3 +75,7 @@ esac
 
 "$CC" -o "$out/gpu_dlio" "${objs[@]}" "${LDFLAGS[@]}" "${LIBS[@]}" -lm
 echo "built $out/gpu_dlio (runtime=$rt pdc=$pdc machine=$AIO_MACHINE)"
+# gpu_ckpt: checkpoint-only training-loop driver (same backends and GPU objects, its own main)
+"$CC" "${CFLAGS[@]}" -c "$here/gpu_ckpt.c" -o "$out/gpu_ckpt.o"
+"$CC" -o "$out/gpu_ckpt" "$out/gpu_ckpt.o" "${objs[@]:1}" "${LDFLAGS[@]}" "${LIBS[@]}" -lpthread -lm
+echo "built $out/gpu_ckpt"
