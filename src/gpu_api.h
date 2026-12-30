@@ -54,6 +54,8 @@ void gpu_bs_teardown(void);
 /* Host buffers for batches / checkpoints, matched to the memory mode
  * (pinned or managed).  Page-aligned. */
 void *gpu_host_alloc(size_t bytes);
+int gpu_host_register(void *p, size_t bytes); /* page-lock an existing buffer; 0 = ok */
+void gpu_host_unregister(void *p);
 void  gpu_host_free(void *p);
 
 /* Host -> device: make bytes of `buf` the kernel input.  Returns seconds. */

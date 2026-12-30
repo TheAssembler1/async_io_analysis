@@ -64,6 +64,8 @@ void *gpu_host_alloc(size_t bytes)
 }
 
 void gpu_host_free(void *p) { free(p); }
+int gpu_host_register(void *p, size_t bytes) { (void)p; (void)bytes; return -1; }
+void gpu_host_unregister(void *p) { (void)p; }
 
 double gpu_h2d(const void *buf, size_t bytes)
 {
