@@ -15,7 +15,7 @@ def total(d, c):
 W = csv.writer(sys.stdout, lineterminator="\n")
 W.writerow(["label", "config", "mode", "total_s", "close_s", "total_plus_close_s", "speedup_run", "speedup_run_plus_close",
             "twin", "twin_speedup_run", "twin_speedup_run_plus_close"])
-for f in ("pairs.csv", "pairs_weak.csv", "pairs_strong.csv"):
+for f in ("pairs.csv", "pairs_weak.csv", "pairs_strong.csv", "pairs_reads16.csv"):
     for p in csv.DictReader(open(f)):
         if "PDC" not in p["label"]: continue
         ta, tb = total(p["dir"], p["cfg"]), total(p["dir"], p["base"])
