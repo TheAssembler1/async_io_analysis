@@ -51,7 +51,7 @@ Whole-run speedup at 2:1, DGEMM / Sleep (HDF5, ADIOS2, PDC):
 | PDC (1.8 s) | 0.88 / 0.96 | 0.99 / 1.43 | 1.01 / 1.01 (1.00 / 1.01) |
 
 - MEASURED: at its own base each system's sleep speedup is HDF5 1.35, ADIOS2 1.35 (2:1) / 1.37 (0.5:1), PDC 1.01;
-  with DGEMM 0.92, 1.00 / 0.99, 1.01. With Halo every own-base HDF5/ADIOS2 point loses (0.81-0.90).
+  with DGEMM 0.92, 1.00 / 0.99, 1.01. With Halo every own-base HDF5/ADIOS2 point loses (0.75-0.90).
 - MEASURED: PDC at its own base gains nothing (1.00-1.04 with every kernel and ratio): at 2:1 the sync step is 1.81 s
   compute + 0.92 s write, and the async issue alone takes 0.87 s (steps 2-9), so almost none of the write is hidden.
   Unlike the GPU own-base run, the CPU sync PDC write stays at the I/O-alone time (0.92 vs 0.906 s).
