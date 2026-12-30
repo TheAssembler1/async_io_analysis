@@ -169,3 +169,28 @@ and the speedup is 1.00-1.01. The close changes PDC speedups by at most 0.004 he
 INFERRED: the gap between sleep and DGEMM for HDF5 and ADIOS2 is the cost of contention between compute and the
 background I/O, as at 8 nodes. HDF5 at ppn 64 gains less (1.09): its async step 1 is 17.4 s vs 15.2 s compute, and
 the last step is 29.3 s, so the first/last steps take a larger share; cause of the smaller steady gain (1.12) unknown.
+
+## Reads at 16 nodes (strong scaling): sleep vs DGEMM (2:1, BD-CATS-IO)
+
+Runs: `runs/SLP-RD-P{1,2,4,8,16,32,64}-000{1..4}-N16` (each ppn: separate staging job, then the read job; all rc 0).
+Per ppn: 0001/0002 HDF5 sync/async (shared), 0003/0004 PDC (reserved). Pairs: `pairs_reads16.csv`; table:
+`summary_reads16.md`; PDC with close: rows "sleep reads" in `pdc_close.csv` (close = the read run's own close_server,
+not the staging one). DGEMM twins: `../runs/T5-0001..0028`. One run per point.
+
+| ppn | HDF5 sleep (DGEMM) | PDC sleep (DGEMM) | PDC sleep with close |
+|---|---|---|---|
+| 1 | 1.45 (1.01) | 1.79 (1.61) | 1.79 |
+| 2 | 1.37 (1.04) | 1.58 (1.33) | 1.58 |
+| 4 | 1.41 (1.03) | 1.20 (1.16) | 1.20 |
+| 8 | 1.41 (1.01) | 1.25 (1.14) | 1.25 |
+| 16 | 1.19* (1.00) | 1.26 (1.19) | 1.26 |
+| 32 | 1.40 (1.00) | 1.29 (1.25) | 1.29 |
+| 64 | 1.39 (1.00) | 1.32 (1.21) | 1.32 |
+
+Whole-run speedup (sum of 10 steps). MEASURED: with sleep, HDF5 async reads gain 1.37-1.45 (steady steps 1.44-1.56)
+where DGEMM gains 1.00-1.04; in steps 2-10 the async step equals the compute time alone (the prefetched read is fully
+hidden), so step 1 (the first read, not prefetched) is the only exposed read. PDC gains with either kernel, and more
+with sleep (1.20-1.79 vs 1.14-1.61). The close changes PDC speedups by at most 0.007 (read-run close 0.36-1.98 s).
+*HDF5 ppn 16: async step 1 took 25.3 s (vs 10.8-17.3 s at the other ppn from 4 up), a one-off stall; its steady
+speedup is 1.50 like its neighbours. INFERRED: as for writes, the sleep-DGEMM gap is contention between compute and
+the background reads.
