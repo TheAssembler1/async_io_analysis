@@ -1,0 +1,59 @@
+label,config,mode,total_s,close_s,total_plus_close_s,speedup_run,speedup_run_plus_close,twin,twin_speedup_run,twin_speedup_run_plus_close
+sleep 2:1 PDC reserved,SLP-T1-0012-N8,sync,147.26,2.748,150.01,,,T1-0012-N8,,
+sleep 2:1 PDC reserved,SLP-T1-0013-N8,async,146.94,2.907,149.85,1.002,1.001,T1-0013-N8,0.999,0.997
+sleep 0.5:1 PDC reserved,SLP-T1-0018-N8,sync,65.87,2.931,68.81,,,T1-0018,,
+sleep 0.5:1 PDC reserved,SLP-T1-0019-N8,async,53.99,3.187,57.18,1.220,1.203,T1-0019,1.215,1.203
+sleep 0.1:1 PDC reserved,SLP-T1-0024-N8,sync,15.65,28.716,44.37,,,T1-0024,,
+sleep 0.1:1 PDC reserved,SLP-T1-0025-N8,async,15.26,28.628,43.89,1.026,1.011,T1-0025,1.019,1.010
+sleep 2:1 PDC shared,SLP-T1-0012-N8,sync,147.26,2.748,150.01,,,T1-0012-N8,,
+sleep 2:1 PDC shared,SLP-T1-0005-N8,async,148.02,6.007,154.03,0.995,0.974,T1-0005,0.846,0.840
+sleep 2:1 PDC smt,SLP-T1-0012-N8,sync,147.26,2.748,150.01,,,T1-0012-N8,,
+sleep 2:1 PDC smt,SLP-T1-0006-N8,async,147.21,4.356,151.57,1.000,0.990,T1-0006,0.960,0.949
+sleep read 2:1 PDC,SLP-T5-0023-N8,sync,96.92,0.370,97.29,,,T5-0023-N8,,
+sleep read 2:1 PDC,SLP-T5-0024-N8,async,75.65,0.359,76.01,1.281,1.280,T5-0024-N8,1.256,1.255
+GPU DGEMM 2:1 PDC reserved,GD-T1-0005-N8,sync,92.22,0.911,93.13,,,,,
+GPU DGEMM 2:1 PDC reserved,GD-T1-0006-N8,async,91.00,0.536,91.53,1.013,1.018,,,
+GPU DGEMM 0.5:1 PDC reserved,GD-T1-0011-N8,sync,31.69,13.026,44.71,,,,,
+GPU DGEMM 0.5:1 PDC reserved,GD-T1-0012-N8,async,30.61,12.839,43.45,1.035,1.029,,,
+GPU DGEMM 0.1:1 PDC reserved,GD-T1-0017-N8,sync,15.34,12.944,28.29,,,,,
+GPU DGEMM 0.1:1 PDC reserved,GD-T1-0018-N8,async,14.56,13.181,27.74,1.054,1.020,,,
+GPU DGEMM read 2:1 PDC,GD-T5-0003-N8,sync,53.55,0.356,53.91,,,,,
+GPU DGEMM read 2:1 PDC,GD-T5-0004-N8,async,40.32,0.364,40.68,1.328,1.325,,,
+sleep weak N1 2:1 PDC reserved,SLP-WK-0005-N1,sync,145.54,3.051,148.59,,,T2-0077,,
+sleep weak N1 2:1 PDC reserved,SLP-WK-0006-N1,async,145.13,2.954,148.08,1.003,1.003,T2-0078,1.002,1.002
+sleep weak N2 2:1 PDC reserved,SLP-WK-0005-N2,sync,144.93,3.142,148.07,,,T2-0083,,
+sleep weak N2 2:1 PDC reserved,SLP-WK-0006-N2,async,144.61,3.097,147.70,1.002,1.002,T2-0084,1.004,1.004
+sleep weak N4 2:1 PDC reserved,SLP-WK-0005-N4,sync,141.72,3.083,144.80,,,T2-0089,,
+sleep weak N4 2:1 PDC reserved,SLP-WK-0006-N4,async,141.36,3.041,144.41,1.003,1.003,T2-0090,1.005,1.005
+sleep weak N16 2:1 PDC reserved,SLP-WK-0005-N16,sync,159.33,3.034,162.37,,,,,
+sleep weak N16 2:1 PDC reserved,SLP-WK-0006-N16,async,159.19,3.191,162.39,1.001,1.000,,,
+sleep weak N32 2:1 PDC reserved,SLP-WK-0005-N32,sync,218.17,2.801,220.97,,,T1-0012-N32,,
+sleep weak N32 2:1 PDC reserved,SLP-WK-0006-N32,async,218.25,3.002,221.25,1.000,0.999,T1-0013-N32,0.995,0.996
+sleep strong N16 P1 2:1 PDC reserved,SLP-ST-P1-0005-N16,sync,593.35,21.727,615.08,,,T2-0005,,
+sleep strong N16 P1 2:1 PDC reserved,SLP-ST-P1-0006-N16,async,498.71,16.545,515.25,1.190,1.194,T2-0006,1.184,1.177
+sleep strong N16 P2 2:1 PDC reserved,SLP-ST-P2-0005-N16,sync,267.01,11.269,278.27,,,T2-0011,,
+sleep strong N16 P2 2:1 PDC reserved,SLP-ST-P2-0006-N16,async,256.28,11.010,267.29,1.042,1.041,T2-0012,1.037,1.034
+sleep strong N16 P4 2:1 PDC reserved,SLP-ST-P4-0005-N16,sync,218.66,3.203,221.87,,,T2-0017,,
+sleep strong N16 P4 2:1 PDC reserved,SLP-ST-P4-0006-N16,async,216.18,3.170,219.35,1.011,1.011,T2-0018,1.017,1.016
+sleep strong N16 P8 2:1 PDC reserved,SLP-ST-P8-0005-N16,sync,204.18,3.200,207.38,,,T2-0023,,
+sleep strong N16 P8 2:1 PDC reserved,SLP-ST-P8-0006-N16,async,203.20,3.146,206.35,1.005,1.005,T2-0024,0.956,0.957
+sleep strong N16 P16 2:1 PDC reserved,SLP-ST-P16-0005-N16,sync,205.03,2.982,208.01,,,T2-0029,,
+sleep strong N16 P16 2:1 PDC reserved,SLP-ST-P16-0006-N16,async,204.12,3.175,207.30,1.004,1.003,T2-0030,0.993,0.994
+sleep strong N16 P32 2:1 PDC reserved,SLP-ST-P32-0005-N16,sync,159.31,2.897,162.21,,,,,
+sleep strong N16 P32 2:1 PDC reserved,SLP-ST-P32-0006-N16,async,159.01,3.207,162.21,1.002,1.000,,,
+sleep strong N16 P64 2:1 PDC reserved,SLP-ST-P64-0005-N16,sync,160.82,2.274,163.09,,,T2-0035,,
+sleep strong N16 P64 2:1 PDC reserved,SLP-ST-P64-0006-N16,async,160.84,2.033,162.87,1.000,1.001,T2-0036,0.994,0.993
+sleep reads N16 P1 2:1 PDC reserved,SLP-RD-P1-0003-N16,sync,573.06,1.441,574.50,,,T5-0003,,
+sleep reads N16 P1 2:1 PDC reserved,SLP-RD-P1-0004-N16,async,319.59,1.486,321.08,1.793,1.789,T5-0004,1.609,1.606
+sleep reads N16 P2 2:1 PDC reserved,SLP-RD-P2-0003-N16,sync,331.50,1.617,333.12,,,T5-0007,,
+sleep reads N16 P2 2:1 PDC reserved,SLP-RD-P2-0004-N16,async,209.37,1.980,211.35,1.583,1.576,T5-0008,1.330,1.346
+sleep reads N16 P4 2:1 PDC reserved,SLP-RD-P4-0003-N16,sync,149.49,0.368,149.86,,,T5-0011,,
+sleep reads N16 P4 2:1 PDC reserved,SLP-RD-P4-0004-N16,async,124.53,0.371,124.90,1.200,1.200,T5-0012,1.159,1.159
+sleep reads N16 P8 2:1 PDC reserved,SLP-RD-P8-0003-N16,sync,112.15,0.370,112.52,,,T5-0015,,
+sleep reads N16 P8 2:1 PDC reserved,SLP-RD-P8-0004-N16,async,89.46,0.371,89.83,1.254,1.252,T5-0016,1.138,1.138
+sleep reads N16 P16 2:1 PDC reserved,SLP-RD-P16-0003-N16,sync,103.12,0.364,103.49,,,T5-0019,,
+sleep reads N16 P16 2:1 PDC reserved,SLP-RD-P16-0004-N16,async,81.62,0.368,81.98,1.263,1.262,T5-0020,1.192,1.192
+sleep reads N16 P32 2:1 PDC reserved,SLP-RD-P32-0003-N16,sync,95.70,0.373,96.08,,,T5-0023,,
+sleep reads N16 P32 2:1 PDC reserved,SLP-RD-P32-0004-N16,async,74.07,0.373,74.44,1.292,1.291,T5-0024,1.247,1.246
+sleep reads N16 P64 2:1 PDC reserved,SLP-RD-P64-0003-N16,sync,97.47,0.371,97.84,,,T5-0027,,
+sleep reads N16 P64 2:1 PDC reserved,SLP-RD-P64-0004-N16,async,73.96,0.361,74.33,1.318,1.316,T5-0028,1.213,1.212

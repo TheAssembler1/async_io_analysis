@@ -1,0 +1,5 @@
+kernel,config,mode,total_s,close_s,total_plus_close_s,speedup_run,speedup_run_plus_close
+dgemm,T1-0012-N32,sync,222.04,2.625,224.67,,
+dgemm,T1-0013-N32,async,223.14,2.477,225.62,0.995,0.996
+stream,T1-0037-N32,sync,246.42,3.217,249.64,,
+stream,T1-0038-N32,async,246.36,2.736,249.09,1.000,1.002

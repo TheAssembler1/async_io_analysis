@@ -1,0 +1,4 @@
+tag,kernel,ranks,config,mode,period_us,duty_req,phase,step,units,a_passes,wait_req_s,comp_mean_s,comp_max_s,a_wall_s,a_cpu_s,w_wall_s,w_cpu_s,poll_s,sleep_s,loops,d_meas,d_cpu,thread_cpu_s
+dgemm,dgemm,256,base,base,0,-1,alone,1,26021,4,0,19.544868,19.950127,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000
+dgemm,dgemm,256,base,base,0,-1,alone,2,26021,4,0,19.549562,19.951362,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000
+dgemm,dgemm,256,base,base,0,-1,alone,3,26021,4,0,19.549528,20.037704,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000

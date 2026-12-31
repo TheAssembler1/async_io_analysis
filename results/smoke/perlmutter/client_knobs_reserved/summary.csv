@@ -1,0 +1,27 @@
+config,client_timeout_ms_sleep_us,rep,compute_s,visible_io_s,io_issue_s,io_wait_s,visible_gib_s,transfer_s,transfer_gib_s
+S-stream-vpic-pdc-sync-reserved-N2,0 / 1000,1,2.8011,0.4293,0.3665,0.0628,4.6583,0.1239,16.1543
+S-stream-vpic-pdc-sync-reserved-N2,0 / 1000,2,2.7988,0.3955,0.3328,0.0627,5.0571,0.1210,16.5269
+S-stream-vpic-pdc-sync-reserved-N2,0 / 0,1,2.7861,0.4568,0.3461,0.1107,4.3784,0.1108,18.0529
+S-stream-vpic-pdc-sync-reserved-N2,0 / 0,2,2.8009,0.4764,0.3786,0.0978,4.1981,0.1103,18.1296
+S-stream-vpic-pdc-sync-reserved-N2,100 / 0,1,2.7963,0.5644,0.4813,0.0831,3.5437,0.1106,18.0812
+S-stream-vpic-pdc-sync-reserved-N2,100 / 0,2,2.8017,0.6211,0.4281,0.1930,3.2200,0.1231,16.2538
+S-stream-vpic-pdc-sync-reserved-N2,100 / 1000,1,2.7853,0.5186,0.3723,0.1463,3.8566,0.1108,18.0485
+S-stream-vpic-pdc-sync-reserved-N2,100 / 1000,2,2.8037,0.5198,0.3632,0.1567,3.8474,0.1201,16.6500
+S-stream-vpic-pdc-async-reserved-N2,0 / 1000,1,2.7988,0.3577,0.2473,0.1104,5.5908,0.1440,14.3007
+S-stream-vpic-pdc-async-reserved-N2,0 / 1000,2,2.8150,0.4565,0.3522,0.1042,4.3814,0.1383,14.7944
+S-stream-vpic-pdc-async-reserved-N2,0 / 0,1,2.8056,0.6006,0.3170,0.2837,3.3298,0.1630,12.4246
+S-stream-vpic-pdc-async-reserved-N2,0 / 0,2,2.8034,0.5627,0.3023,0.2605,3.5541,0.1431,14.2715
+S-stream-vpic-pdc-async-reserved-N2,100 / 0,1,2.7945,0.6451,0.3397,0.3054,3.1003,0.1419,14.5318
+S-stream-vpic-pdc-async-reserved-N2,100 / 0,2,2.7966,0.6560,0.3361,0.3199,3.0488,0.1364,14.9733
+S-stream-vpic-pdc-async-reserved-N2,100 / 1000,1,2.8037,0.5721,0.3634,0.2087,3.4960,0.1522,13.7175
+S-stream-vpic-pdc-async-reserved-N2,100 / 1000,2,2.8071,0.5711,0.3820,0.1891,3.5022,0.1443,14.0502
+S-stream-vpic-pdc-async-reserved-N2,"0 / 1000, server tuned",1,2.8141,0.3958,0.2685,0.1273,5.0534,0.1519,13.2659
+S-stream-vpic-pdc-async-reserved-N2,"0 / 1000, server tuned",2,2.8063,0.3909,0.2822,0.1087,5.1165,0.1410,14.4926
+S-stream-bdcats-pdc-async-reserved-N2,0 / 1000,1,1.9126,0.2902,0.0898,0.2004,6.8908,0.3268,9.2666
+S-stream-bdcats-pdc-async-reserved-N2,0 / 1000,2,1.9131,0.3361,0.1135,0.2226,5.9508,0.3221,9.3885
+S-stream-bdcats-pdc-async-reserved-N2,0 / 0,1,1.9080,0.4361,0.1321,0.3039,4.5866,0.3845,8.2212
+S-stream-bdcats-pdc-async-reserved-N2,0 / 0,2,1.9047,0.4180,0.1057,0.3123,4.7848,0.3727,8.5153
+S-stream-bdcats-pdc-async-reserved-N2,100 / 0,1,1.9035,0.5286,0.1115,0.4171,3.7837,0.4208,7.9026
+S-stream-bdcats-pdc-async-reserved-N2,100 / 0,2,1.9121,0.5788,0.1472,0.4316,3.4556,0.3875,8.1082
+S-stream-bdcats-pdc-async-reserved-N2,100 / 1000,1,1.9130,0.4297,0.1229,0.3069,4.6543,0.3765,8.3338
+S-stream-bdcats-pdc-async-reserved-N2,100 / 1000,2,1.9109,0.4258,0.1222,0.3037,4.6967,0.3990,7.9262

@@ -1,0 +1,28 @@
+workload,dm,nodes,ppn,sync_id,async_id,source,sync_compute_s,sync_read_s,async_compute_s,async_issue_s,async_wait_s,read_hidden_s,compute_inflation_s,net_saving_s,steady_speedup,sync_main_cpu_io_s,async_main_cpu_io_s,async_bg_cpu_compute_s,sync_wall_s,async_wall_s,sync_pre_compute_s,async_pre_compute_s,sync_compute_window_s,async_compute_window_s,async_post_compute_s,sync_halo_mpi_s,async_halo_mpi_s
+Halo + restart read,HDF5,1,32,T5-0089,T5-0090,perlmutter-10step,5.784,2.877,8.694,0.0,0.0,2.877,2.91,-0.033,0.996,2.809,0.0,1.526,8.662,8.695,2.877,0.0,5.784,8.694,0.0,0.658,3.563
+Halo + restart read,ADIOS2,1,32,T5-0091,T5-0092,perlmutter-10step,6.36,0.969,5.787,0.002,0.962,0.005,-0.573,-0.005,0.999,0.617,0.951,0.0,6.745,6.75,0.385,0.001,6.36,5.787,0.962,1.193,0.658
+Halo + restart read,PDC,1,32,T5-0093,T5-0094,perlmutter-10step,5.873,3.122,7.201,0.706,0.055,2.361,1.329,1.544,1.21,2.985,0.119,0.035,8.909,7.365,3.036,0.109,5.873,7.201,0.055,0.73,1.962
+Halo + restart read,HDF5,2,32,T5-0095,T5-0096,perlmutter-10step,5.762,2.928,8.694,0.0,0.0,2.927,2.933,-0.005,0.999,2.904,0.0,1.549,8.689,8.695,2.928,0.0,5.762,8.694,0.0,0.786,3.724
+Halo + restart read,ADIOS2,2,32,T5-0097,T5-0098,perlmutter-10step,6.394,1.016,5.761,0.002,1.003,0.011,-0.633,0.014,1.002,0.625,0.98,0.0,6.78,6.765,0.386,0.001,6.394,5.761,1.003,1.296,0.838
+Halo + restart read,PDC,2,32,T5-0099,T5-0100,perlmutter-10step,5.894,3.168,7.681,0.707,0.055,2.407,1.787,1.072,1.137,3.031,0.119,0.037,8.921,7.849,3.027,0.113,5.894,7.681,0.055,0.934,2.632
+Halo + restart read,HDF5,4,32,T5-0101,T5-0102,perlmutter-10step,5.831,2.896,8.819,0.0,0.0,2.895,2.988,-0.092,0.99,2.874,0.0,1.572,8.727,8.819,2.896,0.0,5.831,8.819,0.0,1.103,4.106
+Halo + restart read,ADIOS2,4,32,T5-0103,T5-0104,perlmutter-10step,6.483,1.012,5.842,0.002,1.024,-0.015,-0.641,-0.027,0.996,0.628,1.017,0.0,6.841,6.867,0.357,0.001,6.483,5.842,1.024,1.669,1.109
+Halo + restart read,PDC,4,32,T5-0105,T5-0106,perlmutter-10step,5.963,3.151,7.949,0.705,0.055,2.39,1.986,0.867,1.107,3.036,0.119,0.039,8.982,8.115,3.019,0.111,5.963,7.949,0.055,1.183,3.125
+Halo + restart read,HDF5,8,32,T5-0107,T5-0108,perlmutter-10step,5.892,2.921,8.897,0.0,0.0,2.921,3.005,-0.084,0.991,2.91,0.0,1.587,8.813,8.897,2.921,0.0,5.892,8.897,0.0,1.179,4.182
+Halo + restart read,HDF5,16,32,T5-0107-N16,T5-0108-N16,perlmutter-10step,5.774,3.401,9.241,0.0,0.0,3.4,3.467,-0.066,0.993,3.35,0.0,1.834,9.175,9.242,3.401,0.0,5.774,9.241,0.0,1.336,4.785
+Halo + restart read,ADIOS2,8,32,T5-0109,T5-0110,perlmutter-10step,6.587,1.037,5.901,0.002,1.048,-0.014,-0.686,-0.02,0.997,0.634,1.048,0.0,6.93,6.95,0.343,0.001,6.587,5.901,1.048,1.833,1.204
+Halo + restart read,ADIOS2,16,32,T5-0109-N16,T5-0110-N16,perlmutter-10step,6.629,1.156,5.774,0.002,1.191,-0.037,-0.854,-0.01,0.999,0.648,1.191,0.0,6.957,6.967,0.328,0.001,6.629,5.775,1.191,2.104,1.347
+Halo + restart read,PDC,8,32,T5-0111,T5-0112,perlmutter-10step,6.082,3.199,8.211,0.706,0.056,2.438,2.129,0.724,1.086,3.08,0.12,0.04,9.097,8.373,3.014,0.106,6.082,8.211,0.056,1.356,3.441
+Halo + restart read,PDC,16,32,T5-0111-N16,T5-0112-N16,perlmutter-10step,5.949,3.163,8.118,0.711,0.056,2.397,2.17,0.663,1.08,3.05,0.12,0.04,8.943,8.28,2.994,0.106,5.949,8.118,0.056,1.471,3.593
+EQSIM restart read,HDF5,1,4,T5-0137,T5-0138,perlmutter-10step,1.652,2.572,3.462,0.018,0.0,2.555,1.811,-0.083,0.981,nan,nan,nan,4.224,4.307,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,1,4,T5-0139,T5-0140,perlmutter-10step,1.851,1.979,1.993,0.526,0.139,1.313,0.142,1.168,1.331,nan,nan,nan,4.694,3.526,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,HDF5,2,4,T5-0141,T5-0142,perlmutter-10step,1.651,2.55,3.556,0.018,0.0,2.533,1.905,-0.213,0.952,nan,nan,nan,4.201,4.414,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,2,4,T5-0143,T5-0144,perlmutter-10step,1.843,1.99,2.238,0.463,0.139,1.387,0.395,0.992,1.266,nan,nan,nan,4.72,3.727,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,HDF5,4,4,T5-0145,T5-0146,perlmutter-10step,1.693,2.652,3.654,0.018,0.0,2.633,1.961,-0.153,0.966,nan,nan,nan,4.345,4.498,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,4,4,T5-0147,T5-0148,perlmutter-10step,1.873,2.003,2.284,0.464,0.139,1.4,0.411,0.983,1.262,nan,nan,nan,4.741,3.758,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,HDF5,8,4,T5-0149,T5-0150,perlmutter-10step,1.735,2.831,3.942,0.018,0.0,2.813,2.207,-0.227,0.953,nan,nan,nan,4.566,4.793,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,HDF5,16,4,T5-0149-N16,T5-0150-N16,perlmutter-10step,1.719,2.988,4.065,0.019,0.0,2.969,2.345,-0.218,0.956,nan,nan,nan,4.707,4.925,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,HDF5,32,4,T5-0149-N32,T5-0150-N32,perlmutter-32node,1.797,2.987,4.167,0.02,0.0,2.967,2.37,-0.248,0.951,nan,nan,nan,4.784,5.032,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,8,4,T5-0151,T5-0152,perlmutter-10step,1.881,2.047,2.423,0.473,0.14,1.433,0.542,0.886,1.227,nan,nan,nan,4.798,3.911,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,16,4,T5-0151-N16,T5-0152-N16,perlmutter-10step,1.896,2.135,2.497,0.475,0.141,1.519,0.6,0.916,1.229,nan,nan,nan,4.918,4.002,nan,nan,nan,nan,nan,nan,nan
+EQSIM restart read,PDC,32,4,T5-0151-N32,T5-0152-N32,perlmutter-32node,1.931,2.177,2.669,0.488,0.141,1.548,0.738,0.804,1.192,nan,nan,nan,4.993,4.189,nan,nan,nan,nan,nan,nan,nan

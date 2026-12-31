@@ -1,0 +1,63 @@
+--- a/src/server/pdc_server_region/pdc_server_region_cache.c	2026-12-16 01:15:45.899923843 -0500
++++ b/src/server/pdc_server_region/pdc_server_region_cache.c	2026-12-16 01:15:45.901085342 -0500
+@@ -908,43 +908,31 @@
+         // pdc_cache_mutex only protect pdc_recycle_close_flag
+         pthread_mutex_lock(&pdc_cache_mutex);
+         if (!pdc_recycle_close_flag) {
+-            /* pthread_mutex_lock(&pdc_obj_cache_list_mutex); */
+-            obj_cache_iter = obj_cache_list;
+-            while (obj_cache_iter != NULL) {
+-                gettimeofday(&current_time, NULL);
+-                /* pthread_mutex_lock(&pdc_obj_cache_list_mutex); */
+-                obj_cache = obj_cache_iter;
+-
+-                elapsed_time = current_time.tv_sec - last_cache_activity_timeval_g.tv_sec +
+-                               (current_time.tv_usec - last_cache_activity_timeval_g.tv_usec) / 1000000.0;
+-
+-                if (elapsed_time >= pdc_idle_flush_time_g) {
+-                    pthread_mutex_lock(&pdc_obj_cache_list_mutex);
+-                    nflush = PDC_region_cache_flush_by_pointer(obj_cache->obj_id, obj_cache, 1);
+-                    pthread_mutex_unlock(&pdc_obj_cache_list_mutex);
+-
++            /* Walk the list only while holding pdc_obj_cache_list_mutex: PDC_region_cache_flush_all,
++             * called for a client's flush RPC, frees every node, so a pointer kept across the
++             * unlock and the sleep below would be used after it was freed. */
++            pthread_mutex_lock(&pdc_obj_cache_list_mutex);
++            gettimeofday(&current_time, NULL);
++            elapsed_time = current_time.tv_sec - last_cache_activity_timeval_g.tv_sec +
++                           (current_time.tv_usec - last_cache_activity_timeval_g.tv_usec) / 1000000.0;
++            if (elapsed_time >= pdc_idle_flush_time_g) {
++                for (obj_cache_iter = obj_cache_list; obj_cache_iter != NULL;
++                     obj_cache_iter = obj_cache_iter->next) {
++                    obj_cache = obj_cache_iter;
++                    nflush    = PDC_region_cache_flush_by_pointer(obj_cache->obj_id, obj_cache, 1);
+                     gettimeofday(&finish_time, NULL);
+                     elapsed_time = finish_time.tv_sec - current_time.tv_sec +
+                                    (finish_time.tv_usec - current_time.tv_usec) / 1000000.0;
+-
+                     if (nflush > 0) {
+                         PDC_get_time_str(cur_time);
+                         LOG_INFO("Flushed %d regions to storage, took %.4fs\n", nflush, elapsed_time);
+                     }
+                 }
+-                else {
+-                    pthread_mutex_lock(&pdc_obj_cache_list_mutex);
+-                    obj_cache_iter = obj_cache_iter->next;
+-                    pthread_mutex_unlock(&pdc_obj_cache_list_mutex);
+-
+-                    usleep(300000);
+-                    break;
+-                }
+-                obj_cache_iter = obj_cache_iter->next;
+-                /* pthread_mutex_unlock(&pdc_obj_cache_list_mutex); */
+-                usleep(300000);
+-            } // End while obj_cache_iter
+-            /* pthread_mutex_unlock(&pdc_obj_cache_list_mutex); */
++            }
++            pthread_mutex_unlock(&pdc_obj_cache_list_mutex);
++            pthread_mutex_unlock(&pdc_cache_mutex);
++            usleep(300000);
++            continue;
+         } // End if pdc_recycle_close_flag
+         else {
+             pthread_mutex_unlock(&pdc_cache_mutex);

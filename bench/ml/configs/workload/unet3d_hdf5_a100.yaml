@@ -1,0 +1,38 @@
+# UNet3D (MLPerf Storage v2.0 + v3.0 training workload), HDF5 instead of npz.
+# Source: mlcommons/storage tag v3.0 configs/dlio/workload/unet3d_*.yaml
+# Compute: MLPerf Storage v2.0/v3.0 unet3d_a100.yaml (official A100 emulation)
+# Deviations from MLPerf CLOSED: format hdf5 (npz), custom reader (aio_ml), read_threads 0
+# (async VOL does the overlap), dataset size/steps from AIO_* (not 5x host memory), not submitted.
+model:
+  name: unet3d
+  type: cnn
+  model_size: 499153191
+framework: pytorch
+workflow:
+  generate_data: False
+  train: True
+  checkpoint: False
+dataset:
+  data_folder: data/unet3d/          # run.sh overrides with an absolute path
+  format: hdf5
+  num_files_train: 168               # run.sh overrides (ranks * batch * steps)
+  num_samples_per_file: 1
+  record_length_bytes: 146600628     # ~140 MiB per sample/file
+  record_length_bytes_stdev: 68341808
+  record_length_bytes_resize: 2097152
+reader:
+  data_loader: pytorch
+  reader_classname: aio_ml.hdf5_async_reader.HDF5AsyncReader
+  batch_size: 7
+  read_threads: 0
+  file_shuffle: seed
+  sample_shuffle: seed
+train:
+  epochs: 1
+  computation_time: 0.636
+checkpoint:                           # used only for AIO_DIRECTION=mixed
+  checkpoint_folder: checkpoints/unet3d
+  checkpoint_mechanism_classname: aio_ml.hdf5_checkpoint.HDF5Checkpointing
+  steps_between_checkpoints: 10
+metric:
+  au: 0.90

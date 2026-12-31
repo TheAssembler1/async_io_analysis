@@ -1,0 +1,5 @@
+    95.11%  aio_bench           
+     2.11%  [unknown]           
+     1.77%  libc.so.6           
+     0.80%  libpmi.so.0.6.0     
+     0.19%  libmpi_gnu.so.12.0.0

@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+S-nyx-hdf5-sync-shared-N1,nyx,tuolumne,hdf5,sync,1,4,4,3,2,250.000000,1048576000,0.746132,0.746132,5.122029,0.000048,0.452268,0.000005,2.200104,10.650147,0.525566,ok

@@ -1,0 +1,34 @@
+# Llama 3 405b checkpoint (MLPerf Storage v2.0/v3.0 checkpointing workload), HDF5 writer.
+# Source: mlcommons/storage tag v3.0 configs/dlio/workload/llama3_405b.yaml (model shape and
+# parallelism unchanged). MLPerf CLOSED: 512 processes, ~5.29 TB per checkpoint, 10 writes + 10 reads, fsync.
+# Deviations: HDF5 file per rank per state (instead of torch.save), async issue/wait,
+# time_between_checkpoints = emulated training compute set by run.sh from AIO_RATIO, number of
+# writes = AIO_STEPS, process count = AIO_NODES*AIO_PPN (strong-scaled when != 512).
+model:
+  name: llama_405b
+  type: transformer
+  num_layers: 126
+  model_datatype: fp16
+  optimizer_datatype: fp32
+  parallelism:
+    tensor: 8
+    pipeline: 32
+    zero_stage: 1
+  transformer:
+    vocab_size: 128256
+    hidden_size: 16384
+    ffn_hidden_size: 53248
+    num_attention_heads: 128
+    num_kv_heads: 8
+framework: pytorch
+workflow:
+  generate_data: False
+  train: False
+  checkpoint: True
+checkpoint:
+  checkpoint_folder: checkpoints/llama_405b      # run.sh overrides (absolute, under AIO_DATADIR)
+  checkpoint_mechanism_classname: aio_ml.hdf5_checkpoint.HDF5Checkpointing
+  time_between_checkpoints: 5                 # run.sh overrides
+  num_checkpoints_write: 10
+  num_checkpoints_read: 0
+  fsync: True

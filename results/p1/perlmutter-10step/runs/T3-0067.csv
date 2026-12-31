@@ -1,0 +1,2 @@
+config,workload,dm,mode,nodes,ppn,ranks,compute_backend,wall_s,steps,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes
+T3-0067,cosmoflow,hdf5,sync,2,4,8,sleep,0.739,10,0.055818671942688525,0.0551,0.0,0.11174218804808334,0.0,226419249

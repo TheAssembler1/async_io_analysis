@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+T3-0015-N16,sw4,perlmutter,pdc,sync,16,4,64,10,200,1024.0,68574830592,83.777273,83.777273,10.966176,2.744149,7.669538,0.000000,,112.437,46.582,ok

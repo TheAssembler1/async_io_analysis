@@ -1,0 +1,5 @@
+perf_event_paranoid 2
+ptrace_scope n/a
+kptr_restrict 1
+perf version 6.4.0
+strace -- version 5.14

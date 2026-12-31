@@ -1,0 +1,4 @@
+tag,kernel,ranks,config,mode,period_us,duty_req,phase,step,units,a_passes,wait_req_s,comp_mean_s,comp_max_s,a_wall_s,a_cpu_s,w_wall_s,w_cpu_s,poll_s,sleep_s,loops,d_meas,d_cpu,thread_cpu_s
+halo,halo,256,base,base,0,-1,alone,1,729,4,0,19.073492,19.073512,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000
+halo,halo,256,base,base,0,-1,alone,2,729,4,0,18.878238,18.878264,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000
+halo,halo,256,base,base,0,-1,alone,3,729,4,0,18.898867,18.898889,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.0,0.0000,0.0000,0.000000

@@ -1,0 +1,98 @@
+Workload,Scaling,Nodes,Ranks/node,Compute:I/O,DM,Mode,Placement,Config,compute_alone_s,raw_io_s,step1_s,step2_s,step3_s,drain_s,total_s,close_server_s,speedup_step2,speedup_total,sync_baseline
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,ADIOS2,Sync,None (sync),T1-0109,1.14,3.81,4.86,5.07,4.84,0.01,14.76,,,,
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,ADIOS2,Async,Shared core,T1-0110,1.24,,1.45,4.69,8.19,3.57,14.32,,1.08,1.03,T1-0109
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,HDF5,Sync,None (sync),T1-0107,1.14,10.48,11.46,11.59,11.66,0.00,34.71,,,,
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,HDF5,Async,Shared core,T1-0108,1.14,,3.93,12.91,23.93,10.89,40.76,,0.90,0.85,T1-0107
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,PDC,Sync,None (sync),T1-0111,1.14,1.66,2.92,2.99,2.61,0.02,8.52,10.26,,,
+DGEMM + VPIC-IO,Strong,16,32,0.1:1,PDC,Async,Reserved core,T1-0112,1.14,,2.85,3.12,2.71,0.07,8.62,11.82,0.96,0.99,T1-0111
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,ADIOS2,Sync,None (sync),T1-0103,5.52,3.49,9.07,8.99,9.01,0.01,27.07,,,,
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,ADIOS2,Async,Shared core,T1-0104,5.52,,5.74,8.42,11.52,3.11,25.66,,1.07,1.06,T1-0103
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,HDF5,Sync,None (sync),T1-0101,5.52,11.55,17.17,17.08,17.05,0.00,51.30,,,,
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,HDF5,Async,Shared core,T1-0102,5.52,,8.78,17.28,27.39,10.74,53.44,,0.99,0.96,T1-0101
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,PDC,Sync,None (sync),T1-0105,5.52,3.83,7.29,9.94,8.76,0.02,26.00,1.74,,,
+DGEMM + VPIC-IO,Strong,16,32,0.5:1,PDC,Async,Reserved core,T1-0106,5.52,,7.26,8.45,10.00,0.70,25.65,1.37,1.18,1.01,T1-0105
+DGEMM + VPIC-IO,None,16,32,2:1,ADIOS2,Async,Reserved core,T1-0091,21.40,,21.58,21.86,25.51,3.71,68.95,,1.14,1.09,../tuolumne T1-0109
+DGEMM + VPIC-IO,None,16,32,2:1,ADIOS2,Async,SMT sibling,T1-0090,21.40,,21.74,24.63,28.19,3.60,74.53,,1.01,1.01,../tuolumne T1-0109
+DGEMM + VPIC-IO,None,16,32,2:1,HDF5,Async,Reserved core,T1-0089,21.40,,21.75,27.89,34.83,13.35,84.46,,1.17,1.17,../tuolumne T1-0107
+DGEMM + VPIC-IO,None,16,32,2:1,HDF5,Async,SMT sibling,T1-0088,21.41,,24.93,30.90,54.72,10.45,110.54,,1.06,0.89,../tuolumne T1-0107
+DGEMM + VPIC-IO,None,16,32,2:1,PDC,Async,SMT sibling,T1-0093,22.06,,23.82,27.29,27.40,0.57,78.44,0.44,0.86,0.89,../tuolumne T1-0111
+DGEMM + VPIC-IO,None,16,32,2:1,PDC,Async,Server node,T1-0094,21.40,,29.03,31.93,56.52,15.87,117.47,26.50,0.73,0.59,../tuolumne T1-0111
+DGEMM + VPIC-IO,None,16,32,2:1,PDC,Async,Shared core,T1-0092,22.09,,23.85,27.32,27.49,0.53,78.57,0.42,0.86,0.89,../tuolumne T1-0111
+EQSIM (SW4),Weak,16,4,app,HDF5,Sync,None (sync),T3-0129,5.80,10.42,16.60,17.12,17.86,,51.58,,,,
+EQSIM (SW4),Weak,16,4,app,HDF5,Async,Shared core,T3-0130,,,8.89,20.35,30.83,,60.07,,0.84,0.86,T3-0129
+EQSIM (SW4),Weak,16,4,app,PDC,Sync,None (sync),T3-0131,5.86,3.34,11.89,10.97,9.97,,32.82,0.42,,,
+EQSIM (SW4),Weak,16,4,app,PDC,Async,Reserved core,T3-0132,,,10.64,10.68,10.28,,31.60,0.58,1.03,1.04,T3-0131
+EQSIM restart read,Weak,16,4,app,HDF5,Sync,None (sync),T5-0321,3.17,10.17,13.31,13.35,13.38,,40.04,,,,
+EQSIM restart read,Weak,16,4,app,HDF5,Async,Shared core,T5-0322,,,20.39,20.82,21.27,,62.48,,0.64,0.64,T5-0321
+EQSIM restart read,Weak,16,4,app,PDC,Sync,None (sync),T5-0323,3.27,3.30,8.03,8.13,8.25,,24.41,0.37,,,
+EQSIM restart read,Weak,16,4,app,PDC,Async,Reserved core,T5-0324,,,7.69,11.36,7.56,,26.61,0.36,0.72,0.92,T5-0323
+GPU kernel + DLIO,Weak,16,4,0.1:1,HDF5,Sync,None (sync),T1-0171,0.44,5.76,1.99,10.57,1.83,0.00,14.39,,,,
+GPU kernel + DLIO,Weak,16,4,0.1:1,HDF5,Async,Shared core,T1-0172,0.44,,2.02,12.76,0.49,0.00,15.26,,0.83,0.94,T1-0171
+GPU kernel + DLIO,Weak,16,4,0.1:1,PDC,Sync,None (sync),T1-0173,0.45,5.33,4.83,6.91,4.65,0.00,16.39,0.35,,,
+GPU kernel + DLIO,Weak,16,4,0.1:1,PDC,Async,Reserved core,T1-0174,0.44,,7.06,5.52,1.30,1.07,14.96,0.36,1.25,1.10,T1-0173
+GPU kernel + DLIO,Weak,16,4,0.5:1,HDF5,Sync,None (sync),T1-0167,2.22,5.37,3.50,11.77,3.40,0.00,18.68,,,,
+GPU kernel + DLIO,Weak,16,4,0.5:1,HDF5,Async,Shared core,T1-0168,2.19,,3.59,13.46,2.24,0.00,19.28,,0.87,0.97,T1-0167
+GPU kernel + DLIO,Weak,16,4,0.5:1,PDC,Sync,None (sync),T1-0169,2.19,5.56,6.77,8.51,7.01,0.01,22.29,0.35,,,
+GPU kernel + DLIO,Weak,16,4,0.5:1,PDC,Async,Reserved core,T1-0170,2.19,,9.62,7.16,2.79,1.06,20.86,0.37,1.19,1.07,T1-0169
+GPU kernel + DLIO,Weak,16,4,2:1,HDF5,Sync,None (sync),T1-0163,9.01,5.88,10.30,19.16,10.61,0.01,40.08,,,,
+GPU kernel + DLIO,Weak,16,4,2:1,HDF5,Async,Shared core,T1-0164,8.98,,10.67,19.59,9.05,0.01,39.31,,0.98,1.02,T1-0163
+GPU kernel + DLIO,Weak,16,4,2:1,PDC,Sync,None (sync),T1-0165,8.97,6.18,13.27,14.91,15.40,0.01,43.58,0.34,,,
+GPU kernel + DLIO,Weak,16,4,2:1,PDC,Async,Reserved core,T1-0166,8.98,,17.20,15.33,9.50,1.06,43.33,0.36,0.97,1.01,T1-0165
+Halo + BD-CATS-IO,Weak,16,32,2:1,HDF5,Sync,None (sync),T5-0241,12.18,5.69,18.49,17.94,17.80,0.00,54.23,,,,
+Halo + BD-CATS-IO,Weak,16,32,2:1,HDF5,Async,Shared core,T5-0242,12.06,,31.65,22.57,12.31,0.02,66.53,,0.79,0.82,T5-0241
+Halo + BD-CATS-IO,Weak,16,32,2:1,PDC,Sync,None (sync),T5-0243,11.43,6.35,16.57,17.95,17.61,0.01,52.13,0.35,,,
+Halo + BD-CATS-IO,Weak,16,32,2:1,PDC,Async,Reserved core,T5-0244,11.45,,21.64,15.86,12.14,0.02,49.63,0.36,1.13,1.05,T5-0243
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,ADIOS2,Sync,None (sync),T1-0159,1.13,3.73,4.94,4.89,4.84,0.01,14.66,,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,ADIOS2,Async,Shared core,T1-0160,1.12,,1.48,6.72,10.05,3.79,18.23,,0.73,0.80,T1-0159
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,HDF5,Sync,None (sync),T1-0157,1.12,10.43,11.76,11.54,11.55,0.00,34.85,,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,HDF5,Async,Shared core,T1-0158,1.13,,4.30,13.01,26.28,9.96,43.58,,0.89,0.80,T1-0157
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,PDC,Sync,None (sync),T1-0161,1.12,1.63,2.91,2.90,2.60,0.02,8.41,11.30,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.1:1,PDC,Async,Reserved core,T1-0162,1.11,,2.88,2.97,2.64,0.04,8.45,11.86,0.97,0.99,T1-0161
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,ADIOS2,Sync,None (sync),T1-0153,5.88,3.33,9.35,9.19,9.23,0.00,27.76,,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,ADIOS2,Async,Shared core,T1-0154,5.74,,5.98,10.90,14.39,3.60,31.24,,0.84,0.89,T1-0153
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,HDF5,Sync,None (sync),T1-0151,5.76,11.27,16.82,16.80,17.26,0.00,50.88,,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,HDF5,Async,Shared core,T1-0152,5.86,,8.80,19.95,30.96,11.02,59.71,,0.84,0.85,T1-0151
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,PDC,Sync,None (sync),T1-0155,5.74,3.19,7.56,8.90,8.97,0.02,25.43,2.06,,,
+Halo + VPIC-IO,Weak + Strong,16,32,0.5:1,PDC,Async,Reserved core,T1-0156,5.71,,7.53,8.26,10.27,0.75,26.00,1.99,1.08,0.98,T1-0155
+Halo + VPIC-IO,None,16,32,2:1,ADIOS2,Async,Reserved core,T1-0141,25.00,,25.24,25.75,28.82,3.09,79.81,,1.16,1.21,../tuolumne T1-0159
+Halo + VPIC-IO,None,16,32,2:1,ADIOS2,Async,SMT sibling,T1-0140,24.82,,25.06,30.10,33.68,3.67,88.82,,0.99,1.08,../tuolumne T1-0159
+Halo + VPIC-IO,None,16,32,2:1,HDF5,Async,Reserved core,T1-0139,25.80,,28.74,36.67,49.00,8.07,114.41,,1.01,0.97,../tuolumne T1-0157
+Halo + VPIC-IO,None,16,32,2:1,HDF5,Async,SMT sibling,T1-0138,25.36,,29.36,36.81,61.03,10.07,127.19,,1.00,0.87,../tuolumne T1-0157
+Halo + VPIC-IO,None,16,32,2:1,PDC,Async,SMT sibling,T1-0143,25.46,,27.22,34.22,34.22,0.48,95.65,0.44,0.82,0.87,../tuolumne T1-0161
+Halo + VPIC-IO,None,16,32,2:1,PDC,Async,Server node,T1-0144,25.33,,32.46,34.91,56.91,12.18,124.28,26.26,0.80,0.67,../tuolumne T1-0161
+Halo + VPIC-IO,None,16,32,2:1,PDC,Async,Shared core,T1-0142,25.51,,27.37,34.14,34.84,0.40,96.28,0.51,0.82,0.86,../tuolumne T1-0161
+Halo + restart read,Weak,16,32,2:1,ADIOS2,Sync,None (sync),T5-0283,17.55,1.38,19.00,18.98,18.89,0.00,56.87,,,,
+Halo + restart read,Weak,16,32,2:1,ADIOS2,Async,Shared core,T5-0284,17.54,,18.85,18.78,18.79,0.00,56.43,,1.01,1.01,T5-0283
+Halo + restart read,Weak,16,32,2:1,HDF5,Sync,None (sync),T5-0281,18.05,7.96,28.98,25.99,26.03,0.00,80.99,,,,
+Halo + restart read,Weak,16,32,2:1,HDF5,Async,Shared core,T5-0282,17.74,,28.79,29.91,29.07,0.02,87.78,,0.87,0.92,T5-0281
+Halo + restart read,Weak,16,32,2:1,PDC,Sync,None (sync),T5-0285,18.13,2.91,21.37,21.02,21.07,0.01,63.47,0.35,,,
+Halo + restart read,Weak,16,32,2:1,PDC,Async,Reserved core,T5-0286,17.97,,21.03,20.88,20.74,0.02,62.64,0.35,1.01,1.01,T5-0285
+MLPerf CosmoFlow (DLIO),Weak,16,4,app,HDF5,Sync,None (sync),T3-0185,0.00,0.11,0.06,0.06,0.16,,0.28,,,,
+MLPerf CosmoFlow (DLIO),Weak,16,4,app,HDF5,Async,Shared core,T3-0186,0.00,,0.06,0.02,0.01,,0.09,,3.64,3.06,T3-0185
+MLPerf Llama 3 8B checkpoint (DLIO),Weak,16,4,app,HDF5,Sync,None (sync),T3-0201,30.00,2.47,30.00,34.16,32.97,,192.36,,,,
+MLPerf Llama 3 8B checkpoint (DLIO),Weak,16,4,app,HDF5,Async,Shared core,T3-0202,30.00,,30.00,30.95,34.84,,191.29,,1.10,1.01,T3-0201
+Nyx,Weak,16,4,app,HDF5,Sync,None (sync),T3-0217,1.27,8.89,11.91,10.48,10.65,,33.04,,,,
+Nyx,Weak,16,4,app,HDF5,Async,Shared core,T3-0218,,,15.32,26.90,14.01,,56.23,,0.39,0.59,T3-0217
+STREAM + VPIC-IO,Strong,16,32,0.1:1,ADIOS2,Sync,None (sync),T1-0134,1.21,3.81,4.74,4.82,5.22,0.01,14.78,,,,
+STREAM + VPIC-IO,Strong,16,32,0.1:1,ADIOS2,Async,Shared core,T1-0135,1.15,,1.36,4.42,7.94,3.52,13.70,,1.09,1.08,T1-0134
+STREAM + VPIC-IO,Strong,16,32,0.1:1,HDF5,Sync,None (sync),T1-0132,1.14,10.90,12.40,12.13,11.95,0.00,36.49,,,,
+STREAM + VPIC-IO,Strong,16,32,0.1:1,HDF5,Async,Shared core,T1-0133,1.20,,4.67,12.94,22.06,9.90,39.66,,0.94,0.92,T1-0132
+STREAM + VPIC-IO,Strong,16,32,0.1:1,PDC,Sync,None (sync),T1-0136,1.15,1.66,2.89,2.94,2.66,0.02,8.50,9.78,,,
+STREAM + VPIC-IO,Strong,16,32,0.1:1,PDC,Async,Reserved core,T1-0137,1.15,,2.89,2.92,2.64,0.03,8.43,11.35,1.01,1.01,T1-0136
+STREAM + VPIC-IO,Strong,16,32,0.5:1,ADIOS2,Sync,None (sync),T1-0128,5.78,3.18,8.97,8.89,9.02,0.01,26.88,,,,
+STREAM + VPIC-IO,Strong,16,32,0.5:1,ADIOS2,Async,Shared core,T1-0129,5.49,,5.70,7.11,10.82,3.66,23.61,,1.25,1.14,T1-0128
+STREAM + VPIC-IO,Strong,16,32,0.5:1,HDF5,Sync,None (sync),T1-0126,5.44,11.05,16.74,16.57,16.40,0.00,49.71,,,,
+STREAM + VPIC-IO,Strong,16,32,0.5:1,HDF5,Async,Shared core,T1-0127,5.49,,8.49,15.73,26.13,10.62,50.35,,1.05,0.99,T1-0126
+STREAM + VPIC-IO,Strong,16,32,0.5:1,PDC,Sync,None (sync),T1-0130,5.48,3.32,7.26,8.87,8.73,0.02,24.86,0.55,,,
+STREAM + VPIC-IO,Strong,16,32,0.5:1,PDC,Async,Reserved core,T1-0131,5.47,,7.13,8.69,9.24,0.78,25.04,1.35,1.02,0.99,T1-0130
+STREAM + VPIC-IO,None,16,32,2:1,ADIOS2,Async,Reserved core,T1-0116,21.80,,22.65,22.34,26.02,3.65,71.01,,1.14,1.08,../tuolumne T1-0134
+STREAM + VPIC-IO,None,16,32,2:1,ADIOS2,Async,SMT sibling,T1-0115,21.84,,22.86,22.86,26.60,3.68,72.31,,1.12,1.06,../tuolumne T1-0134
+STREAM + VPIC-IO,None,16,32,2:1,HDF5,Async,Reserved core,T1-0114,22.02,,24.49,28.29,36.17,8.30,88.95,,1.19,1.16,../tuolumne T1-0132
+STREAM + VPIC-IO,None,16,32,2:1,HDF5,Async,SMT sibling,T1-0113,21.96,,26.99,32.51,48.51,9.87,108.00,,1.04,0.96,../tuolumne T1-0132
+STREAM + VPIC-IO,None,16,32,2:1,PDC,Async,SMT sibling,T1-0118,22.42,,24.25,25.79,25.89,0.56,75.86,0.44,0.94,0.96,../tuolumne T1-0136
+STREAM + VPIC-IO,None,16,32,2:1,PDC,Async,Server node,T1-0119,21.89,,27.42,31.12,54.98,20.14,113.52,26.50,0.78,0.64,../tuolumne T1-0136
+STREAM + VPIC-IO,None,16,32,2:1,PDC,Async,Shared core,T1-0117,22.28,,23.88,25.53,25.71,0.65,75.05,0.45,0.95,0.97,../tuolumne T1-0136
+WarpX,Weak,16,4,app,ADIOS2,Sync,None (sync),T3-0161,4.04,3.83,6.41,6.63,8.47,,21.51,,,,
+WarpX,Weak,16,4,app,ADIOS2,Async,Shared core,T3-0162,,,2.39,5.94,10.19,,18.52,,1.12,1.16,T3-0161
+WarpX,Weak,16,4,app,HDF5,Sync,None (sync),T3-0163,4.22,18.29,22.32,21.02,22.06,,65.40,,,,
+WarpX,Weak,16,4,app,HDF5,Async,Shared core,T3-0164,,,3.38,33.19,64.11,,100.69,,0.63,0.65,T3-0163

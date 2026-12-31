@@ -1,0 +1,35 @@
+--- a/src/api/pdc_client_connect.c
++++ b/src/api/pdc_client_connect.c
+@@ -270,13 +270,30 @@
+     unsigned int  actual_count;
+     hg_context_t *hg_context = (hg_context_t *)foo;
+ 
++    /* aio: progress-loop knobs. PDC_CLIENT_PROGRESS_TIMEOUT_MS is the HG_Progress timeout (upstream
++     * 100 ms; in PDC's busy mode it is time spent spinning on this thread's core) and
++     * PDC_CLIENT_PROGRESS_SLEEP_US the sleep between polls (upstream 1000 us). Defaults are the best
++     * setting of the Mercury knob sweep on Perlmutter (branch perlmutter-jobs, results/perlmutter/
++     * knobs*.csv): 0 ms / 1000 us, for a thread that shares a core with the application. */
++    static int   aio_logged = 0;
++    unsigned int aio_timeout_ms = 0, aio_sleep_us = 1000;
++    const char * aio_env;
++    if ((aio_env = getenv("PDC_CLIENT_PROGRESS_TIMEOUT_MS")) != NULL && *aio_env)
++        aio_timeout_ms = (unsigned int)strtoul(aio_env, NULL, 10);
++    if ((aio_env = getenv("PDC_CLIENT_PROGRESS_SLEEP_US")) != NULL && *aio_env)
++        aio_sleep_us = (unsigned int)strtoul(aio_env, NULL, 10);
++    if (!aio_logged && pdc_client_mpi_rank_g == 0)
++        LOG_INFO("aio: client progress loop: timeout %u ms, sleep %u us\n", aio_timeout_ms, aio_sleep_us);
++    aio_logged = 1;
++
+     while (hg_progress_flag_g != 1) {
+         do {
+             ret = HG_Trigger(hg_context, 0, 1, &actual_count);
+         } while ((ret == HG_SUCCESS) && actual_count && hg_progress_flag_g != 1);
+         if (hg_progress_flag_g != 1)
+-            HG_Progress(hg_context, 100);
+-        usleep(1000);
++            HG_Progress(hg_context, aio_timeout_ms);
++        if (aio_sleep_us)
++            usleep(aio_sleep_us);
+     }
+ 
+     FUNC_LEAVE(NULL);

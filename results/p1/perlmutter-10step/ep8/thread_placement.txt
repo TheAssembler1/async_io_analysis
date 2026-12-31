@@ -1,0 +1,8 @@
+EP1-T1-0009-N8 ranks 256 {'main_wait': 8.231, 'main_run': 15.577, 'on_main_cpu': 8.281} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 500}
+EP1-T1-0011-N8 ranks 256 {'main_wait': 0.636, 'main_run': 14.464, 'on_main_cpu': 0.556} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2530}
+EP1-T1-0017-N8 ranks 256 {'main_wait': 0.702, 'main_run': 3.781, 'on_main_cpu': 0.622} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2783}
+EP1-T1-0023-N8 ranks 256 {'main_wait': 0.238, 'main_run': 0.78, 'on_main_cpu': 0.217} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2805}
+EP2-T1-0009-N8 ranks 256 {'main_wait': 7.051, 'main_run': 14.466, 'on_main_cpu': 7.081} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 464}
+EP2-T1-0011-N8 ranks 256 {'main_wait': 0.58, 'main_run': 12.76, 'on_main_cpu': 0.503} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2233}
+EP2-T1-0017-N8 ranks 256 {'main_wait': 0.549, 'main_run': 2.912, 'on_main_cpu': 0.485} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2145}
+EP2-T1-0023-N8 ranks 256 {'main_wait': 0.239, 'main_run': 0.783, 'on_main_cpu': 0.213} per rank per step; bg thread affinity==main_cpu/aff_changes: {(True, '0'): 2820}

@@ -1,0 +1,7 @@
+config,mode,logging,steps,step_s,compute_s,halo_mpi_s,io_issue_s,io_wait_s,total_s,handoff_mean_s,handoff_max_s,handoff_max_range,done_vs_next_compute_end_s
+XL-async-off-a,async,0,10,15.359,14.502,2.346,0.851,0.606,152.86,,,,
+XL-async-off-b,async,0,10,15.367,14.497,2.307,0.863,0.605,152.96,,,,
+XL-async-on-a,async,1,10,15.346,14.489,2.279,0.853,0.609,152.71,0.345,0.634,0.627-0.639,-14.369
+XL-async-on-b,async,1,10,15.349,14.491,2.39,0.854,0.609,152.78,0.348,0.631,0.616-0.635,-14.374
+XL-sync-off,sync,0,10,15.46,14.553,2.36,0.907,0.039,153.78,,,,
+XL-sync-on,sync,1,10,15.431,14.52,2.261,0.91,0.039,153.51,0.322,0.617,0.609-0.629,-14.517

@@ -1,0 +1,24 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 50K of event 'cycles:u'
+# Event count (approx.): 250564601941
+#
+# Overhead  Symbol                                              IPC   [IPC Coverage]
+# ........  ..................................................  ....................
+#
+    92.64%  [.] minighost_run                                   -      -            
+            |          
+            |--48.49%--0
+            |          minighost_run
+            |          
+             --42.97%--minighost_run
+
+     2.52%  [k] 0xffffffff88400233                              -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

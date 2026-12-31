@@ -1,0 +1,2 @@
+config,workload,dm,mode,nodes,ppn,ranks,compute_backend,wall_s,steps,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,bytes
+T3-0193,llama3_ckpt,hdf5,sync,1,4,4,sleep,1742.245,20,600.0023694636766,600.0,0.0,1089.3941595125943,0.0,2248492810240

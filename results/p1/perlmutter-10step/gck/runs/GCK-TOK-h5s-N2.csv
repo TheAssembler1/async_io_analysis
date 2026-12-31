@@ -1,0 +1,2 @@
+config,io,mode,nranks,ppn,ckpt_mib,batch_mib,units,t_comp_s,t_step_noio_s,t_ckpt_alone_s,window,tail,nckpt,copy_alone_s,copy_alone_cpu_share,window_s,total_s,max_issue_s,max_wait_s,slowdown_in_window,slowdown_tail,copy_cpu_share_in_window,copy_cpu_share_tail,durable,ckpt_params_from
+GCK-TOK-h5s-N2,hdf5,sync,8,4,12517,0,14,0.103705,0.104105,50.381728,484,100,2,0.000011,1.3891,116.7399,233.4800,55.8335,0.0001,1.28716,1.28913,0.7431,0.7391,1,measured

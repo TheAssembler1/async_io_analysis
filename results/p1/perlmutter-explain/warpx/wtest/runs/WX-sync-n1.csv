@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+WX-sync-n1,warpx,perlmutter,hdf5,sync,1,4,4,10,10,2032.109375,8523284480,6.523522,6.523522,74.212082,0.001645,2.077031,0.000759,,83.164970,1.040483,ok

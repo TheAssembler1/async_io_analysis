@@ -1,0 +1,37 @@
+#!/bin/bash -l
+#SBATCH -J wx-res
+#SBATCH -N 2
+#SBATCH -C gpu&hbm40g
+#SBATCH -q regular
+#SBATCH -t 00:50:00
+#SBATCH --exclusive
+#SBATCH --network=job_vni
+#SBATCH -o ./%x-%j.out
+#SBATCH --gpus-per-node=4
+#SBATCH -A m2621_g
+# explain: WarpX async reserved vs shared core (repeats of T3-0035/36 plus reserved variants)
+set -uo pipefail
+export AIO_MACHINE=perlmutter AIO_NODE_TYPE=gpu
+export AIO_ROOT=${AIO_ROOT:-$HOME/async_io_analysis}
+source "$AIO_ROOT/bench/machines/$AIO_MACHINE.sh" && export AIO_MACHINE_LOADED=$AIO_MACHINE
+export AIO_OUTDIR=${AIO_RESULTS:-$AIO_SCRATCH/results}
+mkdir -p "$AIO_OUTDIR"
+STATUS="$AIO_OUTDIR/wx-res.status"
+# record the default Lustre layout once per job (I-O Config sheet)
+{ command -v lfs >/dev/null && lfs getstripe -d "$AIO_SCRATCH"; } > "$AIO_OUTDIR/wx-res.lustre_default" 2>&1 || true
+
+run_config() {  # runs in a subshell with the config's env
+  local runsh=$1 start rc
+  start=$(date +%s)
+  echo "=== $AIO_CONFIG_ID ($AIO_WORKLOAD $AIO_DM $AIO_MODE $AIO_PLACEMENT N=$AIO_NODES ppn=$AIO_PPN)"
+  bash "$AIO_ROOT/$runsh" > "$AIO_OUTDIR/$AIO_CONFIG_ID.log" 2>&1
+  rc=$?
+  echo "$AIO_CONFIG_ID,$rc,$start,$(date +%s)" >> "$STATUS"
+  echo "=== $AIO_CONFIG_ID rc=$rc"
+}
+
+( export AIO_CONFIG_ID=WX-sync-n1 AIO_TIER=T3 AIO_WORKLOAD=WarpX AIO_KERNEL=warpx AIO_PATTERN=app AIO_DM=hdf5 AIO_MODE=sync AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=shared AIO_NODE_TYPE=gpu AIO_NODES=1 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=4 AIO_MIB_PER_RANK=2048 AIO_STEPS=10 AIO_RATIO=app AIO_REGIME=App-defined AIO_SCALING=Weak AIO_BASELINE_ID='' AIO_IS_BASELINE=1 AIO_PRIORITY=P2 AIO_SAMPLE=1 AIO_COUNTERS=1; run_config bench/apps/warpx/run.sh )
+( export AIO_CONFIG_ID=WX-h5-shared-n1 AIO_TIER=T3 AIO_WORKLOAD=WarpX AIO_KERNEL=warpx AIO_PATTERN=app AIO_DM=hdf5 AIO_MODE=async AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=shared AIO_NODE_TYPE=gpu AIO_NODES=1 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=4 AIO_MIB_PER_RANK=2048 AIO_STEPS=10 AIO_RATIO=app AIO_REGIME=App-defined AIO_SCALING=Weak AIO_BASELINE_ID=WX-sync-n1 AIO_IS_BASELINE=0 AIO_PRIORITY=P2 AIO_SAMPLE=1 AIO_COUNTERS=1; run_config bench/apps/warpx/run.sh )
+( export AIO_CONFIG_ID=WX-h5-reserved-n1 AIO_TIER=T3 AIO_WORKLOAD=WarpX AIO_KERNEL=warpx AIO_PATTERN=app AIO_DM=hdf5 AIO_MODE=async AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=reserved AIO_NODE_TYPE=gpu AIO_NODES=1 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=4 AIO_MIB_PER_RANK=2048 AIO_STEPS=10 AIO_RATIO=app AIO_REGIME=App-defined AIO_SCALING=Weak AIO_BASELINE_ID=WX-sync-n1 AIO_IS_BASELINE=0 AIO_PRIORITY=P2 AIO_SAMPLE=1 AIO_COUNTERS=1; run_config bench/apps/warpx/run.sh )
+( export AIO_CONFIG_ID=WX-ad-reserved-n1 AIO_TIER=T3 AIO_WORKLOAD=WarpX AIO_KERNEL=warpx AIO_PATTERN=app AIO_DM=adios2 AIO_MODE=async AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=reserved AIO_NODE_TYPE=gpu AIO_NODES=1 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=4 AIO_MIB_PER_RANK=2048 AIO_STEPS=10 AIO_RATIO=app AIO_REGIME=App-defined AIO_SCALING=Weak AIO_BASELINE_ID=T3-0033 AIO_IS_BASELINE=0 AIO_PRIORITY=P2 AIO_SAMPLE=1 AIO_COUNTERS=1; run_config bench/apps/warpx/run.sh )
+( export AIO_CONFIG_ID=WX-h5-reserved-n2 AIO_TIER=T3 AIO_WORKLOAD=WarpX AIO_KERNEL=warpx AIO_PATTERN=app AIO_DM=hdf5 AIO_MODE=async AIO_DIRECTION=write AIO_DIRECTION_LABEL=Write AIO_PLACEMENT=reserved AIO_NODE_TYPE=gpu AIO_NODES=2 AIO_PDC_SERVER_NODES=0 AIO_PDC_SERVERS_PER_NODE=4 AIO_PPN=4 AIO_MIB_PER_RANK=2048 AIO_STEPS=10 AIO_RATIO=app AIO_REGIME=App-defined AIO_SCALING=Weak AIO_BASELINE_ID=T3-0035 AIO_IS_BASELINE=0 AIO_PRIORITY=P2 AIO_SAMPLE=1 AIO_COUNTERS=1; run_config bench/apps/warpx/run.sh )

@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+T3-0103-N32,nyx,perlmutter,hdf5,sync,32,4,128,10,2,1012.500000,135895449600,11.204124,11.204124,57.045574,0.000517,2.797202,0.000003,6.199916,79.040238,21.148986,ok

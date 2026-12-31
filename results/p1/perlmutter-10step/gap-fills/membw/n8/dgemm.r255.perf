@@ -1,0 +1,10 @@
+# started on Tue Dec 22 12:22:14 2026
+
+350337,,ls_any_fills_from_sys.mem_io_local:u,44757556759,71.00,5.591,K/sec
+106129,,ls_dmnd_fills_from_sys.mem_io_local:u,44766639866,71.00,1.694,K/sec
+548126,,l2_pf_miss_l2_l3:u,44763162311,71.00,8.747,K/sec
+5807307616,,l2_pf_miss_l2_hit_l3:u,44757289982,71.00,92.675,M/sec
+37435,,ls_any_fills_from_sys.mem_io_remote:u,44758937233,71.00,597.399,/sec
+193431383754,,cycles:u,44757290928,71.00,3.087,GHz
+663307039221,,instructions:u,44755573276,71.00,3.43,insn per cycle
+62663.29,msec,task-clock:u,62663290071,100.00,0.991,CPUs utilized

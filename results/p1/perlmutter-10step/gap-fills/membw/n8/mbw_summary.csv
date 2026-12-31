@@ -1,0 +1,4 @@
+kernel,ranks,task_clock_s_mean,l2_pf_miss_l2_l3_GBs_node,any_fills_mem_io_local_GBs_node,dmnd_fills_mem_io_local_GBs_node,remote_fills_GBs_node,dram_read_est_GBs_node,ipc
+stream,256,63.73,233.3,113.3,5.1,0.00,346.6,0.81
+dgemm,256,62.64,0.0,0.0,0.0,0.00,0.0,3.47
+halo,256,59.05,145.2,45.1,5.9,0.01,190.3,1.85

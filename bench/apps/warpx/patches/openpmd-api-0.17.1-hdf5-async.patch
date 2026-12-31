@@ -1,0 +1,373 @@
+diff --git a/include/openPMD/IO/HDF5/HDF5IOHandlerImpl.hpp b/include/openPMD/IO/HDF5/HDF5IOHandlerImpl.hpp
+index 3cbc96a..256e1be 100644
+--- a/include/openPMD/IO/HDF5/HDF5IOHandlerImpl.hpp
++++ b/include/openPMD/IO/HDF5/HDF5IOHandlerImpl.hpp
+@@ -30,6 +30,22 @@
+ 
+ #include <hdf5.h>
+ #include <optional>
++#include <string>
++#include <vector>
++
++#include "openPMD/auxiliary/Memory.hpp"
++
++/* aio_bench patch: explicit HDF5 asynchronous API (HDF5 >= 1.13, used by the
++ * HDF5 async VOL connector). Opt-in at runtime with OPENPMD_HDF5_ASYNC=1. */
++#if defined(H5_VERSION_GE)
++#if H5_VERSION_GE(1, 13, 0)
++#define OPENPMD_AIO_HDF5_ASYNC 1
++#include <H5ESpublic.h>
++#endif
++#endif
++#ifndef OPENPMD_AIO_HDF5_ASYNC
++#define OPENPMD_AIO_HDF5_ASYNC 0
++#endif
+ #include <unordered_map>
+ #include <unordered_set>
+ #endif
+@@ -111,6 +127,45 @@ public:
+     hid_t m_H5T_LONG_DOUBLE_80_LE;
+     hid_t m_H5T_CLONG_DOUBLE_80_LE;
+ 
++#if OPENPMD_AIO_HDF5_ASYNC
++    /* aio_bench patch (bench/apps/warpx/patches): with OPENPMD_HDF5_ASYNC=1,
++     * datasets created in this session stay open, chunk writes are deferred
++     * until CLOSE_FILE and then issued with H5Dwrite_async/H5Dclose_async/
++     * H5Fclose_async into one event set. The event set is waited for when
++     * this handler is destroyed (WarpX: next output step, file-based
++     * encoding), so the data transfer overlaps the computation. Write buffers
++     * are kept alive until that wait. */
++    struct AioDataset
++    {
++        hid_t file;
++        hid_t id;
++        std::vector<hsize_t> dims;
++    };
++    struct AioWrite
++    {
++        hid_t file;
++        hid_t dset;
++        hid_t memspace;
++        hid_t filespace;
++        hid_t dtype;
++        auxiliary::WriteBuffer data;
++        std::vector<char> copy;
++    };
++    bool m_aioAsync = false;
++    bool m_aioCopy = false;
++    bool m_aioVerbose = false;
++    int m_aioRank = 0;
++    hid_t m_aioES = H5I_INVALID_HID;
++    std::unordered_map<std::string, AioDataset> m_aioDatasets;
++    std::vector<AioWrite> m_aioWrites;
++    std::vector<auxiliary::WriteBuffer> m_aioHeld;
++    std::vector<std::vector<char>> m_aioHeldCopies;
++    static std::string aioKey(hid_t file, std::string const &path);
++    void aioIssueWrites(hid_t file, bool async);
++    void aioWait(char const *where);
++    void aioFinalize();
++#endif
++
+     std::future<void> flush(internal::ParsedFlushParams &);
+ 
+ protected:
+diff --git a/src/IO/HDF5/HDF5IOHandler.cpp b/src/IO/HDF5/HDF5IOHandler.cpp
+index d859ccc..4508dec 100644
+--- a/src/IO/HDF5/HDF5IOHandler.cpp
++++ b/src/IO/HDF5/HDF5IOHandler.cpp
+@@ -32,6 +32,22 @@
+ #include <optional>
+ #include <sstream>
+ #include <stdexcept>
++#include <chrono>
++#include <cstdio>
++#include <cstring>
++#if openPMD_HAVE_MPI
++#include <mpi.h>
++#endif
++namespace
++{
++// aio_bench patch helper: wall clock seconds
++[[maybe_unused]] inline double MPI_Wtime_or_clock()
++{
++    return std::chrono::duration<double>(
++               std::chrono::steady_clock::now().time_since_epoch())
++        .count();
++}
++} // namespace
+ 
+ #if openPMD_HAVE_HDF5
+ #include "openPMD/Datatype.hpp"
+@@ -222,10 +238,123 @@ HDF5IOHandlerImpl::HDF5IOHandlerImpl(
+     else
+         m_hdf5_collective_metadata = 0;
+ #endif
++
++#if OPENPMD_AIO_HDF5_ASYNC
++    m_aioAsync = auxiliary::getEnvNum("OPENPMD_HDF5_ASYNC", 0) == 1;
++    m_aioCopy = auxiliary::getEnvNum("OPENPMD_HDF5_ASYNC_COPY", 0) == 1;
++    m_aioVerbose = auxiliary::getEnvNum("OPENPMD_HDF5_ASYNC_VERBOSE", 0) == 1;
++    if (m_aioAsync)
++    {
++        m_aioES = H5EScreate();
++        VERIFY(
++            m_aioES >= 0, "[HDF5] Internal error: Failed to create event set");
++    }
++#endif
+ }
+ 
++#if OPENPMD_AIO_HDF5_ASYNC
++std::string HDF5IOHandlerImpl::aioKey(hid_t file, std::string const &path)
++{
++    return std::to_string(file) + ":" + path;
++}
++
++void HDF5IOHandlerImpl::aioIssueWrites(hid_t file, bool async)
++{
++    for (auto it = m_aioWrites.begin(); it != m_aioWrites.end();)
++    {
++        if (it->file != file)
++        {
++            ++it;
++            continue;
++        }
++        void const *buf = it->copy.empty()
++            ? it->data.get()
++            : static_cast<void const *>(it->copy.data());
++        herr_t status = async ? H5Dwrite_async(
++                                    it->dset,
++                                    it->dtype,
++                                    it->memspace,
++                                    it->filespace,
++                                    m_datasetTransferProperty,
++                                    buf,
++                                    m_aioES)
++                              : H5Dwrite(
++                                    it->dset,
++                                    it->dtype,
++                                    it->memspace,
++                                    it->filespace,
++                                    m_datasetTransferProperty,
++                                    buf);
++        VERIFY(status >= 0, "[HDF5] Internal error: Failed deferred write");
++        H5Sclose(it->memspace);
++        H5Sclose(it->filespace);
++        H5Tclose(it->dtype);
++        if (async)
++        {
++            m_aioHeld.push_back(std::move(it->data));
++            if (!it->copy.empty())
++                m_aioHeldCopies.push_back(std::move(it->copy));
++        }
++        it = m_aioWrites.erase(it);
++    }
++    for (auto it = m_aioDatasets.begin(); it != m_aioDatasets.end();)
++    {
++        if (it->second.file != file)
++        {
++            ++it;
++            continue;
++        }
++        herr_t status = async ? H5Dclose_async(it->second.id, m_aioES)
++                              : H5Dclose(it->second.id);
++        VERIFY(status >= 0, "[HDF5] Internal error: Failed to close dataset");
++        it = m_aioDatasets.erase(it);
++    }
++}
++
++void HDF5IOHandlerImpl::aioWait(char const *where)
++{
++    if (m_aioES < 0)
++        return;
++    double const t0 = MPI_Wtime_or_clock();
++    size_t num_in_progress = 0;
++    hbool_t op_failed = false;
++    herr_t status =
++        H5ESwait(m_aioES, H5ES_WAIT_FOREVER, &num_in_progress, &op_failed);
++    double const t1 = MPI_Wtime_or_clock();
++    if (status < 0 || op_failed)
++        std::cerr << "[HDF5] async event set reported a failed operation ("
++                  << where << ")" << std::endl;
++    m_aioHeld.clear();
++    m_aioHeldCopies.clear();
++    if (m_aioVerbose)
++        std::fprintf(
++            stderr,
++            "OPENPMD_HDF5_ASYNC_WAIT rank=%d where=%s wait_s=%.6f\n",
++            m_aioRank,
++            where,
++            t1 - t0);
++}
++
++void HDF5IOHandlerImpl::aioFinalize()
++{
++    if (!m_aioAsync)
++        return;
++    // files that are still open: their deferred writes go out synchronously
++    for (auto file : m_openFileIDs)
++        aioIssueWrites(file, /* async = */ false);
++    aioWait("finalize");
++    if (m_aioES >= 0)
++        H5ESclose(m_aioES);
++    m_aioES = H5I_INVALID_HID;
++    m_aioAsync = false;
++}
++#endif
++
+ HDF5IOHandlerImpl::~HDF5IOHandlerImpl()
+ {
++#if OPENPMD_AIO_HDF5_ASYNC
++    aioFinalize();
++#endif
+     herr_t status;
+     status = H5Tclose(m_H5T_BOOL_ENUM);
+     if (status < 0)
+@@ -1122,7 +1251,14 @@ void HDF5IOHandlerImpl::createDataset(
+             group_id >= 0,
+             "[HDF5] Internal error: Failed to create HDF5 group during dataset "
+             "creation");
++#if OPENPMD_AIO_HDF5_ASYNC
++        bool aio_keep_open = false;
++#endif
+         auto defer_close_group_id = auxiliary::defer([&]() {
++#if OPENPMD_AIO_HDF5_ASYNC
++            if (aio_keep_open)
++                return;
++#endif
+             status = H5Dclose(group_id);
+             if (status != 0)
+             {
+@@ -1138,6 +1274,15 @@ void HDF5IOHandlerImpl::createDataset(
+             std::make_shared<HDF5FilePosition>(name);
+ 
+         m_fileNames[writable] = file.name;
++#if OPENPMD_AIO_HDF5_ASYNC
++        if (m_aioAsync)
++        {
++            aio_keep_open = true;
++            m_aioDatasets[aioKey(
++                file.id, concrete_h5_file_position(writable))] =
++                AioDataset{file.id, group_id, dims};
++        }
++#endif
+     }
+ }
+ 
+@@ -1355,7 +1500,15 @@ void HDF5IOHandlerImpl::closeFile(
+             "present in the backend");
+     }
+     File file = *optionalFile;
+-    H5Fclose(file.id);
++#if OPENPMD_AIO_HDF5_ASYNC
++    if (m_aioAsync)
++    {
++        aioIssueWrites(file.id, /* async = */ true);
++        H5Fclose_async(file.id, m_aioES);
++    }
++    else
++#endif
++        H5Fclose(file.id);
+     m_openFileIDs.erase(file.id);
+     m_fileNames.erase(writable);
+ 
+@@ -1898,6 +2051,76 @@ void HDF5IOHandlerImpl::writeDataset(
+ 
+     File file = requireFile("writeDataset", writable, /* checkParent = */ true);
+ 
++#if OPENPMD_AIO_HDF5_ASYNC
++    if (m_aioAsync)
++    {
++        auto ds_it = m_aioDatasets.find(
++            aioKey(file.id, concrete_h5_file_position(writable)));
++        if (ds_it != m_aioDatasets.end())
++        {
++            AioDataset const &ds = ds_it->second;
++            hid_t fs = H5Screate_simple(
++                static_cast<int>(ds.dims.size()), ds.dims.data(), nullptr);
++            hid_t ms;
++            if (ds.dims.empty())
++            {
++                ms = H5Screate_simple(0, nullptr, nullptr);
++            }
++            else
++            {
++                std::vector<hsize_t> start, block;
++                for (auto const &val : parameters.offset)
++                    start.push_back(static_cast<hsize_t>(val));
++                for (auto const &val : parameters.extent)
++                    block.push_back(static_cast<hsize_t>(val));
++                std::vector<hsize_t> stride(start.size(), 1);
++                std::vector<hsize_t> count(start.size(), 1);
++                ms = H5Screate_simple(
++                    static_cast<int>(block.size()), block.data(), nullptr);
++                herr_t st = H5Sselect_hyperslab(
++                    fs,
++                    H5S_SELECT_SET,
++                    start.data(),
++                    stride.data(),
++                    count.data(),
++                    block.data());
++                VERIFY(st == 0, "[HDF5] Internal error: hyperslab (async)");
++            }
++            GetH5DataType getH5DataTypeAio({
++                {typeid(bool).name(), m_H5T_BOOL_ENUM},
++                {typeid(std::complex<float>).name(), m_H5T_CFLOAT},
++                {typeid(std::complex<double>).name(), m_H5T_CDOUBLE},
++                {typeid(std::complex<long double>).name(), m_H5T_CLONG_DOUBLE},
++            });
++            Attribute a_aio(0);
++            a_aio.dtype = parameters.dtype;
++            hid_t dt_tmp = getH5DataTypeAio(a_aio);
++            VERIFY(dt_tmp >= 0, "[HDF5] Internal error: datatype (async)");
++            hid_t dt = H5Tcopy(dt_tmp);
++            H5Tclose(dt_tmp);
++            std::vector<char> copy;
++            if (m_aioCopy)
++            {
++                hssize_t const npoints = H5Sget_select_npoints(ms);
++                size_t const nbytes =
++                    static_cast<size_t>(npoints) * H5Tget_size(dt);
++                copy.resize(nbytes);
++                std::memcpy(copy.data(), parameters.data.get(), nbytes);
++            }
++            m_aioWrites.push_back(AioWrite{
++                file.id,
++                ds.id,
++                ms,
++                fs,
++                dt,
++                std::move(parameters.data),
++                std::move(copy)});
++            m_fileNames[writable] = file.name;
++            return;
++        }
++    }
++#endif
++
+     herr_t status;
+     hid_t dataset_id, filespace, memspace;
+     dataset_id = H5Dopen(
+diff --git a/src/IO/HDF5/ParallelHDF5IOHandler.cpp b/src/IO/HDF5/ParallelHDF5IOHandler.cpp
+index 7de4960..b799518 100644
+--- a/src/IO/HDF5/ParallelHDF5IOHandler.cpp
++++ b/src/IO/HDF5/ParallelHDF5IOHandler.cpp
+@@ -102,6 +102,9 @@ ParallelHDF5IOHandlerImpl::ParallelHDF5IOHandlerImpl(
+     // Set this so the parent class can use the MPI communicator in functions
+     // that are written with special implemenations for MPI-enabled HDF5.
+     m_communicator = m_mpiComm;
++#if OPENPMD_AIO_HDF5_ASYNC
++    MPI_Comm_rank(m_mpiComm, &m_aioRank);
++#endif
+     m_datasetTransferProperty = H5Pcreate(H5P_DATASET_XFER);
+     m_fileAccessProperty = H5Pcreate(H5P_FILE_ACCESS);
+     m_fileCreateProperty = H5Pcreate(H5P_FILE_CREATE);
+@@ -369,6 +372,9 @@ ParallelHDF5IOHandlerImpl::ParallelHDF5IOHandlerImpl(
+ 
+ ParallelHDF5IOHandlerImpl::~ParallelHDF5IOHandlerImpl()
+ {
++#if OPENPMD_AIO_HDF5_ASYNC
++    aioFinalize();
++#endif
+     herr_t status;
+     while (!m_openFileIDs.empty())
+     {

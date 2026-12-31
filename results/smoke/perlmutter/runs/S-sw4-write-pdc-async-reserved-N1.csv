@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+S-sw4-write-pdc-async-reserved-N1,sw4,perlmutter,pdc,async,1,4,4,2,10,256.0,1071481728,0.261994,,0.53166,0.053909,0.347297,0.049784,,9.124,3.408,ok

@@ -1,0 +1,39 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 43K of event 'cycles:u'
+# Event count (approx.): 243937399840
+#
+# Overhead  Shared Object         Symbol                                              IPC   [IPC Coverage]
+# ........  ....................  ..................................................  ....................
+#
+    94.03%  aio_bench             [.] minighost_run                                   -      -            
+            |
+            ---minighost_run
+               |          
+                --50.30%--0
+
+     1.75%  libpmi.so.0.6.0       [.] _pmi_mmap_tmp                                   -      -            
+            |
+            ---_pmi_mmap_tmp
+               |          
+               |--1.19%--0x100000001
+               |          
+                --0.56%--0x1
+
+     1.66%  libc.so.6             [.] __memmove_avx_unaligned_erms                    -      -            
+            |
+            ---__memmove_avx_unaligned_erms
+
+     0.51%  [unknown]             [k] 0xffffffff88400233                              -      -            
+            |
+            ---0xffffffff88400233
+               __sched_yield
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

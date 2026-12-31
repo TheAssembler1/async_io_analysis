@@ -1,0 +1,4 @@
+machine,nodes,workload,dm,mode,placement,config,result,seconds,error
+perlmutter,2,STREAM + VPIC-IO,pdc,sync,reserved,S-stream-vpic-pdc-sync-reserved-N2,pass,32,
+perlmutter,2,STREAM + VPIC-IO,pdc,async,reserved,S-stream-vpic-pdc-async-reserved-N2,pass,32,
+perlmutter,2,STREAM + BD-CATS-IO,pdc,async,reserved,S-stream-bdcats-pdc-async-reserved-N2,pass,34,

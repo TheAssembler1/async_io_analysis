@@ -1,0 +1,8 @@
+config,dm,mode,placement,kernel,client_loop,server_loop,ys_sleep_ns,ys_every,steps,step_s,compute_alone_s,io_issue_s,io_wait_s,gib_per_step,cpu_main_s,cpu_bg_s,cpu_srv_s,share_bg,n_servers,servers_on_rank_cores,stolen_mean_s,stolen_max_s,pred_infl_s,done_s,done_range,tput_gbs,compute_s,infl_s
+WM-dgemm-pdc-c0_0,pdc,async,shared,dgemm,0 0,,,,6,30.736,13.499,3.842,0.721,8.0,15.997,13.382,11.282,0.4492,4,4,13.734,16.223,16.223,7.72,7.7-7.8,1.113,29.788,16.289
+WM-dgemm-pdc-c0_10,pdc,async,shared,dgemm,0 10,,,,6,21.01,13.569,3.821,0.624,8.0,17.518,2.189,11.402,0.1088,4,4,2.545,4.988,4.988,7.7,7.6-7.8,1.115,20.118,6.549
+WM-dgemm-pdc-c0_100,pdc,async,shared,dgemm,0 100,,,,6,18.649,13.453,3.749,0.605,8.0,16.49,0.88,11.322,0.0495,4,4,1.233,3.681,3.681,7.69,7.6-7.8,1.117,17.77,4.317
+WM-dgemm-pdc-c0_1000,pdc,async,shared,dgemm,0 1000,,,,6,17.303,13.476,3.693,0.61,8.0,15.901,0.117,11.307,0.0071,4,4,0.47,2.927,2.927,7.65,7.6-7.8,1.123,16.414,2.938
+WM-dgemm-pdc-c100_0,pdc,async,shared,dgemm,100 0,,,,6,30.891,13.502,3.927,0.812,8.0,15.995,13.412,11.006,0.4496,4,4,13.756,16.214,16.214,7.6,7.5-7.7,1.13,29.826,16.324
+WM-dgemm-pdc-c100_1000,pdc,async,shared,dgemm,100 1000,,,,6,30.845,13.472,3.892,0.791,8.0,15.937,13.427,11.18,0.4507,4,4,13.776,16.241,16.241,8.03,8.0-8.1,1.07,29.794,16.322
+WM-dgemm-pdc-sync,pdc,sync,shared,dgemm,,,,,6,17.402,13.343,4.166,0.392,8.0,15.814,0.0,10.774,0.0,4,4,0.337,2.729,2.729,8.31,8.2-8.5,1.033,16.189,2.846

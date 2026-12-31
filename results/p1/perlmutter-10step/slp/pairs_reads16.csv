@@ -1,0 +1,15 @@
+cfg,base,dir,twin,twinbase,twindir,label
+SLP-RD-P1-0002-N16,SLP-RD-P1-0001-N16,runs,T5-0002,T5-0001,../runs,sleep reads N16 P1 2:1 HDF5 shared
+SLP-RD-P1-0004-N16,SLP-RD-P1-0003-N16,runs,T5-0004,T5-0003,../runs,sleep reads N16 P1 2:1 PDC reserved
+SLP-RD-P2-0002-N16,SLP-RD-P2-0001-N16,runs,T5-0006,T5-0005,../runs,sleep reads N16 P2 2:1 HDF5 shared
+SLP-RD-P2-0004-N16,SLP-RD-P2-0003-N16,runs,T5-0008,T5-0007,../runs,sleep reads N16 P2 2:1 PDC reserved
+SLP-RD-P4-0002-N16,SLP-RD-P4-0001-N16,runs,T5-0010,T5-0009,../runs,sleep reads N16 P4 2:1 HDF5 shared
+SLP-RD-P4-0004-N16,SLP-RD-P4-0003-N16,runs,T5-0012,T5-0011,../runs,sleep reads N16 P4 2:1 PDC reserved
+SLP-RD-P8-0002-N16,SLP-RD-P8-0001-N16,runs,T5-0014,T5-0013,../runs,sleep reads N16 P8 2:1 HDF5 shared
+SLP-RD-P8-0004-N16,SLP-RD-P8-0003-N16,runs,T5-0016,T5-0015,../runs,sleep reads N16 P8 2:1 PDC reserved
+SLP-RD-P16-0002-N16,SLP-RD-P16-0001-N16,runs,T5-0018,T5-0017,../runs,sleep reads N16 P16 2:1 HDF5 shared
+SLP-RD-P16-0004-N16,SLP-RD-P16-0003-N16,runs,T5-0020,T5-0019,../runs,sleep reads N16 P16 2:1 PDC reserved
+SLP-RD-P32-0002-N16,SLP-RD-P32-0001-N16,runs,T5-0022,T5-0021,../runs,sleep reads N16 P32 2:1 HDF5 shared
+SLP-RD-P32-0004-N16,SLP-RD-P32-0003-N16,runs,T5-0024,T5-0023,../runs,sleep reads N16 P32 2:1 PDC reserved
+SLP-RD-P64-0002-N16,SLP-RD-P64-0001-N16,runs,T5-0026,T5-0025,../runs,sleep reads N16 P64 2:1 HDF5 shared
+SLP-RD-P64-0004-N16,SLP-RD-P64-0003-N16,runs,T5-0028,T5-0027,../runs,sleep reads N16 P64 2:1 PDC reserved

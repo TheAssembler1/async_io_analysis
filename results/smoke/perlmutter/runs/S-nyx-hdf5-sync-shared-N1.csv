@@ -1,0 +1,2 @@
+config_id,app,machine,dm,mode,nodes,ppn,ranks,outputs,steps_per_output,mib_per_rank,bytes_per_output,compute_s,compute_alone_s,io_issue_s,io_wait_s,datamove_s,final_wait_s,init_io_s,total_s,eff_write_gibs,status
+S-nyx-hdf5-sync-shared-N1,nyx,perlmutter,hdf5,sync,1,4,4,3,2,250.000000,1048576000,0.733808,0.733808,5.075772,0.000020,0.092053,0.000002,2.050012,8.668498,0.566907,ok

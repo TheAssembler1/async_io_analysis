@@ -1,0 +1,32 @@
+# RetinaNet (MLPerf Storage v3.0 training workload, new in v3.0; small-sample random reads).
+# Source: mlcommons/storage tag v3.0 configs/dlio/workload/retinanet_b200.yaml (jpeg, 1,170,301
+# files x 322,957 B, batch 24, 0.04755 s on B200). ASSUMPTION: no A100/MI300A emulation exists;
+# compute = B200 time x UNet3D time ratio 0.636/0.162=3.93.
+# Deviation: samples packed 256 per HDF5 file (jpeg one-file-per-sample would make it a
+# metadata/open benchmark, which none of our DMs targets); reads are 315 KiB hyperslabs.
+model:
+  name: retinanet
+  type: cnn
+framework: pytorch
+workflow:
+  generate_data: False
+  train: True
+  checkpoint: False
+dataset:
+  data_folder: data/retinanet/
+  format: hdf5
+  num_files_train: 4572              # 4572 x 256 = 1,170,432 samples; run.sh may shrink
+  num_samples_per_file: 256
+  record_length_bytes: 322957
+reader:
+  data_loader: pytorch
+  reader_classname: aio_ml.hdf5_async_reader.HDF5AsyncReader
+  batch_size: 24
+  read_threads: 0
+  file_shuffle: seed
+  sample_shuffle: seed
+train:
+  epochs: 1
+  computation_time: 0.1867
+metric:
+  au: 0.85

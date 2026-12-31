@@ -1,0 +1,4 @@
+Diagnostic only (not in the main results code). In src/kernels/minighost_bspma.c:
+  MG_SUM_GRID: the grid-sum MPI_Allreduce time is also added to a new MG_ALLRED_S.
+  minighost_times: with AIO_MG_SPLIT=1, halo_mpi_s = MG_MPI_S - MG_ALLRED_S
+  (face exchange only: Irecv/Isend posting and Waitany), so halo_stencil_s = stencil + Allreduce.

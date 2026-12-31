@@ -1,0 +1,21 @@
+diff --git a/src/server/pdc_server_region/pdc_server_region_request_handler.h b/src/server/pdc_server_region/pdc_server_region_request_handler.h
+index e16e921a..3cefe235 100644
+--- a/src/server/pdc_server_region/pdc_server_region_request_handler.h
++++ b/src/server/pdc_server_region/pdc_server_region_request_handler.h
+@@ -301,14 +301,14 @@ transfer_request_wait_all_bulk_transfer_cb(const struct hg_cb_info *info)
+ 
+     HG_Bulk_free(local_bulk_args->bulk_handle);
+ 
+-    local_bulk_args = (struct transfer_request_wait_all_local_bulk_args *)PDC_free(local_bulk_args);
+-
+ #ifdef PDC_TIMING
++    /* aio: moved before the free (upstream reads local_bulk_args after PDC_free -> NULL deref) */
+     double end = MPI_Wtime();
+ 
+     pdc_server_timings->PDCreg_transfer_request_wait_all_rpc += end - local_bulk_args->start_time;
+     pdc_timestamp_register(pdc_transfer_request_wait_all_timestamps, local_bulk_args->start_time, end);
+ #endif
++    local_bulk_args = (struct transfer_request_wait_all_local_bulk_args *)PDC_free(local_bulk_args);
+ 
+     FUNC_LEAVE(ret);
+ }

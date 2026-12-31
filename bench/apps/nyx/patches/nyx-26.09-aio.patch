@@ -1,0 +1,65 @@
+diff --git a/Exec/CMakeLists.txt b/Exec/CMakeLists.txt
+index 97a0f7e..db0626d 100644
+--- a/Exec/CMakeLists.txt
++++ b/Exec/CMakeLists.txt
+@@ -4,6 +4,9 @@ add_subdirectory(AMR-density)
+ 
+ add_subdirectory(LyA)
+ 
++# aio_bench: weak-scaling problem without IC files
++add_subdirectory(Scaling)
++
+ if (Nyx_HEATCOOL)
+   # add_subdirectory(LyA_AGN)  # This is broken
+ endif ()
+diff --git a/Exec/Scaling/CMakeLists.txt b/Exec/Scaling/CMakeLists.txt
+new file mode 100644
+index 0000000..149f7a6
+--- /dev/null
++++ b/Exec/Scaling/CMakeLists.txt
+@@ -0,0 +1,9 @@
++# aio_bench (bench/apps/nyx/patches): CMake target for Exec/Scaling (GNU make only upstream).
++# RandomPerCell dark-matter particles + Santa Barbara-style hydro init: no initial-condition file.
++set(_sources     Prob.cpp Prob_error.cpp)
++set(_input_files inputs inputs_short TREECOOL_middle)
++
++nyx_setup_executable(_sources _input_files)
++
++unset(_sources)
++unset(_input_files)
+diff --git a/Source/Driver/Nyx.cpp b/Source/Driver/Nyx.cpp
+index 22758bb..7e9ba1f 100644
+--- a/Source/Driver/Nyx.cpp
++++ b/Source/Driver/Nyx.cpp
+@@ -393,8 +393,8 @@ Nyx::read_params ()
+ #endif
+ 
+ #ifdef AMREX_USE_HDF5_ASYNC
+-    // Complete all previous async writes on amrex::Finalize()
+-    amrex::ExecOnFinalize(H5VLasync_waitall);
++    // aio_bench: H5VLasync_waitall() no longer exists in the HDF5 async VOL (v1.9); AMReX's
++    // WriteMultiLevelPlotfileHDF5SingleDset already registers an event-set wait on Finalize.
+ #endif
+ 
+     if (pp_nyx.contains("plot_z_values"))
+diff --git a/Source/IO/Nyx_output.cpp b/Source/IO/Nyx_output.cpp
+index 2704b78..5277431 100644
+--- a/Source/IO/Nyx_output.cpp
++++ b/Source/IO/Nyx_output.cpp
+@@ -233,11 +233,12 @@ Nyx::writePlotFile (const std::string& dir,
+     //
+     if (derive_names.size() > 0)
+     {
+-      for (std::list<DeriveRec>::const_iterator it = derive_lst.dlist().begin();
+-           it != derive_lst.dlist().end(); ++it)
++      // AIO: iterate only the selected derive_names (upstream looped over the
++      // whole derive_lst and wrote past n_data_items -> SIGSEGV)
++      for (const auto& dname : derive_names)
+         {
+-            varnames.push_back(it->name());
+-            const auto& derive_dat = derive(it->name(), cur_time, nGrow);
++            varnames.push_back(dname);
++            const auto& derive_dat = derive(dname, cur_time, nGrow);
+             MultiFab::Copy(plotMF, *derive_dat, 0, cnt, 1, nGrow);
+             cnt++;
+         }
