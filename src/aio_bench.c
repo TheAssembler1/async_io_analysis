@@ -34,6 +34,7 @@
 #define _GNU_SOURCE
 #include "aio_bench.h"
 #include "aio_metrics.h"
+#include "gpu_api.h"
 #include <errno.h>
 #include <getopt.h>
 #include <stdio.h>
@@ -396,6 +397,23 @@ int main(int argc, char **argv)
         if (!ratio_s && !csv_lookup(units_from, "ratio", kname, &tt)) ratio = tt;
     }
     kernel_setup(k, MPI_COMM_WORLD, sb);
+    /* AIO_GPU_PINNED=1 (GPU kernels): page-lock the I/O buffer sets, which are also the D2H destination
+     * of the kernel output. Default (unset): pageable posix_memalign memory, which the CUDA/HIP driver
+     * copies through a pinned staging buffer with the CPU. */
+    int pinned = 0;
+    {
+        const char *e = getenv("AIO_GPU_PINNED");
+        int gk = (k == K_GPU_SPIN || k == K_GPU_BLOCK || k == K_GPU_DGEMM);
+        if (e && atoi(e) == 1 && gk) {
+            pinned = 1;
+            for (int b = 0; b < NSETS; b++)
+                if (gpu_host_register(mem[b], sb)) {
+                    fprintf(stderr, "aio_bench: rank %d: AIO_GPU_PINNED: host register failed\n", rank);
+                    MPI_Abort(MPI_COMM_WORLD, 1);
+                }
+            if (!rank) printf("aio: I/O buffers pinned (AIO_GPU_PINNED=1), %d x %zu bytes per rank\n", NSETS, sb);
+        }
+    }
     double t_alone = 0, t_dm_alone = 0;
     if (k != K_NONE) {
         if (units < 0) units = calibrate(k, tcomp, MPI_COMM_WORLD, mem[0], sb);
@@ -744,6 +762,7 @@ int main(int argc, char **argv)
     free(pids);
     free(rt);
     ctr_finalize();
+    if (pinned) for (int bb = 0; bb < NSETS; bb++) gpu_host_unregister(mem[bb]);
     kernel_teardown(k);
     for (int bb = 0; bb < NSETS; bb++) free(mem[bb]);
     MPI_Finalize();

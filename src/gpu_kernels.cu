@@ -34,6 +34,8 @@
 #define gpuMalloc hipMalloc
 #define gpuMallocManaged(p, n) hipMallocManaged((p), (n), hipMemAttachGlobal)
 #define gpuMallocHost(p, n) hipHostMalloc((p), (n), hipHostMallocDefault)
+#define gpuHostRegister(p, n) hipHostRegister((p), (n), hipHostRegisterDefault)
+#define gpuHostUnregister hipHostUnregister
 #define gpuFree hipFree
 #define gpuFreeHost hipHostFree
 #define gpuMemset hipMemset
@@ -82,6 +84,8 @@
 #define gpuMalloc cudaMalloc
 #define gpuMallocManaged(p, n) cudaMallocManaged((p), (n), cudaMemAttachGlobal)
 #define gpuMallocHost(p, n) cudaMallocHost((p), (n))
+#define gpuHostRegister(p, n) cudaHostRegister((p), (n), cudaHostRegisterDefault)
+#define gpuHostUnregister cudaHostUnregister
 #define gpuFree cudaFree
 #define gpuFreeHost cudaFreeHost
 #define gpuMemset cudaMemset
@@ -388,6 +392,15 @@ extern "C" void gpu_bs_teardown(void)
     (void)gpuStreamDestroy(bs.s);
     memset(&bs, 0, sizeof bs);
 }
+
+/* Page-lock an existing host buffer (AIO_GPU_PINNED=1 in aio_bench): copies to and from it then DMA
+ * directly instead of going through the driver's pageable staging copy on the CPU. */
+extern "C" int gpu_host_register(void *p, size_t bytes)
+{
+    return gpuHostRegister(p, bytes) == gpuSuccess ? 0 : -1;
+}
+
+extern "C" void gpu_host_unregister(void *p) { (void)gpuHostUnregister(p); }
 
 extern "C" void *gpu_host_alloc(size_t bytes)
 {
