@@ -1,0 +1,65 @@
+diff -u -x build code-s10gpu/bench/gpu/dl_io_hdf5.c code-gdfix/bench/gpu/dl_io_hdf5.c
+--- code-s10gpu/bench/gpu/dl_io_hdf5.c	2026-12-18 16:05:57.000000000 -0800
++++ code-gdfix/bench/gpu/dl_io_hdf5.c	2026-12-30 12:05:28.000000000 -0800
+@@ -55,6 +55,7 @@
+     hid_t es_read[2], es_ckpt;
+     hid_t *open[2];              /* fpp: file, dataset of each sample in flight */
+     int nopen[2];
++    int ckpt_dirty;              /* ckpt_flush_at_wait: a durable checkpoint awaits its flush */
+ } h5_state;
+ 
+ static void es_wait(dl_ctx *c, hid_t es, const char *what)
+@@ -292,7 +293,16 @@
+     if (!c->async) es_wait(c, s->es_read[slot], "read");
+ }
+ 
+-static void h5_ckpt_wait(dl_ctx *c) { es_wait(c, state(c)->es_ckpt, "checkpoint"); }
++static void h5_ckpt_wait(dl_ctx *c)
++{
++    h5_state *s = state(c);
++    es_wait(c, s->es_ckpt, "checkpoint");
++    if (s->ckpt_dirty) {
++        H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
++        es_wait(c, s->es_ckpt, "checkpoint flush");
++        s->ckpt_dirty = 0;
++    }
++}
+ 
+ static void h5_ckpt_issue(dl_ctx *c, int idx, const void *buf)
+ {
+@@ -307,7 +317,8 @@
+     H5Sselect_hyperslab(fspace, H5S_SELECT_SET, &start, NULL, &n, NULL);
+     H5Dwrite_async(d, H5T_NATIVE_FLOAT, mspace, fspace, s->dxpl_coll, buf, s->es_ckpt);
+     H5Dclose_async(d, s->es_ckpt);
+-    if (c->durable) H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
++    if (c->durable && c->async && c->ckpt_flush_at_wait) s->ckpt_dirty = 1;
++    else if (c->durable) H5Fflush_async(s->cfile, H5F_SCOPE_LOCAL, s->es_ckpt);
+     H5Sclose(mspace);
+     H5Sclose(fspace);
+     if (!c->async) h5_ckpt_wait(c);
+diff -u -x build code-s10gpu/bench/gpu/gpu_dlio.c code-gdfix/bench/gpu/gpu_dlio.c
+--- code-s10gpu/bench/gpu/gpu_dlio.c	2026-12-18 16:05:57.000000000 -0800
++++ code-gdfix/bench/gpu/gpu_dlio.c	2026-12-30 12:05:28.000000000 -0800
+@@ -242,6 +242,11 @@
+     c.ppn = ppn;
+     c.async = !strcmp(mode, "async");
+     c.durable = durable;
++    {   /* backport of af782ed7: H5Fflush_async in ckpt_wait instead of right after the write */
++        const char *e = getenv("AIO_GPU_CKPT_FLUSH_AT_WAIT");
++        c.ckpt_flush_at_wait = e && atoi(e) == 1;
++        if (rank == 0 && c.ckpt_flush_at_wait) printf("gpu_dlio: checkpoint flush deferred to ckpt_wait\n");
++    }
+     c.fpp = !strcmp(layout, "fpp");
+     c.dir = data_dir ? data_dir : dir;
+     c.ckpt_dir = dir;
+diff -u -x build code-s10gpu/bench/gpu/gpu_dlio.h code-gdfix/bench/gpu/gpu_dlio.h
+--- code-s10gpu/bench/gpu/gpu_dlio.h	2026-12-18 16:05:57.000000000 -0800
++++ code-gdfix/bench/gpu/gpu_dlio.h	2026-12-30 12:05:29.000000000 -0800
+@@ -28,6 +28,7 @@
+     int fpp;                /* HDF5 layout: 1 = one file per sample (DLIO num_samples_per_file=1),
+                                0 = one shared file with all samples */
+     void *priv;             /* backend state */
++    int ckpt_flush_at_wait; /* HDF5 async + durable: issue H5Fflush in ckpt_wait (af782ed7) */
+ } dl_ctx;
+ 
+ /* Each backend implements a DLIO-style reader plus a checkpoint writer.
